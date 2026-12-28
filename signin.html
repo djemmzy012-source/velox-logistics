@@ -434,7 +434,7 @@
             <form id="signinForm">
                 <div class="form-group">
                     <label><i class="fas fa-envelope"></i> Email or Username</label>
-                    <input type="text" id="loginEmail" placeholder="demo@velox.com" required>
+                    <input type="text" id="loginEmail" placeholder="Customer email" required>
                 </div>
                 <div class="form-group">
                     <label><i class="fas fa-lock"></i> Password</label>
@@ -472,10 +472,7 @@
         }
 
         // Demo user database
-        const users = [
-            { email: "demo@velox.com", password: "demo123", name: "Demo User" },
-            { email: "customer@velox.com", password: "password", name: "John Customer" }
-        ];
+        const users = [];
 
         // Toast notification
         function showToast(message, isError = false) {
@@ -494,8 +491,7 @@
         const btn = document.getElementById('signinBtn');
         const originalBtnText = btn.innerHTML;
 
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
+        form.addEventListener('submit', async (e) => { e.preventDefault(); showToast('Customer account sign-in is not connected yet. Please contact support@veloxlogist.com. No account session was created.', true); return;
             const email = document.getElementById('loginEmail').value.trim();
             const password = document.getElementById('loginPassword').value.trim();
             const remember = document.getElementById('rememberMe').checked;
