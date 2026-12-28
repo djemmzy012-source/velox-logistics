@@ -2592,6 +2592,14 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
                 }
             } catch (err) {
                 console.error('Velox tracking request failed:', err);
+                const diagnostic = [
+                    err?.name,
+                    err?.code,
+                    err?.status ? `HTTP ${err.status}` : '',
+                    err?.message
+                ].filter(Boolean).join(' | ').replace(/[&<>"]/g, ch => ({
+                    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'
+                })[ch]);
 
                 const section = document.getElementById('trackingResultSection');
                 const container = document.getElementById('trackingResult');
@@ -2611,6 +2619,9 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
                                         We couldn't retrieve your shipment details right now.
                                         Please try your tracking number again shortly.
                                         If the problem continues, contact Velox customer support for assistance.
+                                    </p>
+                                    <p style="margin:12px 0 0; color:var(--gray-500); font-size:.78rem; overflow-wrap:anywhere;">
+                                        Preview diagnostic: ${diagnostic || 'No additional error details returned.'}
                                     </p>
                                 </div>
                             </div>
