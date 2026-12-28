@@ -401,7 +401,7 @@ footer{padding:34px 0 20px!important}
 footer>.container{width:min(100% - 36px,1280px)!important}
 footer .footer-grid{grid-template-columns:1fr!important;gap:0!important;margin-bottom:22px!important}
 footer .footer-col{border-bottom:1px solid rgba(255,255,255,.15)!important;padding:0 0 2px!important}
-footer .footer-col h4{display:flex!important;align-items:center!important;justify-content:space-between!important;margin:0!important;padding:15px 2px!important;cursor:pointer!important};width:100%!important;min-height:48px!important;text-align:left!important;line-height:1.35!important
+footer .footer-col h4{display:flex!important;align-items:center!important;justify-content:space-between!important;margin:0!important;padding:15px 2px!important;cursor:pointer!important;width:100%!important;min-height:48px!important;text-align:left!important;line-height:1.35!important}
 footer .footer-col h4:after{display:none!important}
 footer .footer-col h4:before{content:"+"!important;display:block!important;color:#e45a68!important;font-size:1.2rem!important;font-weight:500!important;line-height:1!important;margin-left:auto!important}
 footer .footer-col.expanded h4:before{content:"−"!important}
@@ -452,8 +452,8 @@ document.addEventListener("keydown",function(event){
 document.addEventListener("DOMContentLoaded",function(){
  document.querySelectorAll("footer .footer-col h4").forEach(function(heading){
   const interactive=window.matchMedia("(max-width: 820px)").matches;
-  heading.setAttribute("role",interactive?"button":"heading");
-  heading.setAttribute("tabindex",interactive?"0":"-1");
+  if(interactive){heading.setAttribute("role","button");heading.setAttribute("tabindex","0");}
+  else{heading.removeAttribute("role");heading.removeAttribute("tabindex");}
   heading.setAttribute("aria-expanded",String(heading.parentElement.classList.contains("expanded")));
  });
  document.querySelectorAll("#navLinks a").forEach(function(link){link.addEventListener("click",function(){veloxToggleMenu(false);});});
