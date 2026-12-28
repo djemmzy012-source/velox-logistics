@@ -446,7 +446,7 @@ footer{background:#0B2348!important;color:#d7e0eb!important;padding:54px 0 22px!
     <section class="page-hero">
         <div class="container">
             <h1>Customer Support</h1>
-            <p>We're here to help – 24/7. Get answers, submit a ticket, or talk to a real person.</p>
+            <p>For shipment questions, documentation guidance, and account enquiries, contact our support team.</p>
         </div>
     </section>
 
@@ -455,13 +455,13 @@ footer{background:#0B2348!important;color:#d7e0eb!important;padding:54px 0 22px!
         <div class="container text-center">
             <span class="section-label"><i class="fas fa-headset"></i> How Can We Help?</span>
             <h2 class="section-title">Support <span class="highlight">Channels</span></h2>
-            <p class="section-subtitle">Choose the fastest way to reach us – we respond to all inquiries within one business day.</p>
+            <p class="section-subtitle">Choose the contact method that works best for your enquiry.</p>
 
             <div class="options-grid">
                 <div class="option-card">
                     <i class="fas fa-envelope"></i>
                     <h3>Email Support</h3>
-                    <p>Send us an email and we'll reply within 24 hours.</p>
+                    <p>Send us an email. Response times depend on the nature of your enquiry.</p>
                     <a href="mailto:support@veloxlogist.com"><i class="fas fa-arrow-right"></i> support@veloxlogist.com</a>
                 </div>
                 <div class="option-card">
@@ -472,15 +472,15 @@ footer{background:#0B2348!important;color:#d7e0eb!important;padding:54px 0 22px!
                 </div>
                 <div class="option-card" id="liveChatCard">
                     <i class="fas fa-comments"></i>
-                    <h3>Live Chat</h3>
-                    <p>Chat with our team in real time (Mon–Fri, 8–6 GMT).</p>
-                    <a href="#chatWidget" id="startChatLink"><i class="fas fa-arrow-right"></i> Start Chat</a>
+                    <h3>Email Support</h3>
+                    <p>Live chat is not connected yet. Please use email or phone support.</p>
+                    <a href="mailto:support@veloxlogist.com" id="startChatLink"><i class="fas fa-arrow-right"></i> Email Support</a>
                 </div>
                 <div class="option-card">
                     <i class="fas fa-ticket-alt"></i>
                     <h3>Submit a Ticket</h3>
-                    <p>Open a support ticket and track its progress.</p>
-                    <a href="#ticket-form"><i class="fas fa-arrow-right"></i> Open a Ticket</a>
+                    <p>Online ticket creation is not connected yet. Please email our support team.</p>
+                    <a href="mailto:support@veloxlogist.com"><i class="fas fa-arrow-right"></i> Email Support</a>
                 </div>
             </div>
         </div>
@@ -508,15 +508,15 @@ footer{background:#0B2348!important;color:#d7e0eb!important;padding:54px 0 22px!
                 </div>
                 <div class="faq-item">
                     <h4>Do you offer international shipping?</h4>
-                    <p>Yes – we serve over 220 countries. Visit our <a href="freight.html" style="color:var(--primary);">Freight page</a> for more.</p>
+                    <p>Service availability depends on the origin, destination, and cargo. Visit our <a href="freight.html" style="color:var(--primary);">Freight page</a> for more.</p>
                 </div>
                 <div class="faq-item">
                     <h4>How do I update my address?</h4>
-                    <p>Log into your account dashboard (if enabled) or contact our support team for assistance.</p>
+                    <p>Customer account access is not active yet. Contact support for assistance.</p>
                 </div>
                 <div class="faq-item">
                     <h4>What payment methods do you accept?</h4>
-                    <p>We accept all major credit cards, PayPal, and bank transfers for business accounts.</p>
+                    <p>Payment options are confirmed during an authorized booking. Do not send card details through this website or by email.</p>
                 </div>
             </div>
         </div>
@@ -531,7 +531,7 @@ footer{background:#0B2348!important;color:#d7e0eb!important;padding:54px 0 22px!
 
             <!-- Ticket Form (visible initially) -->
             <div id="ticketFormContainer" class="ticket-form">
-                <form id="ticketForm" onsubmit="handleTicketSubmit(event)">
+                <div role="note" style="margin:0 0 16px;padding:12px 14px;border-left:4px solid #d71920;background:#fff5f5;color:#394b60;border-radius:5px;font-size:13px;">The online ticket form is not connected yet. Please email support@veloxlogist.com instead.</div><form id="ticketForm" onsubmit="handleTicketSubmit(event)">
                     <div class="form-group">
                         <label>Full Name</label>
                         <input type="text" placeholder="John Doe" required id="ticketName" />
@@ -657,10 +657,7 @@ footer{background:#0B2348!important;color:#d7e0eb!important;padding:54px 0 22px!
         const chatMessages = document.getElementById('chatMessages');
         const chatMessageInput = document.getElementById('chatMessageInput');
 
-        startChatLink.addEventListener('click', function(e) {
-            e.preventDefault();
-            chatWidget.style.display = 'block';
-        });
+        startChatLink.addEventListener('click', function(e) { e.preventDefault(); window.location.href = 'mailto:support@veloxlogist.com'; });
 
         function closeChat() {
             chatWidget.style.display = 'none';
