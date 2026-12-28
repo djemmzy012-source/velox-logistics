@@ -1564,26 +1564,14 @@
             });
         }
 
-        function submitFeedback() {
-            const msg = document.getElementById('feedbackMsg').value;
-            if (currentRating === 0) {
-                alert('Please select a rating!');
-                return;
-            }
+        function submitFeedback() { alert('Online feedback collection is not connected yet. Please email support@veloxlogist.com. No feedback has been submitted.'); }
             alert('✅ Thank you for your feedback! (Rating: ' + currentRating + ' stars, Message: "' + msg + '")');
         }
 
         // ============================================================
         // SUBMIT TICKET
         // ============================================================
-        function submitTicket() {
-            const name = document.getElementById('ticketName').value || 'Not provided';
-            const email = document.getElementById('ticketEmail').value || 'Not provided';
-            const subject = document.getElementById('ticketSubject').value;
-            const message = document.getElementById('ticketMessage').value || 'No message';
-            alert('✅ Ticket submitted!\n\nName: ' + name + '\nEmail: ' + email + '\nSubject: ' + subject + '\nMessage: ' +
-                message);
-        }
+        function submitTicket() { alert('Online ticket creation is not connected yet. Please email support@veloxlogist.com. No ticket has been created.'); }
 
         // ============================================================
         // TRANSLATIONS (Full Index + CS Specific)
