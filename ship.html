@@ -756,42 +756,7 @@ document.addEventListener("DOMContentLoaded",function(){
         // ============================================================
         // SUBMIT SHIPMENT (save pending request & generate invoice)
         // ============================================================
-        function submitShipment() {
-            const request = {
-                id: Date.now(),
-                senderName: document.getElementById('senderName').value,
-                senderCompany: document.getElementById('senderCompany').value || 'N/A',
-                senderAddress: document.getElementById('senderAddress').value,
-                senderCity: document.getElementById('senderCity').value,
-                senderEmail: document.getElementById('senderEmail').value,
-                senderPhone: document.getElementById('senderPhone').value,
-                receiverName: document.getElementById('receiverName').value,
-                receiverCompany: document.getElementById('receiverCompany').value || 'N/A',
-                receiverAddress: document.getElementById('receiverAddress').value,
-                receiverCity: document.getElementById('receiverCity').value,
-                receiverEmail: document.getElementById('receiverEmail').value,
-                receiverPhone: document.getElementById('receiverPhone').value,
-                weight: document.getElementById('packageWeight').value,
-                dimensions: document.getElementById('packageDimensions').value,
-                contents: document.getElementById('packageContents').value,
-                value: document.getElementById('packageValue').value,
-                service: document.getElementById('shippingService').value,
-                speed: document.getElementById('shippingSpeed').value,
-                paymentMethod: document.getElementById('paymentMethod').value,
-                cardNumber: document.getElementById('cardNumber').value || 'N/A',
-                status: 'pending',
-                timestamp: new Date().toLocaleString()
-            };
-
-            let pending = JSON.parse(localStorage.getItem('velox_pending_shipments') || '[]');
-            pending.push(request);
-            localStorage.setItem('velox_pending_shipments', JSON.stringify(pending));
-
-            generateInvoice(request);
-            alert('✅ Your shipment request has been submitted! An admin will review and assign a tracking number shortly.');
-        }
-
-        // ============================================================
+        function submitShipment() { const notice = document.getElementById('shipmentStatusNotice') || document.createElement('div'); notice.id = 'shipmentStatusNotice'; notice.setAttribute('role','status'); notice.style.cssText = 'margin:16px 0;padding:14px 16px;border-left:4px solid #d71920;background:#fff5f5;color:#24364b;border-radius:6px;'; notice.textContent = 'Online shipment submission is not connected yet. No shipment has been booked, no payment has been taken, and no tracking number has been created. Please contact support@veloxlogist.com for assistance.'; const form = document.getElementById('shipForm'); if(form && !notice.parentNode) form.prepend(notice); notice.scrollIntoView({behavior:'smooth',block:'center'}); const card = document.getElementById('cardNumber'); if(card) card.disabled = true; } // ============================================================
         // INVOICE GENERATION
         // ============================================================
         function generateInvoice(requestData) {
