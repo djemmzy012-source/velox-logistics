@@ -1928,6 +1928,118 @@ footer .footer-bottom .legal{justify-content:center!important;gap:14px!important
         .tracking-result-section .timeline-item.is-current::before { background:#fff !important;border-color:#C8102E !important; }
         .loading-spinner .spinner { border-top-color:#C8102E !important; }
 
+    
+/* Clean, mobile-first shipment tracking results */
+.tracking-hero{
+  background:#fff!important;color:#102744!important;
+  padding:clamp(42px,6vw,68px) 18px!important;
+  border-bottom:1px solid #edf1f5;
+}
+.tracking-hero:before{display:none!important}
+.tracking-hero .badge{
+  background:#f5f7fa!important;border:1px solid #e5eaf0!important;
+  color:#53657a!important;backdrop-filter:none!important;
+}
+.tracking-hero .badge i{color:#c51f32!important}
+.tracking-hero h1{color:#0b2348!important;font-size:clamp(2rem,4.5vw,3.1rem)!important}
+.tracking-hero h1 .highlight{color:#c51f32!important}
+.tracking-hero p{color:#64748b!important;opacity:1!important}
+.tracking-hero .track-widget{
+  background:#fff!important;border:1px solid #e1e7ef!important;
+  box-shadow:0 12px 32px rgba(16,39,68,.08)!important;border-radius:12px!important;
+}
+.tracking-hero .track-widget input{background:#fff!important;color:#172b43!important}
+.tracking-hero .track-widget .btn-track{background:#c51f32!important;color:#fff!important;border-radius:8px!important}
+.tracking-result-section{background:#fff!important;padding:clamp(28px,5vw,54px) 0!important}
+.tracking-result-section>.container{max-width:1040px!important}
+.tracking-result-section .result-card{
+  max-width:100%!important;background:#fff!important;border:1px solid #e3e9f0!important;
+  border-radius:16px!important;overflow:hidden!important;
+  box-shadow:0 12px 34px rgba(16,39,68,.07)!important;
+}
+.tracking-result-section .result-card .header{
+  background:#fff!important;color:#102744!important;border:0!important;
+  border-bottom:1px solid #e8edf3!important;padding:25px clamp(18px,3vw,30px)!important;
+  align-items:center!important;
+}
+.tracking-result-section .result-card .header .number{
+  color:#102744!important;font-size:clamp(1.08rem,2.6vw,1.45rem)!important;
+  font-weight:800!important;gap:12px!important;
+}
+.tracking-result-section .result-card .header .number i{color:#c51f32!important;font-size:1.2em}
+.tracking-result-section .result-card .header .status-badge{
+  background:#fff5e8!important;color:#a94712!important;
+  border:1px solid #f1d7b8!important;border-radius:999px!important;
+  padding:9px 14px!important;font-size:.72rem!important;font-weight:800!important;
+}
+.tracking-result-section .result-card .body{padding:clamp(18px,3vw,30px)!important}
+.tracking-result-section .result-card .details-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:14px!important;padding:0!important;margin:0 0 30px!important;
+  background:transparent!important;border:0!important;
+}
+.tracking-result-section .result-card .details-grid .item{
+  min-height:105px!important;padding:17px 18px!important;
+  background:#f7f9fc!important;border:1px solid #e8edf3!important;
+  border-radius:12px!important;
+}
+.tracking-result-section .result-card .details-grid .item label{
+  color:#718096!important;font-size:.68rem!important;
+  letter-spacing:.65px!important;margin-bottom:8px!important;
+}
+.tracking-result-section .result-card .details-grid .item label i{
+  display:block!important;font-size:1rem!important;color:#c51f32!important;
+  margin:0 0 9px!important;
+}
+.tracking-result-section .result-card .details-grid .item .value{
+  color:#102744!important;font-size:.96rem!important;font-weight:750!important;
+}
+.tracking-result-section .result-card .body h4{
+  color:#102744!important;font-size:1.08rem!important;
+  margin:0 0 22px!important;padding:0 0 14px!important;
+  border-bottom:1px solid #e8edf3!important;
+}
+.tracking-timeline{max-width:780px!important;padding-left:38px!important;margin-top:4px!important}
+.tracking-timeline:before{background:#e6ebf1!important}
+.tracking-timeline:after{background:#c51f32!important}
+.timeline-item{padding:0 0 30px 22px!important}
+.timeline-item:before{
+  width:16px!important;height:16px!important;left:-34px!important;top:5px!important;
+  background:#c51f32!important;border:3px solid #c51f32!important;
+  box-shadow:0 0 0 4px rgba(197,31,50,.09)!important;
+}
+.timeline-item.is-pending:before{background:#fff!important;border-color:#cbd5e1!important;box-shadow:none!important}
+.timeline-item.is-current:before{background:#c51f32!important;border-color:#c51f32!important;box-shadow:0 0 0 5px rgba(197,31,50,.14)!important}
+.timeline-item .date{color:#8491a3!important;font-size:.76rem!important;margin-bottom:5px!important}
+.timeline-item .status{color:#102744!important;font-size:.98rem!important;font-weight:780!important;line-height:1.5!important}
+.timeline-item .status i,.timeline-item .location i{color:#c51f32!important}
+.timeline-item .location{color:#64748b!important;margin-top:5px!important;font-size:.84rem!important}
+.timeline-item .notes{color:#718096!important;font-style:normal!important;font-size:.83rem!important;margin-top:5px!important;line-height:1.6!important}
+.timeline-item.is-current{background:#fff9f9!important;border:1px solid #f5dadd!important;border-radius:12px!important;padding:14px 14px 18px 22px!important;margin:0 0 18px!important}
+.timeline-item.is-current:before{left:-34px!important;top:19px!important}
+.tracking-faq{background:#f8fafc!important;border-top:1px solid #e8edf3!important;padding:clamp(48px,6vw,76px) 0!important}
+.tracking-faq .section-title{color:#102744!important}
+.tracking-faq .section-title .highlight:after{background:#c51f32!important;height:3px!important}
+.faq-grid{margin-top:32px!important}
+.faq-item{border:1px solid #e5eaf0!important;border-radius:12px!important;box-shadow:0 5px 18px rgba(16,39,68,.035)!important}
+.faq-question{padding:18px 20px!important;color:#102744!important}
+.faq-answer{color:#64748b!important}
+@media(max-width:640px){
+ .tracking-hero{padding:40px 16px 38px!important}
+ .tracking-result-section>.container{padding:0 14px!important}
+ .tracking-result-section .result-card .header{align-items:flex-start!important;flex-direction:column!important;gap:12px!important;padding:20px 18px!important}
+ .tracking-result-section .result-card .body{padding:18px!important}
+ .tracking-result-section .result-card .details-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .tracking-result-section .result-card .details-grid .item{min-height:104px!important;padding:13px 12px!important}
+ .tracking-result-section .result-card .details-grid .item .value{font-size:.86rem!important}
+ .tracking-timeline{padding-left:31px!important}
+ .timeline-item{padding-left:18px!important}
+ .timeline-item.is-current{padding:13px 10px 16px 18px!important}
+}
+@media(max-width:360px){
+ .tracking-result-section .result-card .details-grid{grid-template-columns:1fr!important}
+}
+
     </style>
 </head>
 <body>
@@ -2020,7 +2132,7 @@ document.addEventListener("DOMContentLoaded",function(){
                         <i class="fas fa-chevron-down"></i>
                     </div>
                     <div class="faq-answer" data-i18n="tracking_faq_1_a">
-                        Simply enter your tracking number in the search box above and click Track. You'll see real-time updates including the current location, status, and estimated delivery date.
+                        Simply enter your tracking number in the search box above and click Track. You'll see the latest tracking updates recorded for your shipment, including available dates, locations and status information.
                     </div>
                 </div>
                 <div class="faq-item">
@@ -2029,7 +2141,7 @@ document.addEventListener("DOMContentLoaded",function(){
                         <i class="fas fa-chevron-down"></i>
                     </div>
                     <div class="faq-answer" data-i18n="tracking_faq_2_a">
-                        Velox tracking numbers typically start with 'VX' followed by 6 digits (e.g., VX123456). You'll find it on your shipping confirmation email or receipt.
+                        Your tracking number is provided with your shipment confirmation or receipt. Enter it exactly as shown, including any letters and numbers.
                     </div>
                 </div>
                 <div class="faq-item">
@@ -2047,7 +2159,7 @@ document.addEventListener("DOMContentLoaded",function(){
                         <i class="fas fa-chevron-down"></i>
                     </div>
                     <div class="faq-answer" data-i18n="tracking_faq_4_a">
-                        Yes, you can track up to 10 shipments simultaneously by entering multiple tracking numbers separated by commas in the search box.
+                        Search each shipment separately using its individual tracking number.
                     </div>
                 </div>
             </div>
@@ -2858,22 +2970,22 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
                         <div class="details-grid">
 
                             <div class="item">
-                                <label><i class="fas fa-user"></i> Customer</label>
-                                <div class="value">${escapeHTML(order.customerName || 'Not provided')}</div>
+                                <label><i class="fas fa-map-marker-alt"></i> Origin</label>
+                                <div class="value">${escapeHTML(order.fromCountry || 'Awaiting confirmation')}</div>
                             </div>
 
                             <div class="item">
-                                <label><i class="fas fa-route"></i> Shipping Route</label>
-                                <div class="value">${escapeHTML(order.fromCountry || 'Awaiting confirmation')} &rarr; ${escapeHTML(order.toCountry || 'Awaiting confirmation')}</div>
+                                <label><i class="fas fa-location-dot"></i> Destination</label>
+                                <div class="value">${escapeHTML(order.toCountry || 'Awaiting confirmation')}</div>
                             </div>
 
                             <div class="item">
-                                <label><i class="fas fa-tag"></i> Service</label>
+                                <label><i class="fas fa-shipping-fast"></i> Shipping Service</label>
                                 <div class="value">${escapeHTML(order.serviceType || 'Standard')}</div>
                             </div>
 
                             <div class="item">
-                                <label><i class="fas fa-weight"></i> Weight</label>
+                                <label><i class="fas fa-weight-hanging"></i> Shipment Weight</label>
                                 <div class="value">${escapeHTML(order.weight ?? '—')} kg</div>
                             </div>
 
