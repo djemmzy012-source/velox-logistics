@@ -1373,40 +1373,7 @@
         // ============================================================
         // GENERATE LABEL
         // ============================================================
-        function generateLabel() {
-            const name = document.getElementById('labelName').value;
-            const tracking = document.getElementById('labelTracking').value;
-            const address = document.getElementById('labelAddress').value;
-            const reasonSelect = document.getElementById('labelReason');
-            
-            if (!name || !tracking || !address) {
-                showToast("Please fill in all required fields.", "error");
-                return;
-            }
-
-            const reasonText = reasonSelect.options[reasonSelect.selectedIndex].text;
-            const weight = (Math.random() * 10 + 1).toFixed(1);
-            const date = new Date().toLocaleDateString('en-US', {
-                month: 'long', day: 'numeric', year: 'numeric'
-            });
-
-            document.getElementById('labelTrackingNumber').textContent = tracking;
-            document.getElementById('labelWeight').textContent = weight + ' kg';
-            document.getElementById('labelCustomerName').textContent = name;
-            document.getElementById('labelCustomerAddress').textContent = address;
-            document.getElementById('labelReasonDisplay').textContent = reasonText;
-            document.getElementById('labelDate').textContent = date;
-
-            const preview = document.getElementById('label-preview');
-            preview.classList.add('visible');
-
-            showToast("Label generated successfully!");
-            setTimeout(() => {
-                preview.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }, 100);
-        }
-
-        // ============================================================
+        function generateLabel() { showToast("Online label generation is not connected. No shipping label has been issued. Please contact support@veloxlogist.com for assistance.", "error"); } // ============================================================
         // PRINT LABEL
         // ============================================================
         function printLabel() {
