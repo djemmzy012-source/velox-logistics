@@ -470,7 +470,7 @@ document.addEventListener("DOMContentLoaded",function(){
                 <i class="fas fa-shipping-fast"></i> <span data-i18n="ship_now_badge">SHIP NOW</span>
             </div>
             <h1 class="animate-fade-up"><span data-i18n="ship_hero_title_1">Create Your</span> <span class="highlight" data-i18n="ship_hero_title_2">Shipment</span></h1>
-            <p class="animate-fade-up animate-delay-1" data-i18n="ship_hero_desc">Fill in the details below to generate a shipping label, estimate costs, and book your shipment with Velox Logistics.</p>
+            <p class="animate-fade-up animate-delay-1" data-i18n="ship_hero_desc">Enter shipment details for reference only. This page does not submit a booking or issue a shipping label.</p>
             <div class="hero-actions animate-fade-up animate-delay-2">
                 <a href="#ship-form" class="btn btn-primary"><i class="fas fa-arrow-down"></i> <span data-i18n="start_shipping">START SHIPPING</span></a>
                 <a href="tracking.html" class="btn btn-secondary"><i class="fas fa-search-location"></i> <span data-i18n="track_package">TRACK PACKAGE</span></a>
@@ -608,7 +608,7 @@ document.addEventListener("DOMContentLoaded",function(){
                     <div class="form-row">
                         <div class="form-group">
                             <label for="paymentMethod"><span data-i18n="select_payment">Select Payment Method</span></label>
-                            <select id="paymentMethod">
+                            <select id="paymentMethod" disabled>
                                 <option value="credit" data-i18n="credit_card">Credit Card</option>
                                 <option value="debit" data-i18n="debit_card">Debit Card</option>
                                 <option value="paypal" data-i18n="paypal">PayPal</option>
@@ -624,7 +624,7 @@ document.addEventListener("DOMContentLoaded",function(){
                     <!-- Form Actions -->
                     <div class="form-actions">
                         <button type="reset" class="btn btn-outline"><i class="fas fa-undo"></i> <span data-i18n="reset">Reset</span></button>
-                        <button type="submit" class="btn btn-primary"><i class="fas fa-file-invoice"></i> <span data-i18n="generate_invoice_submit">Generate Invoice & Submit</span></button>
+                        <button type="button" class="btn btn-primary" disabled aria-disabled="true"><i class="fas fa-ban"></i> Online Booking Unavailable</button>
                     </div>
                 </form>
 
