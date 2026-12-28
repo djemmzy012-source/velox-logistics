@@ -415,7 +415,7 @@
         .hero-slideshow { position: absolute; inset: 0; z-index: 0; }
         .hero-slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity 1.6s ease-in-out; }
         .hero-slide.active { opacity: 1; }
-        .hero-slide::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(10, 15, 28, 0.72) 0%, rgba(10, 15, 28, 0.72) 100%); }
+        .hero-slide::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(7, 15, 29, 0.80) 0%, rgba(7, 15, 29, 0.78) 100%); }
         .hero-content { position: relative; z-index: 1; max-width: 900px; padding: 48px 24px; }
         .hero-content h1, .hero-content p, .hero-content .badge { transition: opacity .35s ease, transform .35s ease; }
         .hero-content.is-changing h1, .hero-content.is-changing p, .hero-content.is-changing .badge { opacity: 0; transform: translateY(10px); }
@@ -434,7 +434,7 @@
         }
         .hero-content .badge i { color: var(--secondary); }
         .hero-content h1 { font-size: 3.8rem; font-weight: 900; line-height: 1.05; margin-bottom: 16px; letter-spacing: -0.5px; }
-        .hero-content h1 .highlight { color: var(--secondary); }
+        .hero-content h1 .highlight { color: #F87171; }
         .hero-content p { font-size: 1.2rem; font-weight: 300; opacity: 0.85; margin-bottom: 36px; max-width: 580px; margin-left: auto; margin-right: auto; line-height: 1.8; }
         .hero-track { background: rgba(255, 255, 255, 0.06); backdrop-filter: blur(12px); padding: 6px; border-radius: var(--radius); display: flex; gap: 10px; max-width: 600px; margin: 0 auto 32px; border: 1px solid rgba(255, 255, 255, 0.06); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.20); }
         .hero-track input { flex: 1; padding: 16px 20px; border: none; border-radius: var(--radius-sm); font-size: 0.95rem; font-weight: 500; font-family: inherit; background: rgba(255, 255, 255, 0.95); color: var(--dark); transition: var(--transition); }
@@ -758,7 +758,7 @@
 .hero-content .badge{background:rgba(10,15,28,.72);border:1px solid rgba(255,255,255,.28);backdrop-filter:none}
 .hero-track{width:min(720px,100%);margin:28px auto 0;padding:8px;background:#fff;border:1px solid rgba(255,255,255,.55);border-radius:10px;box-shadow:0 16px 44px rgba(0,0,0,.28)}
 .hero-track input{min-width:0;flex:1}.hero-track .btn-track{background:#C51F32;color:#fff;border-radius:6px}
-.hero-stats{gap:18px 28px}.hero-stat{display:flex;flex-direction:column;align-items:center;gap:2px}.hero-stat .number{line-height:1.05;margin:0}.hero-stat .label{line-height:1.2;margin:0}
+.hero-stats{gap:18px 28px}.hero-stat{display:flex;flex-direction:column;align-items:center;gap:2px}.hero-stat .number{line-height:1.05;margin:0;color:#fff}.hero-stat .label{line-height:1.2;margin:0}
 .testimonial-card blockquote{text-align:left}
 .initials-avatar{display:flex;align-items:center;justify-content:center;background:#e8eef5!important;color:#15375b;font-size:.78rem;font-weight:800;border:1px solid #cbd5e1!important}
 .review-status{display:inline-block;margin-top:5px;padding:2px 7px;border:1px solid #d8e2ec;border-radius:20px;color:#40566d;background:#f5f8fb;font-size:.62rem;font-weight:700}
@@ -770,6 +770,10 @@
 .mobile-drawer-top,.mobile-nav-divider{display:none}
 @media(max-width:768px){
 .main-nav .container{flex-wrap:nowrap;gap:8px}.logo img{width:clamp(150px,39vw,176px);max-height:54px}
+.hero-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,340px);margin:22px auto 0;gap:18px 22px;justify-items:center;align-items:center}
+.hero-stat{width:100%;min-width:0}
+.hero-stat .number{font-size:clamp(1.2rem,5vw,1.6rem);color:#fff}
+.hero-stat .label{color:#fff;opacity:.88}
 .nav-actions{display:flex;flex-wrap:nowrap;align-items:center;gap:7px}.mobile-lang-select{display:none!important}
 .nav-links{display:none;position:fixed;z-index:2000;top:0;right:0;bottom:0;width:min(88vw,360px);height:100dvh;overflow-y:auto;margin:0;padding:14px 22px 28px;background:#fff;box-shadow:-18px 0 50px rgba(4,15,30,.22);border:0;gap:0;align-items:stretch}
 .nav-links.open{display:flex}.nav-links a{padding:12px 2px;border-bottom:1px solid #edf1f5;color:#24364b}
@@ -902,7 +906,7 @@
                 <h1 class="animate-fade-up" id="heroTitle">Move business forward.<br><span class="highlight">Every mile.</span></h1>
                 <p class="animate-fade-up animate-delay-1" id="heroDescription">Road freight solutions for shipments that need dependable movement across local and regional routes.</p>
                 <div class="hero-track animate-fade-up animate-delay-2">
-                    <input type="text" id="trackInput" placeholder="Tracking number (e.g. VX12345)" onkeypress="if(event.key==='Enter') openTracking(event)" />
+                    <input type="text" id="trackInput" placeholder="Enter tracking number" onkeypress="if(event.key==='Enter') openTracking(event)" />
                     <button class="btn-track" type="button" onclick="openTracking(event)"><i class="fas fa-search"></i> Track</button>
                 </div>
                 <div class="hero-stats animate-fade-up animate-delay-3">
