@@ -56,6 +56,53 @@ body{font-family:Inter,Arial,sans-serif!important;background:#f3f5f9!important;c
  #dynamicPanel .grid{gap:12px}
  #dynamicPanel table{min-width:850px}
 }
+
+    /* ADMIN WORKSPACE POLISH — consistent across existing modules */
+    #dashboardApp .sidebar-link{display:flex;align-items:center;gap:11px;margin:5px 12px;padding:12px 14px;border-radius:10px;color:#475569;font-size:13px;font-weight:650;transition:background .18s,color .18s}
+    #dashboardApp .sidebar-link i{width:19px;text-align:center;color:#8290a3}
+    #dashboardApp .sidebar-link.active{background:#eef2f8!important;color:#17345c!important}
+    #dashboardApp .sidebar-link.active i{color:#b82732}
+    #dashboardApp main>div:first-child{background:rgba(255,255,255,.96);backdrop-filter:blur(12px)}
+    #dynamicPanel h2,#dynamicPanel h3{color:#17345c;letter-spacing:-.015em}
+    #dynamicPanel h2{font-size:20px;font-weight:750}
+    #dynamicPanel h3{font-size:15px;font-weight:750}
+    #dynamicPanel .bg-white{border:1px solid #e5eaf1!important;border-radius:15px!important;box-shadow:0 5px 18px rgba(20,40,70,.045)!important}
+    #dynamicPanel .bg-white .border-b{border-color:#edf0f5!important}
+    #dynamicPanel table{width:100%;border-collapse:separate;border-spacing:0}
+    #dynamicPanel thead th{padding:13px 14px;background:#f7f9fc;color:#64748b;font-size:10px;font-weight:750;letter-spacing:.075em;text-transform:uppercase}
+    #dynamicPanel tbody td{padding:13px 14px;border-bottom:1px solid #edf1f5;color:#334155;font-size:12px;line-height:1.5}
+    #dynamicPanel tbody tr:last-child td{border-bottom:0}
+    #dynamicPanel tbody tr:hover{background:#fafbfd}
+    #dynamicPanel input:not([type=checkbox]),#dynamicPanel select,#dynamicPanel textarea{min-height:40px;border:1px solid #dce3ec;border-radius:9px;padding:9px 11px;background:#fff;color:#263449;font-size:13px;outline:none;max-width:100%}
+    #dynamicPanel input:focus,#dynamicPanel select:focus,#dynamicPanel textarea:focus{border-color:#9aafc9;box-shadow:0 0 0 3px rgba(23,52,92,.09)}
+    #dynamicPanel button{min-height:34px;border-radius:8px;font-size:12px;font-weight:650;padding:8px 11px;line-height:1.25}
+    #dynamicPanel button:focus-visible,#dashboardApp button:focus-visible,#dashboardApp a:focus-visible{outline:3px solid rgba(184,39,50,.25);outline-offset:2px}
+    #dynamicPanel .status-select{min-height:34px;border-radius:8px}
+    #dynamicPanel .overflow-x-auto{border-radius:0 0 15px 15px}
+    #dynamicPanel .grid>div{min-width:0}
+    #dynamicPanel .rounded-2xl{border-radius:15px!important}
+    #dynamicPanel .shadow-sm{box-shadow:0 5px 18px rgba(20,40,70,.045)!important}
+    #globalModal>div.relative{border:1px solid #e5eaf1;border-radius:16px}
+    #globalModal input,#globalModal select,#globalModal textarea{width:100%;min-height:40px;border:1px solid #dce3ec;border-radius:9px;padding:9px 11px;margin:5px 0 12px}
+    #globalModal label{display:block;color:#475569;font-size:12px;font-weight:700;margin-top:7px}
+    #loginScreen button{background:#17345c!important;border-radius:10px}
+    #loginScreen input{min-height:44px;border-radius:9px}
+    @media(max-width:767px){
+      #dashboardApp main{width:100%;min-width:0}
+      #dashboardApp nav[aria-label="Mobile admin navigation"]{position:sticky;top:69px;z-index:9;scrollbar-width:thin}
+      #dashboardApp nav[aria-label="Mobile admin navigation"] .sidebar-link{margin:0;padding:9px 11px;font-size:11px}
+      #dynamicPanel .bg-white> .px-6.py-4{padding:15px!important}
+      #dynamicPanel .overflow-x-auto{overflow-x:auto;-webkit-overflow-scrolling:touch}
+      #dynamicPanel table{min-width:760px}
+      #dynamicPanel .flex.flex-wrap{align-items:stretch}
+      #dynamicPanel .flex.flex-wrap button{min-height:40px}
+      #dynamicPanel .grid.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(max-width:380px){
+      #dynamicPanel{padding:10px!important}
+      #dynamicPanel .grid.grid-cols-2{grid-template-columns:1fr}
+    }
+
 </style>
 </head>
 <body>
