@@ -1823,7 +1823,93 @@ footer .footer-bottom{flex-direction:column!important;align-items:center!importa
 footer .footer-bottom .legal{justify-content:center!important;gap:14px!important}
 }
 @media(prefers-reduced-motion:reduce){footer *{transition:none!important}}
-</style>
+
+        /* VELOX TRACKING EXPERIENCE — corporate visual refinement */
+        :root {
+            --primary: #C8102E; --primary-dark: #A50E26;
+            --secondary: #C8102E; --secondary-dark: #A50E26;
+            --dark: #101B2D; --dark-light: #18263B;
+            --gray-50: #F6F8FB; --gray-100: #EEF1F5; --gray-200: #E1E6ED;
+            --gray-400: #9AA5B4; --gray-600: #5D6878;
+            --shadow-lg: 0 18px 48px rgba(16,27,45,.10);
+        }
+        .tracking-hero {
+            padding: clamp(58px,7vw,88px) 20px clamp(54px,6vw,72px);
+            background: radial-gradient(ellipse at 82% 12%,rgba(200,16,46,.22),transparent 34%),linear-gradient(125deg,#101B2D 0%,#18263B 58%,#101B2D 100%);
+        }
+        .tracking-hero::before { background: radial-gradient(circle,rgba(200,16,46,.13) 0%,transparent 70%); }
+        .tracking-hero .badge { border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:#fff; }
+        .tracking-hero .badge i,.tracking-hero h1 .highlight { color:#F04455; }
+        .tracking-hero h1 { font-size:clamp(2.35rem,5vw,3.65rem);letter-spacing:-1.5px; }
+        .tracking-hero p { font-size:clamp(1rem,1.6vw,1.12rem);max-width:620px; }
+        .tracking-hero .track-widget {
+            max-width:720px;padding:8px;gap:8px;border-radius:14px;
+            background:#fff;border:1px solid rgba(255,255,255,.2);
+            box-shadow:0 22px 60px rgba(0,0,0,.28);
+        }
+        .tracking-hero .track-widget input { min-width:0;min-height:58px;padding:16px 20px;background:#fff;color:#101B2D; }
+        .tracking-hero .track-widget input:focus { outline:2px solid rgba(200,16,46,.25);box-shadow:0 0 0 4px rgba(200,16,46,.08); }
+        .tracking-hero .track-widget .btn-track {
+            min-width:142px;min-height:58px;border-radius:9px;background:#C8102E;
+            box-shadow:0 8px 18px rgba(200,16,46,.20);
+        }
+        .tracking-hero .track-widget .btn-track:hover { background:#A50E26; }
+        .tracking-result-section { padding:clamp(32px,5vw,60px) 0;background:#F6F8FB; }
+        .tracking-result-section .result-card {
+            max-width:1040px;margin:0 auto;border:1px solid #E1E6ED;border-radius:16px;
+            box-shadow:0 18px 48px rgba(16,27,45,.09);
+        }
+        .tracking-result-section .result-card .header {
+            padding:26px clamp(20px,4vw,36px);background:#101B2D;border-bottom:3px solid #C8102E;
+        }
+        .tracking-result-section .result-card .header .number { font-size:clamp(1.05rem,2.5vw,1.4rem);overflow-wrap:anywhere; }
+        .tracking-result-section .result-card .header .number i { color:#F04455; }
+        .tracking-result-section .result-card .header .status-badge {
+            background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2);padding:8px 14px;
+        }
+        .tracking-result-section .result-card .body { padding:clamp(20px,4vw,36px); }
+        .tracking-result-section .result-card .details-grid {
+            grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding:clamp(18px,3vw,26px);
+            border:1px solid #E7EBF0;background:#F8FAFC;
+        }
+        .tracking-result-section .result-card .details-grid .item label { color:#687487;font-size:.68rem;letter-spacing:.7px; }
+        .tracking-result-section .result-card .details-grid .item .value { color:#101B2D;font-size:.98rem;font-weight:700;overflow-wrap:anywhere; }
+        .tracking-result-section .result-card h4 { font-size:1.12rem;padding-bottom:14px;border-bottom:1px solid #E7EBF0; }
+        .tracking-timeline::after { background:#C8102E;box-shadow:0 0 8px rgba(200,16,46,.18); }
+        .timeline-item.is-complete::before { background:#C8102E;border-color:#C8102E;box-shadow:0 0 0 4px rgba(200,16,46,.08); }
+        .timeline-item.is-current::before { background:#fff;border-color:#C8102E;box-shadow:0 0 0 5px rgba(200,16,46,.12); }
+        .timeline-item .status { color:#101B2D;font-weight:750; }
+        .timeline-item .date { color:#687487;font-size:.8rem; }
+        .map-container { border-radius:12px;border-color:#E1E6ED;box-shadow:0 8px 24px rgba(16,27,45,.07); }
+        #trackingMap { height:clamp(260px,42vw,390px); }
+        .map-overlay { background:#F8FAFC;color:#536174; }
+        .map-overlay .status .dot { background:#C8102E; }
+        .tracking-faq { padding:clamp(52px,7vw,80px) 0;background:#fff; }
+        .tracking-faq .section-label { background:rgba(200,16,46,.08);color:#C8102E; }
+        .faq-item { border-radius:10px; }
+        .faq-item:hover { border-color:rgba(200,16,46,.45); }
+        .faq-question i { color:#C8102E; }
+        @media(max-width:640px) {
+            .tracking-hero { padding:54px 16px 46px; }
+            .tracking-hero .track-widget { display:flex;flex-direction:column;padding:8px;border-radius:12px; }
+            .tracking-hero .track-widget input,.tracking-hero .track-widget .btn-track { width:100%;min-height:54px; }
+            .tracking-hero .track-widget .btn-track { min-width:0; }
+            .tracking-result-section { padding:28px 0; }
+            .tracking-result-section .container { padding:0 14px; }
+            .tracking-result-section .result-card .header { align-items:flex-start;flex-direction:column;gap:12px;padding:22px 18px; }
+            .tracking-result-section .result-card .body { padding:18px; }
+            .tracking-result-section .result-card .details-grid { grid-template-columns:minmax(0,1fr);gap:16px;padding:18px; }
+            .tracking-timeline { padding-left:32px; }
+            .timeline-item { padding-left:18px; }
+            .map-overlay { align-items:flex-start;flex-direction:column; }
+        }
+        @media(prefers-reduced-motion:reduce) {
+            .tracking-hero *,.tracking-result-section *,.tracking-faq * {
+                animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;
+            }
+        }
+
+    </style>
 </head>
 <body>
 
@@ -1872,9 +1958,9 @@ document.addEventListener("DOMContentLoaded",function(){
     <!-- TRACKING HERO -->
     <section class="tracking-hero">
         <div class="container">
-            <div class="badge"><i class="fas fa-satellite-dish"></i> <span data-i18n="tracking_hero_badge">REAL-TIME TRACKING</span></div>
+            <div class="badge"><i class="fas fa-satellite-dish"></i> <span data-i18n="tracking_hero_badge">SHIPMENT TRACKING</span></div>
             <h1><span data-i18n="tracking_hero_title_1">Track Your</span> <span class="highlight" data-i18n="tracking_hero_title_2">Shipment</span></h1>
-            <p data-i18n="tracking_hero_desc">Enter your Velox tracking number to see real-time updates, delivery status, and live map tracking.</p>
+            <p data-i18n="tracking_hero_desc">Enter your Velox tracking number to view the latest shipment status and recorded tracking updates.</p>
 
             <div class="track-widget">
                 <input type="text" id="trackInput" placeholder="Enter tracking number (e.g. VX123456)" />
@@ -1888,7 +1974,7 @@ document.addEventListener("DOMContentLoaded",function(){
     <!-- VELOX DATABASE LOADING ANIMATION -->
 <div id="loadingSpinner" class="loading-spinner" role="status" aria-live="polite">
     <div class="spinner"></div>
-    <p data-i18n="loading_text">Searching database...</p>
+    <p data-i18n="loading_text">Searching shipment records...</p>
 </div>
 <!-- TRACKING RESULT SECTION -->
     <section class="tracking-result-section" id="trackingResultSection" style="display: none;">
@@ -2718,7 +2804,7 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
                                 <span class="dot"></span>
                                 <span>Live Tracking  ${order.fromCountry} 	→ ${order.toCountry}</span>
                             </div>
-                            <span>Last updated: ${escapeHTML(formatShipmentTime(new Date()))}</span>
+                            <span>Route details are based on the shipment information available</span>
                         </div>
                     </div>
                 `;
@@ -2840,17 +2926,6 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
             };
             animateLine();
 
-            const progress = Math.random() * 0.8 + 0.1;
-            const midLat = order.fromLat + (order.toLat - order.fromLat) * progress;
-            const midLng = order.fromLng + (order.toLng - order.fromLng) * progress;
-
-            L.marker([midLat, midLng], {
-                icon: L.divIcon({
-                    className: 'moving-marker',
-                    html: '<div style="background:#1268C4;width:16px;height:16px;border-radius:50%;border:3px solid #F28C28;box-shadow:0 0 20px rgba(212,0,0,0.5);"></div>',
-                    iconSize: [16, 16]
-                })
-            }).addTo(mapInstance);
 
             const bounds = L.latLngBounds([
                 [order.fromLat, order.fromLng],
