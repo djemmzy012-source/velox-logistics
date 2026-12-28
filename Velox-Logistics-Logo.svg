@@ -1,27 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 220" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 190" role="img" aria-labelledby="title desc">
 <title id="title">VELOX LOGISTICS</title>
-<desc id="desc">Velox Logistics corporate mark: a navy globe and white V crossed by a red motion line, paired with a bold navy wordmark.</desc>
-<defs>
-  <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#173B70"/><stop offset="1" stop-color="#071A36"/></linearGradient>
-  <linearGradient id="red" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F0444E"/><stop offset="1" stop-color="#C51F32"/></linearGradient>
-  <clipPath id="globeClip"><circle cx="108" cy="108" r="83"/></clipPath>
-</defs>
-<g transform="translate(8 2)">
-  <circle cx="108" cy="108" r="94" fill="url(#navy)"/>
-  <g clip-path="url(#globeClip)" fill="none" stroke="#FFFFFF" stroke-width="2.2" opacity=".58">
-    <ellipse cx="108" cy="108" rx="37" ry="83"/>
-    <ellipse cx="108" cy="108" rx="68" ry="83"/>
-    <path d="M25 108h166M35 72h146M35 144h146M54 42h108M54 174h108"/>
-    <path d="M108 25v166"/>
-  </g>
-  <path d="M47 67h30l31 82 31-82h30l-49 119h-25Z" fill="#FFFFFF"/>
-  <path d="M12 117c44-9 77-21 111-38 27-13 52-23 85-29-28 18-53 36-80 52-38 22-75 36-116 43Z" fill="url(#red)"/>
-  <path d="M17 154c47-8 88-22 128-43 21-11 40-22 61-36-24 25-48 44-76 59-37 20-75 32-113 37Z" fill="#FFFFFF" opacity=".95"/>
-  <circle cx="108" cy="108" r="94" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+<desc id="desc">A bold geometric forward-moving V symbol and the VELOX LOGISTICS wordmark.</desc>
+<defs><linearGradient id="mark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#173B70"/><stop offset="1" stop-color="#071A36"/></linearGradient></defs>
+<g transform="translate(12 14)">
+<path d="M12 16h62l48 111 48-111h62l-83 160h-54Z" fill="url(#mark)"/>
+<path d="M104 110 230 16h-76L24 111l27 42Z" fill="#C51F32"/>
+<path d="M174 176 239 126l-21-39-83 89Z" fill="#C51F32"/>
 </g>
-<g transform="translate(245 0)">
-  <text x="0" y="128" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="800" letter-spacing="1" fill="#0B2348">VELOX</text>
-  <path d="M4 157h386" stroke="#C51F32" stroke-width="5" stroke-linecap="round"/>
-  <text x="4" y="196" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" letter-spacing="14" fill="#173B70">LOGISTICS</text>
+<g transform="translate(285 0)">
+<text x="0" y="112" font-family="Arial, Helvetica, sans-serif" font-size="116" font-weight="900" letter-spacing="-5" fill="#0B2348">VELOX</text>
+<text x="5" y="166" font-family="Arial, Helvetica, sans-serif" font-size="39" font-weight="800" letter-spacing="13" fill="#C51F32">LOGISTICS</text>
 </g>
 </svg>
