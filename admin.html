@@ -494,7 +494,7 @@ th{background:#172b4d;color:#fff;font-size:9px;text-transform:uppercase;letter-s
 tbody tr:nth-child(even){background:#f5f7fa}
 .footer{margin-top:25px;border-top:2px solid #172b4d;padding-top:13px;color:#64748b;text-align:center;line-height:1.6}
 @media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}.top,.paid,th{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style></head><body>
-    <div class="top"><div style="display:flex;align-items:center;gap:14px"><img src="${new URL("Vellox-Logistics-Logo.png", window.location.href).href}" alt="Velox Logistics Logo" style="width:58px;height:58px;object-fit:contain;border-radius:8px;background:#fff;padding:3px"><div><h1>VELOX LOGISTICS</h1><div class="muted">SHIPMENT INVOICE &amp; TRACKING</div></div></div>
+    <div class="top"><div style="display:flex;align-items:center;gap:14px"><img src="${new URL("Velox-Logistics-Logo.svg", window.location.href).href}" alt="Velox Logistics Logo" style="width:58px;height:58px;object-fit:contain;border-radius:8px;background:#fff;padding:3px"><div><h1>VELOX LOGISTICS</h1><div class="muted">SHIPMENT INVOICE &amp; TRACKING</div></div></div>
     <div style="text-align:right"><div class="label">Payment status</div><div class="${paymentStatus === "PAID" ? "paid" : "unpaid"}">${invoiceEscape(paymentStatus)}</div></div></div>
     <div class="grid">
       <div class="box"><div class="label">Invoice reference</div><div class="value">${invoiceEscape(ship.trackingNumber)}</div></div>
