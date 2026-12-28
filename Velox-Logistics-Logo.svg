@@ -1,25 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 220" role="img" aria-labelledby="title desc">
-<title id="title">Velox Logistics</title><desc id="desc">A global logistics mark with a globe, cargo container and blue-orange motion trails beside the Velox Logistics wordmark.</desc>
+<title id="title">VELOX LOGISTICS</title>
+<desc id="desc">Velox Logistics corporate mark: a navy globe and white V crossed by a red motion line, paired with a bold navy wordmark.</desc>
 <defs>
- <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#102B55"/><stop offset="1" stop-color="#071A36"/></linearGradient>
- <linearGradient id="blue" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#1688F5"/><stop offset="1" stop-color="#0757C8"/></linearGradient>
- <linearGradient id="orange" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#FF9A24"/><stop offset="1" stop-color="#F26A13"/></linearGradient>
+  <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#173B70"/><stop offset="1" stop-color="#071A36"/></linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F0444E"/><stop offset="1" stop-color="#C51F32"/></linearGradient>
+  <clipPath id="globeClip"><circle cx="108" cy="108" r="83"/></clipPath>
 </defs>
-<g transform="translate(14 10)">
- <circle cx="102" cy="99" r="82" fill="none" stroke="url(#blue)" stroke-width="9"/>
- <path d="M38 64c17-34 49-51 83-46 21 3 39 14 51 31-18-5-34 0-45 12-11 12-23 14-35 8-15-8-29-7-54-5Z" fill="url(#navy)"/>
- <path d="M42 118c13-10 28-12 42-6 14 6 27 5 37-4 11-10 25-11 39-2l-14 31c-19 22-46 33-73 25-18-6-30-21-31-44Z" fill="url(#navy)"/>
- <path d="M18 109h37l25-22h84l18 17v55H80l-25-21H18Z" fill="url(#navy)" stroke="#DCEBFA" stroke-width="3" stroke-linejoin="round"/>
- <path d="M92 91v66m16-66v66m16-66v66m16-66v66m16-66v66" stroke="#DCEBFA" stroke-width="3" opacity=".9"/>
- <path d="M0 95h62M0 113h56M0 131h62" stroke="url(#blue)" stroke-width="7" stroke-linecap="round"/>
- <path d="M25 169c38 38 108 47 165 17 17-9 30-21 41-35" fill="none" stroke="url(#orange)" stroke-width="9" stroke-linecap="round"/>
- <path d="M19 40C52 1 115-9 169 14" fill="none" stroke="url(#blue)" stroke-width="7" stroke-linecap="round"/>
+<g transform="translate(8 2)">
+  <circle cx="108" cy="108" r="94" fill="url(#navy)"/>
+  <g clip-path="url(#globeClip)" fill="none" stroke="#FFFFFF" stroke-width="2.2" opacity=".58">
+    <ellipse cx="108" cy="108" rx="37" ry="83"/>
+    <ellipse cx="108" cy="108" rx="68" ry="83"/>
+    <path d="M25 108h166M35 72h146M35 144h146M54 42h108M54 174h108"/>
+    <path d="M108 25v166"/>
+  </g>
+  <path d="M47 67h30l31 82 31-82h30l-49 119h-25Z" fill="#FFFFFF"/>
+  <path d="M12 117c44-9 77-21 111-38 27-13 52-23 85-29-28 18-53 36-80 52-38 22-75 36-116 43Z" fill="url(#red)"/>
+  <path d="M17 154c47-8 88-22 128-43 21-11 40-22 61-36-24 25-48 44-76 59-37 20-75 32-113 37Z" fill="#FFFFFF" opacity=".95"/>
+  <circle cx="108" cy="108" r="94" fill="none" stroke="#FFFFFF" stroke-width="3"/>
 </g>
-<g transform="translate(265 0)">
- <text x="0" y="128" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="900" font-style="italic" letter-spacing="-5" fill="url(#navy)">VELO</text>
- <text x="287" y="128" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="900" font-style="italic" letter-spacing="-7" fill="url(#blue)">X</text>
- <path d="M291 48l44 35-34 45-42-34Z" fill="url(#orange)"/>
- <text x="16" y="180" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="700" letter-spacing="15" fill="#1677DC">LOGISTICS</text>
- <path d="M0 164h-20m382 0h35" stroke="url(#orange)" stroke-width="5" stroke-linecap="round"/>
+<g transform="translate(245 0)">
+  <text x="0" y="128" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="800" letter-spacing="1" fill="#0B2348">VELOX</text>
+  <path d="M4 157h386" stroke="#C51F32" stroke-width="5" stroke-linecap="round"/>
+  <text x="4" y="196" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" letter-spacing="14" fill="#173B70">LOGISTICS</text>
 </g>
 </svg>
