@@ -13,10 +13,10 @@
                ROOT & RESET
         ============================================================ */
         :root {
-            --primary: #1268C4;
-            --primary-dark: #0B4F9C;
-            --secondary: #F28C28;
-            --secondary-dark: #D97706;
+            --primary: #0B2348;
+            --primary-dark: #071A36;
+            --secondary: #C51F32;
+            --secondary-dark: #A7192D;
             --dark: #0A0A1A;
             --dark-light: #1A1A2E;
             --gray-50: #FAFAFA;
@@ -388,8 +388,8 @@
         }
         .main-nav .container { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
         .logo { display: flex; align-items: center; cursor: pointer; flex-shrink: 0; position: relative; z-index: 2; transform: translateY(-4px); }
-        .logo img { display: block; width: 198px; height: auto; max-height: 60px; object-fit: contain; }
-        @media (max-width: 480px) { .logo img { width: 155px; max-height: 48px; } }
+        .logo img { display: block; width: 220px; height: auto; max-height: 64px; object-fit: contain; }
+        @media (max-width: 480px) { .logo img { width: 176px; max-height: 54px; } }
         .logo span { color: var(--dark); background: var(--secondary); padding: 0 8px; border-radius: var(--radius-sm); }
         .nav-links { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
         .nav-links a { font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.4px; color: var(--gray-600); position: relative; padding: 4px 0; transition: var(--transition); }
@@ -397,10 +397,10 @@
         .nav-links a::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: var(--primary); transition: var(--transition); }
         .nav-links a:hover::after { width: 100%; }
         .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-        .nav-actions .btn-track { background: var(--primary); color: var(--white); padding: 8px 18px; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; border: none; cursor: pointer; transition: var(--transition); font-family: inherit; box-shadow: 0 4px 12px rgba(18, 104, 196, 0.20); }
-        .nav-actions .btn-track:hover { background: var(--primary-dark); transform: translateY(-2px); }
-        .nav-actions .btn-ship { background: var(--primary); color: var(--white); padding: 8px 18px; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; border: none; cursor: pointer; transition: var(--transition); font-family: inherit; box-shadow: 0 4px 12px rgba(18, 104, 196, 0.25); }
-        .nav-actions .btn-ship:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        .nav-actions .btn-track { background: var(--secondary); color: var(--white); padding: 8px 18px; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; border: none; cursor: pointer; transition: var(--transition); font-family: inherit; box-shadow: 0 4px 12px rgba(197, 31, 50, 0.20); }
+        .nav-actions .btn-track:hover { background: var(--secondary-dark); transform: translateY(-2px); }
+        .nav-actions .btn-ship { background: var(--primary); color: var(--white); padding: 8px 18px; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; border: none; cursor: pointer; transition: var(--transition); font-family: inherit; box-shadow: 0 4px 12px rgba(11, 35, 72, 0.22); }
+        .nav-actions .btn-ship:hover { background: var(--dark-light); transform: translateY(-2px); }
         .menu-toggle { display: none; font-size: 1.4rem; cursor: pointer; color: var(--dark); background: none; border: none; padding: 4px; transition: var(--transition); }
         .menu-toggle:hover { color: var(--primary); }
         .mobile-only-nav-link, .mobile-quick-quote { display: none; }
@@ -702,11 +702,11 @@
                 display: inline-flex;
                 align-items: center;
                 gap: 5px;
-                padding: 7px 10px;
+                padding: 6px 9px;
                 border-radius: 5px;
                 background: var(--primary);
                 color: var(--white);
-                font-size: .68rem;
+                font-size: .66rem;
                 font-weight: 700;
                 text-decoration: none;
                 white-space: nowrap;
@@ -726,7 +726,7 @@
             .feature-card h3 { font-size: 1.2rem; line-height: 1.3; }
             .feature-card p { font-size: 0.96rem; line-height: 1.75; }
             .menu-toggle { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
-            .mobile-quick-quote { min-height: 40px; padding: 8px 12px; }
+            .mobile-quick-quote { min-height: 36px; padding: 6px 9px; }
             .mobile-lang-select { min-height: 40px; }
             .section-title { font-size: 1.8rem; }
             .services-grid { grid-template-columns: 1fr 1fr; } .testimonials-grid { grid-template-columns: 1fr; }
@@ -757,7 +757,7 @@
 /* Velox enterprise refinement */
 .hero-content .badge{background:rgba(10,15,28,.72);border:1px solid rgba(255,255,255,.28);backdrop-filter:none}
 .hero-track{width:min(720px,100%);margin:28px auto 0;padding:8px;background:#fff;border:1px solid rgba(255,255,255,.55);border-radius:10px;box-shadow:0 16px 44px rgba(0,0,0,.28)}
-.hero-track input{min-width:0;flex:1}.hero-track .btn-track{background:#c8102e;color:#fff;border-radius:6px}
+.hero-track input{min-width:0;flex:1}.hero-track .btn-track{background:#C51F32;color:#fff;border-radius:6px}
 .hero-stats{gap:18px 28px}.hero-stat{display:flex;flex-direction:column;align-items:center;gap:2px}.hero-stat .number{line-height:1.05;margin:0}.hero-stat .label{line-height:1.2;margin:0}
 .testimonial-card blockquote{text-align:left}
 .initials-avatar{display:flex;align-items:center;justify-content:center;background:#e8eef5!important;color:#15375b;font-size:.78rem;font-weight:800;border:1px solid #cbd5e1!important}
@@ -769,13 +769,13 @@
 .footer-contact a{color:#e2e8f0;text-decoration:underline;text-underline-offset:3px}
 .mobile-drawer-top,.mobile-nav-divider{display:none}
 @media(max-width:768px){
-.main-nav .container{flex-wrap:nowrap;gap:8px}.logo img{width:clamp(112px,34vw,148px)}
+.main-nav .container{flex-wrap:nowrap;gap:8px}.logo img{width:clamp(150px,39vw,176px);max-height:54px}
 .nav-actions{display:flex;flex-wrap:nowrap;align-items:center;gap:7px}.mobile-lang-select{display:none!important}
 .nav-links{display:none;position:fixed;z-index:2000;top:0;right:0;bottom:0;width:min(88vw,360px);height:100dvh;overflow-y:auto;margin:0;padding:14px 22px 28px;background:#fff;box-shadow:-18px 0 50px rgba(4,15,30,.22);border:0;gap:0;align-items:stretch}
 .nav-links.open{display:flex}.nav-links a{padding:12px 2px;border-bottom:1px solid #edf1f5;color:#24364b}
 .nav-links .mobile-only-nav-link{display:block}.mobile-drawer-top{display:flex;align-items:center;gap:8px;padding:4px 0 16px;margin-bottom:12px;border-bottom:1px solid #dce3eb}
 .mobile-drawer-brand{margin-right:auto;color:#10233b;font-size:.86rem;font-weight:800;white-space:nowrap}
-.mobile-drawer-quote{display:inline-flex!important;width:auto!important;padding:8px 10px!important;border:0!important;border-radius:5px;background:#1268c4;color:#fff!important;font-size:.68rem!important}
+.mobile-drawer-quote{display:inline-flex!important;width:auto!important;padding:8px 10px!important;border:0!important;border-radius:5px;background:#0b2348;color:#fff!important;font-size:.68rem!important}
 .mobile-drawer-close{width:34px;height:34px;border:1px solid #dce3eb;border-radius:5px;background:#fff;color:#172b43;font-size:1.35rem}
 .mobile-nav-divider{display:block;height:1px;margin:10px 0;background:#cbd5e1}
 .quick-tools-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.quick-tools-grid a{min-height:54px}
@@ -902,7 +902,7 @@
                 <h1 class="animate-fade-up" id="heroTitle">Move business forward.<br><span class="highlight">Every mile.</span></h1>
                 <p class="animate-fade-up animate-delay-1" id="heroDescription">Road freight solutions for shipments that need dependable movement across local and regional routes.</p>
                 <div class="hero-track animate-fade-up animate-delay-2">
-                    <input type="text" id="trackInput" placeholder="Enter a tracking number (e.g. VX123456)" onkeypress="if(event.key==='Enter') openTracking(event)" />
+                    <input type="text" id="trackInput" placeholder="Tracking number (e.g. VX12345)" onkeypress="if(event.key==='Enter') openTracking(event)" />
                     <button class="btn-track" type="button" onclick="openTracking(event)"><i class="fas fa-search"></i> Track</button>
                 </div>
                 <div class="hero-stats animate-fade-up animate-delay-3">
