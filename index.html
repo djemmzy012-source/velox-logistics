@@ -761,7 +761,7 @@
 .hero-stats{gap:18px 28px}.hero-stat{display:flex;flex-direction:column;align-items:center;gap:2px}.hero-stat .number{line-height:1.05;margin:0;color:#fff}.hero-stat .label{line-height:1.2;margin:0}
 .testimonial-card blockquote{text-align:left}
 .initials-avatar{display:flex;align-items:center;justify-content:center;background:#e8eef5!important;color:#15375b;font-size:.78rem;font-weight:800;border:1px solid #cbd5e1!important}
-.review-status{display:inline-block;margin-top:5px;padding:2px 7px;border:1px solid #d8e2ec;border-radius:20px;color:#40566d;background:#f5f8fb;font-size:.62rem;font-weight:700}
+.review-status{display:inline-block;margin:0 0 0 8px;padding:0;border:0;border-radius:0;color:#64748b;background:transparent;font-size:.62rem;font-weight:700;vertical-align:middle}
 .quick-tools-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
 .quick-tools-grid a{justify-content:center;padding:10px 8px;border:1px solid #e3e8ef;border-radius:8px;background:#fff}
 .footer-col ul a{color:#cbd5e1;display:block}.footer-col ul a i{display:none!important}
@@ -790,6 +790,12 @@
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
+
+        @media (max-width: 768px) {
+            .footer-col h4 { display:flex; align-items:center; justify-content:space-between; cursor:pointer; }
+            .footer-col h4::before { content:'+'; color:var(--secondary); font-size:1.1rem; font-weight:500; line-height:1; margin-left:auto; }
+            .footer-col.is-open h4::before { content:'−'; }
+        }
 </style>
 </head>
 <body>
@@ -946,7 +952,7 @@
                 </div>
             </div>
             <div class="feature-card" data-delay="1">
-                <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=800&q=80');">
+                <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1567789884554-0b844b597180?w=1000&q=85');">
                     <span class="tag business"><i class="fas fa-building"></i> Business Only</span>
                 </div>
                 <div class="card-content">
@@ -966,7 +972,7 @@
                 <div class="services-grid">
                     <div class="service-item" data-delay="0"><div class="service-icon"><i class="fas fa-briefcase"></i></div><h4 data-i18n="sol_1_title">Velox for Business</h4><p data-i18n="sol_1_desc">Frequent shippers enjoy volume discounts, dedicated account managers, and streamlined billing. Open an account today.</p><a onclick="showPage('contact')" class="service-link" data-i18n="learn_more">Learn More <i class="fas fa-arrow-right"></i></a></div>
                     <div class="service-item" data-delay="1"><div class="service-icon"><i class="fas fa-headset"></i></div><h4 data-i18n="sol_2_title">Customer Service</h4><p data-i18n="sol_2_desc">Access our customer portal, live chat, and 24/7 support team for real-time assistance with your shipments.</p><a onclick="showPage('contact')" class="service-link" data-i18n="customer_portal">Customer Portal <i class="fas fa-arrow-right"></i></a></div>
-                    <div class="service-item" data-delay="2"><div class="service-icon"><i class="fas fa-leaf"></i></div><h4 data-i18n="sol_3_title">Sustainability</h4><p data-i18n="sol_3_desc">Sustainable business begins with low-carbon supply chains. Explore our GoGreen Plus program for carbon-neutral shipping.</p><a href="#" class="service-link" data-i18n="gogreen">GoGreen Plus <i class="fas fa-arrow-right"></i></a></div>
+                    <div class="service-item" data-delay="2"><div class="service-icon"><i class="fas fa-leaf"></i></div><h4 data-i18n="sol_3_title">Sustainability</h4><p data-i18n="sol_3_desc">Sustainable business begins with low-carbon supply chains. Explore our Velox EcoRoute program for lower-carbon shipping options.</p><a href="#" class="service-link" data-i18n="gogreen">Velox EcoRoute <i class="fas fa-arrow-right"></i></a></div>
                 </div>
             </div>
         </section>
@@ -979,8 +985,8 @@
                 <p class="section-subtitle" data-i18n="fleet_sub">Our fleet of branded trucks delivers your shipments across borders with speed, safety, and reliability.</p>
                 <div class="truck-grid">
                     <div class="truck-card"><div class="truck-image" style="background-image: url('https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=800&q=80');"><div class="company-badge">Velox<span>Logistics</span></div></div><div class="truck-body"><h4 data-i18n="truck_1_title">Heavy Duty Fleet</h4><p data-i18n="truck_1_desc">Bulk cargo and heavy machinery transport across continents.</p></div></div>
-                    <div class="truck-card"><div class="truck-image" style="background-image: url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=800&q=80');"><div class="company-badge">Velox<span>Logistics</span></div></div><div class="truck-body"><h4 data-i18n="truck_2_title">Express Delivery</h4><p data-i18n="truck_2_desc">Time-critical shipments delivered with speed and precision.</p></div></div>
-                    <div class="truck-card"><div class="truck-image" style="background-image: url('https://images.unsplash.com/photo-1566576721348-d9f73254d2e8?w=800&q=80');"><div class="company-badge">Velox<span>Logistics</span></div></div><div class="truck-body"><h4 data-i18n="truck_3_title">Refrigerated Transport</h4><p data-i18n="truck_3_desc">Cold chain solutions for perishable goods and pharmaceuticals.</p></div></div>
+                    <div class="truck-card"><div class="truck-image" style="background-image: url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1000&q=85');"><div class="company-badge">Velox<span>Logistics</span></div></div><div class="truck-body"><h4 data-i18n="truck_2_title">Express Delivery</h4><p data-i18n="truck_2_desc">Time-critical shipments delivered with speed and precision.</p></div></div>
+                    <div class="truck-card"><div class="truck-image" style="background-image: url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=1000&q=85');"><div class="company-badge">Velox<span>Logistics</span></div></div><div class="truck-body"><h4 data-i18n="truck_3_title">Refrigerated Transport</h4><p data-i18n="truck_3_desc">Cold chain solutions for perishable goods and pharmaceuticals.</p></div></div>
                 </div>
             </div>
         </section>
@@ -1004,7 +1010,7 @@
         <section class="customs-section section-padding">
             <div class="container">
                 <div class="customs-grid">
-                    <div class="customs-image" style="background-image: url('https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=800&q=80');"></div>
+                    <div class="customs-image" style="background-image: url('https://images.unsplash.com/photo-1567789884554-0b844b597180?w=1000&q=85');"></div>
                     <div class="customs-content">
                         <span class="section-label" data-i18n="customs_label"><i class="fas fa-file-contract"></i> Customs Clearance</span>
                         <h2 class="section-title" data-i18n="customs_title">Seamless <span class="highlight" data-i18n="customs_title_highlight">Cross-Border</span> Movement</h2>
@@ -1163,7 +1169,7 @@
         <section class="about-section section-padding">
             <div class="container">
                 <div class="about-grid">
-                    <div class="about-image" style="background-image: url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=800&q=80');"></div>
+                    <div class="about-image" style="background-image: url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1000&q=85');"></div>
                     <div class="about-content">
                         <span class="section-label"><i class="fas fa-info-circle"></i> Who We Are</span>
                         <h2 class="section-title">Connecting the World, <span class="highlight">One Shipment at a Time</span></h2>
@@ -1637,9 +1643,9 @@
         learn_more: "Learn More",
         sol_2_title: "Customer Service", sol_2_desc: "Access our customer portal, live chat, and 24/7 support team for real-time assistance with your shipments.",
         customer_portal: "Customer Portal",
-        sol_3_title: "Sustainability", sol_3_desc: "Sustainable business begins with low-carbon supply chains. Explore our GoGreen Plus program for carbon-neutral shipping.",
-        gogreen: "GoGreen Plus",
-        fleet_label: "Our Fleet", fleet_title: "Modern Fleet,", fleet_title_highlight: "Global Reach",
+        sol_3_title: "Sustainability", sol_3_desc: "Sustainable business begins with low-carbon supply chains. Explore our Velox EcoRoute program for lower-carbon shipping options.",
+        gogreen: "Velox EcoRoute",
+        fleet_label: "Our Fleet", fleet_title: "Modern Fleet", fleet_title_highlight: "Global Reach",
         fleet_sub: "Our fleet of branded trucks delivers your shipments across borders with speed, safety, and reliability.",
         truck_1_title: "Heavy Duty Fleet", truck_1_desc: "Bulk cargo and heavy machinery transport across continents.",
         truck_2_title: "Express Delivery", truck_2_desc: "Time-critical shipments delivered with speed and precision.",
@@ -1650,12 +1656,12 @@
         freight_ocean: "Ocean Freight", freight_ocean_desc: "Cost-effective ocean freight solutions for large volumes. FCL, LCL, and breakbulk services worldwide.",
         freight_road: "Road Freight", freight_road_desc: "Overland freight services across Europe, North America, and Asia. FTL and LTL options available.",
         freight_rail: "Rail Freight", freight_rail_desc: "Sustainable rail freight solutions for heavy cargo. Landbridge routes connecting continents efficiently.",
-        customs_label: "Customs Clearance", customs_title: "Seamless", customs_title_highlight: "Cross-Border",
+        customs_label: "Customs Clearance", customs_title: "Seamless Customs", customs_title_highlight: "Clearance",
         customs_desc_1: "Our customs brokerage team navigates complex international trade regulations to ensure your shipments clear customs quickly and efficiently.",
         customs_desc_2: "We handle all documentation, duty calculations, and compliance requirements for businesses of all sizes.",
         customs_feat_1: "Customs documentation & compliance", customs_feat_2: "Duty & tax calculation", customs_feat_3: "Free trade agreement consulting", customs_feat_4: "HS code lookup",
         customs_cta: "Get Customs Help",
-        logistics_label: "Logistics Solutions", logistics_title: "Integrated", logistics_title_highlight: "Logistics",
+        logistics_label: "Logistics Solutions", logistics_title: "Integrated Supply", logistics_title_highlight: "Chain",
         logistics_sub: "Streamline your supply chain with our comprehensive logistics services.",
         logistics_warehouse: "Warehousing", logistics_warehouse_desc: "Strategic storage solutions with inventory management, picking, packing, and distribution services.",
         logistics_inventory: "Inventory Management", logistics_inventory_desc: "Real-time inventory tracking, demand forecasting, and automated replenishment for optimal stock levels.",
@@ -1689,8 +1695,8 @@
         learn_more: "Mehr erfahren",
         sol_2_title: "Kundenservice", sol_2_desc: "Nutzen Sie unser Kundenportal, den Live-Chat und unseren rund um die Uhr erreichbaren Support für aktuelle Informationen zu Ihren Sendungen.",
         customer_portal: "Kundenportal",
-        sol_3_title: "Nachhaltigkeit", sol_3_desc: "Nachhaltiges Wirtschaften beginnt mit emissionsarmen Lieferketten. Entdecken Sie unser GoGreen-Plus-Programm für klimaneutralen Versand.",
-        gogreen: "GoGreen Plus",
+        sol_3_title: "Nachhaltigkeit", sol_3_desc: "Nachhaltiges Wirtschaften beginnt mit emissionsarmen Lieferketten. Entdecken Sie unser Velox EcoRoute-Plus-Programm für klimaneutralen Versand.",
+        gogreen: "Velox EcoRoute",
         fleet_label: "Unsere Flotte", fleet_title: "Moderne Flotte,", fleet_title_highlight: "Weltweite Reichweite",
         fleet_sub: "Unsere markierten Lkw transportieren Ihre Sendungen schnell, sicher und zuverlässig über Ländergrenzen hinweg.",
         truck_1_title: "Schwerlastflotte", truck_1_desc: "Transport von Massengütern und schweren Maschinen über Kontinente hinweg.",
@@ -1741,8 +1747,8 @@
         learn_more: "En savoir plus",
         sol_2_title: "Service client", sol_2_desc: "Accédez à votre portail client, au chat en direct et à notre assistance disponible 24 h/24 et 7 j/7 pour suivre vos expéditions.",
         customer_portal: "Portail client",
-        sol_3_title: "Développement durable", sol_3_desc: "Une activité durable commence par des chaînes d'approvisionnement à faible émission de carbone. Découvrez notre programme GoGreen Plus pour des expéditions neutres en carbone.",
-        gogreen: "GoGreen Plus",
+        sol_3_title: "Développement durable", sol_3_desc: "Une activité durable commence par des chaînes d'approvisionnement à faible émission de carbone. Découvrez notre programme Velox EcoRoute pour des expéditions neutres en carbone.",
+        gogreen: "Velox EcoRoute",
         fleet_label: "Notre flotte", fleet_title: "Une flotte moderne,", fleet_title_highlight: "une portée mondiale",
         fleet_sub: "Notre flotte de camions identifiés livre vos expéditions au-delà des frontières avec rapidité, sécurité et fiabilité.",
         truck_1_title: "Flotte poids lourds", truck_1_desc: "Transport de marchandises en vrac et de machines lourdes à travers les continents.",
@@ -1793,8 +1799,8 @@
         learn_more: "Подробнее",
         sol_2_title: "Обслуживание клиентов", sol_2_desc: "Используйте клиентский портал, онлайн-чат и круглосуточную службу поддержки, чтобы получать актуальную информацию о своих отправлениях.",
         customer_portal: "Клиентский портал",
-        sol_3_title: "Экологичность", sol_3_desc: "Устойчивый бизнес начинается с низкоуглеродных цепочек поставок. Узнайте о программе GoGreen Plus для доставки с компенсацией выбросов углерода.",
-        gogreen: "GoGreen Plus",
+        sol_3_title: "Экологичность", sol_3_desc: "Устойчивый бизнес начинается с низкоуглеродных цепочек поставок. Узнайте о программе Velox EcoRoute для доставки с компенсацией выбросов углерода.",
+        gogreen: "Velox EcoRoute",
         fleet_label: "Наш автопарк", fleet_title: "Современный автопарк,", fleet_title_highlight: "глобальный охват",
         fleet_sub: "Наши фирменные грузовики доставляют ваши отправления через границы быстро, безопасно и надёжно.",
         truck_1_title: "Тяжёлый транспорт", truck_1_desc: "Перевозка массовых грузов и тяжёлой техники между континентами.",
@@ -1845,8 +1851,8 @@
         learn_more: "了解更多",
         sol_2_title: "客户服务", sol_2_desc: "通过客户门户、在线聊天和全天候支持团队，实时获取您的货件信息。",
         customer_portal: "客户门户",
-        sol_3_title: "可持续发展", sol_3_desc: "可持续经营始于低碳供应链。了解我们的 GoGreen Plus 计划，体验碳中和运输服务。",
-        gogreen: "GoGreen Plus",
+        sol_3_title: "可持续发展", sol_3_desc: "可持续经营始于低碳供应链。了解我们的 Velox EcoRoute 计划，体验碳中和运输服务。",
+        gogreen: "Velox EcoRoute",
         fleet_label: "我们的车队", fleet_title: "现代化车队，", fleet_title_highlight: "服务全球",
         fleet_sub: "我们的品牌卡车车队快速、安全、可靠地将您的货件运送至各个国家和地区。",
         truck_1_title: "重型运输车队", truck_1_desc: "提供跨洲散装货物和重型机械运输服务。",
