@@ -23,85 +23,82 @@
             #dynamicPanel { padding: 12px; }
             #globalModal > div.relative { margin: 12px; width: calc(100% - 24px); }
         }
-    /* VELOX PROFESSIONAL ADMIN THEME */
-:root{--primary:#17345c;--primary-dark:#102644;--secondary:#c9a45c;--velox-red:#b82732}
-body{font-family:Inter,Arial,sans-serif!important;background:#f3f5f9!important;color:#263449}
-#dashboardApp{background:#f3f5f9}
-#dashboardApp>aside{width:260px!important;min-width:260px;background:#fff;border-right:1px solid #e5eaf1;box-shadow:2px 0 14px rgba(20,40,70,.04);position:sticky;top:0;height:100vh!important}
-#dashboardApp>aside>div:first-child{padding:25px 22px;border-bottom:1px solid #edf0f5}
-.sidebar-link{margin:4px 12px;padding:12px 14px;border-radius:9px;border-left:0!important;font-size:13px;font-weight:600;transition:.2s}
-.sidebar-link.active{background:#edf2f9!important;color:#17345c!important;border-left:0!important}
-.sidebar-link:hover{background:#f3f6fa!important;color:#17345c}
-#dashboardApp main{min-width:0;background:#f3f5f9}
-#dashboardApp main>div:first-child{min-height:70px;padding:16px 28px;border-bottom:1px solid #e8edf3;box-shadow:0 2px 8px rgba(20,40,70,.03)}
-#pageTitle{font-size:19px;font-weight:750;color:#17345c}
-#dynamicPanel{padding:26px!important;max-width:1800px;margin:auto}
-#dynamicPanel .bg-white{border-color:#e6ebf2!important;box-shadow:0 3px 14px rgba(25,45,75,.045)}
-#dynamicPanel .rounded-2xl{border-radius:13px!important}
-#dynamicPanel button{transition:filter .15s,transform .15s}
-#dynamicPanel button:hover{filter:brightness(.96)}
-#dynamicPanel table{font-size:13px}
-#dynamicPanel th{font-size:11px;text-transform:uppercase;letter-spacing:.045em;color:#64748b;white-space:nowrap}
-#dynamicPanel td{vertical-align:middle}
-#dynamicPanel .overflow-x-auto{max-width:100%}
-#loginScreen{background:linear-gradient(135deg,#102644,#173c68)!important}
-#loginScreen>div{border:1px solid #e7ebf1;box-shadow:0 24px 70px rgba(0,0,0,.22)}
-.velox-brand{display:flex;align-items:center;gap:11px}
-.velox-mark{width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;background:#17345c;color:#fff;border:2px solid #c9a45c;border-radius:11px;font-weight:900;font-size:24px;font-style:italic;box-shadow:0 3px 9px rgba(23,52,92,.16);flex-shrink:0}
-.velox-brand-name{font-weight:850;letter-spacing:.7px;color:#17345c}
+    /* VELOX ADMIN — REFINED ENTERPRISE WORKSPACE */
+:root{--vx-navy:#142b49;--vx-navy-2:#1c3b60;--vx-red:#b62936;--vx-gold:#c5a56a;--vx-ink:#243247;--vx-muted:#718096;--vx-line:#e7ebf1;--vx-bg:#f5f7fa}
+html,body{min-height:100%;background:var(--vx-bg)!important;color:var(--vx-ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important}
+#loginScreen{background:radial-gradient(ellipse at 18% 15%,#29496d 0%,#142b49 45%,#0c1c30 100%)!important}
+#loginScreen>div{max-width:420px;padding:38px!important;border:1px solid rgba(255,255,255,.45);border-radius:18px!important;box-shadow:0 28px 80px rgba(0,0,0,.28)!important}
+.velox-mark{width:44px;height:44px;border:1px solid var(--vx-gold);border-radius:12px;background:var(--vx-navy);font-size:25px;box-shadow:none}
+.velox-brand-name{font-size:inherit;letter-spacing:.06em;font-weight:800;color:var(--vx-navy)}
+#loginScreen .velox-brand-name{font-size:24px}
+#loginScreen form label{font-size:12px;letter-spacing:.02em;color:#34445a}
+#loginScreen input{height:46px;border:1px solid #dce2ea;border-radius:9px;padding:0 13px}
+#loginScreen input:focus{outline:0;border-color:#7890ad;box-shadow:0 0 0 3px rgba(20,43,73,.1)}
+#loginScreen button[type=submit]{height:46px;background:var(--vx-red)!important;border-radius:9px;font-size:13px;letter-spacing:.02em}
+#dashboardApp{background:var(--vx-bg)!important;color:var(--vx-ink)}
+#dashboardApp>aside{display:flex!important;flex-direction:column;width:248px!important;min-width:248px;background:#fff;border:0;border-right:1px solid var(--vx-line);box-shadow:none;position:sticky;top:0;height:100vh!important}
+#dashboardApp>aside>div:first-child{padding:24px 20px 21px;border-bottom:1px solid var(--vx-line)}
+#dashboardApp>aside>div:first-child p{margin:9px 0 0 55px;color:#8994a4;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+#dashboardApp>aside nav{padding:19px 10px}
+#dashboardApp .sidebar-link{display:flex;align-items:center;gap:12px;margin:3px 0;padding:12px 13px;border:0!important;border-radius:8px;color:#59677a;font-size:12px;font-weight:600;transition:background .15s,color .15s}
+#dashboardApp .sidebar-link i{width:18px;text-align:center;color:#8995a5}
+#dashboardApp .sidebar-link:hover{background:#f5f7fa!important;color:var(--vx-navy)}
+#dashboardApp .sidebar-link.active{background:#f0f3f8!important;color:var(--vx-navy)!important;font-weight:700}
+#dashboardApp .sidebar-link.active i{color:var(--vx-red)}
+#dashboardApp>aside #logoutBtn{height:40px;background:#f7f8fa;color:#647184;border:1px solid var(--vx-line);font-size:12px;font-weight:600}
+#dashboardApp>aside #logoutBtn:hover{background:#fff0f1;color:var(--vx-red)}
+#dashboardApp main{min-width:0;background:var(--vx-bg);overflow-x:hidden}
+#dashboardApp main>div:first-child{height:70px;min-height:70px;padding:0 30px;background:#fff;border:0;border-bottom:1px solid var(--vx-line);box-shadow:none}
+#pageTitle{font-size:17px;font-weight:750;letter-spacing:-.02em;color:var(--vx-navy)}
+#dashboardApp main>div:first-child .text-red-500{color:var(--vx-red)!important}
+#dashboardApp main>div:first-child .text-gray-500{font-size:11px;color:#7a8797}
+#dynamicPanel{width:100%;max-width:1500px;margin:0 auto;padding:28px 30px!important}
+#dynamicPanel h2{font-size:20px;line-height:1.35;font-weight:750;letter-spacing:-.025em;color:var(--vx-navy);margin-bottom:17px}
+#dynamicPanel h3{font-size:14px;font-weight:700;color:var(--vx-navy)}
+#dynamicPanel .bg-white{background:#fff!important;border:1px solid var(--vx-line)!important;border-radius:12px!important;box-shadow:0 2px 8px rgba(24,42,65,.035)!important}
+#dynamicPanel .bg-gray-100{background:#f5f7fa!important}
+#dynamicPanel .bg-yellow-50{background:#fffaf0!important;border-color:#f0e4c8!important;border-radius:10px}
+#dynamicPanel .border{border-color:var(--vx-line)!important}
+#dynamicPanel .border-b{border-color:#edf0f4!important}
+#dynamicPanel table{width:100%;border-collapse:separate;border-spacing:0;font-size:12px}
+#dynamicPanel thead th{padding:13px 14px;background:#f7f8fa;color:#788496;font-size:10px;font-weight:750;letter-spacing:.07em;text-transform:uppercase;text-align:left}
+#dynamicPanel tbody td{padding:13px 14px;border-bottom:1px solid #edf0f4;color:#3c4a5d;font-size:12px;vertical-align:middle}
+#dynamicPanel tbody tr:last-child td{border-bottom:0}
+#dynamicPanel tbody tr:hover{background:#fafbfd}
+#dynamicPanel input:not([type=checkbox]),#dynamicPanel select,#dynamicPanel textarea,#globalModal input,#globalModal select,#globalModal textarea{max-width:100%;min-height:40px;border:1px solid #dce2ea;border-radius:8px;padding:9px 11px;background:#fff;color:#263449;font-size:12px;box-shadow:none}
+#dynamicPanel input:focus,#dynamicPanel select:focus,#dynamicPanel textarea:focus,#globalModal input:focus,#globalModal select:focus,#globalModal textarea:focus{outline:0;border-color:#8ca0b8;box-shadow:0 0 0 3px rgba(20,43,73,.08)}
+#dynamicPanel label,#globalModal label{display:block;margin:8px 0 5px;color:#536176;font-size:11px;font-weight:700}
+#dynamicPanel button,#globalModal button{min-height:34px;border-radius:7px;font-size:11px;font-weight:650;letter-spacing:.01em;box-shadow:none;transition:background .15s,border-color .15s,color .15s}
+#dynamicPanel button:focus-visible,#dashboardApp button:focus-visible,#dashboardApp a:focus-visible{outline:3px solid rgba(182,41,54,.22);outline-offset:2px}
+#dynamicPanel .status-select{min-height:33px;border-radius:7px}
+#dynamicPanel .overflow-x-auto{max-width:100%;border-radius:0 0 12px 12px}
+#dynamicPanel .grid>div{min-width:0}
+#globalModal>div.relative{border:1px solid var(--vx-line);border-radius:14px;box-shadow:0 20px 60px rgba(15,30,50,.2)}
+#globalModal>div.relative>div:first-child{border-color:var(--vx-line)}
+#globalModal label{margin-top:9px}
+#globalModal input,#globalModal select,#globalModal textarea{width:100%;margin:3px 0 8px}
+#globalModal #modalFooter{border-color:var(--vx-line);background:#f8f9fb}
+.toast-message{border-radius:9px;background:var(--vx-navy);box-shadow:0 8px 24px rgba(0,0,0,.15)}
 @media(max-width:767px){
- #dashboardApp>aside{display:none}
- #dashboardApp main>div:first-child{padding:13px 15px}
- #dynamicPanel{padding:13px!important}
- #dynamicPanel .grid{gap:12px}
- #dynamicPanel table{min-width:850px}
+ #dashboardApp>aside{display:none!important}
+ #dashboardApp main{width:100%;min-width:0}
+ #dashboardApp main>div:first-child{height:60px;min-height:60px;padding:0 15px}
+ #pageTitle{font-size:15px}
+ #dashboardApp main>div:first-child .text-gray-500{font-size:10px}
+ #dashboardApp nav[aria-label="Mobile admin navigation"]{position:sticky;top:60px;z-index:9;padding:8px 10px;background:#fff;border-bottom:1px solid var(--vx-line);gap:5px;scrollbar-width:none}
+ #dashboardApp nav[aria-label="Mobile admin navigation"]::-webkit-scrollbar{display:none}
+ #dashboardApp nav[aria-label="Mobile admin navigation"] .sidebar-link{flex:0 0 auto;margin:0;padding:9px 11px;font-size:10px;border-radius:7px}
+ #dynamicPanel{padding:17px 14px!important}
+ #dynamicPanel h2{font-size:18px}
+ #dynamicPanel .bg-white{border-radius:10px!important}
+ #dynamicPanel .bg-white> .px-6.py-4{padding:14px!important}
+ #dynamicPanel table{min-width:680px}
+ #dynamicPanel .overflow-x-auto{overflow-x:auto;-webkit-overflow-scrolling:touch}
+ #dynamicPanel .grid{gap:10px}
+ #globalModal>div.relative{margin:10px;width:calc(100% - 20px);max-height:calc(100dvh - 20px)}
+ #globalModal .px-6{padding-left:15px;padding-right:15px}
 }
-
-    /* ADMIN WORKSPACE POLISH — consistent across existing modules */
-    #dashboardApp .sidebar-link{display:flex;align-items:center;gap:11px;margin:5px 12px;padding:12px 14px;border-radius:10px;color:#475569;font-size:13px;font-weight:650;transition:background .18s,color .18s}
-    #dashboardApp .sidebar-link i{width:19px;text-align:center;color:#8290a3}
-    #dashboardApp .sidebar-link.active{background:#eef2f8!important;color:#17345c!important}
-    #dashboardApp .sidebar-link.active i{color:#b82732}
-    #dashboardApp main>div:first-child{background:rgba(255,255,255,.96);backdrop-filter:blur(12px)}
-    #dynamicPanel h2,#dynamicPanel h3{color:#17345c;letter-spacing:-.015em}
-    #dynamicPanel h2{font-size:20px;font-weight:750}
-    #dynamicPanel h3{font-size:15px;font-weight:750}
-    #dynamicPanel .bg-white{border:1px solid #e5eaf1!important;border-radius:15px!important;box-shadow:0 5px 18px rgba(20,40,70,.045)!important}
-    #dynamicPanel .bg-white .border-b{border-color:#edf0f5!important}
-    #dynamicPanel table{width:100%;border-collapse:separate;border-spacing:0}
-    #dynamicPanel thead th{padding:13px 14px;background:#f7f9fc;color:#64748b;font-size:10px;font-weight:750;letter-spacing:.075em;text-transform:uppercase}
-    #dynamicPanel tbody td{padding:13px 14px;border-bottom:1px solid #edf1f5;color:#334155;font-size:12px;line-height:1.5}
-    #dynamicPanel tbody tr:last-child td{border-bottom:0}
-    #dynamicPanel tbody tr:hover{background:#fafbfd}
-    #dynamicPanel input:not([type=checkbox]),#dynamicPanel select,#dynamicPanel textarea{min-height:40px;border:1px solid #dce3ec;border-radius:9px;padding:9px 11px;background:#fff;color:#263449;font-size:13px;outline:none;max-width:100%}
-    #dynamicPanel input:focus,#dynamicPanel select:focus,#dynamicPanel textarea:focus{border-color:#9aafc9;box-shadow:0 0 0 3px rgba(23,52,92,.09)}
-    #dynamicPanel button{min-height:34px;border-radius:8px;font-size:12px;font-weight:650;padding:8px 11px;line-height:1.25}
-    #dynamicPanel button:focus-visible,#dashboardApp button:focus-visible,#dashboardApp a:focus-visible{outline:3px solid rgba(184,39,50,.25);outline-offset:2px}
-    #dynamicPanel .status-select{min-height:34px;border-radius:8px}
-    #dynamicPanel .overflow-x-auto{border-radius:0 0 15px 15px}
-    #dynamicPanel .grid>div{min-width:0}
-    #dynamicPanel .rounded-2xl{border-radius:15px!important}
-    #dynamicPanel .shadow-sm{box-shadow:0 5px 18px rgba(20,40,70,.045)!important}
-    #globalModal>div.relative{border:1px solid #e5eaf1;border-radius:16px}
-    #globalModal input,#globalModal select,#globalModal textarea{width:100%;min-height:40px;border:1px solid #dce3ec;border-radius:9px;padding:9px 11px;margin:5px 0 12px}
-    #globalModal label{display:block;color:#475569;font-size:12px;font-weight:700;margin-top:7px}
-    #loginScreen button{background:#17345c!important;border-radius:10px}
-    #loginScreen input{min-height:44px;border-radius:9px}
-    @media(max-width:767px){
-      #dashboardApp main{width:100%;min-width:0}
-      #dashboardApp nav[aria-label="Mobile admin navigation"]{position:sticky;top:69px;z-index:9;scrollbar-width:thin}
-      #dashboardApp nav[aria-label="Mobile admin navigation"] .sidebar-link{margin:0;padding:9px 11px;font-size:11px}
-      #dynamicPanel .bg-white> .px-6.py-4{padding:15px!important}
-      #dynamicPanel .overflow-x-auto{overflow-x:auto;-webkit-overflow-scrolling:touch}
-      #dynamicPanel table{min-width:760px}
-      #dynamicPanel .flex.flex-wrap{align-items:stretch}
-      #dynamicPanel .flex.flex-wrap button{min-height:40px}
-      #dynamicPanel .grid.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
-    }
-    @media(max-width:380px){
-      #dynamicPanel{padding:10px!important}
-      #dynamicPanel .grid.grid-cols-2{grid-template-columns:1fr}
-    }
+@media(max-width:380px){#dynamicPanel{padding:13px 10px!important}#loginScreen>div{padding:25px!important}}
 
 </style>
 </head>
