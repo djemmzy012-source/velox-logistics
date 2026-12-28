@@ -1401,12 +1401,17 @@ function toggleMobileNav(){veloxToggleMenu();}
 
             const input = document.getElementById("trackInput");
             const trackNum = (input?.value || "").trim().toUpperCase();
-            const destination = "tracking.html" +
-                (trackNum ? "?track=" + encodeURIComponent(trackNum) : "");
+            const isHtmlPreview = /(^|\\.)html-preview\\.github\\.io$/i.test(window.location.hostname) ||
+                /html-preview\\.github\\.io/i.test(document.referrer || "");
+            const trackingFile = "https://github.com/djemmzy012-source/velox-logistics/blob/rebrand-velox-logistics/tracking.html";
+            const destination = isHtmlPreview
+                ? "https://html-preview.github.io/?url=" + encodeURIComponent(trackingFile) +
+                    (trackNum ? "%3Ftrack%3D" + encodeURIComponent(trackNum) : "")
+                : "tracking.html" + (trackNum ? "?track=" + encodeURIComponent(trackNum) : "");
 
             const overlay = document.getElementById("veloxTransition");
 
-            if (!overlay) {
+            if (!overlay || isHtmlPreview) {
                 window.location.href = destination;
                 return;
             }
