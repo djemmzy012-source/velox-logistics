@@ -647,12 +647,7 @@ footer{background:#0B2348!important;color:#d7e0eb!important;padding:54px 0 22px!
         }
 
         // Ticket form submission – hide form, show success
-        function handleTicketSubmit(event) {
-            event.preventDefault();
-            document.getElementById('ticketFormContainer').style.display = 'none';
-            document.getElementById('successMessage').style.display = 'block';
-            window.scrollTo({ top: document.getElementById('successMessage').offsetTop - 100, behavior: 'smooth' });
-        }
+        function handleTicketSubmit(event) { event.preventDefault(); alert('The online support ticket system is not connected yet. Please email support@veloxlogist.com. No ticket has been created.'); }
 
         // Live chat widget
         const chatWidget = document.getElementById('chatWidget');
@@ -676,23 +671,7 @@ footer{background:#0B2348!important;color:#d7e0eb!important;padding:54px 0 22px!
             chatMessageInput.value = '';
         }
 
-        function sendChatMessage() {
-            const message = chatMessageInput.value.trim();
-            if (message === '') return;
-
-            // Display user message
-            const msgDiv = document.createElement('div');
-            msgDiv.className = 'chat-message user';
-            msgDiv.textContent = message;
-            chatMessages.appendChild(msgDiv);
-
-            // Clear input
-            chatMessageInput.value = '';
-
-            // Hide input, show waiting message
-            chatInputArea.style.display = 'none';
-            waitingMessage.style.display = 'block';
-        }
+        function sendChatMessage() { if (chatMessages) chatMessages.textContent = 'Live chat is not connected yet. Please email support@veloxlogist.com or call the support number shown on this page.'; if (chatInputArea) chatInputArea.style.display = 'none'; if (waitingMessage) waitingMessage.style.display = 'none'; }
 
         // Allow pressing Enter in chat input
         chatMessageInput.addEventListener('keypress', function(e) {
