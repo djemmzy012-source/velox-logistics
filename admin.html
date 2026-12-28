@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Vellox Admin | Full Logistics Control</title>
+    <title>Velox Admin | Full Logistics Control</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
@@ -23,7 +23,7 @@
             #dynamicPanel { padding: 12px; }
             #globalModal > div.relative { margin: 12px; width: calc(100% - 24px); }
         }
-    /* VELLOX PROFESSIONAL ADMIN THEME */
+    /* VELOX PROFESSIONAL ADMIN THEME */
 :root{--primary:#17345c;--primary-dark:#102644;--secondary:#c9a45c;--velox-red:#b82732}
 body{font-family:Inter,Arial,sans-serif!important;background:#f3f5f9!important;color:#263449}
 #dashboardApp{background:#f3f5f9}
@@ -64,7 +64,7 @@ body{font-family:Inter,Arial,sans-serif!important;background:#f3f5f9!important;c
 <div id="loginScreen" class="fixed inset-0 bg-[#0A0A1A] z-50 flex items-center justify-center">
     <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full mx-4">
         <div class="text-center mb-6">
-            <div class="velox-brand justify-center"><span class="velox-mark">V</span><span class="velox-brand-name text-3xl">VELLOX <span style="color:#c9a45c">ADMIN</span></span></div>
+            <div class="velox-brand justify-center"><span class="velox-mark">V</span><span class="velox-brand-name text-3xl">VELOX <span style="color:#c9a45c">ADMIN</span></span></div>
             <p class="text-gray-500 text-sm mt-2">Full location & timeline control</p>
         </div>
         <form id="loginForm">
@@ -79,7 +79,7 @@ body{font-family:Inter,Arial,sans-serif!important;background:#f3f5f9!important;c
 <!-- MAIN DASHBOARD -->
 <div id="dashboardApp" class="hidden min-h-screen flex">
     <aside class="w-72 bg-white shadow-xl border-r border-gray-100 flex-shrink-0 hidden md:block overflow-y-auto" style="height:100vh;">
-        <div class="p-5 border-b"><div class="velox-brand"><span class="velox-mark">V</span><span class="velox-brand-name text-xl">VELLOX <span style="color:#c9a45c">ADMIN</span></span></div><p class="text-xs text-gray-400">Real-time tracking</p></div>
+        <div class="p-5 border-b"><div class="velox-brand"><span class="velox-mark">V</span><span class="velox-brand-name text-xl">VELOX <span style="color:#c9a45c">ADMIN</span></span></div><p class="text-xs text-gray-400">Real-time tracking</p></div>
         <nav class="py-4">
             <a href="#" data-nav="dashboard" class="sidebar-link flex items-center gap-3 px-6 py-3 text-gray-700 font-medium"><i class="fas fa-tachometer-alt w-5"></i> Dashboard</a>
             <a href="#" data-nav="shipments" class="sidebar-link flex items-center gap-3 px-6 py-3 text-gray-700"><i class="fas fa-box w-5"></i> Shipments & Location</a>
@@ -121,11 +121,11 @@ body{font-family:Inter,Arial,sans-serif!important;background:#f3f5f9!important;c
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-    const VELLOX_SUPABASE_URL = "https://msuoujruonzugtojukkq.supabase.co";
-    const VELLOX_SUPABASE_KEY = "sb_publishable_j9OUqblgfdmKN2PKYt1aUw_CUDauQJm";
+    const VELOX_SUPABASE_URL = "https://msuoujruonzugtojukkq.supabase.co";
+    const VELOX_SUPABASE_KEY = "sb_publishable_j9OUqblgfdmKN2PKYt1aUw_CUDauQJm";
     const veloxSupabase = window.supabase.createClient(
-        VELLOX_SUPABASE_URL,
-        VELLOX_SUPABASE_KEY
+        VELOX_SUPABASE_URL,
+        VELOX_SUPABASE_KEY
     );
     // ========== DATA MODELS ==========
     let shipments = [
@@ -494,7 +494,7 @@ th{background:#172b4d;color:#fff;font-size:9px;text-transform:uppercase;letter-s
 tbody tr:nth-child(even){background:#f5f7fa}
 .footer{margin-top:25px;border-top:2px solid #172b4d;padding-top:13px;color:#64748b;text-align:center;line-height:1.6}
 @media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}.top,.paid,th{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style></head><body>
-    <div class="top"><div style="display:flex;align-items:center;gap:14px"><img src="${new URL("Vellox-Logistics-Logo.png", window.location.href).href}" alt="Vellox Logistics Logo" style="width:58px;height:58px;object-fit:contain;border-radius:8px;background:#fff;padding:3px"><div><h1>VELLOX LOGISTICS</h1><div class="muted">SHIPMENT INVOICE &amp; TRACKING</div></div></div>
+    <div class="top"><div style="display:flex;align-items:center;gap:14px"><img src="${new URL("Vellox-Logistics-Logo.png", window.location.href).href}" alt="Velox Logistics Logo" style="width:58px;height:58px;object-fit:contain;border-radius:8px;background:#fff;padding:3px"><div><h1>VELOX LOGISTICS</h1><div class="muted">SHIPMENT INVOICE &amp; TRACKING</div></div></div>
     <div style="text-align:right"><div class="label">Payment status</div><div class="${paymentStatus === "PAID" ? "paid" : "unpaid"}">${invoiceEscape(paymentStatus)}</div></div></div>
     <div class="grid">
       <div class="box"><div class="label">Invoice reference</div><div class="value">${invoiceEscape(ship.trackingNumber)}</div></div>
@@ -517,7 +517,7 @@ tbody tr:nth-child(even){background:#f5f7fa}
     <table><thead><tr><th>Date &amp; time</th><th>Location</th><th>Tracking event</th></tr></thead>
     <tbody>${historyRows || '<tr><td colspan="3">No tracking events recorded.</td></tr>'}</tbody></table>
     <div class="footer">
-        Thank you for choosing Vellox Logistics.
+        Thank you for choosing Velox Logistics.
         <div class="contact">
             Phone: 559 508 3927<br>
             Email: support@velloxlogistic.com
