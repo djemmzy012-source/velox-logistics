@@ -635,7 +635,11 @@
                FOOTER
         ============================================================ */
         footer { background: var(--dark); color: rgba(255, 255, 255, 0.5); padding: 60px 0 20px; margin-top: auto; border-top: 3px solid var(--secondary); }
-        .footer-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px; margin-bottom: 40px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; margin-bottom: 40px; align-items: start; }
+        .footer-col { min-width: 0; }
+        .footer-col ul { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+        .footer-col ul li { display: block; width: 100%; }
+        .footer-col ul a { display: block; width: fit-content; line-height: 1.8; }
         .footer-col h4 { color: var(--white); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 16px; position: relative; padding-bottom: 10px; }
         .footer-col h4::after { content: ''; position: absolute; bottom: 0; left: 0; width: 28px; height: 2px; background: var(--secondary); border-radius: 2px; }
         .footer-col p { font-size: 0.85rem; line-height: 1.8; max-width: 320px; }
@@ -1150,44 +1154,38 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-col">
-                    <h4>Helpful Links</h4>
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a onclick="openTracking(event)" style="cursor:pointer;">Track a Shipment</a></li>
+                        <li><a onclick="showPage('contact')" style="cursor:pointer;">Ship Now</a></li>
+                        <li><a onclick="showPage('about')" style="cursor:pointer;">About Us</a></li>
+                        <li><a onclick="showPage('services')" style="cursor:pointer;">Services</a></li>
+                        <li><a onclick="showPage('freight')" style="cursor:pointer;">Freight</a></li>
+                        <li><a onclick="showPage('contact')" style="cursor:pointer;">Customs</a></li>
+                        <li><a onclick="showPage('logistics')" style="cursor:pointer;">Logistics</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Customer Service</h4>
                     <ul>
                         <li><a onclick="showPage('contact')" style="cursor:pointer;">Contact Us</a></li>
-                        <li><a onclick="openTracking(event)" style="cursor:pointer;">Track a Shipment</a></li>
-                        <li><a onclick="showPage('contact')" style="cursor:pointer;">Request a Quote</a></li>
-                        <li><a onclick="showPage('services')" style="cursor:pointer;">Services</a></li>
-                        <li><a onclick="showPage('contact')" style="cursor:pointer;">Help & FAQs</a></li>
+                        <li><a onclick="showPage('contact')" style="cursor:pointer;">Help Center</a></li>
+                        <li><a onclick="showPage('contact')" style="cursor:pointer;">Claims &amp; Returns</a></li>
+                        <li><a onclick="showPage('contact')" style="cursor:pointer;">Initiate Return</a></li>
+                        <li><a onclick="showPage('contact')" style="cursor:pointer;">Get Label</a></li>
+                        <li><a onclick="showPage('contact')" style="cursor:pointer;">Feedback</a></li>
+                        <li><a onclick="showPage('contact')" style="cursor:pointer;">Submit a Ticket</a></li>
+                        <li><a onclick="showPage('contact')" style="cursor:pointer;">Informed Delivery</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
-                    <h4>Shipping & Services</h4>
+                    <h4>Company</h4>
                     <ul>
-                        <li><a onclick="showPage('services')" style="cursor:pointer;">Express Shipping</a></li>
-                        <li><a onclick="showPage('freight')" style="cursor:pointer;">Air & Ocean Freight</a></li>
-                        <li><a onclick="showPage('freight')" style="cursor:pointer;">Road & Rail Freight</a></li>
-                        <li><a onclick="showPage('contact')" style="cursor:pointer;">Customs Support</a></li>
-                        <li><a onclick="showPage('logistics')" style="cursor:pointer;">Logistics Solutions</a></li>
-                        <li><a onclick="showPage('contact')" style="cursor:pointer;">Business Shipping</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>About Velox</h4>
-                    <ul>
-                        <li><a onclick="showPage('about')" style="cursor:pointer;">About Us</a></li>
-                        <li><a onclick="showPage('locations')" style="cursor:pointer;">Global Locations</a></li>
-                        <li><a onclick="showPage('contact')" style="cursor:pointer;">Contact Our Team</a></li>
-                        <li><a onclick="showPage('contact')" style="cursor:pointer;">Careers & Opportunities</a></li>
-                        <li><a onclick="showPage('about')" style="cursor:pointer;">Company Overview</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>Legal Information</h4>
-                    <ul>
+                        <li><a onclick="showPage('about')" style="cursor:pointer;">About Velox</a></li>
+                        <li><a onclick="showPage('about')" style="cursor:pointer;">Newsroom</a></li>
+                        <li><a onclick="showPage('contact')" style="cursor:pointer;">Careers</a></li>
                         <li><a href="#" aria-label="Privacy Policy">Privacy Policy</a></li>
                         <li><a href="#" aria-label="Terms of Use">Terms of Use</a></li>
-                        <li><a href="#" aria-label="Accessibility Statement">Accessibility Statement</a></li>
-                        <li><a href="#" aria-label="Cookie Policy">Cookie Policy</a></li>
-                        <li><a onclick="showPage('contact')" style="cursor:pointer;">Legal Requests</a></li>
                     </ul>
                 </div>
             </div>
