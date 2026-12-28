@@ -15,10 +15,10 @@
                ROOT & RESET  Same as Index
             ============================================================ */
         :root {
-            --primary: #1268C4;
-            --primary-dark: #0B4F9C;
-            --secondary: #F28C28;
-            --secondary-dark: #D97706;
+            --primary: #C8102E;
+            --primary-dark: #A50E26;
+            --secondary: #C8102E;
+            --secondary-dark: #A50E26;
             --dark: #0A0A1A;
             --dark-light: #1A1A2E;
             --gray-50: #FAFAFA;
@@ -97,7 +97,7 @@
 
         .section-label {
             display: inline-block;
-            background: rgba(18, 104, 196, 0.08);
+            background: rgba(200,16,46, 0.08);
             color: var(--primary);
             padding: 6px 18px;
             border-radius: var(--radius-full);
@@ -166,18 +166,18 @@
         .btn-primary {
             background: var(--primary);
             color: var(--white);
-            box-shadow: 0 4px 16px rgba(18, 104, 196, 0.20);
+            box-shadow: 0 4px 16px rgba(200,16,46, 0.20);
         }
         .btn-primary:hover {
             background: var(--primary-dark);
             transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(18, 104, 196, 0.30);
+            box-shadow: 0 8px 24px rgba(200,16,46, 0.30);
         }
 
         .btn-secondary {
             background: var(--secondary);
             color: var(--dark);
-            box-shadow: 0 4px 16px rgba(242, 140, 40, 0.20);
+            box-shadow: 0 4px 16px rgba(200,16,46, 0.20);
         }
         .btn-secondary:hover {
             background: var(--secondary-dark);
@@ -297,7 +297,7 @@
             left: -100%;
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(242, 140, 40, 0.04), transparent);
+            background: linear-gradient(90deg, transparent, rgba(200,16,46, 0.04), transparent);
             animation: shimmer 6s linear infinite;
             background-size: 200% 100%;
         }
@@ -480,7 +480,7 @@
             cursor: pointer;
             transition: var(--transition);
             font-family: inherit;
-            box-shadow: 0 4px 12px rgba(18, 104, 196, 0.20);
+            box-shadow: 0 4px 12px rgba(200,16,46, 0.20);
         }
         .nav-actions .btn-track:hover {
             background: var(--primary-dark);
@@ -538,7 +538,7 @@
             right: -20%;
             width: 600px;
             height: 600px;
-            background: radial-gradient(circle, rgba(242, 140, 40, 0.04) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(200,16,46, 0.04) 0%, transparent 70%);
             border-radius: 50%;
         }
 
@@ -619,7 +619,7 @@
         }
         .tracking-hero .track-widget input:focus {
             outline: 2px solid var(--secondary);
-            box-shadow: 0 0 0 6px rgba(242, 140, 40, 0.08);
+            box-shadow: 0 0 0 6px rgba(200,16,46, 0.08);
         }
 
         .tracking-hero .track-widget .btn-track {
@@ -635,12 +635,12 @@
             transition: var(--transition);
             font-family: inherit;
             white-space: nowrap;
-            box-shadow: 0 4px 16px rgba(18, 104, 196, 0.30);
+            box-shadow: 0 4px 16px rgba(200,16,46, 0.30);
         }
         .tracking-hero .track-widget .btn-track:hover {
             background: var(--primary-dark);
             transform: scale(1.02);
-            box-shadow: 0 8px 28px rgba(18, 104, 196, 0.40);
+            box-shadow: 0 8px 28px rgba(200,16,46, 0.40);
         }
 
         .tracking-hero .track-widget .btn-track:disabled {
@@ -801,7 +801,7 @@
             bottom: 4px;
             height: auto;
             background: var(--primary);
-            box-shadow: 0 0 8px rgba(18, 104, 196, 0.22);
+            box-shadow: 0 0 8px rgba(200,16,46, 0.22);
             transform: scaleY(var(--timeline-progress));
             transform-origin: top;
             transition: transform 900ms ease;
@@ -834,13 +834,13 @@
         .timeline-item.is-complete::before {
             background: var(--secondary);
             border-color: var(--primary);
-            box-shadow: 0 0 0 4px rgba(18, 104, 196, 0.08);
+            box-shadow: 0 0 0 4px rgba(200,16,46, 0.08);
         }
 
         .timeline-item.is-current::before {
             background: var(--primary);
             border-color: var(--secondary);
-            box-shadow: 0 0 0 5px rgba(18, 104, 196, 0.14);
+            box-shadow: 0 0 0 5px rgba(200,16,46, 0.14);
             animation: timelinePulse 1.8s ease-in-out infinite;
         }
 
@@ -893,11 +893,11 @@
         @keyframes timelinePulse {
             0%, 100% {
                 opacity: 1;
-                box-shadow: 0 0 0 4px rgba(18, 104, 196, 0.16);
+                box-shadow: 0 0 0 4px rgba(200,16,46, 0.16);
             }
             50% {
                 opacity: 0.45;
-                box-shadow: 0 0 0 8px rgba(18, 104, 196, 0.04);
+                box-shadow: 0 0 0 8px rgba(200,16,46, 0.04);
             }
         }
 
@@ -1296,7 +1296,7 @@
     align-items: center;
     gap: 8px;
     background: #fff1f1;
-    color: #0B4F9C;
+    color: #A50E26;
     border: 1px solid #f4cccc;
     padding: 9px 15px;
     border-radius: 5px;
@@ -1471,7 +1471,7 @@
     width: 40px;
     height: 40px;
     border: 4px solid #f3f3f3;
-    border-top: 4px solid #1268C4;
+    border-top: 4px solid #C8102E;
     border-radius: 50%;
     animation: veloxDatabaseSpin 1s linear infinite;
     margin: 0 auto;
@@ -1600,7 +1600,7 @@
 
 .tracking-result-section .result-card .header .number i,
 .tracking-result-section .result-card .body h4 i {
-    color: #1268C4 !important;
+    color: #C8102E !important;
 }
 
 .tracking-result-section .result-card .header .status-badge {
@@ -1648,7 +1648,7 @@
 }
 
 .tracking-result-section .result-card .details-grid .item label i {
-    color: #1268C4 !important;
+    color: #C8102E !important;
 }
 
 .tracking-result-section .result-card .details-grid .item .value {
@@ -1697,7 +1697,7 @@
 
 .tracking-result-section .timeline-item .status i,
 .tracking-result-section .timeline-item .location i {
-    color: #1268C4 !important;
+    color: #C8102E !important;
 }
 
 .tracking-result-section .timeline-item .location {
@@ -1908,6 +1908,25 @@ footer .footer-bottom .legal{justify-content:center!important;gap:14px!important
                 animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;
             }
         }
+
+    
+        /* Final brand overrides for legacy important declarations */
+        .tracking-result-section .result-card .header .status-badge {
+            background: rgba(255,255,255,.12) !important;
+            color: #fff !important;
+            border: 1px solid rgba(255,255,255,.2) !important;
+            border-radius: 999px !important;
+        }
+        .tracking-result-section .result-card .header .number i,
+        .tracking-result-section .result-card .body h4 i,
+        .tracking-result-section .result-card .details-grid .item label i,
+        .tracking-result-section .timeline-item .status i,
+        .tracking-result-section .timeline-item .location i { color:#C8102E !important; }
+        .tracking-result-section .result-card .details-grid .item label { color:#687487 !important; }
+        .tracking-result-section .result-card .details-grid .item .value { color:#101B2D !important; }
+        .tracking-result-section .timeline-item.is-complete::before { background:#C8102E !important;border-color:#C8102E !important; }
+        .tracking-result-section .timeline-item.is-current::before { background:#fff !important;border-color:#C8102E !important; }
+        .loading-spinner .spinner { border-top-color:#C8102E !important; }
 
     </style>
 </head>
@@ -2127,10 +2146,10 @@ document.addEventListener("DOMContentLoaded",function(){
         // ============================================================
         const translations = {
     en: {
-        tracking_hero_badge: "REAL-TIME TRACKING",
+        tracking_hero_badge: "SHIPMENT TRACKING",
         tracking_hero_title_1: "Track Your",
         tracking_hero_title_2: "Shipment",
-        tracking_hero_desc: "Enter your Velox tracking number to see real-time updates, delivery status, and live map tracking.",
+        tracking_hero_desc: "Enter your Velox tracking number to view the latest shipment status and recorded tracking updates.",
         tracking_faq_label: "FAQs",
         tracking_faq_title_1: "Frequently",
         tracking_faq_title_2: "Asked",
@@ -2802,7 +2821,7 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
                         <div class="map-overlay">
                             <div class="status">
                                 <span class="dot"></span>
-                                <span>Live Tracking  ${order.fromCountry} 	→ ${order.toCountry}</span>
+                                <span>Route Overview&nbsp; ${order.fromCountry} &rarr; ${order.toCountry}</span>
                             </div>
                             <span>Route details are based on the shipment information available</span>
                         </div>
@@ -2909,22 +2928,13 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
             ];
 
             polyline = L.polyline(latlngs, {
-                color: '#1268C4',
+                color: '#C8102E',
                 weight: 4,
                 opacity: 0.7,
                 dashArray: '10, 10',
                 lineCap: 'round'
             }).addTo(mapInstance);
 
-            let offset = 0;
-            const animateLine = () => {
-                offset = (offset + 1) % 20;
-                polyline.setStyle({ dashOffset: -offset });
-                if (mapInstance) {
-                    requestAnimationFrame(animateLine);
-                }
-            };
-            animateLine();
 
 
             const bounds = L.latLngBounds([
