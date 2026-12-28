@@ -1,14 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="tiny-ps" width="512" height="512" viewBox="0 0 512 512">
-<title>Velox Logistics</title>
-<circle cx="256" cy="256" r="244" fill="#C51F32"/>
-<circle cx="256" cy="256" r="232" fill="#FFFFFF"/>
-<circle cx="256" cy="256" r="220" fill="#0B2348"/>
-<g fill="none" stroke="#FFFFFF" stroke-width="7" opacity=".58">
-<ellipse cx="256" cy="256" rx="94" ry="220"/><ellipse cx="256" cy="256" rx="174" ry="220"/>
-<path d="M36 256h440M55 165h402M55 347h402M108 91h296M108 421h296M256 36v440"/>
-</g>
-<path d="M111 150h77l68 188 68-188h77L282 391h-52Z" fill="#FFFFFF"/>
-<path d="M39 273c102-17 177-48 252-90 52-29 101-54 177-68-66 42-120 83-181 118-87 50-167 79-248 91Z" fill="#C51F32"/>
-<path d="M50 337c103-17 185-49 269-96 47-27 91-55 137-88-56 61-110 106-172 140-83 45-159 72-234 82Z" fill="#FFFFFF"/>
-<circle cx="256" cy="256" r="220" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+<title id="title">Velox Logistics</title>
+<circle cx="256" cy="256" r="248" fill="#C51F32"/><circle cx="256" cy="256" r="234" fill="#0B2348"/>
+<path d="M92 112h86l78 190 78-190h86L291 402h-66Z" fill="#FFFFFF"/>
+<path d="M185 275 424 105h-99L110 263l43 72Z" fill="#C51F32"/>
+<path d="M316 402 423 310l-33-61-131 153Z" fill="#C51F32"/>
 </svg>
