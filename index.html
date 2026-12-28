@@ -870,6 +870,19 @@ footer .footer-bottom .legal{justify-content:center!important;gap:14px!important
 }
 @media(prefers-reduced-motion:reduce){footer *{transition:none!important}}
 </style>
+<style id="velox-news-preview">
+.velox-news-preview{padding:64px 0;background:#f5f7fa}
+.velox-news-head{display:flex;align-items:end;justify-content:space-between;gap:22px;margin-bottom:25px}
+.velox-news-head .section-subtitle{max-width:560px}
+.velox-news-link{display:inline-flex;align-items:center;gap:9px;padding:11px 17px;border-radius:7px;background:#0b2348;color:#fff;font-size:.78rem;font-weight:800;white-space:nowrap}
+.velox-news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.velox-news-card{display:flex;gap:15px;align-items:flex-start;min-height:130px;padding:21px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;box-shadow:0 7px 22px rgba(11,35,72,.045)}
+.velox-news-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:10px;background:#fcecef;color:#bd2938;font-size:1rem}
+.velox-news-card h3{margin:1px 0 6px;color:#0b2348;font-size:.95rem;font-weight:800}
+.velox-news-card p{margin:0;color:#64748b;font-size:.8rem;line-height:1.6}
+.velox-news-foot{margin-top:17px;color:#64748b;font-size:.74rem}
+@media(max-width:760px){.velox-news-head{align-items:flex-start;flex-direction:column}.velox-news-grid{grid-template-columns:1fr}.velox-news-card{min-height:0;padding:17px}.velox-news-preview{padding:46px 0}}
+</style>
 </head>
 <body>
 
@@ -1268,7 +1281,25 @@ document.addEventListener("DOMContentLoaded",function(){
     <!-- ============================================================
     FOOTER
     ============================================================ -->
-    <footer>
+    <!-- VELOX NEWS & SERVICE ALERTS -->
+<section class="velox-news-preview" aria-labelledby="veloxNewsTitle">
+ <div class="container">
+  <div class="velox-news-head">
+   <div><span class="section-label"><i class="fas fa-newspaper"></i> News & Service Alerts</span>
+    <h2 class="section-title" id="veloxNewsTitle">Stay informed.<br><span class="highlight">Ship with confidence.</span></h2>
+    <p class="section-subtitle">Holiday schedules, shipping notices, customs developments and official Velox announcements.</p>
+   </div>
+   <a class="velox-news-link" href="newsroom.html">Visit the Newsroom <i class="fas fa-arrow-right"></i></a>
+  </div>
+  <div class="velox-news-grid">
+   <a class="velox-news-card" href="newsroom.html#holiday-schedules"><span class="velox-news-icon"><i class="fas fa-calendar-alt"></i></span><span><h3>Holiday Shipping Schedules</h3><p>Important dates, booking cutoffs and holiday service guidance.</p></span></a>
+   <a class="velox-news-card" href="newsroom.html#service-alerts"><span class="velox-news-icon"><i class="fas fa-triangle-exclamation"></i></span><span><h3>Shipping & Service Alerts</h3><p>Notices about weather, transport disruptions and service changes.</p></span></a>
+   <a class="velox-news-card" href="newsroom.html#customs-updates"><span class="velox-news-icon"><i class="fas fa-globe"></i></span><span><h3>Customs & Trade Updates</h3><p>Relevant customs guidance and international shipping developments.</p></span></a>
+  </div>
+  <p class="velox-news-foot"><i class="fas fa-shield-check"></i> Official updates will be source-checked and reviewed before publication.</p>
+ </div>
+</section>
+<footer>
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-col">
