@@ -416,7 +416,16 @@
         .hero-slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity 1.6s ease-in-out; }
         .hero-slide.active { opacity: 1; }
         .hero-slide::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(10, 15, 28, 0.72) 0%, rgba(10, 15, 28, 0.72) 100%); }
-        .hero-content { position: relative; z-index: 1; max-width: 860px; padding: 40px 20px; }
+        .hero-content { position: relative; z-index: 1; max-width: 900px; padding: 48px 24px; }
+        .hero-content h1, .hero-content p, .hero-content .badge { transition: opacity .35s ease, transform .35s ease; }
+        .hero-content.is-changing h1, .hero-content.is-changing p, .hero-content.is-changing .badge { opacity: 0; transform: translateY(10px); }
+        .hero-slide-controls { display:flex; align-items:center; justify-content:center; gap:18px; margin-top:26px; }
+        .hero-arrow { width:38px; height:38px; border:1px solid rgba(255,255,255,.35); border-radius:50%; background:rgba(255,255,255,.10); color:#fff; cursor:pointer; transition:var(--transition); }
+        .hero-arrow:hover { background:var(--secondary); color:var(--dark); border-color:var(--secondary); }
+        .hero-dots { display:flex; align-items:center; gap:9px; }
+        .hero-dot { width:8px; height:8px; padding:0; border:0; border-radius:50px; background:rgba(255,255,255,.48); cursor:pointer; transition:width .25s ease, background .25s ease; }
+        .hero-dot.active { width:27px; background:var(--secondary); }
+        @media (max-width:600px) { .hero { min-height:88vh; } .hero-content { padding:34px 18px; } .hero-slide-controls { margin-top:20px; } }
         .hero-content .badge {
             display: inline-flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, 0.08);
             backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.06); padding: 8px 20px;
@@ -882,16 +891,16 @@
     <div id="home" class="page-section active">
         <!-- HERO -->
         <section class="hero">
-            <div class="hero-slideshow">
-                <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1200&q=80');"></div>
-                <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=1200&q=80');"></div>
-                <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1553413077-190dd305871c?w=1200&q=80');"></div>
-                <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=1200&q=80');"></div>
+            <div class="hero-slideshow" aria-hidden="true">
+                <div class="hero-slide active" data-kicker="ROAD FREIGHT" data-title="Move business forward.<br><span class='highlight'>Every mile.</span>" data-description="Road freight solutions for shipments that need dependable movement across local and regional routes." style="background-image: url('https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=2000&q=85');"></div>
+                <div class="hero-slide" data-kicker="AIR FREIGHT" data-title="When time matters,<br><span class='highlight'>take the faster route.</span>" data-description="Explore air freight options for time-sensitive cargo, with shipment support from booking through delivery." style="background-image: url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=2000&q=85');"></div>
+                <div class="hero-slide" data-kicker="OCEAN FREIGHT" data-title="Big cargo.<br><span class='highlight'>Global possibilities.</span>" data-description="Plan ocean freight for larger shipments and international supply chains with help from the Velox team." style="background-image: url('https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=2000&q=85');"></div>
+                <div class="hero-slide" data-kicker="WAREHOUSING" data-title="Keep your supply chain<br><span class='highlight'>moving smoothly.</span>" data-description="Coordinate storage, handling and distribution requirements with a logistics team ready to help." style="background-image: url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=2000&q=85');"></div>
             </div>
             <div class="hero-content">
-                <div class="badge"><i class="fas fa-globe"></i> Shipping &amp; Freight Solutions</div>
-                <h1 class="animate-fade-up">Ship with Confidence.<br><span class="highlight">Worldwide.</span></h1>
-                <p class="animate-fade-up animate-delay-1">Explore air, ocean, road, and freight solutions backed by shipment support from quote request through delivery. Tell us what you need to move and our team will help you plan the next step.</p>
+                <div class="badge" id="heroKicker"><i class="fas fa-globe"></i> ROAD FREIGHT</div>
+                <h1 class="animate-fade-up" id="heroTitle">Move business forward.<br><span class="highlight">Every mile.</span></h1>
+                <p class="animate-fade-up animate-delay-1" id="heroDescription">Road freight solutions for shipments that need dependable movement across local and regional routes.</p>
                 <div class="hero-track animate-fade-up animate-delay-2">
                     <input type="text" id="trackInput" placeholder="Enter a tracking number (e.g. VX123456)" onkeypress="if(event.key==='Enter') openTracking(event)" />
                     <button class="btn-track" type="button" onclick="openTracking(event)"><i class="fas fa-search"></i> Track</button>
@@ -901,6 +910,16 @@
                     <div class="hero-stat"><span class="number">OCEAN</span><span class="label">Ocean Freight</span></div>
                     <div class="hero-stat"><span class="number">ROAD</span><span class="label">Road Transport</span></div>
                     <div class="hero-stat"><span class="number">RAIL</span><span class="label">Rail Freight</span></div>
+                </div>
+                <div class="hero-slide-controls" aria-label="Choose featured service">
+                    <button type="button" class="hero-arrow" id="heroPrev" aria-label="Previous slide"><i class="fas fa-chevron-left"></i></button>
+                    <div class="hero-dots">
+                        <button type="button" class="hero-dot active" aria-label="Show road freight slide" aria-pressed="true"></button>
+                        <button type="button" class="hero-dot" aria-label="Show air freight slide" aria-pressed="false"></button>
+                        <button type="button" class="hero-dot" aria-label="Show ocean freight slide" aria-pressed="false"></button>
+                        <button type="button" class="hero-dot" aria-label="Show warehousing slide" aria-pressed="false"></button>
+                    </div>
+                    <button type="button" class="hero-arrow" id="heroNext" aria-label="Next slide"><i class="fas fa-chevron-right"></i></button>
                 </div>
                 <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:12px;">
                     <a onclick="showPage('contact')" class="btn btn-secondary" style="cursor:pointer;"><i class="fas fa-file-invoice"></i> Request a Quote</a>
@@ -1542,16 +1561,44 @@
             container.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
-        // SLIDESHOW
+        // HERO SERVICE SLIDESHOW
         let currentSlide = 0;
-        const slides = document.querySelectorAll('.hero-slide');
-        function nextSlide() {
-            if (slides.length === 0) return;
-            slides[currentSlide].classList.remove('active');
-            currentSlide = (currentSlide + 1) % slides.length;
-            slides[currentSlide].classList.add('active');
+        const slides = Array.from(document.querySelectorAll('.hero-slide'));
+        const heroDots = Array.from(document.querySelectorAll('.hero-dot'));
+        const heroContent = document.querySelector('.hero-content');
+        let heroTimer;
+        function showSlide(index) {
+            if (!slides.length) return;
+            currentSlide = (index + slides.length) % slides.length;
+            slides.forEach((slide, i) => slide.classList.toggle('active', i === currentSlide));
+            heroDots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSlide);
+                dot.setAttribute('aria-pressed', i === currentSlide ? 'true' : 'false');
+            });
+            const slide = slides[currentSlide];
+            if (heroContent) heroContent.classList.add('is-changing');
+            window.setTimeout(() => {
+                const kicker = document.getElementById('heroKicker');
+                const title = document.getElementById('heroTitle');
+                const description = document.getElementById('heroDescription');
+                if (kicker) kicker.innerHTML = '<i class="fas fa-globe"></i> ' + slide.dataset.kicker;
+                if (title) title.innerHTML = slide.dataset.title;
+                if (description) description.textContent = slide.dataset.description;
+                if (heroContent) heroContent.classList.remove('is-changing');
+            }, 220);
         }
-        // Static hero: no automatic slide timer.
+        function nextSlide() { showSlide(currentSlide + 1); }
+        function previousSlide() { showSlide(currentSlide - 1); }
+        function startHeroTimer() {
+            window.clearInterval(heroTimer);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                heroTimer = window.setInterval(nextSlide, 6500);
+            }
+        }
+        document.getElementById('heroNext')?.addEventListener('click', () => { nextSlide(); startHeroTimer(); });
+        document.getElementById('heroPrev')?.addEventListener('click', () => { previousSlide(); startHeroTimer(); });
+        heroDots.forEach((dot, i) => dot.addEventListener('click', () => { showSlide(i); startHeroTimer(); }));
+        startHeroTimer();
 
         // SCROLL REVEAL
         function revealOnScroll() {
