@@ -9,7 +9,7 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
     <style>
         * { font-family: 'Inter', sans-serif; }
-        :root { --primary: #D40000; --primary-dark: #B00000; --secondary: #FFCC00; }
+        :root { --primary: #1268C4; --primary-dark: #0B4F9C; --secondary: #F28C28; }
         body { background: #f4f6fa; }
         .sidebar-link.active { background: rgba(212,0,0,0.08); color: var(--primary); border-left: 3px solid var(--primary); }
         .sidebar-link:hover { background: rgba(0,0,0,0.04); }
@@ -70,7 +70,7 @@ body{font-family:Inter,Arial,sans-serif!important;background:#f3f5f9!important;c
         <form id="loginForm">
             <div class="mb-4"><label class="block text-gray-700 text-sm font-bold mb-2">Admin Email</label><input type="email" id="adminUser" class="w-full border border-gray-300 rounded-lg px-4 py-2.5" placeholder="Admin email" autocomplete="username" required></div>
             <div class="mb-6"><label class="block text-gray-700 text-sm font-bold mb-2">Password</label><input type="password" id="adminPass" class="w-full border border-gray-300 rounded-lg px-4 py-2.5" placeholder="Password" autocomplete="current-password"></div>
-            <button type="submit" class="w-full bg-[#D40000] hover:bg-[#B00000] text-white font-bold py-2.5 rounded-lg transition"><i class="fas fa-lock mr-2"></i> Login</button>
+            <button type="submit" class="w-full bg-[#1268C4] hover:bg-[#0B4F9C] text-white font-bold py-2.5 rounded-lg transition"><i class="fas fa-lock mr-2"></i> Login</button>
         </form>
         <p class="text-xs text-center text-gray-400 mt-6">Authorized access only</p>
     </div>
@@ -288,7 +288,7 @@ body{font-family:Inter,Arial,sans-serif!important;background:#f3f5f9!important;c
         document.getElementById('modalTitle').innerText = title;
         document.getElementById('modalBody').innerHTML = bodyHtml;
         const footer = document.getElementById('modalFooter');
-        footer.innerHTML = `<button id="modalCancelBtn" class="px-4 py-2 border rounded-lg text-gray-700 hover:bg-gray-100">${cancelText}</button><button id="modalConfirmBtn" class="px-4 py-2 bg-[#D40000] text-white rounded-lg hover:bg-[#B00000]">${confirmText}</button>`;
+        footer.innerHTML = `<button id="modalCancelBtn" class="px-4 py-2 border rounded-lg text-gray-700 hover:bg-gray-100">${cancelText}</button><button id="modalConfirmBtn" class="px-4 py-2 bg-[#1268C4] text-white rounded-lg hover:bg-[#0B4F9C]">${confirmText}</button>`;
         const modal = document.getElementById('globalModal');
         modal.classList.remove('hidden'); modal.style.display='flex';
         const cancelBtn = document.getElementById('modalCancelBtn');
@@ -418,7 +418,7 @@ body{font-family:Inter,Arial,sans-serif!important;background:#f3f5f9!important;c
         const statusCounts = { pending:0, in_transit:0, customs_hold:0, out_for_delivery:0, delivered:0 };
         shipments.forEach(s=>{ statusCounts[s.status] = (statusCounts[s.status]||0)+1; });
         const ctx = document.getElementById('statusChart')?.getContext('2d');
-        if(ctx) new Chart(ctx, { type:'doughnut', data:{ labels:Object.keys(statusCounts), datasets:[{ data:Object.values(statusCounts), backgroundColor:['#D40000','#FFCC00','#f97316','#3b82f6','#10b981'] }] } });
+        if(ctx) new Chart(ctx, { type:'doughnut', data:{ labels:Object.keys(statusCounts), datasets:[{ data:Object.values(statusCounts), backgroundColor:['#1268C4','#F28C28','#f97316','#3b82f6','#10b981'] }] } });
         document.querySelectorAll('.releaseCustomsBtn').forEach(btn=>{ btn.addEventListener('click',()=>{ const id=parseInt(btn.dataset.id); const ship=shipments.find(s=>s.id===id); if(ship){ updateShipmentStatus(ship, "in_transit"); renderDashboard(); showToast("Released from customs"); } }); });
         document.getElementById('clearAuditBtn')?.addEventListener('click',()=>{ auditLogs=[]; addLog("Logs cleared"); renderDashboard(); });
     }
@@ -609,7 +609,7 @@ function renderShipments() {
         const panel = document.getElementById('dynamicPanel');
         panel.innerHTML = `
             <div class="bg-white rounded-2xl shadow-sm border overflow-hidden">
-                <div class="px-6 py-4 border-b flex justify-between flex-wrap gap-2"><h2 class="font-bold text-xl"><i class="fas fa-location-dot text-red-500"></i> Live Package Tracking</h2><div><button id="addShipBtn" class="bg-[#D40000] text-white px-4 py-2 rounded-lg text-sm"><i class="fas fa-plus"></i> New Shipment</button></div></div>
+                <div class="px-6 py-4 border-b flex justify-between flex-wrap gap-2"><h2 class="font-bold text-xl"><i class="fas fa-location-dot text-red-500"></i> Live Package Tracking</h2><div><button id="addShipBtn" class="bg-[#1268C4] text-white px-4 py-2 rounded-lg text-sm"><i class="fas fa-plus"></i> New Shipment</button></div></div>
                 <div class="overflow-x-auto"><table class="min-w-full"><thead class="bg-gray-50"><tr><th class="px-4 py-3 text-left">Tracking</th><th>Customer</th><th>Route</th><th>Status</th><th>Current Location</th><th>Actions</th></tr></thead><tbody>${rows}</tbody></table></div>
             </div>
             <div class="mt-6 bg-white rounded-2xl p-5 border"><h3 class="font-bold"><i class="fas fa-calendar-plus"></i> Quick Timeline Event</h3><div class="flex flex-wrap gap-3 mt-2"><input id="trackEventNum" placeholder="Tracking Number" class="border p-2 rounded flex-1"><input id="eventDesc" placeholder="Event description" class="border p-2 rounded flex-1"><input id="eventLoc" placeholder="Location" class="border p-2 rounded flex-1"><button id="addQuickEventBtn" class="bg-gray-800 text-white px-4 rounded">Add Event</button></div></div>
