@@ -116,100 +116,20 @@
         <p data-i18n="locations_sub">Visit our offices or request a callback.</p>
     </section>
 
-    <!-- Search Box -->
-    <div class="search-container">
-        <div class="search-box">
-            <input type="text" id="searchInput" placeholder="Search by city, country, or postal code..." onkeyup="filterLocations()" data-i18n-ph="search_placeholder">
-            <button onclick="filterLocations()" data-i18n="search_btn">Search</button>
-        </div>
-    </div>
-
-    <!-- Locations List -->
-    <div class="locations-grid" id="locationsGrid">
-        <!-- UK Headquarters -->
-        <div class="location-card">
-            <div class="loc-country" data-i18n="loc_uk_country">United Kingdom (Headquarters)</div>
-            <div class="loc-title" data-i18n="loc_uk_title">Velox Logistics UK HQ</div>
-            <div class="loc-address">
-                1 Canary Wharf<br>
-                London E14 5AB<br>
-                United Kingdom
-            </div>
-            <span class="loc-status" data-i18n="loc_uk_hours">Open Mon-Fri 9am-6pm</span>
-        </div>
-
-        <!-- USA -->
-        <div class="location-card">
-            <div class="loc-country" data-i18n="loc_us_country">United States</div>
-            <div class="loc-title" data-i18n="loc_us_title">Velox Logistics New York</div>
-            <div class="loc-address">
-                200 West Street<br>
-                New York, NY 10282<br>
+    <!-- Headquarters -->
+    <section class="locations-grid" id="locationsGrid" aria-label="Velox Logistics headquarters">
+        <article class="location-card">
+            <div class="loc-country">United States</div>
+            <h2 class="loc-title">Velox Logistics Headquarters</h2>
+            <address class="loc-address" style="font-style:normal;">
+                6300 Etzel Ave<br>
+                Saint Louis, MO 63133<br>
                 United States
-            </div>
-            <span class="loc-status" data-i18n="loc_us_hours">Open Mon-Fri 8am-7pm</span>
-        </div>
-
-        <!-- Germany -->
-        <div class="location-card">
-            <div class="loc-country" data-i18n="loc_de_country">Germany</div>
-            <div class="loc-title" data-i18n="loc_de_title">Velox Logistics Berlin</div>
-            <div class="loc-address">
-                Potsdamer Platz 1<br>
-                10785 Berlin<br>
-                Germany
-            </div>
-            <span class="loc-status" data-i18n="loc_de_hours">Open Mon-Fri 9am-6pm</span>
-        </div>
-
-        <!-- France -->
-        <div class="location-card">
-            <div class="loc-country" data-i18n="loc_fr_country">France</div>
-            <div class="loc-title" data-i18n="loc_fr_title">Velox Logistics Paris</div>
-            <div class="loc-address">
-                2 Rue de la Paix<br>
-                75002 Paris<br>
-                France
-            </div>
-            <span class="loc-status" data-i18n="loc_fr_hours">Open Mon-Fri 9am-6pm</span>
-        </div>
-
-        <!-- UAE -->
-        <div class="location-card">
-            <div class="loc-country" data-i18n="loc_ae_country">United Arab Emirates</div>
-            <div class="loc-title" data-i18n="loc_ae_title">Velox Logistics Dubai</div>
-            <div class="loc-address">
-                Business Bay Tower B<br>
-                Level 12, Dubai<br>
-                UAE
-            </div>
-            <span class="loc-status" data-i18n="loc_ae_hours">Open Mon-Sat 9am-8pm</span>
-        </div>
-
-        <!-- China -->
-        <div class="location-card">
-            <div class="loc-country" data-i18n="loc_cn_country">China</div>
-            <div class="loc-title" data-i18n="loc_cn_title">Velox Logistics Shanghai</div>
-            <div class="loc-address">
-                Lujiazui Financial District<br>
-                No. 88 Century Avenue<br>
-                Shanghai, China
-            </div>
-            <span class="loc-status" data-i18n="loc_cn_hours">Open Mon-Fri 9am-6pm</span>
-        </div>
-        
-        <!-- Nigeria -->
-        <div class="location-card">
-            <div class="loc-country" data-i18n="loc_ng_country">Nigeria</div>
-            <div class="loc-title" data-i18n="loc_ng_title">Velox Logistics Lagos</div>
-            <div class="loc-address">
-                Victoria Island<br>
-                14 Adeola Odeku Street<br>
-                Lagos, Nigeria
-            </div>
-            <span class="loc-status" data-i18n="loc_ng_hours">Open Mon-Fri 8am-5pm</span>
-        </div>
-    </div>
+            </address>
+            <p style="margin-top:16px;color:#555;line-height:1.6;">Need service outside our headquarters area? Contact our team to discuss shipping routes, freight options, and availability for your destination.</p>
+            <p style="margin-top:14px;"><a class="btn-start" href="contact.html">Contact Our Team</a></p>
+        </article>
+    </section>
 
     <!-- Footer -->
     <footer>
