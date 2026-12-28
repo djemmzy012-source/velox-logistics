@@ -12,10 +12,10 @@
                ROOT & RESET
         ============================================================ */
         :root {
-            --primary: #D40000;
-            --primary-dark: #B00000;
-            --secondary: #FFCC00;
-            --secondary-dark: #E6B800;
+            --primary: #1268C4;
+            --primary-dark: #0B4F9C;
+            --secondary: #F28C28;
+            --secondary-dark: #D97706;
             --dark: #0A0A1A;
             --dark-light: #1A1A2E;
             --gray-50: #FAFAFA;
@@ -69,7 +69,7 @@
 
         .container { max-width: var(--container); margin: 0 auto; padding: 0 24px; width: 100%; }
         .section-padding { padding: 80px 0; }
-        .section-label { display: inline-block; background: rgba(212, 0, 0, 0.08); color: var(--primary); padding: 6px 18px; border-radius: var(--radius-full); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 16px; }
+        .section-label { display: inline-block; background: rgba(18, 104, 196, 0.08); color: var(--primary); padding: 6px 18px; border-radius: var(--radius-full); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 16px; }
         .section-title { font-size: 2.8rem; font-weight: 800; line-height: 1.15; margin-bottom: 12px; color: var(--dark); letter-spacing: -0.5px; }
         .section-title .highlight { color: var(--primary); position: relative; }
         .section-title .highlight::after { content: ''; position: absolute; bottom: 2px; left: 0; width: 100%; height: 4px; background: var(--secondary); border-radius: 2px; }
@@ -78,9 +78,9 @@
         .text-center .section-subtitle { margin: 0 auto; }
 
         .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 28px; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; border: none; cursor: pointer; transition: var(--transition); font-family: inherit; }
-        .btn-primary { background: var(--primary); color: var(--white); box-shadow: 0 4px 16px rgba(212, 0, 0, 0.20); }
-        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212, 0, 0, 0.30); }
-        .btn-secondary { background: var(--secondary); color: var(--dark); box-shadow: 0 4px 16px rgba(255, 204, 0, 0.20); }
+        .btn-primary { background: var(--primary); color: var(--white); box-shadow: 0 4px 16px rgba(18, 104, 196, 0.20); }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(18, 104, 196, 0.30); }
+        .btn-secondary { background: var(--secondary); color: var(--dark); box-shadow: 0 4px 16px rgba(242, 140, 40, 0.20); }
         .btn-secondary:hover { background: var(--secondary-dark); transform: translateY(-2px); }
         .btn-outline { background: transparent; color: var(--dark); border: 2px solid var(--gray-300); }
         .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
@@ -133,7 +133,7 @@
             content: '';
             position: absolute;
             top: 0; left: -100%; width: 100%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 204, 0, 0.04), transparent);
+            background: linear-gradient(90deg, transparent, rgba(242, 140, 40, 0.04), transparent);
             animation: shimmer 6s linear infinite;
             background-size: 200% 100%;
         }
@@ -176,7 +176,7 @@
         .top-bar-right .top-cta:hover { background: var(--white); transform: scale(1.04); }
         .top-bar-right .top-phone { display: flex; align-items: center; gap: 4px; color: var(--secondary); font-weight: 700; font-size: 0.75rem; }
 
-        .top-bar .marquee-strip { background: rgba(255, 204, 0, 0.04); padding: 3px 0; overflow: hidden; border-top: 1px solid rgba(255, 255, 255, 0.03); margin-top: 4px; }
+        .top-bar .marquee-strip { background: rgba(242, 140, 40, 0.04); padding: 3px 0; overflow: hidden; border-top: 1px solid rgba(255, 255, 255, 0.03); margin-top: 4px; }
         .top-bar .marquee-strip .marquee-content { display: flex; gap: 40px; animation: marquee 30s linear infinite; white-space: nowrap; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 1px; color: rgba(255, 255, 255, 0.35); }
         .top-bar .marquee-strip .marquee-content span { display: inline-flex; align-items: center; gap: 6px; }
         .top-bar .marquee-strip .marquee-content span i { color: var(--secondary); }
@@ -198,7 +198,7 @@
         .nav-links a::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: var(--primary); transition: var(--transition); }
         .nav-links a:hover::after { width: 100%; }
         .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-        .nav-actions .btn-track { background: var(--primary); color: var(--white); padding: 8px 18px; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; border: none; cursor: pointer; transition: var(--transition); font-family: inherit; box-shadow: 0 4px 12px rgba(212, 0, 0, 0.20); }
+        .nav-actions .btn-track { background: var(--primary); color: var(--white); padding: 8px 18px; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; border: none; cursor: pointer; transition: var(--transition); font-family: inherit; box-shadow: 0 4px 12px rgba(18, 104, 196, 0.20); }
         .nav-actions .btn-track:hover { background: var(--primary-dark); transform: translateY(-2px); }
         .nav-actions .btn-ship { background: var(--secondary); color: var(--dark); padding: 8px 18px; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; border: none; cursor: pointer; transition: var(--transition); font-family: inherit; }
         .nav-actions .btn-ship:hover { background: var(--secondary-dark); transform: translateY(-2px); }
@@ -247,7 +247,7 @@
             font-size: 0.95rem; font-family: inherit; transition: var(--transition); background: var(--white); color: var(--dark);
         }
         .ship-form .form-group input:focus, .ship-form .form-group select:focus, .ship-form .form-group textarea:focus {
-            outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(212, 0, 0, 0.04);
+            outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(18, 104, 196, 0.04);
         }
         .ship-form .form-group textarea { resize: vertical; min-height: 80px; }
         .ship-form .form-section-title { font-size: 1.2rem; font-weight: 800; color: var(--dark); margin: 32px 0 16px; padding-bottom: 8px; border-bottom: 2px solid var(--gray-200); display: flex; align-items: center; gap: 8px; }
@@ -847,8 +847,8 @@
                 <style>
                     body { font-family: 'Inter', sans-serif; padding: 40px; }
                     .invoice-header { display: flex; justify-content: space-between; margin-bottom: 30px; }
-                    .invoice-title { font-size: 24px; font-weight: 900; color: #D40000; }
-                    .invoice-title span { color: #1a1a2e; background: #FFCC00; padding: 0 8px; border-radius: 4px; }
+                    .invoice-title { font-size: 24px; font-weight: 900; color: #1268C4; }
+                    .invoice-title span { color: #1a1a2e; background: #F28C28; padding: 0 8px; border-radius: 4px; }
                     .invoice-number { font-size: 14px; color: #757575; }
                     .invoice-details { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 20px; }
                     .detail-block h5 { font-size: 11px; text-transform: uppercase; color: #BDBDBD; }
@@ -860,7 +860,7 @@
                     .invoice-total { display: flex; justify-content: flex-end; padding-top: 16px; border-top: 2px solid #eee; }
                     .total-box { text-align: right; }
                     .total-box .label { font-size: 11px; text-transform: uppercase; color: #BDBDBD; }
-                    .total-box .amount { font-size: 28px; font-weight: 900; color: #D40000; }
+                    .total-box .amount { font-size: 28px; font-weight: 900; color: #1268C4; }
                     .invoice-actions { display: none; }
                 </style>
                 <style id="vellox-logo-override">
