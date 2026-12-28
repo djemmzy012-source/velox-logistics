@@ -429,6 +429,14 @@ footer .footer-bottom .legal{justify-content:center!important;gap:14px!important
 }
 @media(prefers-reduced-motion:reduce){footer *{transition:none!important}}
 </style>
+
+<style id="velox-sticky-header-fix">
+/* Keep the primary navigation pinned at the top while the page scrolls. */
+html { scroll-padding-top: 88px; }
+body { overflow: visible !important; }
+.main-nav { position: -webkit-sticky !important; position: sticky !important; top: 0 !important; z-index: 1200 !important; align-self: stretch !important; }
+@media (max-width: 768px) { .main-nav { top: 0 !important; } }
+</style>
 </head>
 <body>
 
