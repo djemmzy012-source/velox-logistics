@@ -7,4 +7,4 @@ Disallow: /register.html
 Disallow: /portal-logins.html
 Disallow: /get-label.html
 
-Sitemap: https://velloxlogistics.com/sitemap.xml
+Sitemap: https://veloxlogist.com/sitemap.xml
