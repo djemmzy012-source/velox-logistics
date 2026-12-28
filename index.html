@@ -794,7 +794,21 @@
         @media (max-width: 768px) {
             .footer-col h4 { display:flex; align-items:center; justify-content:space-between; cursor:pointer; }
             .footer-col h4::before { content:'+'; color:var(--secondary); font-size:1.1rem; font-weight:500; line-height:1; margin-left:auto; }
-            .footer-col.is-open h4::before { content:'−'; }
+            .footer-col.expanded h4::before { content:'−'; }
+        }
+
+        /* Mobile service-card density and clearer section/link affordances */
+        h2.section-title .highlight[data-i18n="services_title_highlight"]::after { display:none; }
+        .tariff-banner .btn-secondary { color:#fff !important; }
+        .service-link { display:inline-flex; align-items:center; gap:8px; }
+        .service-link i { transition:transform .2s ease; }
+        .service-link:hover i { transform:translateX(4px); }
+        @media (min-width:560px) and (max-width:900px) {
+            .services-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+            .service-item { padding:24px 20px; }
+        }
+        @media (max-width:559px) {
+            .service-item { padding:22px 20px; }
         }
 </style>
 </head>
