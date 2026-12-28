@@ -30,6 +30,17 @@ body{background:#f5f7fa;color:#172536}
 .news-empty h3{margin:0 0 8px;color:#0b2348;font-size:1.15rem}.news-empty p{margin:0;color:#64748b;line-height:1.7;max-width:760px}
 .news-trust{display:flex;align-items:center;gap:8px;margin-top:17px;color:#64748b;font-size:.76rem;font-weight:600}.news-trust i{color:#1c8a60}
 .news-note{margin-top:22px;padding:17px 20px;border-left:3px solid #c51f32;background:#fff;border-radius:0 10px 10px 0;color:#64748b;font-size:.84rem;line-height:1.65}
+.news-article-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.news-article{background:#fff;border:1px solid #e2e8f0;border-radius:15px;padding:25px;box-shadow:0 10px 28px rgba(15,35,65,.045)}
+.news-article-icon{width:48px;height:48px;border-radius:12px;background:#fcecef;color:#bd2938;display:grid;place-items:center;font-size:1.1rem;margin-bottom:18px}
+.news-article .meta{font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#bd2938}
+.news-article h3{font-size:1.08rem;line-height:1.35;color:#0b2348;margin:9px 0}
+.news-article p{font-size:.86rem;color:#64748b;line-height:1.7;margin:0}
+.news-article a{display:inline-flex;align-items:center;gap:8px;margin-top:18px;color:#0b2348;font-size:.8rem;font-weight:800}
+.news-service-note{margin-top:24px;background:#fff;border:1px solid #e2e8f0;border-left:4px solid #c51f32;border-radius:10px;padding:18px 20px;color:#64748b;font-size:.86rem;line-height:1.7}
+.news-service-note strong{color:#0b2348}
+@media(max-width:850px){.news-article-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.news-article-grid{grid-template-columns:1fr}.news-article{padding:21px}}
 @media(max-width:700px){.news-hero{padding:54px 0 50px}.news-main{padding:38px 0 58px}.news-toolbar{display:block}.news-filters{margin-top:16px}.news-empty{grid-template-columns:1fr;padding:24px}.news-empty-icon{width:50px;height:50px}}
 </style>
 </head>
@@ -79,10 +90,14 @@ document.addEventListener("DOMContentLoaded",function(){
 <h1>News, service updates &amp; shipping alerts.</h1>
 <p>Important company announcements, holiday shipping guidance, customs notices and service information — clearly dated and checked before publication.</p></div></section>
 <section class="news-main"><div class="container">
-<div class="news-toolbar"><div><h2>Latest updates</h2><p>Official information from Velox Logistics.</p></div>
-<div class="news-filters" aria-label="News categories"><span class="news-filter active">All updates</span><span class="news-filter">Shipping alerts</span><span class="news-filter">Holiday schedules</span><span class="news-filter">Company news</span></div></div>
-<div class="news-empty" aria-live="polite"><div class="news-empty-icon"><i class="fas fa-newspaper"></i></div><div><h3>Verified updates will appear here</h3><p>We are preparing the Velox news and service-alert publishing system. Updates will be checked for source, date and relevance before they are published. Until then, please contact our team for shipment-specific information.</p><div class="news-trust"><i class="fas fa-shield-check"></i> Official updates only · No unverified AI-generated alerts</div></div></div>
-<div class="news-note"><strong>Need help with a shipment?</strong> News alerts are general information and do not replace a shipment-specific confirmation. <a href="support.html" style="color:#0b2348;font-weight:700;text-decoration:underline">Contact our support team</a>.</div>
+<div class="news-toolbar"><div><h2>Shipping resources &amp; company updates</h2><p>Useful information for planning and managing shipments.</p></div></div>
+<div class="news-article-grid">
+ <article class="news-article" id="shipping-guidance"><div class="news-article-icon"><i class="fas fa-box-open"></i></div><div class="meta">Shipping guidance</div><h3>Before You Book a Shipment</h3><p>Have accurate sender and receiver details ready. Prepare a clear description of the goods, check the packaging is suitable, and confirm any handling requirements before requesting a shipment.</p><a href="ship.html">Create a Shipment <i class="fas fa-arrow-right"></i></a></article>
+ <article class="news-article" id="customs-guidance"><div class="news-article-icon"><i class="fas fa-file-shield"></i></div><div class="meta">Customs guidance</div><h3>Documents for Cross-Border Shipping</h3><p>International shipments may require a commercial invoice, accurate item descriptions, declared values and other destination-specific documents. Requirements vary by route and goods.</p><a href="customs.html">Explore Customs Help <i class="fas fa-arrow-right"></i></a></article>
+ <article class="news-article" id="service-notices"><div class="news-article-icon"><i class="fas fa-bullhorn"></i></div><div class="meta">Company updates</div><h3>Official Service Announcements</h3><p>Velox service notices, holiday schedules and disruption information will be published here after review. Contact our team if you need confirmation about a specific shipment.</p><a href="support.html">Contact Support <i class="fas fa-arrow-right"></i></a></article>
+</div>
+<div class="news-service-note"><strong>Service alert status:</strong> There are no verified service alerts published on this page at the moment. We will display dated notices here when they are confirmed. We do not present unverified automated reports as official alerts.</div>
+<div class="news-note"><strong>Need help with a shipment?</strong> News and guidance are general information and do not replace a shipment-specific confirmation. <a href="support.html" style="color:#0b2348;font-weight:700;text-decoration:underline">Contact our support team</a>.</div>
 </div></section></main>
     <footer>
         <div class="container">
