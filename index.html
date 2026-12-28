@@ -415,7 +415,7 @@
         .hero-slideshow { position: absolute; inset: 0; z-index: 0; }
         .hero-slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity 1.6s ease-in-out; }
         .hero-slide.active { opacity: 1; }
-        .hero-slide::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(10, 10, 26, 0.88) 0%, rgba(10, 10, 26, 0.40) 100%); }
+        .hero-slide::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(10, 15, 28, 0.72) 0%, rgba(10, 15, 28, 0.72) 100%); }
         .hero-content { position: relative; z-index: 1; max-width: 860px; padding: 40px 20px; }
         .hero-content .badge {
             display: inline-flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, 0.08);
@@ -744,7 +744,40 @@
             .about-image { height: 180px; } .customs-image { height: 160px; }
             .tariff-banner .tariff-title { font-size: 1.4rem; }
         }
-    </style>
+    
+/* Velox enterprise refinement */
+.hero-content .badge{background:rgba(10,15,28,.72);border:1px solid rgba(255,255,255,.28);backdrop-filter:none}
+.hero-track{width:min(720px,100%);margin:28px auto 0;padding:8px;background:#fff;border:1px solid rgba(255,255,255,.55);border-radius:10px;box-shadow:0 16px 44px rgba(0,0,0,.28)}
+.hero-track input{min-width:0;flex:1}.hero-track .btn-track{background:#c8102e;color:#fff;border-radius:6px}
+.hero-stats{gap:18px 28px}.hero-stat{display:flex;flex-direction:column;align-items:center;gap:2px}.hero-stat .number{line-height:1.05;margin:0}.hero-stat .label{line-height:1.2;margin:0}
+.testimonial-card blockquote{text-align:left}
+.initials-avatar{display:flex;align-items:center;justify-content:center;background:#e8eef5!important;color:#15375b;font-size:.78rem;font-weight:800;border:1px solid #cbd5e1!important}
+.review-status{display:inline-block;margin-top:5px;padding:2px 7px;border:1px solid #d8e2ec;border-radius:20px;color:#40566d;background:#f5f8fb;font-size:.62rem;font-weight:700}
+.quick-tools-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.quick-tools-grid a{justify-content:center;padding:10px 8px;border:1px solid #e3e8ef;border-radius:8px;background:#fff}
+.footer-col ul a{color:#cbd5e1;display:block}.footer-col ul a i{display:none!important}
+.footer-contact{display:flex;flex-wrap:wrap;gap:10px 24px;padding:18px 0 24px;border-top:1px solid rgba(255,255,255,.14);color:#cbd5e1;font-size:.82rem}
+.footer-contact a{color:#e2e8f0;text-decoration:underline;text-underline-offset:3px}
+.mobile-drawer-top,.mobile-nav-divider{display:none}
+@media(max-width:768px){
+.main-nav .container{flex-wrap:nowrap;gap:8px}.logo img{width:clamp(112px,34vw,148px)}
+.nav-actions{display:flex;flex-wrap:nowrap;align-items:center;gap:7px}.mobile-lang-select{display:none!important}
+.nav-links{display:none;position:fixed;z-index:2000;top:0;right:0;bottom:0;width:min(88vw,360px);height:100dvh;overflow-y:auto;margin:0;padding:14px 22px 28px;background:#fff;box-shadow:-18px 0 50px rgba(4,15,30,.22);border:0;gap:0;align-items:stretch}
+.nav-links.open{display:flex}.nav-links a{padding:12px 2px;border-bottom:1px solid #edf1f5;color:#24364b}
+.nav-links .mobile-only-nav-link{display:block}.mobile-drawer-top{display:flex;align-items:center;gap:8px;padding:4px 0 16px;margin-bottom:12px;border-bottom:1px solid #dce3eb}
+.mobile-drawer-brand{margin-right:auto;color:#10233b;font-size:.86rem;font-weight:800;white-space:nowrap}
+.mobile-drawer-quote{display:inline-flex!important;width:auto!important;padding:8px 10px!important;border:0!important;border-radius:5px;background:#1268c4;color:#fff!important;font-size:.68rem!important}
+.mobile-drawer-close{width:34px;height:34px;border:1px solid #dce3eb;border-radius:5px;background:#fff;color:#172b43;font-size:1.35rem}
+.mobile-nav-divider{display:block;height:1px;margin:10px 0;background:#cbd5e1}
+.quick-tools-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.quick-tools-grid a{min-height:54px}
+.footer-grid{grid-template-columns:1fr;gap:10px}.footer-col{border-bottom:1px solid rgba(255,255,255,.14);padding:0 0 10px}
+.footer-col h4{margin:0;padding:12px 24px 12px 0;cursor:pointer}.footer-col ul{display:none;padding:0 0 8px}
+.footer-col.expanded ul{display:flex}.footer-contact{flex-direction:column;gap:7px}
+.hero{min-height:78vh}.hero-content{padding:34px 16px}.hero-track{flex-direction:row}.hero-track input{min-width:0}.hero-track .btn-track{width:auto}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+</style>
 </head>
 <body>
 
@@ -855,7 +888,7 @@
             </div>
             <div class="hero-content">
                 <div class="badge"><i class="fas fa-globe"></i> Shipping &amp; Freight Solutions</div>
-                <h1 class="animate-fade-up">Move Your Business Forward with <span class="highlight">Velox Logistics</span></h1>
+                <h1 class="animate-fade-up">Ship with Confidence.<br><span class="highlight">Worldwide.</span></h1>
                 <p class="animate-fade-up animate-delay-1">Explore air, ocean, road, and freight solutions backed by shipment support from quote request through delivery. Tell us what you need to move and our team will help you plan the next step.</p>
                 <div class="hero-track animate-fade-up animate-delay-2">
                     <input type="text" id="trackInput" placeholder="Enter a tracking number (e.g. VX123456)" onkeypress="if(event.key==='Enter') openTracking(event)" />
@@ -1008,7 +1041,7 @@
             <div class="container">
                 <div style="display:flex; align-items:center; flex-wrap:wrap; gap:12px 24px; justify-content:center;">
                     <span style="font-weight:700; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.5px; color:var(--gray-500);" data-i18n="quick_tools"><i class="fas fa-bolt"></i> Quick Tools</span>
-                    <div style="display:flex; gap:20px; flex-wrap:wrap; justify-content:center;">
+                    <div class="quick-tools-grid">
                         <a onclick="showPage('contact')" style="font-weight:500; font-size:0.85rem; color:var(--gray-600); display:flex; align-items:center; gap:6px; cursor:pointer;"><i class="fas fa-paper-plane" style="color:var(--primary);"></i> <span data-i18n="send">Send</span></a>
                         <a onclick="openTracking(event)" style="font-weight:500; font-size:0.85rem; color:var(--gray-600); display:flex; align-items:center; gap:6px; cursor:pointer;"><i class="fas fa-inbox" style="color:var(--primary);"></i> <span data-i18n="receive">Receive</span></a>
                         <a href="#" style="font-weight:500; font-size:0.85rem; color:var(--gray-600); display:flex; align-items:center; gap:6px;"><i class="fas fa-shopping-bag" style="color:var(--primary);"></i> <span data-i18n="shop">Shop</span></a>
@@ -1157,8 +1190,8 @@
                     <h4>Quick Links</h4>
                     <ul>
                         <li><a href="tracking.html">Track a Shipment</a></li>
-                        <li><a href="ship.html">Ship Now</a></li>
-                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="ship.html">Book a Shipment</a></li>
+                        
                         <li><a href="services.html">Services</a></li>
                         <li><a href="freight.html">Freight</a></li>
                         <li><a href="customs.html">Customs</a></li>
@@ -1171,11 +1204,10 @@
                         <li><a href="contact.html">Contact Us</a></li>
                         <li><a href="help-center.html">Help Center</a></li>
                         <li><a href="claims.html">Claims &amp; Returns</a></li>
-                        <li><a href="returns.html">Initiate Return</a></li>
-                        <li><a href="get-label.html">Get Label</a></li>
+                        <li><a href="get-label.html">Packaging &amp; Supplies</a></li>
                         <li><a href="customer-service.html#feedback-card">Feedback</a></li>
                         <li><a href="support.html">Submit a Ticket</a></li>
-                        <li><a href="informed-delivery.html">Informed Delivery</a></li>
+                        <li><a href="informed-delivery.html">Delivery Alerts</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
@@ -1507,7 +1539,7 @@
             currentSlide = (currentSlide + 1) % slides.length;
             slides[currentSlide].classList.add('active');
         }
-        if (slides.length > 0) setInterval(nextSlide, 5000);
+        // Static hero: no automatic slide timer.
 
         // SCROLL REVEAL
         function revealOnScroll() {
