@@ -243,30 +243,7 @@
         modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
 
         // Form Submission
-        function submitApplication(e) {
-            e.preventDefault();
-            const formData = new FormData(form);
-            const jobName = currentJobTitle;
-            const newLead = {
-                date: new Date().toISOString(),
-                job: jobName,
-                name: formData.get('name'),
-                email: formData.get('email'),
-                phone: formData.get('phone'),
-                message: formData.get('message')
-            };
-            let leads = JSON.parse(localStorage.getItem('velox_leads')) || [];
-            leads.push(newLead);
-            localStorage.setItem('velox_leads', JSON.stringify(leads));
-            form.style.display = 'none';
-            successMsg.style.display = 'block';
-            setTimeout(() => {
-                closeModal();
-                alert(translations[document.querySelector('.country-select').value]?.alert_sent || "Thank you! Your application has been sent to our HR team.");
-            }, 2000);
-        }
-
-        // Complete Translations Object
+        function submitApplication(e) { e.preventDefault(); alert("Online job applications are not connected yet. Your information has not been submitted. Please email support@veloxlogist.com and attach your CV if you wish to enquire about opportunities."); } // Complete Translations Object
         const translations = {
             en: {
                 back_home:"Back to Home", support:"Support", nav_home:"Home", nav_track:"Track", btn_start:"Start Shipping",
