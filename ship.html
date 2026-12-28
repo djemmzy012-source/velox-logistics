@@ -487,7 +487,7 @@ document.addEventListener("DOMContentLoaded",function(){
                 <div class="form-header">
                     <span class="section-label"><i class="fas fa-pen"></i> <span data-i18n="book_shipment">BOOK A SHIPMENT</span></span>
                     <h2><span data-i18n="fill_details">Fill in the</span> <span class="highlight" data-i18n="details">Details</span></h2>
-                    <p data-i18n="ship_form_desc">Complete the form below to calculate shipping costs, generate a label, and book your shipment.</p>
+                    <p >This booking form is not yet connected to the live shipment approval system. Do not enter payment-card details.</p>
                 </div>
 
                 <div id="shipmentStatusNotice" role="note" style="margin:16px 0;padding:14px 16px;border-left:4px solid #d71920;background:#fff5f5;color:#24364b;border-radius:6px;">Online shipment submission is not connected yet. Do not enter payment-card details. No shipment is booked, no payment is taken, and no tracking number is created from this page.</div><form class="ship-form" id="shipForm" onsubmit="event.preventDefault(); submitShipment();">
@@ -604,7 +604,7 @@ document.addEventListener("DOMContentLoaded",function(){
                     </div>
 
                     <!-- Payment Method -->
-                    <div class="form-section-title"><i class="fas fa-credit-card"></i> <span data-i18n="payment_method">Payment Method</span></div>
+                    <div id="paymentUnavailableNote" class="payment-unavailable-note">Payment is arranged only after an authorized shipment review. Do not enter card details here.</div><div class="form-section-title"><i class="fas fa-credit-card"></i> <span data-i18n="payment_method">Payment Method</span></div>
                     <div class="form-row">
                         <div class="form-group">
                             <label for="paymentMethod"><span data-i18n="select_payment">Select Payment Method</span></label>
@@ -616,8 +616,8 @@ document.addEventListener("DOMContentLoaded",function(){
                             </select>
                         </div>
                         <div class="form-group">
-                            <label for="cardNumber"><span data-i18n="card_number">Card Number (if applicable)</span></label>
-                            <input type="text" id="cardNumber" placeholder="**** **** **** ****" />
+                            <label for="cardNumber">Payment card details are not collected online</label>
+                            <input type="text" id="cardNumber" placeholder="**** **** **** ****" / disabled aria-describedby="paymentUnavailableNote">
                         </div>
                     </div>
 
