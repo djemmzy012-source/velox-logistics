@@ -179,6 +179,34 @@ html,body{min-height:100%;background:var(--vx-bg)!important;color:var(--vx-ink);
 }
 @media(min-width:768px){.shipment-mobile-list{display:none!important}.shipment-desktop-table{display:block!important}}
 
+
+/* Dashboard refinements — distinct status palette, mobile KPI grid and navigation */
+.dashboard-kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.dashboard-kpi-card{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;text-align:left;padding:19px 17px;background:#fff;border:1px solid #e5eaf0;border-radius:13px;box-shadow:0 2px 8px rgba(24,42,65,.035);color:#263449;transition:transform .15s,border-color .15s,box-shadow .15s}
+.dashboard-kpi-card:hover{transform:translateY(-2px);border-color:#cbd5e1;box-shadow:0 8px 22px rgba(24,42,65,.08)}
+.dashboard-kpi-card span{display:flex;flex-direction:column;min-width:0}.dashboard-kpi-card small{font-size:11px;color:#718096;font-weight:650}.dashboard-kpi-card strong{font-size:29px;line-height:1.25;color:#142b49;margin:5px 0}.dashboard-kpi-card em{font-size:9px;font-style:normal;color:#8a96a6}
+.kpi-icon{width:40px;height:40px;flex:0 0 40px;border-radius:50%;display:grid;place-items:center;font-size:15px}.kpi-red{background:#fff0f1;color:#b62936}.kpi-amber{background:#fff5df;color:#a86608}.kpi-blue{background:#edf4ff;color:#2563eb}.kpi-purple{background:#f3efff;color:#7c3aed}
+.dashboard-content-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px;align-items:stretch}
+.dashboard-panel{min-width:0;background:#fff;border:1px solid #e5eaf0;border-radius:13px;padding:19px;box-shadow:0 2px 8px rgba(24,42,65,.035)}
+.dashboard-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.dashboard-panel-heading h3{margin:0!important;font-size:15px!important}.dashboard-panel-note{font-size:10px;color:#8994a4}
+.status-chart-layout{display:grid;grid-template-columns:minmax(150px,.9fr) minmax(150px,1.1fr);align-items:center;gap:15px}
+.status-donut-wrap{position:relative;width:100%;height:205px;max-width:230px;margin:auto}.status-donut-wrap canvas{position:relative;z-index:1;width:100%!important;height:100%!important}
+.status-donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}.status-donut-center strong{font-size:26px;line-height:1.2;color:#142b49}.status-donut-center span{font-size:10px;color:#8994a4;font-weight:650}
+.status-legend{display:grid;gap:4px;min-width:0}.status-legend-item{display:grid;grid-template-columns:10px minmax(0,1fr) 24px 34px;align-items:center;gap:8px;text-align:left;padding:8px 7px;border-radius:7px;background:transparent;color:#3c4a5d}.status-legend-item:hover{background:#f5f7fa}.status-legend-dot{width:9px;height:9px;border-radius:50%}.status-legend-name{font-size:10px;font-weight:650}.status-legend-item strong{font-size:11px;text-align:right;color:#25364b}.status-legend-item small{font-size:9px;text-align:right;color:#8491a2}
+.status-chart-footnote{margin:10px 0 0;color:#8a96a6;font-size:9px}.dashboard-activity-list{display:grid;gap:0;max-height:235px;overflow:auto}.dashboard-activity-list>div{display:grid;gap:4px;padding:10px 0;border-bottom:1px solid #edf0f4}.dashboard-activity-list time{font-size:9px;color:#8793a3}.dashboard-activity-list span{font-size:11px;color:#35445a}.dashboard-clear-logs,.dashboard-text-link{margin-top:12px;color:#a52a36;font-size:10px;font-weight:700}.dashboard-customs-panel{margin-top:16px}.dashboard-customs-alert{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 12px;margin-top:8px;border:1px solid #f0dfba;border-radius:8px;background:#fffaf0}.dashboard-customs-alert span{display:grid;gap:3px;min-width:0}.dashboard-customs-alert strong{font-size:11px;color:#5e4210}.dashboard-customs-alert small{font-size:10px;color:#826a3c}.dashboard-customs-alert button{color:#a52a36;font-size:10px;font-weight:700}.dashboard-empty{font-size:11px;color:#8793a3;padding:12px 0}.shipment-filter-chip{display:inline-flex;align-items:center;gap:9px;margin-top:8px;padding:5px 9px;border-radius:7px;background:#f2f5f9;color:#526176;font-size:10px}.shipment-filter-chip button{color:#a52a36;font-weight:750}
+@media(max-width:767px){
+ .dashboard-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:15px}
+ .dashboard-kpi-card{padding:13px 11px;min-height:104px;gap:7px}.dashboard-kpi-card small{font-size:10px}.dashboard-kpi-card strong{font-size:25px}.dashboard-kpi-card em{font-size:8px}.kpi-icon{width:33px;height:33px;flex-basis:33px;font-size:12px}
+ .dashboard-content-grid{grid-template-columns:minmax(0,1fr);gap:12px}.dashboard-panel{padding:15px}
+ .status-chart-layout{grid-template-columns:minmax(0,1fr);gap:8px}.status-donut-wrap{height:190px;width:min(100%,220px)}.status-legend{grid-template-columns:1fr 1fr;gap:2px 6px}.status-legend-item{grid-template-columns:9px minmax(0,1fr) 18px 28px;gap:5px;padding:8px 4px}.status-legend-name{font-size:9px}.status-legend-item strong{font-size:10px}.status-legend-item small{font-size:8px}
+ .status-chart-panel{padding-bottom:30px;margin-bottom:12px}.status-chart-footnote{margin-top:12px}
+ #dashboardApp nav[aria-label="Mobile admin navigation"]{position:sticky;top:60px;display:flex!important;flex-wrap:wrap!important;overflow:visible!important;white-space:normal!important;align-items:center;padding:9px 12px!important;gap:6px!important}
+ #dashboardApp nav[aria-label="Mobile admin navigation"] .sidebar-link{flex:0 0 auto!important;padding:8px 9px!important;font-size:10px!important}
+ #dashboardApp nav[aria-label="Mobile admin navigation"] #mobileLogoutBtn{flex:0 0 auto;padding:8px 9px!important;font-size:10px!important}
+ #dynamicPanel{padding-bottom:calc(28px + env(safe-area-inset-bottom))!important}
+}
+@media(min-width:768px) and (max-width:1050px){.dashboard-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-content-grid{grid-template-columns:1fr}.status-chart-layout{grid-template-columns:minmax(160px,.8fr) minmax(180px,1.2fr)}}
+
 </style>
 </head>
 <body>
@@ -528,31 +556,56 @@ html,body{min-height:100%;background:var(--vx-bg)!important;color:var(--vx-ink);
         return true;
     }
     // ========== DASHBOARD ==========
+    let statusChartInstance = null;
+    const shipmentStatusMeta = {
+        pending: { label: "Pending", color: "#64748b" },
+        in_transit: { label: "In Transit", color: "#2563eb" },
+        customs_hold: { label: "Customs Hold", color: "#d97706" },
+        out_for_delivery: { label: "Out for Delivery", color: "#7c3aed" },
+        delivered: { label: "Delivered", color: "#16a34a" }
+    };
     function renderDashboard() {
         const total = shipments.length;
-        const customHold = shipments.filter(s=>s.customsHold).length;
-        const pendingClaims = claims.filter(c=>c.status==='pending').length;
-        const openComplaints = complaints.filter(c=>c.status==='open').length;
-        const panel = document.getElementById('dynamicPanel');
+        const customHold = shipments.filter(s => s.customsHold || s.status === "customs_hold").length;
+        const pendingClaims = claims.filter(c => c.status === "pending").length;
+        const openComplaints = complaints.filter(c => c.status === "open").length;
+        const panel = document.getElementById("dynamicPanel");
+        const statusCounts = Object.fromEntries(Object.keys(shipmentStatusMeta).map(key => [key, 0]));
+        shipments.forEach(ship => { const key = Object.prototype.hasOwnProperty.call(statusCounts, ship.status) ? ship.status : "pending"; statusCounts[key]++; });
+        const statusRows = Object.entries(shipmentStatusMeta).map(([key, meta]) => {
+            const count = statusCounts[key], percent = total ? Math.round(count / total * 100) : 0;
+            return `<button type="button" class="status-legend-item" data-status-filter="${key}" aria-label="Show ${meta.label}: ${count} shipments, ${percent} percent"><span class="status-legend-dot" style="background:${meta.color}"></span><span class="status-legend-name">${meta.label}</span><strong>${count}</strong><small>${percent}%</small></button>`;
+        }).join("");
         panel.innerHTML = `
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-                <div class="bg-white rounded-2xl p-5 shadow-sm border"><div class="flex justify-between"><div><p class="text-gray-500 text-sm">Total Shipments</p><p class="text-3xl font-bold">${total}</p></div><div class="w-10 h-10 bg-red-100 rounded-full flex text-red-600 items-center justify-center"><i class="fas fa-box"></i></div></div></div>
-                <div class="bg-white rounded-2xl p-5 shadow-sm border"><div class="flex justify-between"><div><p class="text-gray-500 text-sm">Customs Hold</p><p class="text-3xl font-bold">${customHold}</p></div><div class="w-10 h-10 bg-yellow-100 rounded-full flex text-yellow-700 items-center justify-center"><i class="fas fa-file-contract"></i></div></div></div>
-                <div class="bg-white rounded-2xl p-5 shadow-sm border"><div class="flex justify-between"><div><p class="text-gray-500 text-sm">Pending Claims</p><p class="text-3xl font-bold">${pendingClaims}</p></div><div class="w-10 h-10 bg-blue-100 rounded-full flex text-blue-600 items-center justify-center"><i class="fas fa-dollar-sign"></i></div></div></div>
-                <div class="bg-white rounded-2xl p-5 shadow-sm border"><div class="flex justify-between"><div><p class="text-gray-500 text-sm">Open Complaints</p><p class="text-3xl font-bold">${openComplaints}</p></div><div class="w-10 h-10 bg-purple-100 rounded-full flex text-purple-600 items-center justify-center"><i class="fas fa-comment"></i></div></div></div>
+            <div class="dashboard-kpi-grid">
+                <button type="button" class="dashboard-kpi-card" data-dashboard-nav="shipments"><span><small>Total Shipments</small><strong>${total}</strong><em>View shipment records</em></span><i class="fas fa-box kpi-icon kpi-red"></i></button>
+                <button type="button" class="dashboard-kpi-card" data-dashboard-nav="customs"><span><small>Customs Hold</small><strong>${customHold}</strong><em>Review held shipments</em></span><i class="fas fa-file-contract kpi-icon kpi-amber"></i></button>
+                <button type="button" class="dashboard-kpi-card" data-dashboard-nav="claims"><span><small>Pending Claims</small><strong>${pendingClaims}</strong><em>Review open claims</em></span><i class="fas fa-file-invoice-dollar kpi-icon kpi-blue"></i></button>
+                <button type="button" class="dashboard-kpi-card" data-dashboard-nav="complaints"><span><small>Open Complaints</small><strong>${openComplaints}</strong><em>Review customer issues</em></span><i class="fas fa-comment-dots kpi-icon kpi-purple"></i></button>
             </div>
-            <div class="grid lg:grid-cols-2 gap-6">
-                <div class="bg-white rounded-2xl p-5 border"><h3 class="font-bold mb-3">Shipment Status</h3><canvas id="statusChart" height="200"></canvas></div>
-                <div class="bg-white rounded-2xl p-5 border"><h3 class="font-bold mb-3">Recent Activity</h3><div class="space-y-2 max-h-64 overflow-auto">${auditLogs.slice(0,8).map(l=>`<div class="text-xs border-b pb-1"><span class="text-gray-400">${l.timestamp}</span> - ${l.action}</div>`).join('')}</div><button id="clearAuditBtn" class="mt-3 text-xs text-red-500">Clear logs</button></div>
+            <div class="dashboard-content-grid">
+                <section class="dashboard-panel status-chart-panel"><div class="dashboard-panel-heading"><div><span class="shipment-eyebrow">OPERATIONS OVERVIEW</span><h3>Shipment Status</h3></div><span class="dashboard-panel-note">Current distribution</span></div>
+                    <div class="status-chart-layout"><div class="status-donut-wrap"><canvas id="statusChart" role="img" aria-label="Donut chart showing shipment status distribution"></canvas><div class="status-donut-center"><strong>${total}</strong><span>Total</span></div></div><div class="status-legend" aria-label="Shipment status counts">${statusRows}</div></div>
+                    <p class="status-chart-footnote">Select a status to view matching shipments.</p>
+                </section>
+                <section class="dashboard-panel"><div class="dashboard-panel-heading"><div><span class="shipment-eyebrow">ADMINISTRATION</span><h3>Recent Activity</h3></div></div>
+                    <div class="dashboard-activity-list">${auditLogs.slice(0,8).map(l=>`<div><time>${invoiceEscape(formatShipmentTimestamp(l.timestamp))}</time><span>${invoiceEscape(l.action)}</span></div>`).join("") || '<p class="dashboard-empty">No recent activity recorded.</p>'}</div><button id="clearAuditBtn" class="dashboard-clear-logs" type="button">Clear activity logs</button>
+                </section>
             </div>
-            <div class="mt-8 bg-white rounded-2xl p-5 border"><h3 class="font-bold">Customs Alerts</h3>${shipments.filter(s=>s.customsHold).map(s=>`<div class="border-l-4 border-yellow-400 bg-yellow-50 p-3 my-2"><strong>${s.trackingNumber}</strong> - ${s.holdReason} <button class="releaseCustomsBtn ml-4 text-red-600" data-id="${s.id}">Release</button></div>`).join('')||'<p>None</p>'}</div>
-        `;
-        const statusCounts = { pending:0, in_transit:0, customs_hold:0, out_for_delivery:0, delivered:0 };
-        shipments.forEach(s=>{ statusCounts[s.status] = (statusCounts[s.status]||0)+1; });
-        const ctx = document.getElementById('statusChart')?.getContext('2d');
-        if(ctx) new Chart(ctx, { type:'doughnut', data:{ labels:Object.keys(statusCounts), datasets:[{ data:Object.values(statusCounts), backgroundColor:['#1268C4','#F28C28','#f97316','#3b82f6','#10b981'] }] } });
-        document.querySelectorAll('.releaseCustomsBtn').forEach(btn=>{ btn.addEventListener('click',()=>{ const id=parseInt(btn.dataset.id); const ship=shipments.find(s=>s.id===id); if(ship){ updateShipmentStatus(ship, "in_transit"); renderDashboard(); showToast("Released from customs"); } }); });
-        document.getElementById('clearAuditBtn')?.addEventListener('click',()=>{ auditLogs=[]; addLog("Logs cleared"); renderDashboard(); });
+            <section class="dashboard-panel dashboard-customs-panel"><div class="dashboard-panel-heading"><div><span class="shipment-eyebrow">ATTENTION REQUIRED</span><h3>Customs Alerts</h3></div><button type="button" class="dashboard-text-link" data-dashboard-nav="customs">View customs queue <i class="fas fa-arrow-right"></i></button></div>
+                ${shipments.filter(s=>s.customsHold || s.status==="customs_hold").map(s=>`<div class="dashboard-customs-alert"><span><strong>${invoiceEscape(s.trackingNumber)}</strong><small>${invoiceEscape(s.holdReason || "Customs review in progress")}</small></span><button class="releaseCustomsBtn" type="button" data-id="${s.id}">Release</button></div>`).join("") || '<p class="dashboard-empty">No shipments are currently on customs hold.</p>'}
+            </section>`;
+        if (statusChartInstance) statusChartInstance.destroy();
+        const ctx = document.getElementById("statusChart")?.getContext("2d");
+        if (ctx && typeof Chart !== "undefined") statusChartInstance = new Chart(ctx, {
+            type:"doughnut",
+            data:{labels:Object.values(shipmentStatusMeta).map(x=>x.label),datasets:[{data:Object.keys(shipmentStatusMeta).map(key=>statusCounts[key]),backgroundColor:Object.values(shipmentStatusMeta).map(x=>x.color),borderColor:"#fff",borderWidth:4,hoverOffset:5}]},
+            options:{responsive:true,maintainAspectRatio:false,cutout:"72%",plugins:{legend:{display:false},tooltip:{callbacks:{label:context=>`${context.label}: ${context.parsed} (${total?Math.round(context.parsed/total*100):0}%)`}}}}
+        });
+        panel.querySelectorAll("[data-dashboard-nav]").forEach(button=>button.addEventListener("click",()=>loadNav(button.dataset.dashboardNav)));
+        panel.querySelectorAll("[data-status-filter]").forEach(button=>button.addEventListener("click",()=>loadNav("shipments",button.dataset.statusFilter)));
+        panel.querySelectorAll(".releaseCustomsBtn").forEach(btn=>btn.addEventListener("click",async()=>{const ship=shipments.find(s=>s.id===parseInt(btn.dataset.id,10));if(ship){const ok=await updateShipmentStatus(ship,"in_transit");if(ok){renderDashboard();showToast("Released from customs");}}}));
+        document.getElementById("clearAuditBtn")?.addEventListener("click",()=>{auditLogs=[];addLog("Logs cleared");renderDashboard();});
     }
 
     // ========== SHIPMENTS WITH FULL CONTROLS ==========
@@ -719,14 +772,16 @@ function formatShipmentTimestamp(value) {
 function shipmentStatusOptions(ship) {
     return `<option value="pending" ${ship.status==='pending'?'selected':''}>Pending</option><option value="in_transit" ${ship.status==='in_transit'?'selected':''}>In Transit</option><option value="customs_hold" ${ship.status==='customs_hold'?'selected':''}>Customs Hold</option><option value="out_for_delivery" ${ship.status==='out_for_delivery'?'selected':''}>Out for Delivery</option><option value="delivered" ${ship.status==='delivered'?'selected':''}>Delivered</option>`;
 }
-function renderShipments() {
+function renderShipments(statusFilter = null) {
     const statusClass=status=>status==="customs_hold"?"hold":status==="delivered"?"delivered":status==="in_transit"?"transit":status==="out_for_delivery"?"delivery":"pending";
     const locationText=curr=>[curr.city,curr.country].filter(Boolean).join(", ")||"Unknown";
     const actionMenu=ship=>`<details class="shipment-actions"><summary aria-label="More shipment actions" title="More actions"><i class="fas fa-ellipsis"></i></summary><div class="shipment-actions-menu"><button type="button" class="editShipBtn" data-id="${ship.id}"><i class="fas fa-pen"></i> Edit shipment</button><button type="button" class="invoiceBtn" data-id="${ship.id}"><i class="fas fa-file-invoice"></i> View invoice</button><button type="button" class="customsToggleBtn" data-id="${ship.id}"><i class="fas fa-shield-halved"></i> ${ship.customsHold?"Release customs hold":"Place on customs hold"}</button><button type="button" class="deleteShipBtn danger" data-id="${ship.id}"><i class="fas fa-trash"></i> Delete shipment</button></div></details>`;
-    const cards=shipments.map(ship=>{const curr=getCurrentLocation(ship);return `<article class="shipment-card"><div class="shipment-card-head"><div><span class="shipment-eyebrow">Tracking number</span><strong class="shipment-tracking">${invoiceEscape(ship.trackingNumber)}</strong></div><select class="status-select shipment-status ${statusClass(ship.status)}" data-id="${ship.id}" aria-label="Shipment status">${shipmentStatusOptions(ship)}</select></div><div class="shipment-card-grid"><div><span class="shipment-eyebrow">Customer</span><strong>${invoiceEscape(ship.customer||"Not provided")}</strong></div><div class="shipment-card-route"><span class="shipment-eyebrow">Route</span><strong>${invoiceEscape([ship.fromCity,ship.fromCountry].filter(Boolean).join(", ")||"Origin not recorded")} → ${invoiceEscape([ship.toCity,ship.toCountry].filter(Boolean).join(", ")||"Destination not recorded")}</strong></div><div><span class="shipment-eyebrow">Current location</span><strong>${invoiceEscape(locationText(curr))}</strong></div><div><span class="shipment-eyebrow">Last updated</span><strong>${invoiceEscape(formatShipmentTimestamp(curr.timestamp))}</strong></div></div><div class="shipment-card-actions"><button type="button" class="updateLocationBtn shipment-primary" data-id="${ship.id}"><i class="fas fa-location-dot"></i> Update Location</button><button type="button" class="viewHistoryBtn shipment-secondary" data-id="${ship.id}"><i class="fas fa-clock-rotate-left"></i> History</button>${actionMenu(ship)}</div></article>`;}).join("");
-    const rows=shipments.map(ship=>{const curr=getCurrentLocation(ship);return `<tr><td class="font-mono font-semibold">${invoiceEscape(ship.trackingNumber)}</td><td>${invoiceEscape(ship.customer||"Not provided")}</td><td>${invoiceEscape([ship.fromCity,ship.fromCountry].filter(Boolean).join(", "))} → ${invoiceEscape([ship.toCity,ship.toCountry].filter(Boolean).join(", "))}</td><td><select class="status-select shipment-status ${statusClass(ship.status)}" data-id="${ship.id}" aria-label="Shipment status">${shipmentStatusOptions(ship)}</select></td><td><strong>${invoiceEscape(locationText(curr))}</strong><small class="shipment-date">${invoiceEscape(formatShipmentTimestamp(curr.timestamp))}</small></td><td><div class="shipment-card-actions desktop-actions"><button type="button" class="updateLocationBtn shipment-primary" data-id="${ship.id}">Location</button><button type="button" class="viewHistoryBtn shipment-secondary" data-id="${ship.id}">History</button>${actionMenu(ship)}</div></td></tr>`;}).join("");
+    const visibleShipments = statusFilter ? shipments.filter(ship => ship.status === statusFilter) : shipments;
+    const cards=visibleShipments.map(ship=>{const curr=getCurrentLocation(ship);return `<article class="shipment-card"><div class="shipment-card-head"><div><span class="shipment-eyebrow">Tracking number</span><strong class="shipment-tracking">${invoiceEscape(ship.trackingNumber)}</strong></div><select class="status-select shipment-status ${statusClass(ship.status)}" data-id="${ship.id}" aria-label="Shipment status">${shipmentStatusOptions(ship)}</select></div><div class="shipment-card-grid"><div><span class="shipment-eyebrow">Customer</span><strong>${invoiceEscape(ship.customer||"Not provided")}</strong></div><div class="shipment-card-route"><span class="shipment-eyebrow">Route</span><strong>${invoiceEscape([ship.fromCity,ship.fromCountry].filter(Boolean).join(", ")||"Origin not recorded")} → ${invoiceEscape([ship.toCity,ship.toCountry].filter(Boolean).join(", ")||"Destination not recorded")}</strong></div><div><span class="shipment-eyebrow">Current location</span><strong>${invoiceEscape(locationText(curr))}</strong></div><div><span class="shipment-eyebrow">Last updated</span><strong>${invoiceEscape(formatShipmentTimestamp(curr.timestamp))}</strong></div></div><div class="shipment-card-actions"><button type="button" class="updateLocationBtn shipment-primary" data-id="${ship.id}"><i class="fas fa-location-dot"></i> Update Location</button><button type="button" class="viewHistoryBtn shipment-secondary" data-id="${ship.id}"><i class="fas fa-clock-rotate-left"></i> History</button>${actionMenu(ship)}</div></article>`;}).join("");
+    const rows=visibleShipments.map(ship=>{const curr=getCurrentLocation(ship);return `<tr><td class="font-mono font-semibold">${invoiceEscape(ship.trackingNumber)}</td><td>${invoiceEscape(ship.customer||"Not provided")}</td><td>${invoiceEscape([ship.fromCity,ship.fromCountry].filter(Boolean).join(", "))} → ${invoiceEscape([ship.toCity,ship.toCountry].filter(Boolean).join(", "))}</td><td><select class="status-select shipment-status ${statusClass(ship.status)}" data-id="${ship.id}" aria-label="Shipment status">${shipmentStatusOptions(ship)}</select></td><td><strong>${invoiceEscape(locationText(curr))}</strong><small class="shipment-date">${invoiceEscape(formatShipmentTimestamp(curr.timestamp))}</small></td><td><div class="shipment-card-actions desktop-actions"><button type="button" class="updateLocationBtn shipment-primary" data-id="${ship.id}">Location</button><button type="button" class="viewHistoryBtn shipment-secondary" data-id="${ship.id}">History</button>${actionMenu(ship)}</div></td></tr>`;}).join("");
     const panel=document.getElementById('dynamicPanel');
-    panel.innerHTML=`<section class="shipment-workspace"><div class="shipment-section-head"><div><span class="shipment-eyebrow">OPERATIONS</span><h2><i class="fas fa-boxes-stacked"></i> Live Package Tracking</h2><p>Review shipment progress and manage operational updates.</p></div><button id="addShipBtn" class="shipment-primary"><i class="fas fa-plus"></i> New Shipment</button></div><div class="shipment-mobile-list">${cards||'<div class="shipment-empty">No shipments to display.</div>'}</div><div class="shipment-desktop-table"><table><thead><tr><th>Tracking</th><th>Customer</th><th>Route</th><th>Status</th><th>Current Location / Last Update</th><th>Actions</th></tr></thead><tbody>${rows||'<tr><td colspan="6">No shipments to display.</td></tr>'}</tbody></table></div></section><section class="quick-event-card"><div><span class="shipment-eyebrow">MANUAL TRACKING UPDATE</span><h3><i class="fas fa-calendar-plus"></i> Quick Timeline Event</h3><p>Add a milestone to a shipment’s tracking history.</p></div><div class="quick-event-fields"><label><span>Tracking number</span><input id="trackEventNum" placeholder="e.g. VL7521979503"></label><label><span>Event description</span><input id="eventDesc" placeholder="e.g. Arrived at sorting facility"></label><label><span>Location</span><input id="eventLoc" placeholder="City, country"></label><button id="addQuickEventBtn" class="shipment-primary">Add Event</button></div></section>`;
+    panel.innerHTML=`<section class="shipment-workspace"><div class="shipment-section-head"><div><span class="shipment-eyebrow">OPERATIONS</span><h2><i class="fas fa-boxes-stacked"></i> Live Package Tracking</h2><p>Review shipment progress and manage operational updates.</p>${statusFilter ? `<span class="shipment-filter-chip">Filtered: ${shipmentStatusMeta[statusFilter]?.label || statusFilter.replace(/_/g," ")} <button type="button" id="clearShipmentFilter">Clear filter</button></span>` : ""}</div><button id="addShipBtn" class="shipment-primary"><i class="fas fa-plus"></i> New Shipment</button></div><div class="shipment-mobile-list">${cards||'<div class="shipment-empty">No shipments to display.</div>'}</div><div class="shipment-desktop-table"><table><thead><tr><th>Tracking</th><th>Customer</th><th>Route</th><th>Status</th><th>Current Location / Last Update</th><th>Actions</th></tr></thead><tbody>${rows||'<tr><td colspan="6">No shipments to display.</td></tr>'}</tbody></table></div></section><section class="quick-event-card"><div><span class="shipment-eyebrow">MANUAL TRACKING UPDATE</span><h3><i class="fas fa-calendar-plus"></i> Quick Timeline Event</h3><p>Add a milestone to a shipment’s tracking history.</p></div><div class="quick-event-fields"><label><span>Tracking number</span><input id="trackEventNum" placeholder="e.g. VL7521979503"></label><label><span>Event description</span><input id="eventDesc" placeholder="e.g. Arrived at sorting facility"></label><label><span>Location</span><input id="eventLoc" placeholder="City, country"></label><button id="addQuickEventBtn" class="shipment-primary">Add Event</button></div></section>`;
+        document.getElementById('clearShipmentFilter')?.addEventListener('click', () => renderShipments());
         // Status change via dropdown
         document.querySelectorAll('.status-select').forEach(sel => {
             sel.addEventListener('change', (e) => {
@@ -741,7 +796,7 @@ function renderShipments() {
                     } else {
                         updateShipmentStatus(ship, newStatus);
                     }
-                    renderShipments(); // refresh to show new status and dropdown
+                    renderShipments(statusFilter); // refresh to show new status and dropdown
                     showToast(`Status changed to ${newStatus.replace('_',' ')}`, "success");
                 }
             });
@@ -1095,14 +1150,14 @@ function renderShipments() {
 
     // Navigation
     let currentNav = "dashboard";
-    function loadNav(nav) {
+    function loadNav(nav, statusFilter = null) {
         currentNav = nav;
         document.querySelectorAll('.sidebar-link').forEach(l=>l.classList.remove('active'));
         document.querySelector(`[data-nav="${nav}"]`)?.classList.add('active');
         const titles={dashboard:"Dashboard",shipments:"Shipments & Location",customs:"Customs Hold",claims:"Claims",complaints:"Complaints",reports:"Reports"};
         document.getElementById('pageTitle').innerHTML = `<i class="fas ${nav==='dashboard'?'fa-chart-line':nav==='shipments'?'fa-map-marker-alt':'fa-cog'} text-red-500 mr-2"></i>${titles[nav]}`;
         if(nav==='dashboard') renderDashboard();
-        else if(nav==='shipments') renderShipments();
+        else if(nav==='shipments') renderShipments(statusFilter);
         else if(nav==='customs') renderCustomsHold();
         else if(nav==='claims') renderClaims();
         else if(nav==='complaints') renderComplaints();
