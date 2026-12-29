@@ -142,3 +142,22 @@ Static inspection of `ship.html` and `supabase/functions/customer-enquiry/index.
 - This does not change billing review, payment, booking, or tracking behavior.
 
 The source was inspected statically only. No production form submission or email was sent. The change requires controlled test-inbox verification before deployment.
+
+## 29 December 2026 — launch-audit progress addendum
+
+This addendum supersedes earlier statements in this report where later evidence is available.
+
+### Shipment email test
+The user confirmed that a clearly labelled test shipment request was submitted and that both the customer acknowledgement reached the supplied test inbox and the Billing notification reached `billing@veloxlogist.com`. Record this as **passed by user confirmation**; it was not independently inspected by the assistant. This confirms that the tested live shipment email path worked at that time. It does not establish that every form path or support workflow is tested.
+
+### Support and rate-limit changes prepared on the audit branch
+- New support access links have a 30-day expiry; existing links receive a 30-day grace period when the migration is applied.
+- Customer ticket creation and reply responses expose email-delivery confirmation flags; the support widget displays warnings when delivery cannot be confirmed.
+- The customer-enquiry function now uses a database-backed rate-limit RPC rather than an in-memory map. The corresponding migration is not applied to production.
+- Static review found the support widget polls the thread every six seconds. The thread-read allowance was raised from 60 to 150 requests per 10 minutes to avoid normal polling exhausting the limit. This is a source-level correction only; no runtime load test has been performed.
+
+### Production/live status
+The live Supabase `customer-enquiry` Edge Function was inspected and remains version 7, with the older in-memory limiter and without the new support token expiry and delivery-status behavior. The audit-branch changes are not live. The rate-limit and support-expiry migrations have not been applied, and no updated Edge Function has been deployed.
+
+### Remaining verification
+Customer support end-to-end tests, migration tests, rate-limit threshold/window-reset/fail-closed tests, browser/mobile checks, authorization checks, and the full launch review remain outstanding. **Release status remains NOT CLEARED.** No production deployment is authorized by this addendum.
