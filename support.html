@@ -13,10 +13,10 @@
                SAME ROOT & RESET AS INDEX
         ============================================================ */
         :root {
-            --primary: #1268C4;
-            --primary-dark: #0B4F9C;
-            --secondary: #F28C28;
-            --secondary-dark: #D97706;
+            --primary: #0B2348;
+            --primary-dark: #071A36;
+            --secondary: #C51F32;
+            --secondary-dark: #A7192D;
             --dark: #0A0A1A;
             --dark-light: #1A1A2E;
             --gray-50: #FAFAFA;
@@ -68,7 +68,7 @@
 
         .container { max-width: var(--container); margin: 0 auto; padding: 0 24px; width: 100%; }
         .section-padding { padding: 80px 0; }
-        .section-label { display: inline-block; background: rgba(18, 104, 196, 0.08); color: var(--primary); padding: 6px 18px; border-radius: var(--radius-full); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 16px; }
+        .section-label { display: inline-block; background: rgba(11, 35, 72, 0.08); color: var(--primary); padding: 6px 18px; border-radius: var(--radius-full); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 16px; }
         .section-title { font-size: 2.8rem; font-weight: 800; line-height: 1.15; margin-bottom: 12px; color: var(--dark); letter-spacing: -0.5px; }
         .section-title .highlight { color: var(--primary); position: relative; }
         .section-title .highlight::after { content: ''; position: absolute; bottom: 2px; left: 0; width: 100%; height: 4px; background: var(--secondary); border-radius: 2px; }
@@ -77,9 +77,9 @@
         .text-center .section-subtitle { margin: 0 auto; }
 
         .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 28px; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; border: none; cursor: pointer; transition: var(--transition); font-family: inherit; }
-        .btn-primary { background: var(--primary); color: var(--white); box-shadow: 0 4px 16px rgba(18, 104, 196, 0.20); }
-        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(18, 104, 196, 0.30); }
-        .btn-secondary { background: var(--secondary); color: var(--dark); box-shadow: 0 4px 16px rgba(242, 140, 40, 0.20); }
+        .btn-primary { background: var(--primary); color: var(--white); box-shadow: 0 4px 16px rgba(11, 35, 72, 0.20); }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(11, 35, 72, 0.30); }
+        .btn-secondary { background: var(--secondary); color: var(--dark); box-shadow: 0 4px 16px rgba(197, 31, 50, 0.20); }
         .btn-secondary:hover { background: var(--secondary-dark); transform: translateY(-2px); }
 
         /* ============================================================
@@ -91,7 +91,7 @@
         }
         .top-bar::before {
             content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(242, 140, 40, 0.04), transparent);
+            background: linear-gradient(90deg, transparent, rgba(197, 31, 50, 0.04), transparent);
             animation: shimmer 6s linear infinite; background-size: 200% 100%;
         }
         .top-bar .container {
@@ -136,9 +136,9 @@
         .nav-links a::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: var(--primary); transition: var(--transition); }
         .nav-links a:hover::after { width: 100%; }
         .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-        .nav-actions .btn-track { background: var(--primary); color: var(--white); padding: 8px 18px; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; border: none; cursor: pointer; transition: var(--transition); font-family: inherit; box-shadow: 0 4px 12px rgba(18, 104, 196, 0.20); }
+        .nav-actions .btn-track { background: var(--primary); color: var(--white); padding: 8px 18px; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; border: none; cursor: pointer; transition: var(--transition); font-family: inherit; box-shadow: 0 4px 12px rgba(11, 35, 72, 0.20); }
         .nav-actions .btn-track:hover { background: var(--primary-dark); transform: translateY(-2px); }
-        .nav-actions .btn-ship { background: var(--primary); color: var(--white); padding: 8px 18px; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; border: none; cursor: pointer; transition: var(--transition); font-family: inherit; box-shadow: 0 4px 12px rgba(18, 104, 196, 0.25); }
+        .nav-actions .btn-ship { background: var(--primary); color: var(--white); padding: 8px 18px; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; border: none; cursor: pointer; transition: var(--transition); font-family: inherit; box-shadow: 0 4px 12px rgba(11, 35, 72, 0.25); }
         .nav-actions .btn-ship:hover { background: var(--primary-dark); transform: translateY(-2px); }
         .menu-toggle { display: none; font-size: 1.4rem; cursor: pointer; color: var(--dark); background: none; border: none; padding: 4px; transition: var(--transition); }
         .menu-toggle:hover { color: var(--primary); }
@@ -201,7 +201,7 @@
             font-size: 0.92rem; font-family: inherit; transition: var(--transition); background: var(--white); color: var(--dark);
         }
         .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
-            outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(18, 104, 196, 0.04);
+            outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(11, 35, 72, 0.04);
         }
         .form-group textarea { resize: vertical; min-height: 120px; }
 
@@ -442,7 +442,7 @@ footer{background:#0B2348!important;color:#d7e0eb!important;padding:54px 0 22px!
 </style>
 </head>
 <body>
-<header class="main-nav"><div class="container"><a class="logo" href="index.html" aria-label="Velox Logistics home"><img src="./Velox-Logistics-Logo.svg" alt="Velox Logistics"></a><nav class="nav-links" id="navLinks" aria-label="Main navigation"><div class="mobile-drawer-top"><a class="mobile-drawer-brand" href="index.html">Velox Logistics</a><a href="ship.html" class="mobile-drawer-quote">Ship Now</a><button class="mobile-drawer-close" type="button" onclick="veloxToggleMenu(false)" aria-label="Close menu">×</button></div><a href="index.html" aria-current="page">Home</a><a href="services.html">Services</a><a href="freight.html">Freight</a><a href="customs.html">Customs</a><a href="logistics.html">Logistics</a><a href="about.html">About</a><a href="support.html">Contact</a><div class="mobile-nav-divider"></div><a class="mobile-only-nav-link" href="locations.html">Locations</a><div class="mobile-drawer-contact"><a href="tel:+12025550186">+1 (202) 555-0186</a><a href="mailto:support@veloxlogist.com">support@veloxlogist.com</a><select class="drawer-language-select" id="mobileLangSelect"><option value="en">EN — English</option><option value="de">DE — Deutsch</option><option value="fr">FR — Français</option><option value="ru">RU — Русский</option><option value="zh">中文 — Chinese</option></select></div></nav><div class="nav-actions"><a class="btn-track" href="tracking.html"><i class="fas fa-search"></i> Track</a><a class="btn-ship" href="ship.html"><i class="fas fa-bolt"></i> Ship Now</a><button class="menu-toggle" type="button" onclick="veloxToggleMenu()" aria-label="Open menu" aria-expanded="false"><i class="fas fa-bars"></i></button></div></div></header>
+<header class="main-nav"><div class="container"><a class="logo" href="index.html" aria-label="Velox Logistics home"><img src="./Velox-Logistics-Logo.svg" alt="Velox Logistics"></a><nav class="nav-links" id="navLinks" aria-label="Main navigation"><div class="mobile-drawer-top"><a class="mobile-drawer-brand" href="index.html">Velox Logistics</a><a href="ship.html" class="mobile-drawer-quote">Ship Now</a><button class="mobile-drawer-close" type="button" onclick="veloxToggleMenu(false)" aria-label="Close menu">×</button></div><a href="index.html" aria-current="page">Home</a><a href="services.html">Services</a><a href="freight.html">Freight</a><a href="customs.html">Customs</a><a href="logistics.html">Logistics</a><a href="about.html">About</a><a href="support.html">Contact</a><div class="mobile-nav-divider"></div><a class="mobile-only-nav-link" href="locations.html">Locations</a><div class="mobile-drawer-contact"><a href="mailto:support@veloxlogist.com">support@veloxlogist.com</a><select class="drawer-language-select" id="mobileLangSelect"><option value="en">EN — English</option><option value="de">DE — Deutsch</option><option value="fr">FR — Français</option><option value="ru">RU — Русский</option><option value="zh">中文 — Chinese</option></select></div></nav><div class="nav-actions"><a class="btn-track" href="tracking.html"><i class="fas fa-search"></i> Track</a><a class="btn-ship" href="ship.html"><i class="fas fa-bolt"></i> Ship Now</a><button class="menu-toggle" type="button" onclick="veloxToggleMenu()" aria-label="Open menu" aria-expanded="false"><i class="fas fa-bars"></i></button></div></div></header>
 
     <!-- PAGE HERO -->
     <section class="page-hero">
@@ -470,7 +470,7 @@ footer{background:#0B2348!important;color:#d7e0eb!important;padding:54px 0 22px!
                     <i class="fas fa-phone-alt"></i>
                     <h3>Phone Support</h3>
                     <p>Call us for urgent matters.</p>
-                    <a href="tel:+12025550186"><i class="fas fa-arrow-right"></i> +1 (202) 555-0186</a>
+                    
                 </div>
                 <div class="option-card" id="liveChatCard">
                     <i class="fas fa-comments"></i>
@@ -613,7 +613,7 @@ footer{background:#0B2348!important;color:#d7e0eb!important;padding:54px 0 22px!
                     </ul>
                 </div>
             </div>
-            <div class="footer-contact"><strong>Velox Logistics</strong><span>6300 Etzel Ave, Saint Louis, MO 63133, USA</span><a href="tel:+12025550186">+1 (202) 555-0186</a><a href="mailto:support@veloxlogist.com">support@veloxlogist.com</a></div>
+            <div class="footer-contact"><strong>Velox Logistics</strong><span>6300 Etzel Ave, Saint Louis, MO 63133, USA</span><a href="mailto:support@veloxlogist.com">support@veloxlogist.com</a></div>
             <div class="footer-bottom"><div class="copyright"><i class="fas fa-copyright"></i> 2026 Velox Logistics — All rights reserved.</div><div class="legal"><a href="privacy-policy.html">Privacy</a><a href="terms.html">Terms</a><a href="privacy-policy.html#cookies">Cookies</a><a href="accessibility.html">Accessibility</a></div></div>
         </div>
     </footer>
