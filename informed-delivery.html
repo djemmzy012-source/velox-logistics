@@ -820,14 +820,14 @@
             icon.className = links.classList.contains('open') ? 'fas fa-times' : 'fas fa-bars';
         }
 
-        // Language selector (simple demo – you can reuse your full translations from index.html)
+        // Language selector
         const langSelect = document.getElementById('langSelect');
         if (langSelect) {
             langSelect.addEventListener('change', function() {
-                // In a full implementation, you would load translations.
-                // For demo purposes, we'll just show a toast or nothing.
+                // Language selection is reserved for the site's translation layer.
+                // No placeholder action is performed.
                 console.log('Language changed to', this.value);
-                // You can extend with your full translation object from index.html.
+                
             });
         }
     </script>
