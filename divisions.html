@@ -9,40 +9,40 @@
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
     <link rel="icon" type="image/svg+xml" href="./Velox-Logistics-Logo.svg">
     <style>
-        :root { --dhl-yellow: #F28C28; --dhl-red: #1268C4; --dhl-dark: #2c2c2c; --dhl-gray: #f2f2f2; --dhl-border: #e0e0e0; }
+        :root { --velox-red: #C51F32; --velox-navy: #0B2348; --velox-dark: #2c2c2c; --velox-gray: #f2f2f2; --velox-border: #e0e0e0; }
         * { box-sizing: border-box; margin: 0; padding: 0; outline: none; }
         body { font-family: 'Roboto', sans-serif; background: var(--white); color: #333; min-height: 100vh; display: flex; flex-direction: column; }
         a { text-decoration: none; color: inherit; cursor: pointer; }
-        .top-bar { background: var(--dhl-yellow); padding: 8px 5%; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; border-bottom: 1px solid rgba(0,0,0,0.1); }
-        .main-nav { background: var(--white); padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid var(--dhl-yellow); position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
-        .logo { font-size: 2.2rem; font-weight: 900; color: var(--dhl-red); text-transform: uppercase; display: flex; align-items: center; cursor: pointer; }
-        .logo span { color: var(--dhl-dark); background: var(--dhl-yellow); padding: 0 8px; margin-left: 2px; }
+        .top-bar { background: var(--velox-red); padding: 8px 5%; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; border-bottom: 1px solid rgba(0,0,0,0.1); }
+        .main-nav { background: var(--white); padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid var(--velox-red); position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .logo { font-size: 2.2rem; font-weight: 900; color: var(--velox-navy); text-transform: uppercase; display: flex; align-items: center; cursor: pointer; }
+        .logo span { color: var(--velox-dark); background: var(--velox-red); padding: 0 8px; margin-left: 2px; }
         .nav-links { display: flex; gap: 30px; }
         .nav-links a { font-weight: 700; font-size: 1rem; text-transform: uppercase; }
-        .btn-start { background: var(--dhl-red); color: white; padding: 10px 20px; border-radius: 4px; font-weight: 700; text-transform: uppercase; }
+        .btn-start { background: var(--velox-navy); color: white; padding: 10px 20px; border-radius: 4px; font-weight: 700; text-transform: uppercase; }
         .menu-toggle { display: none; font-size: 1.8rem; cursor: pointer; }
         .mobile-menu-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9998; opacity: 0; visibility: hidden; transition: 0.3s; }
         .mobile-menu-overlay.active { opacity: 1; visibility: visible; }
-        .mobile-menu { position: fixed; top: 0; left: -300px; width: 300px; height: 100%; background: var(--white); z-index: 9999; transition: 0.3s; border-right: 5px solid var(--dhl-yellow); overflow-y: auto; }
+        .mobile-menu { position: fixed; top: 0; left: -300px; width: 300px; height: 100%; background: var(--white); z-index: 9999; transition: 0.3s; border-right: 5px solid var(--velox-red); overflow-y: auto; }
         .mobile-menu.active { left: 0; }
-        .mobile-header { background: var(--dhl-red); color: white; padding: 20px; font-weight: 900; display: flex; justify-content: space-between; }
+        .mobile-header { background: var(--velox-navy); color: white; padding: 20px; font-weight: 900; display: flex; justify-content: space-between; }
         .close-btn { background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; }
-        .mobile-lang select { width: 100%; padding: 10px; background: var(--dhl-gray); }
-        .hero { background: var(--dhl-dark); color: white; padding: 60px 5%; text-align: center; }
+        .mobile-lang select { width: 100%; padding: 10px; background: var(--velox-gray); }
+        .hero { background: var(--velox-dark); color: white; padding: 60px 5%; text-align: center; }
         .division-container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
-        .division-card { display: flex; flex-wrap: wrap; background: white; border: 1px solid var(--dhl-border); border-radius: 4px; overflow: hidden; margin-bottom: 30px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .division-card { display: flex; flex-wrap: wrap; background: white; border: 1px solid var(--velox-border); border-radius: 4px; overflow: hidden; margin-bottom: 30px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
         .division-img { flex: 1 1 400px; background: url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800'); background-size: cover; background-position: center; }
         .division-text { flex: 1 1 400px; padding: 40px; display: flex; flex-direction: column; justify-content: center; }
-        .division-text h3 { color: var(--dhl-red); font-size: 2rem; margin-bottom: 15px; }
+        .division-text h3 { color: var(--velox-navy); font-size: 2rem; margin-bottom: 15px; }
         .division-text p { color: #666; line-height: 1.6; margin-bottom: 20px; }
-        .btn-explore { color: var(--dhl-red); font-weight: 700; text-transform: uppercase; align-self: flex-start; }
-        footer { background: var(--dhl-dark); color: #aaa; padding: 60px 5% 20px; margin-top: auto; }
+        .btn-explore { color: var(--velox-navy); font-weight: 700; text-transform: uppercase; align-self: flex-start; }
+        footer { background: var(--velox-dark); color: #aaa; padding: 60px 5% 20px; margin-top: auto; }
         .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
         .footer-col h4 { color: white; text-transform: uppercase; margin-bottom: 20px; }
         .footer-col ul { list-style: none; }
         .footer-col li { margin-bottom: 10px; }
         .footer-col a { color: #aaa; text-decoration: none; transition: 0.3s; }
-        .footer-col a:hover { color: var(--dhl-yellow); }
+        .footer-col a:hover { color: var(--velox-red); }
         .copyright { text-align: center; border-top: 1px solid #444; padding-top: 20px; font-size: 0.8rem; }
         @media (max-width: 768px) { .nav-links, .btn-start { display: none; } .menu-toggle { display: block; } .division-card { flex-direction: column; } .division-img { height: 250px; } }
     </style>
