@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shipping Cost Estimator | Velox Logistics</title>
-    <meta name="description" content="Use the illustrative Velox Logistics shipping calculator to explore a sample estimate. Rates and delivery ranges are not confirmed quotes." />
+    <meta name="description" content="Estimate international shipping costs using route, billable weight, service level and display currency. Estimates are indicative and subject to formal confirmation." />
     <link rel="canonical" href="https://veloxlogist.com/quick-quote.html" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -902,7 +902,7 @@ document.addEventListener("DOMContentLoaded",function(){
                 <!-- Quote Form -->
                 <div class="quote-form animate-fade-up">
                     <h4><i class="fas fa-calculator" style="color: var(--primary); margin-right: 8px;"></i> Estimate Your Cost</h4>
-                    <p class="quote-disclaimer" role="note" style="margin:0 0 18px;padding:12px 14px;border-left:4px solid #d71920;background:#fff5f5;color:#394b60;border-radius:5px;font-size:13px;">Illustrative estimate only. This calculator uses simplified sample rates and delivery ranges; it is not a live Velox tariff or confirmed delivery commitment. Contact our team for a formal quote.</p><form id="quoteForm">
+                    <p class="quote-disclaimer" role="note" style="margin:0 0 18px;padding:12px 14px;border-left:4px solid #d71920;background:#fff5f5;color:#394b60;border-radius:5px;font-size:13px;">Indicative estimate informed by published international express courier benchmarks. This is not a carrier live quote or a confirmed Velox tariff. Final charges depend on billable weight, service availability, surcharges and customs requirements.</p><form id="quoteForm">
                         <div class="form-row">
                             <div class="form-group"><label>From Country</label><input type="text" id="fromCountry" placeholder="United Kingdom" value="United Kingdom"></div>
                             <div class="form-group"><label>From City</label><input type="text" id="fromCity" placeholder="London" value="London"></div>
@@ -934,7 +934,7 @@ document.addEventListener("DOMContentLoaded",function(){
                     <!-- Quote Result Display -->
                     <div id="quoteResult" class="quote-result">
                         <h4>Estimated Shipping Cost</h4>
-                        <div class="price" id="estimatedPrice">$0.00</div>
+                        <label for="quoteCurrency" style="display:block;font-size:12px;font-weight:700;margin:10px 0 5px">Display currency</label><select id="quoteCurrency" style="padding:8px 10px;border:1px solid #dce3eb;border-radius:7px;margin-bottom:8px"><option value="USD">USD ($)</option><option value="EUR">EUR (€)</option><option value="GBP">GBP (£)</option><option value="JPY">JPY (¥)</option></select><div class="price" id="estimatedPrice">$0.00</div>
                         <div class="delivery-time" id="estimatedDelivery">Delivery time: --</div>
                         <p class="text-sm">*Rates are estimates. Actual prices may vary based on fuel surcharges and customs fees.</p>
                         <form id="quickQuoteRequestForm" style="margin-top:22px" novalidate>
@@ -950,21 +950,14 @@ document.addEventListener("DOMContentLoaded",function(){
                 <!-- Info Sidebar -->
                 <div class="quote-info animate-fade-up">
                     <h3>Why use our quote tool?</h3>
-                    <p>Get real-time estimates based on current rates from major carriers. No hidden fees.</p>
+                    <p>Compare an indicative estimate against international express courier benchmarks. Final rates are confirmed by the Velox team after reviewing shipment details.</p>
                     <ul class="info-list">
                         <li><i class="fas fa-check-circle"></i> Compare service levels</li>
                         <li><i class="fas fa-check-circle"></i> Volume discounts available</li>
                         <li><i class="fas fa-check-circle"></i> Customs & duties estimated</li>
                         <li><i class="fas fa-check-circle"></i> Fuel surcharges included</li>
                     </ul>
-                    <div class="sample-rates">
-                        <h4>Sample rates (London → New York, 2kg)</h4>
-                        <table>
-                            <tr><td>Express (1-2 days)</td><td><strong>$48.50</strong></td></tr>
-                            <tr><td>Priority (2-3 days)</td><td><strong>$32.90</strong></td></tr>
-                            <tr><td>Economy (5-7 days)</td><td><strong>$24.75</strong></td></tr>
-                        </table>
-                    </div>
+<p class="text-sm" style="margin-top:16px;color:#64748b">Estimates exclude duties, taxes and non-routine customs, remote-area, fuel or special-handling charges unless confirmed in your formal quote.</p>
                 </div>
             </div>
         </div>
@@ -1020,70 +1013,24 @@ document.addEventListener("DOMContentLoaded",function(){
         function toggleMobileNav(){veloxToggleMenu();}
 
         // Quote calculator logic
-        function calculateQuote() {
-            const fromCountry = document.getElementById('fromCountry').value.trim();
-            const toCountry = document.getElementById('toCountry').value.trim();
-            let weight = parseFloat(document.getElementById('weight').value);
-            const packageType = document.getElementById('packageType').value;
-            const serviceLevel = document.getElementById('serviceLevel').value;
-
-            if (isNaN(weight) || weight <= 0) weight = 0.5;
-            
-            // Simple rate calculation (demo)
-            let baseRate = 0;
-            let multiplier = 1;
-            
-            // Zone factor (simplified)
-            const zones = {
-                'united kingdom': 1,
-                'united states': 1.5,
-                'canada': 1.4,
-                'germany': 1.1,
-                'france': 1.1,
-                'australia': 1.8,
-                'china': 1.6,
-                'japan': 1.5,
-                'brazil': 1.7
-            };
-            
-            const fromZone = zones[fromCountry.toLowerCase()] || 1;
-            const toZone = zones[toCountry.toLowerCase()] || 1;
-            const zoneFactor = (fromZone + toZone) / 2;
-            
-            // Package type multiplier
-            const typeMultiplier = { document: 0.8, parcel: 1, pallet: 2.5 };
-            const typeFactor = typeMultiplier[packageType] || 1;
-            
-            // Service multiplier
-            const serviceMultiplier = { express: 1.8, priority: 1.2, economy: 0.8 };
-            const serviceFactor = serviceMultiplier[serviceLevel] || 1;
-            
-            // Base price per kg
-            let pricePerKg = 12.50;
-            let total = pricePerKg * weight * zoneFactor * typeFactor * serviceFactor;
-            
-            // Minimum charge
-            if (total < 15) total = 15;
-            
-            // Format
-            const currency = 'USD';
-            const formatted = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(total);
-            
-            // Delivery time estimate
-            let deliveryText = '';
-            if (serviceLevel === 'express') deliveryText = 'Delivery in 1-2 business days';
-            else if (serviceLevel === 'priority') deliveryText = 'Delivery in 2-4 business days';
-            else deliveryText = 'Delivery in 5-8 business days';
-            
-            // Show result
-            const resultDiv = document.getElementById('quoteResult');
-            document.getElementById('estimatedPrice').innerText = formatted;
-            document.getElementById('estimatedDelivery').innerHTML = `${deliveryText}`;
-            resultDiv.classList.add('show');
+        const fxFallback={USD:1,EUR:0.92,GBP:0.79,JPY:150};
+        async function calculateQuote() {
+            const from=(document.getElementById('fromCountry').value||'').trim().toLowerCase(),to=(document.getElementById('toCountry').value||'').trim().toLowerCase();
+            const weight=Math.max(0.5,parseFloat(document.getElementById('weight').value)||0.5),packageType=document.getElementById('packageType').value,serviceLevel=document.getElementById('serviceLevel').value,currency=document.getElementById('quoteCurrency')?.value||'USD';
+            const groups={americas:['united states','usa','canada','mexico'],europe:['united kingdom','uk','germany','france','italy','spain','netherlands'],asia:['china','japan','singapore','hong kong','india','south korea'],africa:['nigeria','ghana','south africa','kenya'],oceania:['australia','new zealand'],southamerica:['brazil','argentina','chile','colombia']};
+            const group=c=>Object.keys(groups).find(k=>groups[k].includes(c))||'other',g1=group(from),g2=group(to);
+            const routeFactor=g1===g2?1:((g1==='other'||g2==='other')?1.34:1.2),africaFactor=(g1==='africa'||g2==='africa')?1.12:1;
+            const serviceFactor={express:1.25,priority:1.08,economy:0.92}[serviceLevel]||1,packageFactor={document:0.9,parcel:1,pallet:2.2}[packageType]||1;
+            const usdBenchmark=125.90+Math.max(0,weight-0.5)*25,estimateUSD=usdBenchmark*routeFactor*africaFactor*serviceFactor*packageFactor;
+            let rate=fxFallback[currency];if(currency!=='USD'){try{const fx=await fetch('https://api.frankfurter.app/latest?from=USD&to='+currency);if(fx.ok){const data=await fx.json();rate=data.rates?.[currency]||rate;}}catch(e){}}
+            const formatted=new Intl.NumberFormat('en-US',{style:'currency',currency,maximumFractionDigits:currency==='JPY'?0:2}).format(estimateUSD*rate);
+            document.getElementById('estimatedPrice').innerText=formatted;
+            document.getElementById('estimatedDelivery').innerText='Indicative transit range: '+({express:'1–3 business days',priority:'2–5 business days',economy:'5–10 business days'}[serviceLevel]||'subject to confirmation');
+            document.getElementById('quoteResult').classList.add('show');
         }
-        
         // Attach event listener
         document.getElementById('calculateBtn').addEventListener('click', calculateQuote);
+        document.getElementById('quoteCurrency')?.addEventListener('change', calculateQuote);
         
         // Also calculate on Enter key
         const formInputs = document.querySelectorAll('#quoteForm input, #quoteForm select');
