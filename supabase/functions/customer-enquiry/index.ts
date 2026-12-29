@@ -245,6 +245,7 @@ Velox Logistics · ${type === "shipment" ? "Billing Team" : "Customer Support"}`
       return response({ error: "We couldn't send your request right now. Please try again or email support@veloxlogist.com." }, 502, origin);
     }
 
+    let customerAcknowledgementSent: boolean | null = null;
     if (type === "shipment") {
       const acknowledgementHtml = `<p><img src="${logoUrl}" alt="Velox Logistics" width="180" style="display:block;height:auto;max-width:180px"></p>
 <p>Hello ${esc(name)},</p>
@@ -275,7 +276,8 @@ Velox Logistics Billing Team`;
         }),
       });
       const ackResult = await ack.json().catch(() => ({}));
-      if (!ack.ok || !ackResult.id) {
+      customerAcknowledgementSent = ack.ok && !!ackResult.id;
+      if (!customerAcknowledgementSent) {
         console.error("Shipment request received but customer acknowledgement email failed", { status: ack.status });
       }
     }
@@ -283,8 +285,11 @@ Velox Logistics Billing Team`;
     return response({
       ok: true,
       messageId: result.id,
+      customerAcknowledgementSent,
       message: type === "shipment"
-        ? "Your shipment request has been received. A confirmation email is being sent to you. Our billing team will review your details and email payment instructions shortly. No payment has been taken and this is not a booking confirmation."
+        ? customerAcknowledgementSent
+          ? "Your shipment request has been received and the confirmation email has been sent."
+          : "Your shipment request has been received, but the confirmation email could not be sent. Please contact billing@veloxlogist.com to confirm receipt."
         : "Your request has been sent to Velox Logistics Support."
     }, 200, origin);
   } catch {
