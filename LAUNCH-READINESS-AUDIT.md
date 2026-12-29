@@ -262,3 +262,18 @@ Two additional support-interface improvements have been committed:
 **Security item carried to Batch 4:** `public.track_shipment(text)` is a `SECURITY DEFINER` function executable by `anon` and `authenticated`. Its current response is narrowly allowlisted and the read-only test did not expose customer/contact or billing fields. Do not revoke public execution without breaking the intended public tracking feature; Batch 4 must review rate limiting/abuse controls, grants, and monitoring.
 
 **Release remains NOT CLEARED.** Batch 2 source remediation is complete; operational browser and mobile certification remains part of Batch 5.
+
+## Batch 3 — customer support and email workflow remediation — audit branch only
+
+- The customer support widget now distinguishes a customer reply saved to the ticket from a support-team email notification confirmed by the email provider. A failed/unconfirmed notification no longer produces the misleading generic “Message sent” confirmation.
+- The main Support page now checks the customer acknowledgement and internal support-notification delivery flags returned by ticket creation. If the customer acknowledgement is not confirmed, the page directs the customer to contact `support@veloxlogist.com` and quote the generated ticket reference instead of telling them to check an email that may not arrive.
+- Reconnected the legacy Support page chat input to the secure support widget: typed chat text is transferred into the new-ticket message field or the active conversation reply field. If the secure widget is unavailable, the control falls back to the support email address.
+- Hardened the admin ticket-status action: it now requests the updated ticket reference and returns a not-found response if the database did not update exactly one ticket, instead of reporting success after a no-op update.
+- Source review reconfirmed that administrator replies and status changes pass through the authenticated-user and `admin_users` membership check; customer thread reads/replies require a matching SHA-256 token hash and a non-expired server-side timestamp. Support email transport exceptions are caught and surfaced as unconfirmed delivery rather than silently treated as successful delivery.
+- The audit branch includes the 30-day support-token expiry migration and the durable database-backed rate-limit migration. Neither migration has been applied to production. The live Supabase `customer-enquiry` function remains version 7; the updated branch function has not been deployed. Resend remains the transactional email sender; this does not replace Zoho Mail mailbox hosting or inbound customer replies.
+
+**Static verification:** `support-widget.js`, `admin-support.js`, and all 3 inline scripts in `support.html` compiled in a JavaScript parser. Targeted source assertions passed for customer email-result handling, support-page acknowledgement handling, legacy chat message transfer, admin ticket-update row verification, admin membership checks, server-side token expiry, and caught support-email transport errors.
+
+**Not tested:** no real ticket creation, customer reply, admin reply/status change, email delivery/receipt, expiry boundary, rate-limit threshold, multi-instance abuse scenario, browser/device journey, or live database mutation was performed. Idempotent retry protection for a customer message after an ambiguous network timeout remains an operational risk to test and, if needed, address in a later hardening pass. Preview-origin removal and trusted Cloudflare client-IP verification remain pre-deployment gates. No migration was applied and no Edge Function was deployed.
+
+**Batch 3 source remediation is complete; operational certification is not. Release remains NOT CLEARED.**
