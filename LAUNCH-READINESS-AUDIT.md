@@ -126,7 +126,7 @@ The current Supabase security checks still report **Leaked Password Protection D
 
 The connected Supabase project tools available in this workflow do not expose a supported Auth password-settings update operation, so this setting has not been changed. Do not claim it is enabled.
 
-**Required dashboard action:** In Supabase Dashboard, open Authentication → Settings (Auth settings / password security), enable leaked-password protection, and review password policy. Supabase recommends a minimum length of at least 8 characters; use a stronger policy appropriate to the admin/customer account types. Confirm the setting is saved, then rerun the security checks. If the plan does not support the feature, record that limitation and consider an appropriate plan or compensating controls.
+**User decision (29 December 2026):** Leave this setting unchanged for now. Record it as an accepted residual security risk, not an active task. Do not change the setting or block the remaining audit work on it unless the user later reopens this decision. The finding remains visible in the security record and should be reconsidered during a future security review.
 
 Current security issue list continues to flag the public `track_shipment(text)` SECURITY DEFINER RPC for both `anon` and `authenticated`; this remains an intentional public-tracking design under review, not an item to blindly revoke.
 
