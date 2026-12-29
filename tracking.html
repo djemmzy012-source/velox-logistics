@@ -2040,6 +2040,30 @@ footer .footer-bottom .legal{justify-content:center!important;gap:14px!important
  .tracking-result-section .result-card .details-grid{grid-template-columns:1fr!important}
 }
 
+        /* Clear, responsive customer-facing shipment history. */
+        .tracking-result-section { padding: 42px 0 64px; background: #f7f8fa; }
+        .tracking-result-section .result-card { max-width: 980px; margin: 0 auto; border: 1px solid #e7eaf0; border-radius: 18px; box-shadow: 0 12px 34px rgba(10,20,40,.07); }
+        .tracking-result-section .result-card .header { background: #fff; color: #111827; border-bottom: 1px solid #edf0f4; padding: 24px 30px; }
+        .tracking-result-section .result-card .header .number { font-size: 1.18rem; color: #111827; overflow-wrap: anywhere; }
+        .tracking-result-section .result-card .header .number i { color: #C8102E; }
+        .tracking-result-section .result-card .header .status-badge { background: #fff1f2; color: #a50e26; border: 1px solid #fecdd3; padding: 7px 14px; border-radius: 999px; }
+        .tracking-result-section .result-card .body { padding: 28px 30px 32px; }
+        .tracking-result-section .result-card .details-grid { background: #fff; border: 1px solid #edf0f4; border-radius: 14px; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px 24px; padding: 20px; }
+        .tracking-result-section .result-card .details-grid .item label { color: #7b8494; font-size: .68rem; letter-spacing: .7px; }
+        .tracking-result-section .result-card .details-grid .item .value { color: #172033; font-size: .96rem; overflow-wrap: anywhere; }
+        .tracking-result-section .result-card .body h4 { font-size: 1.12rem; margin: 8px 0 18px !important; }
+        .tracking-timeline { margin: 0; padding: 4px 0 4px 38px; }
+        .timeline-item { padding: 0 0 28px 20px; }
+        .timeline-item .date { color: #7b8494; font-size: .78rem; font-weight: 600; margin-bottom: 5px; }
+        .timeline-item .status { font-size: .98rem; color: #172033; line-height: 1.45; }
+        .timeline-item .location { margin-top: 5px; color: #596579; font-size: .84rem; }
+        .timeline-item .notes { margin-top: 5px; color: #687386; font-style: normal; font-size: .84rem; line-height: 1.55; }
+        .timeline-item.is-current .status, .timeline-item.is-current .status i { color: #C8102E; }
+        .tracking-history-empty { display: flex; align-items: flex-start; gap: 14px; padding: 20px; border: 1px solid #edf0f4; border-radius: 14px; background: #fafbfc; color: #263247; }
+        .tracking-history-empty > i { color: #C8102E; font-size: 1.15rem; margin-top: 3px; }
+        .tracking-history-empty strong { display: block; margin-bottom: 4px; }
+        .tracking-history-empty p { color: #687386; font-size: .88rem; line-height: 1.55; margin: 0; }
+        @media (max-width: 640px) { .tracking-result-section { padding: 28px 0 44px; } .tracking-result-section .result-card .header { padding: 20px; align-items: flex-start; flex-direction: column; gap: 12px; } .tracking-result-section .result-card .header .number { font-size: 1rem; } .tracking-result-section .result-card .body { padding: 20px; } .tracking-result-section .result-card .details-grid { padding: 16px; gap: 16px 12px; } .tracking-timeline { padding-left: 30px; } .timeline-item { padding-left: 16px; } }
     </style>
 </head>
 <body>
@@ -2816,55 +2840,9 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
                 };
             });
 
-            let currentStageIndex = orderStatus === 'customs_hold'
-                ? stageOrder.indexOf('in_transit')
-                : stageOrder.indexOf(orderStatus);
-
-            if (currentStageIndex < 0) {
-                const lastStatus = rows.length
-                    ? rows[rows.length - 1].status
-                    : 'pending';
-
-                currentStageIndex = lastStatus === 'customs_hold'
-                    ? stageOrder.indexOf('in_transit')
-                    : stageOrder.indexOf(lastStatus);
-            }
-
-            if (currentStageIndex < 0) currentStageIndex = 0;
-
-            if (!rows.some(row => row.status === orderStatus)) {
-                rows.push({
-                    status: orderStatus,
-                    timestamp: null,
-                    location: '',
-                    notes: ''
-                });
-            }
-
-            const currentEventIndex = rows.reduce((found, row, index) =>
-                row.status === orderStatus ? index : found, -1
-            );
-
-            const activeIndex = currentEventIndex >= 0
-                ? currentEventIndex
-                : rows.length - 1;
-
-            stageOrder.forEach((stage, index) => {
-                if (
-                    index > currentStageIndex &&
-                    !rows.some(row => row.status === stage)
-                ) {
-                    rows.push({
-                        status: stage,
-                        timestamp: null,
-                        location: '',
-                        notes: 'Awaiting shipment update',
-                        isFuture: true
-                    });
-                }
-            });
-
+            // Show recorded shipment events only; do not invent future milestones.
             const delivered = orderStatus === 'delivered';
+            const activeIndex = rows.length - 1;
             const progress = delivered
                 ? 1
                 : rows.length > 1
@@ -2977,7 +2955,7 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
                             Shipment Progress
                         </h4>
 
-                        <div class="tracking-timeline" style="--timeline-progress: ${timelineProgress};">${timelineHTML}</div>
+                        ${rows.length ? `<div class="tracking-timeline" style="--timeline-progress: ${timelineProgress};">${timelineHTML}</div>` : `<div class="tracking-history-empty"><i class="fas fa-clock"></i><div><strong>No tracking history recorded yet</strong><p>The current shipment status is shown above. New tracking events will appear here when they are recorded.</p></div></div>`}
                     </div>
                 </div>
             `;
