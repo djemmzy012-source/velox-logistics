@@ -66,9 +66,19 @@ Deno.serve(async (req: Request) => {
   const detailsHtml = safeDetails.length
     ? safeDetails.map(([key, value]) => `<p style="margin:6px 0"><strong>${esc(key)}:</strong> ${esc(value)}</p>`).join("")
     : "";
-  const detailsText = safeDetails.map(([key, value]) => `${key}: ${value}`).join("\\n");
+  const detailsText = safeDetails.map(([key, value]) => `${key}: ${value}`).join("\n");
   const subject = `Velox Logistics — ${labels[type]}`;
-  const html = `<div style="margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#222;background:#fff"><p style="margin:0 0 18px"><img src="${logoUrl}" alt="Velox Logistics" style="display:block;max-width:190px;max-height:54px"></p><p style="margin:0 0 8px"><strong>Velox Logistics — Website Submission</strong></p><h2 style="font-size:20px;font-weight:600;margin:0 0 18px">${esc(labels[type])}</h2><p style="margin:6px 0"><strong>Name:</strong> ${esc(name)}</p><p style="margin:6px 0"><strong>Email:</strong> ${esc(email)}</p><p style="margin:6px 0"><strong>Phone:</strong> ${esc(phone || "Not provided")}</p>${detailsHtml}<p style="margin:20px 0 6px"><strong>Message / Notes</strong></p><p style="margin:0 0 18px;white-space:pre-wrap">${esc(message || "No additional message provided.")}</p><hr style="border:0;border-top:1px solid #ddd;margin:20px 0"><p style="margin:0;color:#555;font-size:12px">Submitted through the official Velox Logistics website. Reply directly to this email to contact the customer.</p><p style="margin:14px 0 0;color:#555;font-size:12px">Velox Logistics · Customer Support</p></div>`;
+  const html = `<p><img src="${logoUrl}" alt="Velox Logistics" width="180" style="display:block;height:auto;max-width:180px"></p>
+<p><strong>Velox Logistics — Website Submission</strong></p>
+<p><strong>${esc(labels[type])}</strong></p>
+<p><strong>Name:</strong> ${esc(name)}<br>
+<strong>Email:</strong> ${esc(email)}<br>
+<strong>Phone:</strong> ${esc(phone || "Not provided")}</p>
+${detailsHtml}
+<p><strong>Message / Notes</strong><br>
+${esc(message || "No additional message provided.").replace(/\\n/g, "<br>")}</p>
+<p>Submitted through the official Velox Logistics website. Reply directly to this email to contact the customer.</p>
+<p>Velox Logistics · Customer Support</p>`;
   const plainText = `Velox Logistics — Website Submission
 
 ${labels[type]}
