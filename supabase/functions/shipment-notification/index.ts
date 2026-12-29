@@ -77,7 +77,7 @@ Deno.serve(async (req: Request) => {
     if (body.test_mode === true) {
       const testRecipient = cleanText(body.test_recipient).toLowerCase();
       const approvedTestInbox = "djemmzy012@gmail.com";
-      if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(testRecipient) || testRecipient !== approvedTestInbox) {
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(testRecipient) || testRecipient !== approvedTestInbox) {
         return jsonResponse({ error: "Test mode is restricted to the approved owner inbox." }, 403);
       }
 
@@ -94,7 +94,7 @@ Deno.serve(async (req: Request) => {
         "Please check the branded email card, company logo and formatting.",
         "Velox Logistics", "https://veloxlogist.com",
         "support@veloxlogist.com", "+1 (559) 508-3927",
-      ].join("\\n");
+      ].join("\n");
 
       const testResponse = await fetch("https://api.resend.com/emails", {
         method: "POST",
