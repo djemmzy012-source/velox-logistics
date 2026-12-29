@@ -108,3 +108,13 @@ Reviewed the live definition and grants for `public.track_shipment(text)`:
 
 **Decision:** Do not blindly revoke public execution: unauthenticated tracking appears to be an intentional customer-facing feature, and doing so may break the website. Keep the narrow RPC projection, but verify tracking-number unpredictability/entropy, prevent sensitive location-history values from being stored, and add request throttling/monitoring at the edge. Revisit whether `authenticated` needs execute separately. The RPC has not been changed.
 
+
+
+## Tracking-number issuance review
+
+The admin shipment-creation flow requires an operator to type the tracking number manually. It checks that the value is non-empty and not duplicated in the currently loaded client-side shipment list, but it does not enforce a minimum length, a high-entropy format, or a server-side uniqueness constraint in this flow. No automatic secure tracking-number generator was found in the reviewed creation path.
+
+**Risk:** If operators use short or sequential values (for example, the illustrative `VX123456` format shown elsewhere in the interface), public tracking lookups may be enumerable. The duplicate check in the browser is not a security control against concurrent inserts or direct API writes.
+
+**Recommended gate before launch:** Adopt a server-side issuance process using a cryptographically secure random identifier with sufficient entropy (target at least 96 bits), enforce uniqueness in the database, and ensure admin creation uses that process rather than relying on manually chosen identifiers. Keep public tracking output narrowly allowlisted and add edge/WAF throttling plus monitoring. This is a recommendation only; no live issuance behavior or database constraint has been changed.
+
