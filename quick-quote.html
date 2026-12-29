@@ -1119,5 +1119,6 @@ window.sendVeloxEnquiry=async function(payload,statusNode,button){
  finally{if(button){button.disabled=false;button.textContent=button.dataset.originalText||"Submit";}}
 };
 document.addEventListener("DOMContentLoaded",()=>{const f=document.getElementById("quickQuoteRequestForm");if(!f)return;f.elements.formStartedAt.value=Date.now();f.addEventListener("submit",async e=>{e.preventDefault();if(!f.reportValidity())return;const val=id=>document.getElementById(id)?.value||"";const payload={type:"quote",name:f.querySelector('[name="name"]').value,email:f.querySelector('[name="email"]').value,phone:f.querySelector('[name="phone"]').value,message:f.querySelector('[name="message"]').value,website:f.elements.website.value,formStartedAt:Number(f.elements.formStartedAt.value),details:{fromCountry:val("fromCountry"),fromCity:val("fromCity"),toCountry:val("toCountry"),toCity:val("toCity"),weightKg:val("weight"),packageType:val("packageType"),serviceLevel:val("serviceLevel"),estimatedPrice:val("estimatedPrice"),estimatedDelivery:val("estimatedDelivery")}};const ok=await window.sendVeloxEnquiry(payload,f.querySelector(".velox-form-status"),f.querySelector('button[type="submit"]'));if(ok){f.reset();f.elements.formStartedAt.value=Date.now();}});});
-</script></body>
+</script><script src="support-widget.js" defer></script>
+</body>
 </html>
