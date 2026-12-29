@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   const STORAGE_KEY = "veloxLanguage";
-  const supported = ["en", "de", "fr", "ru", "zh"];
+  const supported = ["en", "de", "fr", "ru", "zh", "ch"];
   const nav = {
     en: {home:"Home",services:"Services",freight:"Freight",customs:"Customs",logistics:"Logistics",about:"About",contact:"Contact",locations:"Locations",tracking:"Track & Trace",customsHelp:"Customs Help",track:"Track",ship:"Ship Now",quickQuote:"Quick Quote"},
     de: {home:"Startseite",services:"Dienstleistungen",freight:"Fracht",customs:"Zoll",logistics:"Logistik",about:"Über uns",contact:"Kontakt",locations:"Standorte",tracking:"Sendungsverfolgung",customsHelp:"Zollhilfe",track:"Verfolgen",ship:"Jetzt versenden",quickQuote:"Schnellangebot"},
@@ -63,7 +63,8 @@
         if (!el.hasAttribute(attr)) return;
         const original = el.getAttribute("data-velox-original-" + attr) || el.getAttribute(attr);
         if (!el.hasAttribute("data-velox-original-" + attr)) el.setAttribute("data-velox-original-" + attr, original);
-        const translated = commonText[original] && commonText[original][lang];
+        const language = lang === "ch" ? "zh" : lang;
+        const translated = commonText[original] && commonText[original][language];
         el.setAttribute(attr, translated || original);
       });
       el.childNodes.forEach(function (node) {
@@ -75,7 +76,8 @@
       });
     });
   }
-    const routeKeys = {
+    nav.ch = nav.zh;
+  const routeKeys = {
     "index.html":"home","services.html":"services","freight.html":"freight","customs.html":"customs",
     "logistics.html":"logistics","about.html":"about","support.html":"contact","contact.html":"contact",
     "locations.html":"locations","tracking.html":"tracking","quick-quote.html":"quickQuote"
