@@ -195,28 +195,49 @@ Deno.serve(async (req: Request) => {
       "Velox Logistics", "https://veloxlogist.com", "support@veloxlogist.com", "+1 (559) 508-3927",
     ].join("\n");
 
-    const resendResponse = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        from: "Velox Logistics <tracking@veloxlogist.com>",
-        reply_to: "support@veloxlogist.com",
-        to: recipients,
-        subject,
-        html,
-        text: textBody,
-      }),
-    });
+    // Send one message per recipient so sender and receiver email addresses remain private.
+    const deliveryResults: Array<{ recipient: string; id?: string; error?: unknown }> = [];
+    for (const recipient of recipients) {
+      const resendResponse = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          from: "Velox Logistics <tracking@veloxlogist.com>",
+          reply_to: "support@veloxlogist.com",
+          to: [recipient],
+          subject,
+          html,
+          text: textBody,
+        }),
+      });
 
-    const resendResult = await resendResponse.json().catch(() => ({}));
-    if (!resendResponse.ok) {
-      console.error("Resend delivery error:", resendResult);
-      return jsonResponse({ error: "The notification email could not be sent.", details: resendResult }, 502);
+      const resendResult = await resendResponse.json().catch(() => ({}));
+      if (!resendResponse.ok) {
+        console.error("Resend delivery error:", { recipient, result: resendResult });
+        deliveryResults.push({ recipient, error: resendResult });
+      } else {
+        deliveryResults.push({ recipient, id: resendResult.id });
+      }
     }
 
-    console.log("Velox notification accepted by Resend:", {
-      trackingNumber, status, event, recipientCount: recipients.length, resendId: resendResult.id,
+    const sentCount = deliveryResults.filter((result) => result.id).length;
+    const failedCount = deliveryResults.length - sentCount;
+    console.log("Velox notification delivery results:", {
+      trackingNumber, status, event, recipientCount: recipients.length, sentCount, failedCount,
     });
+
+    if (failedCount > 0) {
+      return jsonResponse({
+        success: false,
+        error: sentCount > 0
+          ? "The notification was sent to some recipients but not all."
+          : "The notification email could not be sent.",
+        recipient_count: recipients.length,
+        sent_count: sentCount,
+        failed_count: failedCount,
+      }, 502);
+    }
+
     return jsonResponse({
       success: true,
       message: "Shipment notification accepted for delivery.",
@@ -224,7 +245,8 @@ Deno.serve(async (req: Request) => {
       shipment_status: status,
       notification_type: isCreated ? "Shipment Created" : notice.subject,
       recipient_count: recipients.length,
-      email_id: resendResult.id,
+      sent_count: sentCount,
+      email_ids: deliveryResults.map((result) => result.id),
     });
   } catch (error) {
     console.error("Shipment notification error:", error instanceof Error ? error.message : error);
