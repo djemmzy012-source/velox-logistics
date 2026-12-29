@@ -14,10 +14,10 @@
                ROOT & RESET
         ============================================================ */
         :root {
-            --primary: #1268C4;
-            --primary-dark: #0B4F9C;
-            --secondary: #F28C28;
-            --secondary-dark: #D97706;
+            --primary: #0B2348;
+            --primary-dark: #071A36;
+            --secondary: #C51F32;
+            --secondary-dark: #A7192D;
             --dark: #0A0A1A;
             --dark-light: #1A1A2E;
             --gray-50: #FAFAFA;
@@ -71,7 +71,7 @@
 
         .container { max-width: var(--container); margin: 0 auto; padding: 0 24px; width: 100%; }
         .section-padding { padding: 80px 0; }
-        .section-label { display: inline-block; background: rgba(18, 104, 196, 0.08); color: var(--primary); padding: 6px 18px; border-radius: var(--radius-full); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 16px; }
+        .section-label { display: inline-block; background: rgba(11, 35, 72, 0.08); color: var(--primary); padding: 6px 18px; border-radius: var(--radius-full); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 16px; }
         .section-title { font-size: 2.8rem; font-weight: 800; line-height: 1.15; margin-bottom: 12px; color: var(--dark); letter-spacing: -0.5px; }
         .section-title .highlight { color: var(--primary); position: relative; }
         .section-title .highlight::after { content: ''; position: absolute; bottom: 2px; left: 0; width: 100%; height: 4px; background: var(--secondary); border-radius: 2px; }
@@ -80,9 +80,9 @@
         .text-center .section-subtitle { margin: 0 auto; }
 
         .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 28px; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; border: none; cursor: pointer; transition: var(--transition); font-family: inherit; }
-        .btn-primary { background: var(--primary); color: var(--white); box-shadow: 0 4px 16px rgba(18, 104, 196, 0.20); }
-        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(18, 104, 196, 0.30); }
-        .btn-secondary { background: var(--secondary); color: var(--dark); box-shadow: 0 4px 16px rgba(242, 140, 40, 0.20); }
+        .btn-primary { background: var(--primary); color: var(--white); box-shadow: 0 4px 16px rgba(11, 35, 72, 0.20); }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(11, 35, 72, 0.30); }
+        .btn-secondary { background: var(--secondary); color: var(--dark); box-shadow: 0 4px 16px rgba(197, 31, 50, 0.20); }
         .btn-secondary:hover { background: var(--secondary-dark); transform: translateY(-2px); }
         .btn-outline { background: transparent; color: var(--dark); border: 2px solid var(--gray-300); }
         .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
@@ -135,7 +135,7 @@
             content: '';
             position: absolute;
             top: 0; left: -100%; width: 100%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(242, 140, 40, 0.04), transparent);
+            background: linear-gradient(90deg, transparent, rgba(197, 31, 50, 0.04), transparent);
             animation: shimmer 6s linear infinite;
             background-size: 200% 100%;
         }
@@ -178,7 +178,7 @@
         .top-bar-right .top-cta:hover { background: var(--white); transform: scale(1.04); }
         .top-bar-right .top-phone { display: flex; align-items: center; gap: 4px; color: var(--secondary); font-weight: 700; font-size: 0.75rem; }
 
-        .top-bar .marquee-strip { background: rgba(242, 140, 40, 0.04); padding: 3px 0; overflow: hidden; border-top: 1px solid rgba(255, 255, 255, 0.03); margin-top: 4px; }
+        .top-bar .marquee-strip { background: rgba(197, 31, 50, 0.04); padding: 3px 0; overflow: hidden; border-top: 1px solid rgba(255, 255, 255, 0.03); margin-top: 4px; }
         .top-bar .marquee-strip .marquee-content { display: flex; gap: 40px; animation: marquee 30s linear infinite; white-space: nowrap; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 1px; color: rgba(255, 255, 255, 0.35); }
         .top-bar .marquee-strip .marquee-content span { display: inline-flex; align-items: center; gap: 6px; }
         .top-bar .marquee-strip .marquee-content span i { color: var(--secondary); }
@@ -200,7 +200,7 @@
         .nav-links a::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: var(--primary); transition: var(--transition); }
         .nav-links a:hover::after { width: 100%; }
         .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-        .nav-actions .btn-track { background: var(--primary); color: var(--white); padding: 8px 18px; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; border: none; cursor: pointer; transition: var(--transition); font-family: inherit; box-shadow: 0 4px 12px rgba(18, 104, 196, 0.20); }
+        .nav-actions .btn-track { background: var(--primary); color: var(--white); padding: 8px 18px; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; border: none; cursor: pointer; transition: var(--transition); font-family: inherit; box-shadow: 0 4px 12px rgba(11, 35, 72, 0.20); }
         .nav-actions .btn-track:hover { background: var(--primary-dark); transform: translateY(-2px); }
         .nav-actions .btn-ship { background: var(--secondary); color: var(--dark); padding: 8px 18px; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; border: none; cursor: pointer; transition: var(--transition); font-family: inherit; }
         .nav-actions .btn-ship:hover { background: var(--secondary-dark); transform: translateY(-2px); }
@@ -249,7 +249,7 @@
             font-size: 0.95rem; font-family: inherit; transition: var(--transition); background: var(--white); color: var(--dark);
         }
         .ship-form .form-group input:focus, .ship-form .form-group select:focus, .ship-form .form-group textarea:focus {
-            outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(18, 104, 196, 0.04);
+            outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(11, 35, 72, 0.04);
         }
         .ship-form .form-group textarea { resize: vertical; min-height: 80px; }
         .ship-form .form-section-title { font-size: 1.2rem; font-weight: 800; color: var(--dark); margin: 32px 0 16px; padding-bottom: 8px; border-bottom: 2px solid var(--gray-200); display: flex; align-items: center; gap: 8px; }
@@ -421,7 +421,7 @@ footer .footer-bottom .legal{justify-content:center!important;gap:14px!important
     <!-- ============================================================
     TOP BAR (with data-i18n for all text)
     ============================================================ -->
-    <header class="main-nav"><div class="container"><a class="logo" href="index.html" aria-label="Velox Logistics home"><img src="./Velox-Logistics-Logo.svg" alt="Velox Logistics"></a><nav class="nav-links" id="navLinks" aria-label="Main navigation"><div class="mobile-drawer-top"><a class="mobile-drawer-brand" href="index.html">Velox Logistics</a><a href="quick-quote.html" class="mobile-drawer-quote">Ship Now</a><button class="mobile-drawer-close" type="button" onclick="veloxToggleMenu(false)" aria-label="Close menu">×</button></div><a href="index.html">Home</a><a href="services.html">Services</a><a href="freight.html">Freight</a><a href="customs.html">Customs</a><a href="logistics.html">Logistics</a><a href="about.html">About</a><a href="support.html">Contact</a><div class="mobile-nav-divider"></div><a class="mobile-only-nav-link" href="locations.html">Locations</a><a class="mobile-only-nav-link" href="tracking.html">Track &amp; Trace</a><a class="mobile-only-nav-link" href="customs.html">Customs Help</a><div class="mobile-drawer-contact"><a href="tel:+12025550186">+1 (202) 555-0186</a><a href="mailto:support@veloxlogist.com">support@veloxlogist.com</a><select class="drawer-language-select" id="mobileLangSelect"><option value="en">EN — English</option><option value="de">DE — Deutsch</option><option value="fr">FR — Français</option><option value="ru">RU — Русский</option><option value="zh">中文 — Chinese</option></select></div></nav><div class="nav-actions"><a class="btn-track" href="tracking.html"><i class="fas fa-search"></i> Track</a><a class="btn-ship" href="ship.html"><i class="fas fa-bolt"></i> Ship Now</a><button class="menu-toggle" type="button" onclick="veloxToggleMenu()" aria-label="Open menu" aria-expanded="false"><i class="fas fa-bars"></i></button></div></div></header><div class="velox-menu-backdrop" onclick="veloxToggleMenu(false)"></div><script>
+    <header class="main-nav"><div class="container"><a class="logo" href="index.html" aria-label="Velox Logistics home"><img src="./Velox-Logistics-Logo.svg" alt="Velox Logistics"></a><nav class="nav-links" id="navLinks" aria-label="Main navigation"><div class="mobile-drawer-top"><a class="mobile-drawer-brand" href="index.html">Velox Logistics</a><a href="quick-quote.html" class="mobile-drawer-quote">Ship Now</a><button class="mobile-drawer-close" type="button" onclick="veloxToggleMenu(false)" aria-label="Close menu">×</button></div><a href="index.html">Home</a><a href="services.html">Services</a><a href="freight.html">Freight</a><a href="customs.html">Customs</a><a href="logistics.html">Logistics</a><a href="about.html">About</a><a href="support.html">Contact</a><div class="mobile-nav-divider"></div><a class="mobile-only-nav-link" href="locations.html">Locations</a><a class="mobile-only-nav-link" href="tracking.html">Track &amp; Trace</a><a class="mobile-only-nav-link" href="customs.html">Customs Help</a><div class="mobile-drawer-contact"><a href="mailto:support@veloxlogist.com">support@veloxlogist.com</a><select class="drawer-language-select" id="mobileLangSelect"><option value="en">EN — English</option><option value="de">DE — Deutsch</option><option value="fr">FR — Français</option><option value="ru">RU — Русский</option><option value="zh">中文 — Chinese</option></select></div></nav><div class="nav-actions"><a class="btn-track" href="tracking.html"><i class="fas fa-search"></i> Track</a><a class="btn-ship" href="ship.html"><i class="fas fa-bolt"></i> Ship Now</a><button class="menu-toggle" type="button" onclick="veloxToggleMenu()" aria-label="Open menu" aria-expanded="false"><i class="fas fa-bars"></i></button></div></div></header><div class="velox-menu-backdrop" onclick="veloxToggleMenu(false)"></div><script>
 function veloxToggleMenu(force){
  const nav=document.getElementById("navLinks");
  const button=document.querySelector(".menu-toggle");
@@ -620,7 +620,7 @@ document.addEventListener("DOMContentLoaded",function(){
                         <div class="invoice-number">ESTIMATE ONLY — NOT AN INVOICE OR BOOKING</div>
                     </div>
                     <div class="invoice-body">
-                    <p style="margin:0 0 22px;padding:12px 14px;border-left:4px solid #C8102E;background:#F5F7FA;color:#405064;font-size:13px;font-weight:600;">ESTIMATE ONLY — This document is for planning purposes. It is not a booking confirmation, tax invoice or payment request.</p>
+                    <p style="margin:0 0 22px;padding:12px 14px;border-left:4px solid #C51F32;background:#F5F7FA;color:#405064;font-size:13px;font-weight:600;">ESTIMATE ONLY — This document is for planning purposes. It is not a booking confirmation, tax invoice or payment request.</p>
                         <div class="invoice-details">
                             <div class="detail-block">
                                 <h5 data-i18n="sender">Sender</h5>
@@ -725,7 +725,7 @@ document.addEventListener("DOMContentLoaded",function(){
                     </ul>
                 </div>
             </div>
-            <div class="footer-contact"><strong>Velox Logistics</strong><span>6300 Etzel Ave, Saint Louis, MO 63133, USA</span><a href="tel:+12025550186">+1 (202) 555-0186</a><a href="mailto:support@veloxlogist.com">support@veloxlogist.com</a></div>
+            <div class="footer-contact"><strong>Velox Logistics</strong><span>6300 Etzel Ave, Saint Louis, MO 63133, USA</span><a href="mailto:support@veloxlogist.com">support@veloxlogist.com</a></div>
             <div class="footer-bottom"><div class="copyright"><i class="fas fa-copyright"></i> 2026 Velox Logistics — All rights reserved.</div><div class="legal"><a href="privacy-policy.html">Privacy</a><a href="terms.html">Terms</a><a href="privacy-policy.html#cookies">Cookies</a><a href="accessibility.html">Accessibility</a></div></div>
         </div>
     </footer>
@@ -829,8 +829,8 @@ document.addEventListener("DOMContentLoaded",function(){
                 <style>
                     body { font-family: 'Inter', sans-serif; padding: 40px; }
                     .invoice-header { display: flex; justify-content: space-between; margin-bottom: 30px; }
-                    .invoice-title { font-size: 24px; font-weight: 900; color: #1268C4; }
-                    .invoice-title span { color: #1a1a2e; background: #F28C28; padding: 0 8px; border-radius: 4px; }
+                    .invoice-title { font-size: 24px; font-weight: 900; color: #0B2348; }
+                    .invoice-title span { color: #1a1a2e; background: #C51F32; padding: 0 8px; border-radius: 4px; }
                     .invoice-number { font-size: 14px; color: #757575; }
                     .invoice-details { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 20px; }
                     .detail-block h5 { font-size: 11px; text-transform: uppercase; color: #BDBDBD; }
@@ -842,7 +842,7 @@ document.addEventListener("DOMContentLoaded",function(){
                     .invoice-total { display: flex; justify-content: flex-end; padding-top: 16px; border-top: 2px solid #eee; }
                     .total-box { text-align: right; }
                     .total-box .label { font-size: 11px; text-transform: uppercase; color: #BDBDBD; }
-                    .total-box .amount { font-size: 28px; font-weight: 900; color: #1268C4; }
+                    .total-box .amount { font-size: 28px; font-weight: 900; color: #0B2348; }
                     .invoice-actions { display: none; }
                 </style>
                 <style id="velox-logo-override">
@@ -1006,8 +1006,8 @@ document.addEventListener("DOMContentLoaded",()=>{const f=document.getElementByI
                 testimonial_3: "Their customer service is second to none. Every shipment is tracked, and I always know exactly where my parcels are.",
                 testimonial_3_title: "E-commerce Founder, ModaVibe",
                 quick_tools: "Quick Tools", send: "Send", receive: "Receive", shop: "Shop", business: "Business", international: "International", help: "Help",
-                tracking_label: "Real-Time Tracking", tracking_title: "Track Your", tracking_title_highlight: "Shipment",
-                tracking_desc: "Enter your Velox tracking number to see real-time updates and delivery status.",
+                tracking_label: "Shipment Tracking", tracking_title: "Track Your", tracking_title_highlight: "Shipment",
+                tracking_desc: "Enter your Velox tracking number to see available shipment events and delivery status.",
                 footer_desc: "Global express and freight solutions built on reliability, speed, and a commitment to sustainable supply chains. Supporting businesses with international logistics solutions.",
                 footer_quick: "Quick Links", footer_support: "Customer Service", footer_company: "Company",
                 nav_track: "Track a Shipment", nav_quote: "Get a Quote", nav_about: "About Us", nav_services: "Services", nav_freight: "Freight", nav_customs: "Customs", nav_logistics: "Logistics",
@@ -1015,9 +1015,9 @@ document.addEventListener("DOMContentLoaded",()=>{const f=document.getElementByI
                 about_us: "About Velox", newsroom: "Newsroom", careers: "Careers", privacy: "Privacy Policy", terms: "Terms of Use", copyright: "All rights reserved.", cookies: "Cookies", accessibility: "Accessibility",
                 // Ship page specific keys
                 locations: "Locations", track_trace: "Track & Trace", customs_help: "Customs Help", quick_quote: "Quick Quote", support_24_7: "Customer Support",
-                marquee_1: "7M+ Shipments Delivered", marquee_2: "50+ Countries Served", marquee_3: "99.7% On-Time Delivery", marquee_4: "Shipment Assistance",
-                marquee_5: "Global Freight & Logistics", marquee_6: "Customs Clearance Experts", marquee_7: "Real-Time Tracking", marquee_8: "Sustainable Supply Chains",
-                marquee_9: "18+ Years of Excellence", marquee_10: "50K+ Business Clients", marquee_11: "Book a Shipment Available", marquee_12: "Free Package Pickup",
+                marquee_1: "7M+ Shipments Delivered", marquee_2: "50+ Countries Served", marquee_3: "Shipment Status Updates", marquee_4: "Shipment Assistance",
+                marquee_5: "Global Freight & Logistics", marquee_6: "Customs Clearance Experts", marquee_7: "Shipment Tracking", marquee_8: "Sustainable Supply Chains",
+                marquee_9: "Global Logistics Services", marquee_10: "Customer Logistics Support", marquee_11: "Book a Shipment Available", marquee_12: "Pickup Options by Enquiry",
                 ship_now_badge: "SHIP NOW",
                 ship_hero_title_1: "Create Your", ship_hero_title_2: "Shipment",
                 ship_hero_desc: "Fill in the details below to generate a shipping label, estimate costs, and book your shipment with Velox Logistics.",
@@ -1267,7 +1267,7 @@ document.addEventListener("DOMContentLoaded",()=>{const f=document.getElementByI
                 contact: "Contáctenos", help_center: "Centro de ayuda", claims: "Reclamos y devoluciones", feedback: "Comentarios", ticket: "Enviar un ticket", informed_delivery: "Entrega informada",
                 about_us: "Acerca de Velox", newsroom: "Sala de prensa", careers: "Carreras", privacy: "Política de privacidad", terms: "Términos de uso", copyright: "Todos los derechos reservados.", cookies: "Cookies", accessibility: "Accesibilidad",
                 locations: "Ubicaciones", track_trace: "Rastrear", customs_help: "Ayuda aduanal", quick_quote: "Cotización rápida", support_24_7: "Asistencia de envíos",
-                marquee_1: "7M+ envíos entregados", marquee_2: "50+ países atendidos", marquee_3: "99.7% entregas a tiempo", marquee_4: "Asistencia de envíos",
+                marquee_1: "7M+ envíos entregados", marquee_2: "50+ países atendidos", marquee_3: "Actualizaciones de envíos", marquee_4: "Asistencia de envíos",
                 marquee_5: "Carga y logística global", marquee_6: "Expertos en aduanas", marquee_7: "Rastreo en tiempo real", marquee_8: "Cadenas de suministro sostenibles",
                 marquee_9: "18+ años de excelencia", marquee_10: "50K+ clientes empresariales", marquee_11: "Book a Shipment disponible", marquee_12: "Recogida gratuita de paquetes",
                 ship_now_badge: "ENVIAR AHORA",
@@ -1351,7 +1351,7 @@ document.addEventListener("DOMContentLoaded",()=>{const f=document.getElementByI
                 contact: "联系我们", help_center: "帮助中心", claims: "索赔与退货", feedback: "反馈", ticket: "提交工单", informed_delivery: "知情配送",
                 about_us: "关于Velox", newsroom: "新闻室", careers: "职业", privacy: "隐私政策", terms: "使用条款", copyright: "保留所有权利。", cookies: "Cookies", accessibility: "无障碍",
                 locations: "地点", track_trace: "追踪", customs_help: "海关帮助", quick_quote: "快速报价", support_24_7: "客户支持",
-                marquee_1: "700万+ 货物已送达", marquee_2: "50+ 服务国家", marquee_3: "99.7% 准时交付", marquee_4: "货运协助",
+                marquee_1: "700万+ 货物已送达", marquee_2: "50+ 服务国家", marquee_3: "货运状态更新", marquee_4: "货运协助",
                 marquee_5: "全球货运与物流", marquee_6: "清关专家", marquee_7: "实时追踪", marquee_8: "可持续供应链",
                 marquee_9: "18+ 年卓越经验", marquee_10: "5万+ 企业客户", marquee_11: "Book a Shipment 可用", marquee_12: "免费包裹取件",
                 ship_now_badge: "立即发货",
