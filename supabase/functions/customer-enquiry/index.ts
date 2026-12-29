@@ -166,6 +166,9 @@ Deno.serve(async (req: Request) => {
   else if (!action && ["contact", "quote", "shipment"].includes(formType)) rateLimit = { bucket: `form-${formType}`, maximum: 5 };
 
   if (rateLimit) {
+    if (ip === "unknown") {
+      return response({ error: "We are temporarily unable to verify this request. Please try again shortly." }, 503, origin);
+    }
     try {
       const allowed = await consumeRateLimit(ip, rateLimit.bucket, rateLimit.maximum, 600);
       if (!allowed) return response({ error: "Too many requests. Please wait a few minutes and try again." }, 429, origin);
