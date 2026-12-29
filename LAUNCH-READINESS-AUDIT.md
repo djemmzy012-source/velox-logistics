@@ -201,3 +201,9 @@ Two additional support-interface improvements have been committed:
 - Added an indexed `updated_at` column path and a restricted `prune_customer_enquiry_rate_limits()` maintenance RPC to the rate-limit migration. It deletes buckets inactive for more than 24 hours and returns the deleted-row count.
 - Execution is restricted to `service_role`; public, anonymous, and authenticated roles are explicitly revoked.
 - **Operational gate:** configure and verify an approved scheduled invocation after the migration is applied. The migration and function are not applied to production, and no cleanup job is scheduled or tested.
+
+## Shipment acknowledgement resilience batch — audit branch only
+
+- The shipment page now uses warning styling when the request was received but the customer acknowledgement email could not be confirmed. The request remains treated as received, so the form can reset without misleading the customer into thinking the shipment request itself failed.
+- The Edge Function now catches a network/transport exception specifically around the customer acknowledgement attempt. If Billing's notification was already accepted, an acknowledgement transport failure is reported as `customerAcknowledgementSent: false` rather than falling into the outer handler and returning a generic submission failure that could cause duplicate resubmissions.
+- **Verification:** source-level change only. No live shipment request, email, browser test, or production deployment was performed. Controlled test-inbox verification remains required.
