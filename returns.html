@@ -1349,7 +1349,7 @@
                 <div class="process-step" data-delay="0">
                     <div class="step-number">1</div>
                     <h4>Request</h4>
-                    <p>Submit your return request with your tracking number and reason for return.</p>
+                    <p>Send your return request to Velox Support for review.</p>
                 </div>
                 <div class="process-step" data-delay="1">
                     <div class="step-number">2</div>
@@ -1374,10 +1374,10 @@
                 <div class="form-header">
                     <span class="section-label"><i class="fas fa-file-invoice"></i> REQUEST RETURN</span>
                     <h2>Initiate Your <span class="highlight">Return</span></h2>
-                    <p>This form is a guide to the information support will need. Online return submission and automatic label issuance are not currently available.</p>
+                    <p>Submit a return request for review. Our support team will confirm eligibility and any applicable return instructions.</p>
                 </div>
 
-                <form class="return-form" id="returnForm" onsubmit="event.preventDefault(); alert('Online return requests are not connected yet. Please email support@veloxlogist.com with your tracking number. No return has been submitted.');">
+                <form class="return-form" id="returnForm" onsubmit="event.preventDefault(); submitReturnRequest();">
                     <div class="form-row">
                         <div class="form-group">
                             <label for="returnName">Your Name</label>
@@ -1411,7 +1411,7 @@
                     </div>
                     <div class="form-actions">
                         <button type="reset" class="btn btn-outline"><i class="fas fa-undo"></i> Reset</button>
-                        <button type="submit" class="btn btn-primary"><i class="fas fa-info-circle"></i> View Return Instructions</button>
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-info-circle"></i> Submit Return Request</button>
                     </div>
                 </form>
             </div>
@@ -1427,13 +1427,13 @@
                 <div class="label-content">
                     <span class="section-label"><i class="fas fa-file-invoice"></i> RETURN LABEL</span>
                     <h2 class="section-title">Get Your <span class="highlight">Return Label</span></h2>
-                    <p>Return labels are not generated on this page. Contact support with your tracking number and return details for assistance.</p>
+                    <p>Return labels are issued after a return request has been reviewed and authorized. Submit a request or contact support for assistance.</p>
                     <ul class="feature-list">
                         <li><i class="fas fa-info-circle"></i> Return eligibility is reviewed by support</li>
                         <li><i class="fas fa-info-circle"></i> Any applicable return charges are confirmed before issuance</li>
                         <li><i class="fas fa-info-circle"></i> Label instructions are provided if a return is authorized</li>
                     </ul>
-                    <button class="btn btn-primary" style="margin-top:12px;" onclick="alert('Online return label generation is not connected. No label has been created. Please email support@veloxlogist.com with your tracking number and return details.');"><i class="fas fa-info-circle"></i> View Label Instructions</button>
+                    <button class="btn btn-primary" style="margin-top:12px;" onclick="document.getElementById('velox-support-launcher')?.click();"><i class="fas fa-info-circle"></i> View Label Instructions</button>
                 </div>
                 <div class="label-image"></div>
             </div>
@@ -1562,6 +1562,7 @@
     JAVASCRIPT
     ============================================================ -->
     <script>
+        async function submitReturnRequest(){const f=document.getElementById('returnForm'),b=f.querySelector('button[type=submit]'),v=id=>document.getElementById(id).value.trim();if(!f.reportValidity())return;b.disabled=true;b.textContent='Submitting…';try{const r=await fetch('https://msuoujruonzugtojukkq.supabase.co/functions/v1/customer-enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'create_ticket',name:v('returnName'),email:v('returnEmail'),subject:'Return Request — '+v('returnTracking'),category:'return',message:'Tracking number: '+v('returnTracking')+'\nReason: '+document.getElementById('returnReason').value+'\nAdditional details: '+v('returnComments')})});const d=await r.json();if(!r.ok||!d.ok)throw new Error(d.error||'Return request could not be submitted.');alert('Your return request has been received. Reference: '+d.ticketNumber+'. Check your email for the secure conversation link.');f.reset();}catch(e){alert(e.message);}finally{b.disabled=false;b.innerHTML='Submit Return Request';}}
         // ============================================================
         // MOBILE NAV
         // ============================================================
