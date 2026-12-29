@@ -2588,23 +2588,27 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
         // ============================================================
         function normalizeShipmentEvent(eventText) {
             const text = String(eventText || '').toLowerCase();
+            const statusChange = text.match(/status[\s_-]*changed[\s_-]+from[\s\S]*?[\s_-]+to[\s_-]*(pending|processing|in[\s_-]*transit|customs[\s_-]*hold|out[\s_-]*for[\s_-]*delivery|delivered|cancelled)\b/i);
+            if (statusChange) return statusChange[1].toLowerCase().replace(/[\s-]+/g, '_');
 
-            if (/released from customs|customs release/.test(text)) return 'in_transit';
-            if (/customs hold|held by customs|customs clearance hold/.test(text)) return 'customs_hold';
-            if (/delivered|delivery completed|proof of delivery/.test(text)) return 'delivered';
-            if (/out for delivery|with courier|on delivery vehicle/.test(text)) return 'out_for_delivery';
-            if (/in[\s_-]*transit|departed|en route/.test(text)) return 'in_transit';
-            if (/process|processed|sorted|prepared/.test(text)) return 'processing';
-            if (/created|booking confirmed|registered|shipment received|label created|picked up/.test(text)) return 'pending';
+            const normalizedText = text.replace(/[_-]+/g, ' ');
+            if (/released from customs|customs release/.test(normalizedText)) return 'in_transit';
+            if (/customs hold|held by customs|customs clearance hold/.test(normalizedText)) return 'customs_hold';
+            if (/delivered|delivery completed|proof of delivery/.test(normalizedText)) return 'delivered';
+            if (/out for delivery|with courier|on delivery vehicle/.test(normalizedText)) return 'out_for_delivery';
+            if (/in\s*transit|departed|en route/.test(normalizedText)) return 'in_transit';
+            if (/process|processed|sorted|prepared/.test(normalizedText)) return 'processing';
+            if (/created|booking confirmed|registered|shipment received|label created|picked up/.test(normalizedText)) return 'pending';
 
             return 'update';
         }
 
         function formatShipmentEvent(eventText) {
             const text = String(eventText || '').trim();
-            const match = text.match(/status_changed_from_[a-z_]+_to_([a-z_]+)/i);
+            const match = text.match(/status[\s_-]*changed[\s_-]+from[\s\S]*?[\s_-]+to[\s_-]*(pending|processing|in[\s_-]*transit|customs[\s_-]*hold|out[\s_-]*for[\s_-]*delivery|delivered|cancelled)\b/i);
 
             if (match) {
+                const status = match[1].toLowerCase().replace(/[\s-]+/g, '_');
                 const labels = {
                     pending: 'Shipment Registered',
                     processing: 'Processing',
@@ -2614,7 +2618,7 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
                     delivered: 'Delivered',
                     cancelled: 'Cancelled'
                 };
-                return labels[match[1].toLowerCase()] || 'Shipment Updated';
+                return labels[status] || 'Shipment Updated';
             }
 
             return text.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
