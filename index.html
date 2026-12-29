@@ -496,7 +496,7 @@
                FEATURE CARDS
         ============================================================ */
         .feature-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; max-width: var(--container); margin: -60px auto 60px; position: relative; z-index: 5; padding: 0 24px; }
-        .feature-card { background: var(--white); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-md); transition: var(--transition); border: 1px solid var(--gray-200); opacity: 0; transform: translateY(30px); }
+        .feature-card { background: var(--white); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-md); transition: var(--transition); border: 1px solid var(--gray-200); opacity: 1; transform: translateY(0); }
         .feature-card.visible { opacity: 1; transform: translateY(0); transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
         .feature-card:hover { transform: translateY(-6px) !important; box-shadow: var(--shadow-lg); }
         .feature-card .card-image { height: 200px; background-size: cover; background-position: center; position: relative; background-color: var(--gray-100); overflow: hidden; }
@@ -514,7 +514,7 @@
         .services-section { background: var(--gray-50); position: relative; }
         .services-section::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--secondary), var(--primary), var(--secondary)); }
         .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; margin-top: 40px; }
-        .service-item { background: var(--white); padding: 36px 28px; border-radius: var(--radius); box-shadow: var(--shadow-sm); transition: var(--transition); border-top: 4px solid var(--secondary); text-align: left; position: relative; opacity: 0; transform: translateY(20px); }
+        .service-item { background: var(--white); padding: 36px 28px; border-radius: var(--radius); box-shadow: var(--shadow-sm); transition: var(--transition); border-top: 4px solid var(--secondary); text-align: left; position: relative; opacity: 1; transform: translateY(0); }
         .service-item.visible { opacity: 1; transform: translateY(0); transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
         .service-item:hover { transform: translateY(-4px) !important; box-shadow: var(--shadow-md); }
         .service-icon { width: 60px; height: 60px; background: var(--gray-100); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin-bottom: 16px; color: var(--primary); transition: var(--transition); }
@@ -549,7 +549,7 @@
         ============================================================ */
         .freight-section { background: var(--white); }
         .freight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; margin-top: 40px; }
-        .freight-item { background: var(--gray-50); padding: 28px 24px; border-radius: var(--radius); text-align: center; transition: var(--transition); border: 1px solid var(--gray-200); opacity: 0; transform: translateY(20px); }
+        .freight-item { background: var(--gray-50); padding: 28px 24px; border-radius: var(--radius); text-align: center; transition: var(--transition); border: 1px solid var(--gray-200); opacity: 1; transform: translateY(0); }
         .freight-item.visible { opacity: 1; transform: translateY(0); transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
         .freight-item:hover { transform: translateY(-4px) !important; box-shadow: var(--shadow-md); background: var(--white); border-color: var(--primary); }
         .freight-item .icon { font-size: 2.2rem; color: var(--primary); margin-bottom: 12px; display: block; }
@@ -574,7 +574,7 @@
         ============================================================ */
         .logistics-section { background: var(--white); }
         .logistics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-top: 40px; }
-        .logistics-item { padding: 28px 24px; border-radius: var(--radius); border: 1px solid var(--gray-200); transition: var(--transition); text-align: center; background: var(--gray-50); opacity: 0; transform: translateY(20px); }
+        .logistics-item { padding: 28px 24px; border-radius: var(--radius); border: 1px solid var(--gray-200); transition: var(--transition); text-align: center; background: var(--gray-50); opacity: 1; transform: translateY(0); }
         .logistics-item.visible { opacity: 1; transform: translateY(0); transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
         .logistics-item:hover { transform: translateY(-4px) !important; box-shadow: var(--shadow-md); border-color: var(--primary); background: var(--white); }
         .logistics-item .icon { font-size: 2rem; color: var(--secondary); margin-bottom: 12px; display: block; }
@@ -595,7 +595,7 @@
         ============================================================ */
         .testimonials-section { background: var(--gray-50); }
         .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; margin-top: 40px; }
-        .testimonial-card { background: var(--white); padding: 32px 28px; border-radius: var(--radius); box-shadow: var(--shadow-sm); transition: var(--transition); border: 1px solid var(--gray-200); opacity: 0; transform: translateY(20px); }
+        .testimonial-card { background: var(--white); padding: 32px 28px; border-radius: var(--radius); box-shadow: var(--shadow-sm); transition: var(--transition); border: 1px solid var(--gray-200); opacity: 1; transform: translateY(0); }
         .testimonial-card.visible { opacity: 1; transform: translateY(0); transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
         .testimonial-card:hover { transform: translateY(-4px) !important; box-shadow: var(--shadow-md); }
         .testimonial-card .stars { color: var(--secondary); font-size: 0.95rem; margin-bottom: 12px; letter-spacing: 2px; }
