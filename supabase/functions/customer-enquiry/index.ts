@@ -114,7 +114,7 @@ async function handleSupportAction(req: Request, body: Record<string,unknown>, o
         method: "POST",
         headers: { "Authorization": `Bearer ${gatewayKey}`, "Content-Type": "application/json", "http-referer": "https://veloxlogist.com", "x-title": "Velox Logistics Customer Care" },
         body: JSON.stringify({
-          model: "openai/gpt-5.4-mini",
+          model: "nvidia/nemotron-3.5-lightning-free",
           messages: [{ role: "system", content: systemPrompt }, ...messages],
           max_tokens: 450,
           temperature: 0.25
