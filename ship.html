@@ -1417,7 +1417,9 @@ window.sendVeloxEnquiry = async function(payload, statusNode, submitButton) {
     const result = await response.json().catch(() => ({}));
     if (!response.ok || !result.ok) throw new Error(result.error || "We couldn't send your request. Please try again.");
     if (statusNode) {
-      statusNode.textContent = "Thank you. Your shipment request has been received. You will receive an email from Velox Logistics within a few minutes.";
+      statusNode.textContent = result.customerAcknowledgementSent === false
+        ? "Your shipment request has been received, but the email confirmation could not be sent. Please contact billing@veloxlogist.com to confirm receipt."
+        : "Thank you. Your shipment request has been received. A confirmation email has been sent by Velox Logistics.";
       statusNode.style.color = "#176b3a";
     }
     return true;
