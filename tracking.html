@@ -2622,7 +2622,7 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
         function convertLocationHistoryToUpdates(locationHistory) {
             if (!Array.isArray(locationHistory) || locationHistory.length === 0) return [];
 
-            return locationHistory.map(entry => {
+            return locationHistory.filter(entry => entry && typeof entry === 'object' && !Array.isArray(entry)).map(entry => {
                 const eventText = String(entry.event || entry.status || 'Shipment update');
                 const city = String(entry.city || '').trim();
                 const country = String(entry.country || '').trim();
@@ -2842,11 +2842,8 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
 
             const updates = Array.isArray(order.updates) ? [...order.updates] : [];
 
-            updates.sort((a, b) => {
-                const timeA = Date.parse(a.timestamp) || 0;
-                const timeB = Date.parse(b.timestamp) || 0;
-                return timeA - timeB;
-            });
+            // Preserve database event order: the latest appended event is authoritative.
+            // Sorting timestamps can reorder records when manually entered dates or clocks differ.
 
             const rows = updates.map(u => {
                 let status = String(u.status || 'update').toLowerCase();
