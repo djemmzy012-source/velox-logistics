@@ -212,7 +212,7 @@ Deno.serve(async (req: Request) => {
   const origin = req.headers.get("origin");
   if (req.method === "OPTIONS") return response({}, 204, origin);
   if (req.method !== "POST") return response({ error: "Method not allowed." }, 405, origin);
-  if (!origin || !allowedOrigins.has(origin)) return response({ error: "Request origin is not allowed." }, 403, null);
+  if (!isAllowedOrigin(origin)) return response({ error: "Request origin is not allowed." }, 403, null);
 
   const rawBody = await req.text();
   if (rawBody.length > 20000) return response({ error: "Submission is too large." }, 413, origin);
