@@ -47,6 +47,20 @@ body{background:#f5f7fa;color:#172536}
 @media(max-width:850px){.news-article-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.news-article-grid{grid-template-columns:1fr}.news-article{padding:21px}}
 @media(max-width:700px){.news-hero{padding:54px 0 50px}.news-main{padding:38px 0 58px}.news-toolbar{display:block}.news-filters{margin-top:16px}.news-empty{grid-template-columns:1fr;padding:24px}.news-empty-icon{width:50px;height:50px}}
+.news-service-note{margin-top:28px;background:#fff;border:1px solid #dfe6ee;border-radius:14px;padding:28px 30px;color:#334155;box-shadow:0 10px 28px rgba(15,35,65,.045)}
+.service-announcement-heading{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.service-announcement-icon{width:54px;height:54px;flex:0 0 54px;border-radius:13px;background:#fcecef;color:#bd2938;display:grid;place-items:center;font-size:1.25rem}
+.service-announcement-kicker{color:#bd2938;font-size:.66rem;font-weight:850;letter-spacing:.13em}
+.service-announcement-heading h3{margin:5px 0 3px;color:#0b2348;font-size:1.4rem}
+.service-announcement-heading p{margin:0;color:#64748b;font-size:.9rem}
+.service-announcement-status{display:flex;align-items:flex-start;gap:13px;background:#f6f8fb;border:1px solid #e7edf3;border-radius:10px;padding:18px 20px}
+.service-status-dot{width:9px;height:9px;flex:0 0 9px;margin-top:6px;border-radius:50%;background:#1c8a60;box-shadow:0 0 0 4px rgba(28,138,96,.12)}
+.service-announcement-status strong{display:block;color:#0b2348;font-size:.9rem;margin-bottom:5px}
+.service-announcement-status p{margin:0;color:#64748b;font-size:.86rem;line-height:1.7}
+.service-announcement-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:19px;color:#64748b;font-size:.82rem}
+.service-announcement-footer a{display:inline-flex;align-items:center;gap:8px;color:#0b2348;font-weight:800;text-decoration:none}
+.service-announcement-footer a:hover{text-decoration:underline}
+@media(max-width:600px){.news-service-note{padding:22px 18px}.service-announcement-footer{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
@@ -111,7 +125,11 @@ document.addEventListener("DOMContentLoaded",function(){
  <article class="news-source"><div class="source-type">Freight &amp; supply chain</div><h3>FreightWaves</h3><p>Freight transportation, logistics technology, supply chains, trucking, ocean freight and cargo-market analysis.</p><a href="https://www.freightwaves.com/" target="_blank" rel="noopener noreferrer">Read FreightWaves <i class="fas fa-arrow-up-right-from-square"></i></a></article>
 </div>
 <p class="news-publisher-note">Velox Logistics links to independent publishers for their reporting. Articles, opinions and market data belong to their respective publishers and are not official Velox statements or endorsements.</p>
-<div class="news-service-note"><strong>Velox service announcements</strong><h3>Keeping you informed, every step of the way.</h3><p>Welcome to the official Velox Logistics service announcements centre. Check this space for important company notices, holiday schedule updates and service information. If you need an update about a particular delivery, our support team is ready to assist.</p><a href="support.html" style="color:#0b2348;font-weight:700;text-decoration:underline">Contact Velox Support</a></div>
+<section class="news-service-note" aria-labelledby="service-announcements-title">
+ <div class="service-announcement-heading"><span class="service-announcement-icon"><i class="fas fa-bullhorn" aria-hidden="true"></i></span><div><div class="service-announcement-kicker">VE LOX LOGISTICS · CUSTOMER INFORMATION</div><h3 id="service-announcements-title">Service Announcements</h3><p>Stay informed. Stay prepared.</p></div></div>
+ <div class="service-announcement-status"><span class="service-status-dot" aria-hidden="true"></span><div><strong>Current Service Status</strong><p>There are no new service announcements at this time. Please check this page regularly for official updates about shipping schedules, public holidays and service changes.</p></div></div>
+ <div class="service-announcement-footer"><span>Need an update about a particular shipment?</span><a href="support.html">Contact Customer Support <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+</section>
 <div class="news-note"><strong>Need help with a shipment?</strong> <a href="tracking.html" style="color:#0b2348;font-weight:700;text-decoration:underline">Track your shipment</a> or <a href="support.html" style="color:#0b2348;font-weight:700;text-decoration:underline">contact our support team</a> for assistance.</div>
 </div></section></main>
     <footer>
