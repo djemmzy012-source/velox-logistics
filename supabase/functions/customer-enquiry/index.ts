@@ -1,5 +1,6 @@
 const allowedOrigins = new Set(["https://veloxlogist.com", "https://www.veloxlogist.com", "https://raw.githack.com"]);
 const supportInbox = "support@veloxlogist.com";
+const billingInbox = "billing@veloxlogist.com";
 const fromAddress = "Velox Logistics Website <tracking@veloxlogist.com>";
 const logoUrl = "https://veloxlogist.com/Velox-Logistics-Logo-Email.png";
 const recentRequests = new Map();
@@ -99,17 +100,60 @@ Velox Logistics · Customer Support`;
   recentRequests.set(ip, now);
   for (const [key, timestamp] of recentRequests) if (now - timestamp > 60000) recentRequests.delete(key);
   try {
+    const recipient = type === "shipment" ? billingInbox : supportInbox;
     const sent = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { "Authorization": `Bearer ${apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: fromAddress, to: [supportInbox], reply_to: email, subject, html, text: plainText }),
+      body: JSON.stringify({ from: fromAddress, to: [recipient], reply_to: email, subject, html, text: plainText }),
     });
     const result = await sent.json().catch(() => ({}));
     if (!sent.ok || !result.id) {
-      console.error("Resend rejected customer enquiry", { status: sent.status });
+      console.error("Resend rejected customer enquiry", { status: sent.status, type });
       return response({ error: "We couldn't send your request right now. Please try again or email support@veloxlogist.com." }, 502, origin);
     }
-    return response({ ok: true, messageId: result.id, message: type === "shipment" ? "Your shipment request has been sent to Velox Logistics for review. This is not a booking confirmation." : "Your request has been sent to Velox Logistics Support." }, 200, origin);
+
+    if (type === "shipment") {
+      const acknowledgementHtml = `<p><img src="${logoUrl}" alt="Velox Logistics" width="180" style="display:block;height:auto;max-width:180px"></p>
+<p>Hello ${esc(name)},</p>
+<p>We have received your shipment request. Our billing team is reviewing the details you submitted.</p>
+<p>You will receive a follow-up email shortly with the next steps and payment instructions once the review is complete.</p>
+<p>No payment has been taken. This message is not a shipment booking confirmation, and no tracking number has been created.</p>
+<p>Thank you,<br>Velox Logistics Billing Team</p>`;
+      const acknowledgementText = `Hello ${name},
+
+We have received your shipment request. Our billing team is reviewing the details you submitted.
+
+You will receive a follow-up email shortly with the next steps and payment instructions once the review is complete.
+
+No payment has been taken. This message is not a shipment booking confirmation, and no tracking number has been created.
+
+Thank you,
+Velox Logistics Billing Team`;
+      const ack = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { "Authorization": `Bearer ${apiKey}`, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          from: "Velox Logistics Billing <billing@veloxlogist.com>",
+          to: [email],
+          reply_to: billingInbox,
+          subject: "Velox Logistics — Shipment Request Received",
+          html: acknowledgementHtml,
+          text: acknowledgementText,
+        }),
+      });
+      const ackResult = await ack.json().catch(() => ({}));
+      if (!ack.ok || !ackResult.id) {
+        console.error("Shipment request received but customer acknowledgement email failed", { status: ack.status });
+      }
+    }
+
+    return response({
+      ok: true,
+      messageId: result.id,
+      message: type === "shipment"
+        ? "Your shipment request has been received. A confirmation email is being sent to you. Our billing team will review your details and email payment instructions shortly. No payment has been taken and this is not a booking confirmation."
+        : "Your request has been sent to Velox Logistics Support."
+    }, 200, origin);
   } catch {
     return response({ error: "We couldn't send your request right now. Please try again or email support@veloxlogist.com." }, 502, origin);
   }
