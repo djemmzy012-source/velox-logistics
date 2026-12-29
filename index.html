@@ -1216,7 +1216,7 @@ document.addEventListener("DOMContentLoaded",function(){
                 <p data-i18n="tracking_desc">Enter your Velox tracking number to see timely updates and delivery status.</p>
                 <div class="track-widget-simple">
                     <input type="text" id="trackInputPage" placeholder="Enter tracking number (e.g. VX123456)" />
-                    <button class="btn-track" type="button" onclick="runTracking()"><i class="fas fa-search"></i> Track</button>
+                    <button class="btn-track" type="button" onclick="openInlineTracking()"><i class="fas fa-search"></i> Track</button>
                 </div>
             </div>
         </div>
@@ -1476,6 +1476,22 @@ function toggleMobileNav(){veloxToggleMenu();}
                 }, 550);
             }, 3800);
         }
+        function openInlineTracking() {
+            const input = document.getElementById("trackInputPage");
+            const trackingNumber = String(input?.value || "").trim().toUpperCase();
+            if (!trackingNumber) {
+                alert("Please enter a tracking number.");
+                input?.focus();
+                return;
+            }
+            if (!/^[A-Z0-9-]{3,64}$/.test(trackingNumber)) {
+                alert("Please enter a valid tracking number using 3–64 letters, numbers or hyphens.");
+                input?.focus();
+                return;
+            }
+            window.location.href = "tracking.html?track=" + encodeURIComponent(trackingNumber);
+        }
+
         function renderTrackingResult(order, container) {
             const statusLabels = {
                 'pending': '⏳ Pending',
@@ -1919,7 +1935,7 @@ document.getElementById('mobileLangSelect')?.addEventListener('change', e => cha
 
         // INIT
         showPage('home');
-        document.getElementById('trackInputPage')?.addEventListener('keypress', e => { if (e.key === 'Enter') runTracking(); });
+        document.getElementById('trackInputPage')?.addEventListener('keypress', e => { if (e.key === 'Enter') openInlineTracking(); });
         document.getElementById('trackInput')?.addEventListener('keypress', e => { if (e.key === 'Enter') openTracking(e); });
         changeLanguage(true);
     </script>
