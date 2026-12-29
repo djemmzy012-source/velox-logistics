@@ -567,9 +567,10 @@ html,body{min-height:100%;background:var(--vx-bg)!important;color:var(--vx-ink);
             approvedAt: ship.approvedAt,
             customsHold: ship.customsHold,
             holdReason: ship.holdReason,
-            historyLength: ship.locationHistory.length
+            locationHistory: Array.isArray(ship.locationHistory) ? ship.locationHistory.slice() : []
         };
 
+        ship.locationHistory = previous.locationHistory.slice();
         ship.status = newStatus;
         const isFirstApproval = oldStatus === "pending" && newStatus !== "pending";
         if (isFirstApproval) {
@@ -615,7 +616,7 @@ html,body{min-height:100%;background:var(--vx-bg)!important;color:var(--vx-ink);
             ship.approvedAt = previous.approvedAt;
             ship.customsHold = previous.customsHold;
             ship.holdReason = previous.holdReason;
-            ship.locationHistory.length = previous.historyLength;
+            ship.locationHistory = previous.locationHistory;
             localStorage.setItem('velox_shipments', JSON.stringify(shipments));
             console.error("Shipment cloud save failed:", error);
             showToast("Status was not saved to cloud. Please try again.", "danger");
