@@ -1026,9 +1026,9 @@ function renderShipments(statusFilter = null) {
                 const renderHistory = () => {
                     const historyHtml = ship.locationHistory.map((h, index) => `
                         <div class="border-b pb-3 mb-3">
-                            <div class="text-xs text-gray-500">${h.timestamp || ''}</div>
-                            <div class="font-semibold">${h.country || ''}, ${h.city || ''}</div>
-                            <div class="text-sm text-gray-600 mb-2">${h.event || ''}</div>
+                            <div class="text-xs text-gray-500">${invoiceEscape(h.timestamp || '')}</div>
+                            <div class="font-semibold">${invoiceEscape(h.country || '')}, ${invoiceEscape(h.city || '')}</div>
+                            <div class="text-sm text-gray-600 mb-2">${invoiceEscape(h.event || '')}</div>
                             <button type="button" class="bg-blue-600 text-white px-3 py-1 rounded text-xs mr-2" data-history-action="edit" data-index="${index}">Edit Event</button>
                             <button type="button" class="bg-red-600 text-white px-3 py-1 rounded text-xs" data-history-action="delete" data-index="${index}">Delete Event</button>
                         </div>
@@ -1103,11 +1103,11 @@ function renderShipments(statusFilter = null) {
                         <div><label>Sender Phone *</label><input type="tel" id="editSenderPhone" value="${invoiceEscape(ship.senderPhone || '')}" required class="w-full border p-2"></div>
                         <div><label>Recipient Email *</label><input type="email" id="editReceiverEmail" value="${invoiceEscape(ship.receiverEmail || '')}" required class="w-full border p-2"></div>
                         <div><label>Recipient Phone *</label><input type="tel" id="editReceiverPhone" value="${invoiceEscape(ship.receiverPhone || '')}" required class="w-full border p-2"></div>
-                        <div><label>Origin Country</label><input id="editFromCountry" value="${ship.fromCountry}" class="w-full border p-2"></div>
-                        <div><label>Origin City</label><input id="editFromCity" value="${ship.fromCity}" class="w-full border p-2"></div>
-                        <div><label>Dest Country</label><input id="editToCountry" value="${ship.toCountry}" class="w-full border p-2"></div>
-                        <div><label>Dest City</label><input id="editToCity" value="${ship.toCity}" class="w-full border p-2"></div>
-                        <div><label>Weight (kg)</label><input id="editWeight" value="${ship.weight}" class="w-full border p-2"></div>
+                        <div><label>Origin Country</label><input id="editFromCountry" value="${invoiceEscape(ship.fromCountry)}" class="w-full border p-2"></div>
+                        <div><label>Origin City</label><input id="editFromCity" value="${invoiceEscape(ship.fromCity)}" class="w-full border p-2"></div>
+                        <div><label>Dest Country</label><input id="editToCountry" value="${invoiceEscape(ship.toCountry)}" class="w-full border p-2"></div>
+                        <div><label>Dest City</label><input id="editToCity" value="${invoiceEscape(ship.toCity)}" class="w-full border p-2"></div>
+                        <div><label>Weight (kg)</label><input id="editWeight" value="${invoiceEscape(ship.weight)}" class="w-full border p-2"></div>
                         <div><label>Service</label><select id="editService" class="w-full border p-2"><option ${ship.service==='Express'?'selected':''}>Express</option><option ${ship.service==='Priority'?'selected':''}>Priority</option><option ${ship.service==='Freight'?'selected':''}>Freight</option></select></div>
                         <div><label>Shipment Date & Time</label><input type="datetime-local" id="editCreatedAt" value="${ship.createdAt ? new Date(ship.createdAt).toISOString().slice(0,16) : ''}" class="w-full border p-2"></div>
                         <div><label>Shipping Charge (optional)</label><input type="number" min="0" step="0.01" id="editShippingCharge" value="${ship.shippingCharge ?? ''}" class="w-full border p-2"></div>
