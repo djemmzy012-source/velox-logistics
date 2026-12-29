@@ -2653,14 +2653,17 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
             };
         }
         async function getShipments(trackingNumber) {
+            if (!window.veloxSupabase) throw new Error("Tracking service is not ready.");
+            const normalized = String(trackingNumber || '').trim().toUpperCase();
+            if (!/^[A-Z0-9-]{3,64}$/.test(normalized)) {
+                throw new Error("Enter a valid tracking number using letters and numbers.");
+            }
             const { data, error } = await window.veloxSupabase.rpc(
                 'track_shipment',
-                { p_tracking_number: trackingNumber }
+                { p_tracking_number: normalized }
             );
-
             if (error) throw error;
             if (!data) return [];
-
             return [convertTrackingResponse(data)];
         }
 
@@ -2673,6 +2676,11 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
 
             if (!num) {
                 alert("Please enter a tracking number");
+                return;
+            }
+            if (!/^[A-Z0-9-]{3,64}$/.test(num)) {
+                alert("Please enter a valid tracking number using 3–64 letters, numbers or hyphens.");
+                input?.focus();
                 return;
             }
 
