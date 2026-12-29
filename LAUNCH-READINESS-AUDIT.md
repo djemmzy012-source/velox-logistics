@@ -163,3 +163,10 @@ The live Supabase `customer-enquiry` Edge Function was inspected and remains ver
 
 ### Remaining verification
 Customer support end-to-end tests, migration tests, rate-limit threshold/window-reset/fail-closed tests, browser/mobile checks, authorization checks, and the full launch review remain outstanding. **Release status remains NOT CLEARED.** No production deployment is authorized by this addendum.
+
+## Tracking-number issuance improvement — audit branch only
+
+- The inspected Supabase schema reports `public.shipments.tracking_number` as a unique column. This provides a database-level duplicate guard for inserts.
+- The admin shipment form no longer accepts a manually typed tracking number. It generates a `VX` reference using 16 cryptographically random bytes (128 bits) and renders the field read-only. If secure browser randomness is unavailable, generation fails rather than falling back to a predictable value.
+- The admin still performs its existing client-side duplicate check; the database unique constraint remains the authoritative collision guard.
+- This is a client-side secure-random generation improvement, not a server-side issuance service. No database change or production deployment was made. The change needs browser testing and a controlled collision/error-path test before release.
