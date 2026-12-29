@@ -550,12 +550,18 @@ html,body{min-height:100%;background:var(--vx-bg)!important;color:var(--vx-ink);
 
         const previous = {
             status: ship.status,
+            approved: ship.approved,
             customsHold: ship.customsHold,
             holdReason: ship.holdReason,
             historyLength: ship.locationHistory.length
         };
 
         ship.status = newStatus;
+        const isFirstApproval = oldStatus === "pending" && newStatus !== "pending";
+        if (isFirstApproval) {
+            ship.approved = true;
+            ship.approvedAt = new Date().toISOString();
+        }
 
         if (newStatus === "customs_hold") {
             ship.customsHold = true;
@@ -591,6 +597,7 @@ html,body{min-height:100%;background:var(--vx-bg)!important;color:var(--vx-ink);
             await syncSupabaseTable('shipments', [ship], 'trackingNumber', 'tracking_number');
         } catch (error) {
             ship.status = previous.status;
+            ship.approved = previous.approved;
             ship.customsHold = previous.customsHold;
             ship.holdReason = previous.holdReason;
             ship.locationHistory.length = previous.historyLength;
@@ -601,7 +608,7 @@ html,body{min-height:100%;background:var(--vx-bg)!important;color:var(--vx-ink);
         }
 
         addLog(`Shipment ${ship.trackingNumber} status updated to ${newStatus}`);
-        await sendShipmentNotification(ship.trackingNumber, "status_update");
+        await sendShipmentNotification(ship.trackingNumber, isFirstApproval ? "approved" : "status_update");
         return true;
     }
     // ========== DASHBOARD ==========
@@ -1185,6 +1192,7 @@ function renderShipments(statusFilter = null) {
                     currency: (document.getElementById('newCurrency').value || "USD").trim().toUpperCase(),
                     paymentStatus: document.getElementById('newPaymentStatus').value,
                     status: "pending",
+                    approved: false,
                     customsHold: false,
                     holdReason: "",
                     locationHistory: []
