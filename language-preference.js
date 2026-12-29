@@ -101,7 +101,8 @@
   }
   function setSelectors(lang) {
     document.querySelectorAll("#langSelect,#mobileLangSelect,#mobileLanguageSelector,.country-select,.drawer-language-select,.lang-select,.velox-language-switcher").forEach(function (select) {
-      if ([...select.options].some(option => option.value === lang)) select.value = lang;
+      const desired = lang === "zh" && [...select.options].some(option => option.value === "ch") ? "ch" : lang === "ch" && [...select.options].some(option => option.value === "zh") ? "zh" : lang;
+      if ([...select.options].some(option => option.value === desired)) select.value = desired;
     });
   }
   function translateNavigation(lang) {
