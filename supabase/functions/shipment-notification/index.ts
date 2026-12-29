@@ -143,12 +143,15 @@ Deno.serve(async (req: Request) => {
 
     const shipment = shipmentRow.data as Record<string, any>;
     const status = cleanText(shipment.status, "pending").toLowerCase().replace(/[\s-]+/g, "_");
-    const approved = shipment.approved === true || status !== "pending";
-    if (event === "approved" && !approved) {
-      return jsonResponse({ error: "This shipment has not been approved. No tracking notification was sent." }, 409);
-    }
-    if (event === "status_update" && !approved) {
-      return jsonResponse({ error: "Shipment is awaiting approval. Status notifications are disabled." }, 409);
+    // Only the explicit admin-set approval flag authorizes tracking notifications.
+    // A non-pending status by itself is not proof of approval (legacy or malformed rows).
+    const approved = shipment.approved === true;
+    if ((event === "approved" || event === "status_update") && (!approved || status === "pending")) {
+      return jsonResponse({
+        error: event === "approved"
+          ? "This shipment has not been explicitly approved. No tracking notification was sent."
+          : "Shipment is awaiting approval. Status notifications are disabled."
+      }, 409);
     }
 
     const sender = typeof shipment.senderEmail === "string" ? shipment.senderEmail.trim().toLowerCase() : "";
