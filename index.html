@@ -1540,7 +1540,7 @@ function toggleMobileNav(){veloxToggleMenu();}
             return FALLBACK_SHIPMENTS;
         }
 
-        async async function runTracking() {
+        async function runTracking() {
             const heroInput = document.getElementById('trackInput')?.value || '';
             const pageInput = document.getElementById('trackInputPage')?.value || '';
             const num = (heroInput || pageInput).trim().toUpperCase();
