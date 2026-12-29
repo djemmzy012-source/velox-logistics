@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Returns Information & Support | Velox Logistics</title>
-    <meta name="description" content="Review return guidance and contact Velox Logistics support. Online return requests and automatic return label generation are not currently connected." />
+    <meta name="description" content="Submit a return request to Velox Logistics for review. Return labels are issued only after authorization." />
     <link rel="canonical" href="https://veloxlogist.com/returns.html" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
@@ -1250,7 +1250,7 @@
     <div class="top-bar">
         <div class="container">
             <div class="top-bar-left">
-                <a href="tel:+12025550186"><i class="fas fa-phone-alt"></i> +1 (202) 555-0186</a>
+                
                 <a href="mailto:support@veloxlogist.com"><i class="fas fa-envelope"></i> support@veloxlogist.com</a>
                 <a href="locations.html"$1><i class="fas fa-map-pin"></i>$2</a>
                 <a href="tracking.html"><i class="fas fa-truck"></i> Track & Trace</a>
@@ -1267,7 +1267,7 @@
                     <option value="zh">🇨🇳 中文</option>
                 </select>
                 <a href="quick-quote.html" class="top-cta"><i class="fas fa-bolt"></i> Quick Quote</a>
-                <a href="support.html" class="top-phone"><i class="fas fa-headset"></i> 24/7 Support</a>
+                <a href="support.html" class="top-phone"><i class="fas fa-headset"></i> Customer Support</a>
             </div>
         </div>
         <div class="marquee-strip">
@@ -1275,8 +1275,8 @@
                 <div class="marquee-content">
                     <span><i class="fas fa-check-circle"></i> 10M+ Shipments Delivered</span>
                     <span><i class="fas fa-check-circle"></i> 220+ Countries Served</span>
-                    <span><i class="fas fa-check-circle"></i> 99.7% On-Time Delivery</span>
-                    <span><i class="fas fa-check-circle"></i> 24/7 Customer Support</span>
+                    <span><i class="fas fa-check-circle"></i> 50+ Countries Served</span>
+                    <span><i class="fas fa-check-circle"></i> Customer Support</span>
                     <span><i class="fas fa-check-circle"></i> Global Freight & Logistics</span>
                     <span><i class="fas fa-check-circle"></i> Customs Clearance Experts</span>
                     <span><i class="fas fa-check-circle"></i> Real-Time Tracking</span>
@@ -1328,7 +1328,7 @@
                 <i class="fas fa-undo"></i> INITIATE RETURN
             </div>
             <h1 class="animate-fade-up">Start Your <span class="highlight">Return</span></h1>
-            <p class="animate-fade-up animate-delay-1">You can review the return process and contact our support team with your tracking number and return reason. Online return submission and label issuance are not currently available.</p>
+            <p class="animate-fade-up animate-delay-1">Use the form below to submit a return request. Our support team will review it and reply with the next steps.</p>
             <div class="hero-actions animate-fade-up animate-delay-2">
                 <a href="#return-form" class="btn btn-primary"><i class="fas fa-arrow-down"></i> Start Return</a>
                 <a href="#label" class="btn btn-secondary"><i class="fas fa-file-invoice"></i> Get Label</a>
@@ -1395,7 +1395,7 @@
                         </div>
                         <div class="form-group">
                             <label for="returnReason">Reason for Return</label>
-                            <select id="returnReason">
+                            <select id="returnReason" required>
                                 <option value="damaged">Damaged Item</option>
                                 <option value="wrong">Wrong Item Received</option>
                                 <option value="not_needed">No Longer Needed</option>
@@ -1413,6 +1413,8 @@
                         <button type="reset" class="btn btn-outline"><i class="fas fa-undo"></i> Reset</button>
                         <button type="submit" class="btn btn-primary"><i class="fas fa-info-circle"></i> Submit Return Request</button>
                     </div>
+                    <div style="position:absolute;left:-10000px" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+                    <div id="returnRequestStatus" role="status" aria-live="polite" style="margin-top:14px"></div>
                 </form>
             </div>
         </div>
@@ -1562,7 +1564,20 @@
     JAVASCRIPT
     ============================================================ -->
     <script>
-        async function submitReturnRequest(){const f=document.getElementById('returnForm'),b=f.querySelector('button[type=submit]'),v=id=>document.getElementById(id).value.trim();if(!f.reportValidity())return;b.disabled=true;b.textContent='Submitting…';try{const r=await fetch('https://msuoujruonzugtojukkq.supabase.co/functions/v1/customer-enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'create_ticket',name:v('returnName'),email:v('returnEmail'),subject:'Return Request — '+v('returnTracking'),category:'return',message:'Tracking number: '+v('returnTracking')+'\nReason: '+document.getElementById('returnReason').value+'\nAdditional details: '+v('returnComments')})});const d=await r.json();if(!r.ok||!d.ok)throw new Error(d.error||'Return request could not be submitted.');alert('Your return request has been received. Reference: '+d.ticketNumber+'. Check your email for the secure conversation link.');f.reset();}catch(e){alert(e.message);}finally{b.disabled=false;b.innerHTML='Submit Return Request';}}
+        async function submitReturnRequest(){
+            const f=document.getElementById('returnForm'),b=f.querySelector('button[type=submit]'),status=document.getElementById('returnRequestStatus'),v=id=>document.getElementById(id).value.trim();
+            if(!f.reportValidity())return;
+            const original=b.textContent;
+            b.disabled=true;b.textContent='Submitting…';status.textContent='Submitting your return request securely…';
+            try{
+                const r=await fetch('https://msuoujruonzugtojukkq.supabase.co/functions/v1/customer-enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'create_ticket',name:v('returnName'),email:v('returnEmail'),subject:'Return Request — '+v('returnTracking'),category:'return',message:'Tracking number: '+v('returnTracking')+'\\nReason: '+document.getElementById('returnReason').value+'\\nAdditional details: '+v('returnComments'),website:f.querySelector('[name="website"]')?.value||''})});
+                const d=await r.json().catch(()=>({}));
+                if(!r.ok||!d.ok)throw new Error(d.error||'Return request could not be submitted. Please try again.');
+                status.textContent='Your return request has been received. Reference: '+d.ticketNumber+'. '+(d.customerEmailSent===true?'A secure conversation link has been sent to your email.':'The email confirmation could not be confirmed. Please contact support@veloxlogist.com and quote your reference.')+(d.internalEmailSent===true?'':' The support team notification could not be confirmed.');
+                status.style.color='#176b3a';f.reset();
+            }catch(e){status.textContent=e.message||'Unable to submit. Please email support@veloxlogist.com.';status.style.color='#b42318';}
+            finally{b.disabled=false;b.textContent=original;}
+        }
         // ============================================================
         // MOBILE NAV
         // ============================================================
