@@ -2637,47 +2637,9 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
             });
         }
 
-        const FALLBACK_SHIPMENTS = [{
-            trackingNumber: "VX123456",
-            customerName: "John Smith",
-            fromCountry: "United Kingdom",
-            toCountry: "United States",
-            fromLat: 51.5074,
-            fromLng: -0.1278,
-            toLat: 40.7128,
-            toLng: -74.0060,
-            weight: "5.5",
-            serviceType: "Express",
-            status: "in_transit",
-            updates: [
-                { timestamp: new Date(Date.now() - 172800000).toISOString(), status: "pending", location: "London, UK", notes: "Shipment created" },
-                { timestamp: new Date(Date.now() - 86400000).toISOString(), status: "processing", location: "Heathrow Airport", notes: "Processed at facility" },
-                { timestamp: new Date().toISOString(), status: "in_transit", location: "In Transit", notes: "En route to destination" }
-            ]
-        }, {
-            trackingNumber: "VX789012",
-            customerName: "Sarah Johnson",
-            fromCountry: "United States",
-            toCountry: "United Kingdom",
-            fromLat: 37.7749,
-            fromLng: -122.4194,
-            toLat: 51.5074,
-            toLng: -0.1278,
-            weight: "12.0",
-            serviceType: "Priority",
-            status: "delivered",
-            updates: [
-                { timestamp: new Date(Date.now() - 259200000).toISOString(), status: "pending", location: "San Francisco, CA", notes: "Shipment created" },
-                { timestamp: new Date(Date.now() - 172800000).toISOString(), status: "in_transit", location: "International Hub", notes: "In transit" },
-                { timestamp: new Date(Date.now() - 86400000).toISOString(), status: "out_for_delivery", location: "London, UK", notes: "Out for delivery" },
-                { timestamp: new Date(Date.now() - 43200000).toISOString(), status: "delivered", location: "London, UK", notes: "Delivered successfully" }
-            ]
-        }];
-
         function convertTrackingResponse(data) {
             return {
                 trackingNumber: data.trackingNumber,
-                customerName: data.customer || 'Unknown',
                 fromCountry: data.fromCountry || 'Unknown',
                 toCountry: data.toCountry || 'Unknown',
                 fromLat: null,
@@ -2772,15 +2734,6 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
                 }
             } catch (err) {
                 console.error('Velox tracking request failed:', err);
-                const diagnostic = [
-                    err?.name,
-                    err?.code,
-                    err?.status ? `HTTP ${err.status}` : '',
-                    err?.message
-                ].filter(Boolean).join(' | ').replace(/[&<>"]/g, ch => ({
-                    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'
-                })[ch]);
-
                 const section = document.getElementById('trackingResultSection');
                 const container = document.getElementById('trackingResult');
 
@@ -2799,9 +2752,6 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
                                         We couldn't retrieve your shipment details right now.
                                         Please try your tracking number again shortly.
                                         If the problem continues, contact Velox customer support for assistance.
-                                    </p>
-                                    <p style="margin:12px 0 0; color:var(--gray-500); font-size:.78rem; overflow-wrap:anywhere;">
-                                        Preview diagnostic: ${diagnostic || 'No additional error details returned.'}
                                     </p>
                                 </div>
                             </div>
