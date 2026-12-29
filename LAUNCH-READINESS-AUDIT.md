@@ -154,6 +154,8 @@ The user confirmed that a clearly labelled test shipment request was submitted a
 - New support access links have a 30-day expiry; existing links receive a 30-day grace period when the migration is applied.
 - Customer ticket creation and reply responses expose email-delivery confirmation flags; the support widget displays warnings when delivery cannot be confirmed.
 - The customer-enquiry function now uses a database-backed rate-limit RPC rather than an in-memory map. The corresponding migration is not applied to production.
+
+- Support email transport exceptions are now caught and reported as an unconfirmed delivery result, so a transient Resend/network failure does not unnecessarily turn an already-created ticket into an opaque failed request. This is static source verification only.
 - Static review found the support widget polls the thread every six seconds. The thread-read allowance was raised from 60 to 150 requests per 10 minutes to avoid normal polling exhausting the limit. This is a source-level correction only; no runtime load test has been performed.
 
 ### Production/live status
