@@ -195,3 +195,9 @@ Two additional support-interface improvements have been committed:
 - The customer-enquiry Edge Function now derives the rate-limit key only from the Cloudflare-provided `cf-connecting-ip` header. It no longer falls back to client-supplied `x-forwarded-for`, which could allow a caller to rotate spoofed values and evade per-IP throttling if that header is not overwritten by the trusted proxy.
 - If the trusted header is absent, rate-limited public actions fail closed with HTTP 503 rather than using an untrusted address.
 - **Verification still required:** confirm the deployed Supabase/Cloudflare Edge runtime supplies `cf-connecting-ip` on real requests before deploying this change. No live function was deployed and no production request was made.
+
+## Rate-limit storage maintenance — audit branch only
+
+- Added an indexed `updated_at` column path and a restricted `prune_customer_enquiry_rate_limits()` maintenance RPC to the rate-limit migration. It deletes buckets inactive for more than 24 hours and returns the deleted-row count.
+- Execution is restricted to `service_role`; public, anonymous, and authenticated roles are explicitly revoked.
+- **Operational gate:** configure and verify an approved scheduled invocation after the migration is applied. The migration and function are not applied to production, and no cleanup job is scheduled or tested.
