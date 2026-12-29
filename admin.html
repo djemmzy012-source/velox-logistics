@@ -263,7 +263,7 @@ html,body{min-height:100%;background:var(--vx-bg)!important;color:var(--vx-ink);
     <main class="flex-1 overflow-x-auto">
         <div class="bg-white shadow-sm sticky top-0 z-10 px-6 py-4 border-b flex justify-between items-center">
             <h2 id="pageTitle" class="text-xl font-bold text-gray-800"><i class="fas fa-map-marker-alt text-red-500 mr-2"></i>Package Location Manager</h2>
-            <div><span class="text-sm text-gray-500"><i class="fas fa-user-shield text-red-500 mr-1"></i> Super Admin</span></div>
+            <div class="flex items-center gap-3"><button id="sendTestEmailBtn" type="button" class="shipment-primary" style="min-height:36px;padding:0 13px;font-size:11px"><i class="fas fa-paper-plane"></i> Send Test Email</button><span class="text-sm text-gray-500"><i class="fas fa-user-shield text-red-500 mr-1"></i> Super Admin</span></div>
         </div>
         <nav class="md:hidden bg-white border-b px-3 py-2 flex gap-2 overflow-x-auto" aria-label="Mobile admin navigation">
             <a href="#" data-nav="dashboard" class="sidebar-link whitespace-nowrap rounded-lg px-3 py-2 text-sm text-gray-700"><i class="fas fa-tachometer-alt mr-1"></i> Dashboard</a>
@@ -489,6 +489,37 @@ html,body{min-height:100%;background:var(--vx-bg)!important;color:var(--vx-ink);
         const last = ship.locationHistory[ship.locationHistory.length-1];
         return { country: last.country, city: last.city, timestamp: last.timestamp, event: last.event };
     }
+
+    async function sendOwnerTestEmail() {
+        const button = document.getElementById('sendTestEmailBtn');
+        if (!veloxSupabase || !button) return;
+        const confirmed = window.confirm('Send a controlled Velox Logistics email test to djemmzy012@gmail.com? No customer will receive this message.');
+        if (!confirmed) return;
+
+        const originalHtml = button.innerHTML;
+        button.disabled = true;
+        button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+        try {
+            const { data, error } = await veloxSupabase.functions.invoke(
+                "shipment-notification",
+                { body: { test_mode: true, test_recipient: "djemmzy012@gmail.com" } }
+            );
+            if (error) throw error;
+            if (!data?.success || data?.test_mode !== true || data?.sent_count !== 1) {
+                throw new Error(data?.error || 'The email provider did not confirm the test request.');
+            }
+            showToast('Test email accepted for delivery to the owner inbox. Check Inbox and Spam.', 'success');
+            console.info('Velox owner email test accepted:', { test_reference: data.test_reference, email_id: data.email_id });
+        } catch (error) {
+            console.error('Velox owner email test failed:', error);
+            showToast(error.message || 'Test email could not be sent.', 'danger');
+        } finally {
+            button.disabled = false;
+            button.innerHTML = originalHtml;
+        }
+    }
+
+    document.getElementById('sendTestEmailBtn')?.addEventListener('click', sendOwnerTestEmail);
 
     async function sendShipmentNotification(trackingNumber, event) {
         const { data, error } = await veloxSupabase.functions.invoke(
