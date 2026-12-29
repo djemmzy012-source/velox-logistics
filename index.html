@@ -1441,40 +1441,19 @@ function toggleMobileNav(){veloxToggleMenu();}
         }
         function openTracking(event) {
             if (event) event.preventDefault();
-
-            closeMobileNav();
+            if (typeof closeMobileNav === "function") closeMobileNav();
 
             const input = document.getElementById("trackInput");
-            const trackNum = (input?.value || "").trim().toUpperCase();
-            // Use the site's own tracking page on both the branch preview and production domain.
-            const trackingTarget = "tracking.html" + (trackNum ? "?track=" + encodeURIComponent(trackNum) : "");
-
-            const overlay = document.getElementById("veloxTransition");
-
-            if (!overlay || isHtmlPreview) {
-                window.location.href = trackingTarget;
+            const trackNum = String(input?.value || "").trim().toUpperCase();
+            if (trackNum && !/^[A-Z0-9-]{3,64}$/.test(trackNum)) {
+                alert("Please enter a valid tracking number using 3–64 letters, numbers or hyphens.");
+                input?.focus();
                 return;
             }
 
-            if (overlay.classList.contains("is-active")) return;
-            void vlxPreloadShipment(trackNum);
-
-            overlay.classList.remove("is-fading");
-            overlay.classList.add("is-active");
-            overlay.setAttribute("aria-hidden", "false");
-
-            const routeMotion = document.getElementById("vlxRouteMotion");
-            if (routeMotion && typeof routeMotion.beginElement === "function") {
-                routeMotion.beginElement();
-            }
-
-            window.setTimeout(function () {
-                overlay.classList.add("is-fading");
-
-                window.setTimeout(function () {
-                    window.location.href = trackingTarget;
-                }, 550);
-            }, 3800);
+            // Keep the homepage tracker reliable: navigate directly to the dedicated tracking page.
+            const trackingTarget = "tracking.html" + (trackNum ? "?track=" + encodeURIComponent(trackNum) : "");
+            window.location.assign(trackingTarget);
         }
         function openInlineTracking() {
             const input = document.getElementById("trackInputPage");
