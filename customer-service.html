@@ -1348,7 +1348,7 @@
                             <i class="fas fa-star" data-rating="4" onclick="setRating(4)"></i>
                             <i class="fas fa-star" data-rating="5" onclick="setRating(5)"></i>
                         </div>
-                        <textarea placeholder="Tell us about your experience..." id="feedbackMsg"></textarea>
+                        <input type="text" id="feedbackName" placeholder="Your name" required><input type="email" id="feedbackEmail" placeholder="Your email" required><textarea placeholder="Tell us about your experience..." id="feedbackMsg" required></textarea><div id="feedbackStatus" role="status" aria-live="polite"></div>
                         <button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="submitFeedback()"><i class="fas fa-paper-plane"></i> <span data-i18n="cs_feedback_btn">Submit Feedback</span></button>
                     </div>
                 </div>
@@ -1507,14 +1507,12 @@
             });
         }
 
-        function submitFeedback() {
-            alert('Online feedback collection is not connected yet. Please email support@veloxlogist.com. No feedback has been submitted.');
-        }
+        async function submitFeedback() { const name=document.getElementById('feedbackName').value.trim(),email=document.getElementById('feedbackEmail').value.trim(),message=document.getElementById('feedbackMsg').value.trim(),status=document.getElementById('feedbackStatus'); if(!name||!email||!message){status.textContent='Enter your name, email and feedback.';return;} status.textContent='Submitting feedback…'; try{const r=await fetch('https://msuoujruonzugtojukkq.supabase.co/functions/v1/customer-enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'create_ticket',name,email,subject:'Customer Feedback',category:'feedback',message:'Customer feedback rating: '+(currentRating||'Not rated')+' out of 5.\n\n'+message})});const d=await r.json();if(!r.ok||!d.ok)throw new Error(d.error||'Feedback could not be submitted.');status.textContent='Thank you. Your feedback has been received under reference '+d.ticketNumber+'.';document.getElementById('feedbackMsg').value='';}catch(e){status.textContent=e.message;} }
 
         // ============================================================
         // SUBMIT TICKET
         // ============================================================
-        function submitTicket() { alert('Online ticket creation is not connected yet. Please email support@veloxlogist.com. No ticket has been created.'); }
+        async function submitTicket() { const name=document.getElementById('ticketName').value.trim(),email=document.getElementById('ticketEmail').value.trim(),subject=document.getElementById('ticketSubject').value,message=document.getElementById('ticketMessage').value.trim(); if(!name||!email||!message){alert('Enter your name, email and a message.');return;} const button=document.querySelector('.ticket-form button'),original=button.innerHTML;button.disabled=true;button.textContent='Submitting…';try{const r=await fetch('https://msuoujruonzugtojukkq.supabase.co/functions/v1/customer-enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'create_ticket',name,email,subject,message})});const d=await r.json();if(!r.ok||!d.ok)throw new Error(d.error||'Ticket could not be submitted.');alert('Your support ticket '+d.ticketNumber+' has been created. Check your email for the secure conversation link.');document.getElementById('ticketMessage').value='';}catch(e){alert(e.message);}finally{button.disabled=false;button.innerHTML=original;} }
 
         // ============================================================
         // TRANSLATIONS (Full Index + CS Specific)
