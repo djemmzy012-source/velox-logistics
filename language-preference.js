@@ -57,7 +57,6 @@
     "Send Exact Quote Request":{de:"Verbindliches Angebot anfragen",fr:"Demander un devis précis",ru:"Запросить точный расчёт",zh:"提交准确报价请求"}
   };
   function translateCommonText(lang) {
-    if (lang === "en") return;
     const attrs = ["placeholder","aria-label","title"];
     document.querySelectorAll("body *").forEach(function (el) {
       attrs.forEach(function (attr) {
@@ -65,15 +64,14 @@
         const original = el.getAttribute("data-velox-original-" + attr) || el.getAttribute(attr);
         if (!el.hasAttribute("data-velox-original-" + attr)) el.setAttribute("data-velox-original-" + attr, original);
         const translated = commonText[original] && commonText[original][lang];
-        if (translated) el.setAttribute(attr, translated);
+        el.setAttribute(attr, translated || original);
       });
       el.childNodes.forEach(function (node) {
         if (node.nodeType !== Node.TEXT_NODE || !node.textContent.trim()) return;
         const original = node.__veloxOriginalText || node.textContent.trim();
         node.__veloxOriginalText = original;
         const translated = commonText[original] && commonText[original][lang];
-        if (translated) node.textContent = node.textContent.replace(node.textContent.trim(), translated);
-        else if (lang === "en") node.textContent = node.textContent.replace(node.textContent.trim(), original);
+        node.textContent = node.textContent.replace(node.textContent.trim(), translated || original);
       });
     });
   }
