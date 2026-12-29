@@ -1537,7 +1537,7 @@ function toggleMobileNav(){veloxToggleMenu();}
             } catch(e) {
                 console.error('Error reading admin shipments:', e);
             }
-            return FALLBACK_SHIPMENTS;
+            return []; // No sample or fabricated shipments are shown to customers.
         }
 
         async function runTracking() {
