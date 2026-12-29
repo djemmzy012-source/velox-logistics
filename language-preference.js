@@ -98,7 +98,7 @@
     host.insertBefore(select, host.firstChild);
   }
   function setSelectors(lang) {
-    document.querySelectorAll("#langSelect,#mobileLangSelect,.drawer-language-select,.lang-select,.velox-language-switcher").forEach(function (select) {
+    document.querySelectorAll("#langSelect,#mobileLangSelect,#mobileLanguageSelector,.country-select,.drawer-language-select,.lang-select,.velox-language-switcher").forEach(function (select) {
       if ([...select.options].some(option => option.value === lang)) select.value = lang;
     });
   }
@@ -128,7 +128,7 @@
   }
   document.addEventListener("change", function (event) {
     const select = event.target;
-    if (!select.matches("#langSelect,#mobileLangSelect,.drawer-language-select,.lang-select,.velox-language-switcher")) return;
+    if (!select.matches("#langSelect,#mobileLangSelect,#mobileLanguageSelector,.country-select,.drawer-language-select,.lang-select,.velox-language-switcher")) return;
     apply(select.value, true);
   });
   document.addEventListener("DOMContentLoaded", function () {
