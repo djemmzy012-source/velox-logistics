@@ -189,3 +189,9 @@ Two additional support-interface improvements have been committed:
 - Both `admin-support.js` and `support-widget.js` passed JavaScript syntax parsing and targeted source assertions after these changes.
 
 **Limitations:** Static verification only. No live API, database, browser, email, or mobile tests were performed. These changes remain on `launch-readiness-audit` and are not deployed.
+
+## Rate-limit client IP trust hardening — audit branch only
+
+- The customer-enquiry Edge Function now derives the rate-limit key only from the Cloudflare-provided `cf-connecting-ip` header. It no longer falls back to client-supplied `x-forwarded-for`, which could allow a caller to rotate spoofed values and evade per-IP throttling if that header is not overwritten by the trusted proxy.
+- If the trusted header is absent, rate-limited public actions fail closed with HTTP 503 rather than using an untrusted address.
+- **Verification still required:** confirm the deployed Supabase/Cloudflare Edge runtime supplies `cf-connecting-ip` on real requests before deploying this change. No live function was deployed and no production request was made.
