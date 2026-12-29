@@ -1339,11 +1339,13 @@
             <h1 class="animate-fade-up"><span data-i18n="cs_hero_title_1">How Can</span> <span class="highlight" data-i18n="cs_hero_title_2">We Help</span> <span data-i18n="cs_hero_title_3">You?</span></h1>
             <p class="animate-fade-up animate-delay-1" data-i18n="cs_hero_desc">Browse our help topics, submit a ticket, or give us your feedback. We're here to support you every step of the way.</p>
             <div class="search-bar animate-fade-up animate-delay-2">
-                <input type="text" placeholder="Search for answers..." id="helpSearch" />
-                <button class="btn-search" onclick="alert('🔍 Search functionality coming soon!')"><i class="fas fa-search"></i> <span data-i18n="cs_hero_search">Search</span></button>
+                <input type="search" placeholder="Search help topics..." id="helpSearch" aria-label="Search help topics" />
+                <button class="btn-search" type="button" id="helpSearchButton"><i class="fas fa-search"></i> <span data-i18n="cs_hero_search">Search</span></button><i class="fas fa-search"></i> <span data-i18n="cs_hero_search">Search</span></button>
             </div>
         </div>
     </section>
+
+    <p id="helpSearchStatus" class="container" role="status" aria-live="polite" hidden></p>
 
     <!-- ============================================================
     CS MAIN GRID
@@ -1804,6 +1806,39 @@
   if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();h.click();}
  });
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",setup);else setup();
+})();
+</script>
+
+<script>
+(function () {
+    const input = document.getElementById('helpSearch');
+    const button = document.getElementById('helpSearchButton');
+    const status = document.getElementById('helpSearchStatus');
+    const cards = Array.from(document.querySelectorAll('.cs-main .cs-card'));
+    if (!input || !button || !status || !cards.length) return;
+
+    function runHelpSearch() {
+        const query = input.value.trim().toLocaleLowerCase();
+        let visible = 0;
+        cards.forEach(card => {
+            const matches = !query || card.textContent.toLocaleLowerCase().includes(query);
+            card.hidden = !matches;
+            if (matches) visible++;
+        });
+        status.hidden = !query;
+        status.textContent = query
+            ? (visible ? visible + ' help topic section(s) found.' : 'No matching help topics found. Try tracking, shipping, billing, or claims.')
+            : '';
+        if (query) document.querySelector('.cs-main')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    button.addEventListener('click', runHelpSearch);
+    input.addEventListener('keydown', event => {
+        if (event.key === 'Enter') runHelpSearch();
+    });
+    input.addEventListener('input', () => {
+        if (!input.value.trim()) runHelpSearch();
+    });
 })();
 </script>
 </body>
