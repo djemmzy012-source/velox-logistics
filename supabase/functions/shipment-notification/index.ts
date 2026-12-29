@@ -72,6 +72,58 @@ Deno.serve(async (req: Request) => {
     const body = await req.json().catch(() => null);
     if (!body || typeof body !== "object") return jsonResponse({ error: "Invalid request body." }, 400);
 
+    // Restricted inbox test: admin authentication has already succeeded above.
+    // This branch is hard-locked to the owner's confirmed test inbox and never reads customer recipients.
+    if (body.test_mode === true) {
+      const testRecipient = cleanText(body.test_recipient).toLowerCase();
+      const approvedTestInbox = "djemmzy012@gmail.com";
+      if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(testRecipient) || testRecipient !== approvedTestInbox) {
+        return jsonResponse({ error: "Test mode is restricted to the approved owner inbox." }, 403);
+      }
+
+      const testTracking = "VELOX-EMAIL-TEST";
+      const testSubject = "Velox Logistics | Email Delivery Test";
+      const testHtml = `<!doctype html><html><body style="margin:0;padding:28px 18px;background:#f3f6fa;font-family:Arial,Helvetica,sans-serif;color:#263445;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;margin:0 auto;background:#fff;border:1px solid #dce4ee;border-radius:14px;overflow:hidden;box-shadow:0 4px 18px rgba(20,45,75,.08);"><tr><td style="padding:24px 26px 20px;border-bottom:3px solid #173b63;"><img src="https://veloxlogist.com/Velox-Logistics-Logo.svg" alt="Velox Logistics" width="168" style="display:block;width:168px;max-width:100%;height:auto;"></td></tr><tr><td style="padding:28px 26px;"><p style="margin:0 0 12px;font-size:13px;color:#68778a;font-weight:bold;letter-spacing:.5px;">SYSTEM DELIVERY TEST</p><h1 style="margin:0 0 12px;font-size:23px;line-height:1.3;color:#173b63;">Your email notification is ready to be checked</h1><p style="margin:0;font-size:15px;line-height:1.7;">This is a controlled test message from Velox Logistics. It was sent only to the approved owner test inbox. No customer or shipment recipient was contacted.</p><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:22px;border-collapse:collapse;"><tr><td style="padding:11px 0;border-bottom:1px solid #e8edf2;color:#68778a;font-size:13px;">Test reference</td><td align="right" style="padding:11px 0;border-bottom:1px solid #e8edf2;font-size:14px;font-weight:bold;">${testTracking}</td></tr><tr><td style="padding:11px 0;border-bottom:1px solid #e8edf2;color:#68778a;font-size:13px;">Sender</td><td align="right" style="padding:11px 0;border-bottom:1px solid #e8edf2;font-size:14px;">tracking@veloxlogist.com</td></tr><tr><td style="padding:11px 0;border-bottom:1px solid #e8edf2;color:#68778a;font-size:13px;">Reply-to</td><td align="right" style="padding:11px 0;border-bottom:1px solid #e8edf2;font-size:14px;">support@veloxlogist.com</td></tr></table><p style="margin:22px 0 0;padding:16px 18px;background:#f5f8fc;border-left:3px solid #173b63;border-radius:6px;font-size:14px;line-height:1.7;">Please confirm that the branded email card, company logo, sender details and formatting display correctly in your inbox.</p><div style="border-top:1px solid #e8edf2;margin-top:24px;padding-top:18px;font-size:12px;line-height:1.8;color:#68778a;">Velox Logistics<br><a href="https://veloxlogist.com" style="color:#173b63;">veloxlogist.com</a><br><a href="mailto:support@veloxlogist.com" style="color:#173b63;">support@veloxlogist.com</a><br>+1 (559) 508-3927</div></td></tr></table></body></html>`;
+      const testText = [
+        "VELOX LOGISTICS — SYSTEM DELIVERY TEST", "",
+        "This is a controlled test message sent only to the approved owner test inbox.",
+        "No customer or shipment recipient was contacted.", "",
+        `Test reference: ${testTracking}`,
+        "Sender: tracking@veloxlogist.com",
+        "Reply-to: support@veloxlogist.com", "",
+        "Please check the branded email card, company logo and formatting.",
+        "Velox Logistics", "https://veloxlogist.com",
+        "support@veloxlogist.com", "+1 (559) 508-3927",
+      ].join("\\n");
+
+      const testResponse = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          from: "Velox Logistics <tracking@veloxlogist.com>",
+          reply_to: "support@veloxlogist.com",
+          to: [approvedTestInbox],
+          subject: testSubject,
+          html: testHtml,
+          text: testText,
+        }),
+      });
+      const testResult = await testResponse.json().catch(() => ({}));
+      if (!testResponse.ok) {
+        console.error("Velox owner inbox test failed:", { status: testResponse.status, error: testResult });
+        return jsonResponse({ success: false, test_mode: true, error: "The owner inbox test could not be accepted by the email provider." }, 502);
+      }
+      console.log("Velox owner inbox test accepted by Resend:", { test_mode: true, reference: testTracking, providerAccepted: true });
+      return jsonResponse({
+        success: true,
+        test_mode: true,
+        message: "Controlled test notification accepted for delivery to the approved owner inbox only.",
+        test_reference: testTracking,
+        sent_count: 1,
+        email_id: testResult.id,
+      });
+    }
+
     const trackingNumber = cleanText(body.tracking_number);
     const event = cleanText(body.event);
     if (!trackingNumber) return jsonResponse({ error: "Tracking number is required." }, 400);
