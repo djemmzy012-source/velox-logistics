@@ -1446,11 +1446,8 @@ function toggleMobileNav(){veloxToggleMenu();}
 
             const input = document.getElementById("trackInput");
             const trackNum = (input?.value || "").trim().toUpperCase();
-            const trackingFile = "https://github.com/djemmzy012-source/velox-logistics/blob/rebrand-velox-logistics/tracking.html";
-            const trackingTarget = trackingFile + (trackNum ? "?track=" + encodeURIComponent(trackNum) : "");
-            // This branch is the HTML Preview build. Route directly through its renderer;
-            // relative tracking.html links resolve to GitHub's raw file view in this preview.
-            const destination = "https://html-preview.github.io/?url=" + encodeURIComponent(trackingTarget);
+            // Use the site's own tracking page on both the branch preview and production domain.
+            const trackingTarget = "tracking.html" + (trackNum ? "?track=" + encodeURIComponent(trackNum) : "");
 
             const overlay = document.getElementById("veloxTransition");
 
@@ -1543,7 +1540,7 @@ function toggleMobileNav(){veloxToggleMenu();}
             return FALLBACK_SHIPMENTS;
         }
 
-        async function runTracking() {
+        async async function runTracking() {
             const heroInput = document.getElementById('trackInput')?.value || '';
             const pageInput = document.getElementById('trackInputPage')?.value || '';
             const num = (heroInput || pageInput).trim().toUpperCase();
