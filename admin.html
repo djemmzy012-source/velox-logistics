@@ -147,10 +147,10 @@ html,body{min-height:100%;background:var(--vx-bg)!important;color:var(--vx-ink);
             <div class="velox-brand justify-center"><span class="velox-mark">V</span><span class="velox-brand-name text-3xl">VELOX <span style="color:#c9a45c">ADMIN</span></span></div>
             <p class="text-gray-500 text-sm mt-2">Full location & timeline control</p>
         </div>
-        <form id="loginForm" onsubmit="return false;">
+        <form id="loginForm" onsubmit="return false;" novalidate>
             <div class="mb-4"><label class="block text-gray-700 text-sm font-bold mb-2">Admin Email</label><input type="email" id="adminUser" class="w-full border border-gray-300 rounded-lg px-4 py-2.5" placeholder="Admin email" autocomplete="username" required></div>
             <div class="mb-6"><label class="block text-gray-700 text-sm font-bold mb-2">Password</label><input type="password" id="adminPass" class="w-full border border-gray-300 rounded-lg px-4 py-2.5" placeholder="Password" autocomplete="current-password"></div>
-            <button type="submit" class="w-full bg-[#1268C4] hover:bg-[#0B4F9C] text-white font-bold py-2.5 rounded-lg transition"><i class="fas fa-lock mr-2"></i> Login</button>
+            <button type="button" id="loginBtn" class="w-full bg-[#1268C4] hover:bg-[#0B4F9C] text-white font-bold py-2.5 rounded-lg transition"><i class="fas fa-lock mr-2"></i> Login</button>
         </form>
         <p class="text-xs text-center text-gray-400 mt-6">Authorized access only</p>
     </div>
@@ -1084,12 +1084,15 @@ function renderShipments() {
         loadNav('dashboard');
     }
 
-    document.getElementById('loginForm')?.addEventListener('submit', async (e) => {
-        e.preventDefault();
-
+    async function handleAdminLogin() {
         const email = document.getElementById('adminUser').value.trim();
         const password = document.getElementById('adminPass').value;
-        const loginButton = e.currentTarget.querySelector('button[type="submit"]');
+        const loginButton = document.getElementById('loginBtn');
+
+        if (!email || !password) {
+            alert('Enter your admin email and password.');
+            return;
+        }
 
         loginButton.disabled = true;
         loginButton.textContent = 'Verifying...';
@@ -1121,6 +1124,14 @@ function renderShipments() {
         } finally {
             loginButton.disabled = false;
             loginButton.innerHTML = '<i class="fas fa-lock mr-2"></i> Login';
+        }
+    }
+
+    document.getElementById('loginBtn')?.addEventListener('click', handleAdminLogin);
+    document.getElementById('loginForm')?.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+            event.preventDefault();
+            document.getElementById('loginBtn')?.click();
         }
     });
 
