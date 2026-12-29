@@ -84,8 +84,9 @@ async function handleSupportAction(req: Request, body: Record<string,unknown>, o
     if (!name || !validEmail(email) || message.length < 3) return response({error:"Enter your name, a valid email address and a message."},400,origin);
     const token=makeToken(), tokenHash=await hashToken(token);
     const date=new Date();
+    const tokenExpiresAt=new Date(date.getTime()+30*24*60*60*1000).toISOString();
     const ticketNo=`VX-${date.toISOString().slice(0,10).replace(/-/g,"")}-${crypto.randomUUID().slice(0,6).toUpperCase()}`;
-    const created=await dbRequest("support_tickets","POST",{ticket_number:ticketNo,customer_name:name,customer_email:email,customer_phone:phone,subject,category,status:"open",access_token_hash:tokenHash,last_message_at:date.toISOString()},{Prefer:"return=representation"});
+    const created=await dbRequest("support_tickets","POST",{ticket_number:ticketNo,customer_name:name,customer_email:email,customer_phone:phone,subject,category,status:"open",access_token_hash:tokenHash,access_token_expires_at:tokenExpiresAt,last_message_at:date.toISOString()},{Prefer:"return=representation"});
     const ticket=created?.[0];
     if(!ticket?.id) throw new Error("The support ticket could not be created.");
     await dbRequest("support_messages","POST",{ticket_id:ticket.id,sender_type:"customer",sender_name:name,message},{Prefer:"return=minimal"});
@@ -97,14 +98,15 @@ async function handleSupportAction(req: Request, body: Record<string,unknown>, o
       sendSupportEmail(supportInbox,`Velox Logistics — New Ticket ${ticketNo}: ${subject}`,internalHtml,`New ticket ${ticketNo}\n${name} <${email}>\n${subject}\n\n${message}`,email),
       sendSupportEmail(email,`Velox Logistics — Support Ticket ${ticketNo} Received`,customerHtml,`Hello ${name}, your support ticket ${ticketNo} has been received. Continue here: ${link}`,supportInbox)
     ]);
-    return response({ok:true,ticketNumber:ticketNo,accessToken:token,internalEmailSent:internalSent,customerEmailSent:customerSent,message:"Your support request has been received."},200,origin);
+    return response({ok:true,ticketNumber:ticketNo,accessToken:token,accessTokenExpiresAt:tokenExpiresAt,internalEmailSent:internalSent,customerEmailSent:customerSent,message:"Your support request has been received."},200,origin);
   }
   if (action === "customer_message" || action === "get_thread") {
     const token=clean(body.accessToken,128);
     if (!ticketNumber || !token) return response({error:"Open your secure support link to continue."},400,origin);
-    const rows=await dbRequest(`support_tickets?ticket_number=eq.${encodeURIComponent(ticketNumber)}&select=id,ticket_number,customer_name,customer_email,subject,status,access_token_hash&limit=1`);
+    const rows=await dbRequest(`support_tickets?ticket_number=eq.${encodeURIComponent(ticketNumber)}&select=id,ticket_number,customer_name,customer_email,subject,status,access_token_hash,access_token_expires_at&limit=1`);
     const ticket=rows?.[0];
     if (!ticket || ticket.access_token_hash !== await hashToken(token)) return response({error:"This support link is invalid or has expired."},403,origin);
+    if (!ticket.access_token_expires_at || Date.parse(ticket.access_token_expires_at) <= Date.now()) return response({error:"This support link has expired. Please contact Velox Logistics Support for assistance."},403,origin);
     if (action === "get_thread") {
       const messages=await dbRequest(`support_messages?ticket_id=eq.${ticket.id}&select=id,sender_type,sender_name,message,created_at&order=created_at.asc`);
       return response({ok:true,ticket:{ticketNumber:ticket.ticket_number,subject:ticket.subject,status:ticket.status},messages},200,origin);
@@ -112,8 +114,8 @@ async function handleSupportAction(req: Request, body: Record<string,unknown>, o
     if (message.length < 1) return response({error:"Enter a message before sending."},400,origin);
     await dbRequest("support_messages","POST",{ticket_id:ticket.id,sender_type:"customer",sender_name:ticket.customer_name,message},{Prefer:"return=minimal"});
     await dbRequest(`support_tickets?id=eq.${ticket.id}`,"PATCH",{last_message_at:new Date().toISOString(),status:"open"},{Prefer:"return=minimal"});
-    await sendSupportEmail(supportInbox,`Velox Logistics — Customer Reply ${ticketNumber}`,`<p><img src="${logoUrl}" width="180" alt="Velox Logistics"></p><p>New message on ticket <strong>${ticketNumber}</strong> from ${esc(ticket.customer_name)} (${esc(ticket.customer_email)}):</p><p>${esc(message)}</p><p>Open the Support Inbox in the admin dashboard to reply.</p>`,message,ticket.customer_email);
-    return response({ok:true,message:"Your message has been sent."},200,origin);
+    const supportEmailSent=await sendSupportEmail(supportInbox,`Velox Logistics — Customer Reply ${ticketNumber}`,`<p><img src="${logoUrl}" width="180" alt="Velox Logistics"></p><p>New message on ticket <strong>${ticketNumber}</strong> from ${esc(ticket.customer_name)} (${esc(ticket.customer_email)}):</p><p>${esc(message)}</p><p>Open the Support Inbox in the admin dashboard to reply.</p>`,message,ticket.customer_email);
+    return response({ok:true,supportEmailSent,message:supportEmailSent?"Your message has been sent.":"Your message is saved to the ticket, but the support email notification could not be confirmed."},200,origin);
   }
   const user=await adminUser(req);
   if (!user) return response({error:"Administrator access is required."},401,origin);
