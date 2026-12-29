@@ -39,6 +39,10 @@ body{background:#f5f7fa;color:#172536}
 .news-article p{font-size:.86rem;color:#64748b;line-height:1.7;margin:0}
 .news-article a{display:inline-flex;align-items:center;gap:8px;margin-top:18px;color:#0b2348;font-size:.8rem;font-weight:800}
 .news-service-note{margin-top:24px;background:#fff;border:1px solid #e2e8f0;border-left:4px solid #c51f32;border-radius:10px;padding:18px 20px;color:#64748b;font-size:.86rem;line-height:1.7}
+
+.news-sources-heading{margin:48px 0 20px}.news-sources-heading h2{margin:0;color:#0b2348;font-size:1.55rem;font-weight:800}.news-sources-heading p{margin:7px 0 0;color:#64748b;font-size:.9rem;line-height:1.6}.news-source-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.news-source{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:22px;box-shadow:0 8px 24px rgba(15,35,65,.04);display:flex;flex-direction:column;min-height:190px}.news-source .source-type{color:#bd2938;font-size:.68rem;font-weight:850;letter-spacing:.1em;text-transform:uppercase}.news-source h3{margin:9px 0 8px;color:#0b2348;font-size:1.04rem}.news-source p{margin:0;color:#64748b;font-size:.84rem;line-height:1.65;flex:1}.news-source a{display:inline-flex;align-items:center;gap:8px;margin-top:16px;color:#0b2348;font-size:.78rem;font-weight:800;text-decoration:none}.news-source a:hover{text-decoration:underline}.news-publisher-note{margin-top:16px;color:#64748b;font-size:.76rem;line-height:1.6}
+@media(max-width:850px){.news-source-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.news-source-grid{grid-template-columns:1fr}}
 .news-service-note strong{color:#0b2348}
 @media(max-width:850px){.news-article-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.news-article-grid{grid-template-columns:1fr}.news-article{padding:21px}}
@@ -88,16 +92,26 @@ document.addEventListener("DOMContentLoaded",function(){
 </script>
 <main>
 <section class="news-hero"><div class="container"><div class="eyebrow"><i class="fas fa-satellite-dish"></i> Velox Logistics · Newsroom</div>
-<h1>News, service updates &amp; shipping alerts.</h1>
-<p>Important company announcements, holiday shipping guidance, customs notices and service information — clearly dated and checked before publication.</p></div></section>
+<h1>Global shipping, trade &amp; business news.</h1>
+<p>Follow developments across commercial shipping, ports, ocean freight, global trade, logistics and business markets, alongside official Velox Logistics announcements.</p></div></section>
 <section class="news-main"><div class="container">
-<div class="news-toolbar"><div><h2>Shipping resources &amp; company updates</h2><p>Useful information for planning and managing shipments.</p></div></div>
+<div class="news-toolbar"><div><h2>Velox resources &amp; company updates</h2><p>Practical shipping guidance and official information from Velox Logistics.</p></div></div>
 <div class="news-article-grid">
  <article class="news-article" id="shipping-guidance"><div class="news-article-icon"><i class="fas fa-box-open"></i></div><div class="meta">Shipping guidance</div><h3>Before You Book a Shipment</h3><p>Have accurate sender and receiver details ready. Prepare a clear description of the goods, check the packaging is suitable, and confirm any handling requirements before requesting a shipment.</p><a href="ship.html">Create a Shipment <i class="fas fa-arrow-right"></i></a></article>
  <article class="news-article" id="customs-guidance"><div class="news-article-icon"><i class="fas fa-file-shield"></i></div><div class="meta">Customs guidance</div><h3>Documents for Cross-Border Shipping</h3><p>International shipments may require a commercial invoice, accurate item descriptions, declared values and other destination-specific documents. Requirements vary by route and goods.</p><a href="customs.html">Explore Customs Help <i class="fas fa-arrow-right"></i></a></article>
  <article class="news-article" id="service-notices"><div class="news-article-icon"><i class="fas fa-bullhorn"></i></div><div class="meta">Company updates</div><h3>Official Service Announcements</h3><p>Velox service notices, holiday schedules and disruption information will be published here after review. Contact our team if you need confirmation about a specific shipment.</p><a href="support.html">Contact Support <i class="fas fa-arrow-right"></i></a></article>
 </div>
-<div class="news-service-note"><strong>Service announcements</strong><p>No current service announcements. Please check back for updates, or contact our support team if you need assistance with a shipment.</p></div>
+<div class="news-sources-heading"><h2>Industry news &amp; market coverage</h2><p>Explore reporting from established business and maritime publishers. Each link opens the publisher’s website, where its latest articles and updates are maintained.</p></div>
+<div class="news-source-grid">
+ <article class="news-source"><div class="source-type">Business &amp; markets</div><h3>Yahoo News</h3><p>General business, international headlines and commercial developments from Yahoo’s news coverage.</p><a href="https://www.yahoo.com/news/" target="_blank" rel="noopener noreferrer">Visit Yahoo News <i class="fas fa-arrow-up-right-from-square"></i></a></article>
+ <article class="news-source"><div class="source-type">Finance &amp; companies</div><h3>Yahoo Finance</h3><p>Business reporting, company updates, commodities, currencies and financial-market coverage relevant to global commerce.</p><a href="https://finance.yahoo.com/news/" target="_blank" rel="noopener noreferrer">Visit Yahoo Finance <i class="fas fa-arrow-up-right-from-square"></i></a></article>
+ <article class="news-source"><div class="source-type">Maritime &amp; offshore</div><h3>gCaptain</h3><p>Commercial shipping, ports, vessels, offshore operations, shipbuilding and maritime industry developments.</p><a href="https://gcaptain.com/" target="_blank" rel="noopener noreferrer">Read gCaptain <i class="fas fa-arrow-up-right-from-square"></i></a></article>
+ <article class="news-source"><div class="source-type">Global shipping business</div><h3>TradeWinds</h3><p>Shipping companies, container markets, tankers, dry bulk, ship finance, fleet investment and commercial maritime deals.</p><a href="https://www.tradewindsnews.com/" target="_blank" rel="noopener noreferrer">Read TradeWinds <i class="fas fa-arrow-up-right-from-square"></i></a></article>
+ <article class="news-source"><div class="source-type">Shipping markets</div><h3>Hellenic Shipping News</h3><p>International shipping, freight markets, ports, commodities, shipowners and maritime trade coverage.</p><a href="https://www.hellenicshippingnews.com/" target="_blank" rel="noopener noreferrer">Read Hellenic Shipping News <i class="fas fa-arrow-up-right-from-square"></i></a></article>
+ <article class="news-source"><div class="source-type">Freight &amp; supply chain</div><h3>FreightWaves</h3><p>Freight transportation, logistics technology, supply chains, trucking, ocean freight and cargo-market analysis.</p><a href="https://www.freightwaves.com/" target="_blank" rel="noopener noreferrer">Read FreightWaves <i class="fas fa-arrow-up-right-from-square"></i></a></article>
+</div>
+<p class="news-publisher-note">Velox Logistics links to independent publishers for their reporting. Articles, opinions and market data belong to their respective publishers and are not official Velox statements or endorsements.</p>
+<div class="news-service-note"><strong>Velox service announcements</strong><p>No current service announcements. Official service notices and shipment-specific updates will be published here when confirmed. For assistance with a shipment, please contact our support team.</p></div>
 <div class="news-note"><strong>Need help with a shipment?</strong> News and guidance are general information and do not replace a shipment-specific confirmation. <a href="support.html" style="color:#0b2348;font-weight:700;text-decoration:underline">Contact our support team</a>.</div>
 </div></section></main>
     <footer>
