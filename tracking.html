@@ -15,10 +15,10 @@
                ROOT & RESET  Same as Index
             ============================================================ */
         :root {
-            --primary: #C8102E;
-            --primary-dark: #A50E26;
-            --secondary: #C8102E;
-            --secondary-dark: #A50E26;
+            --primary: #C51F32;
+            --primary-dark: #A7192D;
+            --secondary: #C51F32;
+            --secondary-dark: #A7192D;
             --dark: #0A0A1A;
             --dark-light: #1A1A2E;
             --gray-50: #FAFAFA;
@@ -97,7 +97,7 @@
 
         .section-label {
             display: inline-block;
-            background: rgba(200,16,46, 0.08);
+            background: rgba(197,31,50, 0.08);
             color: var(--primary);
             padding: 6px 18px;
             border-radius: var(--radius-full);
@@ -166,18 +166,18 @@
         .btn-primary {
             background: var(--primary);
             color: var(--white);
-            box-shadow: 0 4px 16px rgba(200,16,46, 0.20);
+            box-shadow: 0 4px 16px rgba(197,31,50, 0.20);
         }
         .btn-primary:hover {
             background: var(--primary-dark);
             transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(200,16,46, 0.30);
+            box-shadow: 0 8px 24px rgba(197,31,50, 0.30);
         }
 
         .btn-secondary {
             background: var(--secondary);
             color: var(--dark);
-            box-shadow: 0 4px 16px rgba(200,16,46, 0.20);
+            box-shadow: 0 4px 16px rgba(197,31,50, 0.20);
         }
         .btn-secondary:hover {
             background: var(--secondary-dark);
@@ -297,7 +297,7 @@
             left: -100%;
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(200,16,46, 0.04), transparent);
+            background: linear-gradient(90deg, transparent, rgba(197,31,50, 0.04), transparent);
             animation: shimmer 6s linear infinite;
             background-size: 200% 100%;
         }
@@ -480,7 +480,7 @@
             cursor: pointer;
             transition: var(--transition);
             font-family: inherit;
-            box-shadow: 0 4px 12px rgba(200,16,46, 0.20);
+            box-shadow: 0 4px 12px rgba(197,31,50, 0.20);
         }
         .nav-actions .btn-track:hover {
             background: var(--primary-dark);
@@ -538,7 +538,7 @@
             right: -20%;
             width: 600px;
             height: 600px;
-            background: radial-gradient(circle, rgba(200,16,46, 0.04) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(197,31,50, 0.04) 0%, transparent 70%);
             border-radius: 50%;
         }
 
@@ -619,7 +619,7 @@
         }
         .tracking-hero .track-widget input:focus {
             outline: 2px solid var(--secondary);
-            box-shadow: 0 0 0 6px rgba(200,16,46, 0.08);
+            box-shadow: 0 0 0 6px rgba(197,31,50, 0.08);
         }
 
         .tracking-hero .track-widget .btn-track {
@@ -635,12 +635,12 @@
             transition: var(--transition);
             font-family: inherit;
             white-space: nowrap;
-            box-shadow: 0 4px 16px rgba(200,16,46, 0.30);
+            box-shadow: 0 4px 16px rgba(197,31,50, 0.30);
         }
         .tracking-hero .track-widget .btn-track:hover {
             background: var(--primary-dark);
             transform: scale(1.02);
-            box-shadow: 0 8px 28px rgba(200,16,46, 0.40);
+            box-shadow: 0 8px 28px rgba(197,31,50, 0.40);
         }
 
         .tracking-hero .track-widget .btn-track:disabled {
@@ -801,7 +801,7 @@
             bottom: 4px;
             height: auto;
             background: var(--primary);
-            box-shadow: 0 0 8px rgba(200,16,46, 0.22);
+            box-shadow: 0 0 8px rgba(197,31,50, 0.22);
             transform: scaleY(var(--timeline-progress));
             transform-origin: top;
             transition: transform 900ms ease;
@@ -834,13 +834,13 @@
         .timeline-item.is-complete::before {
             background: var(--secondary);
             border-color: var(--primary);
-            box-shadow: 0 0 0 4px rgba(200,16,46, 0.08);
+            box-shadow: 0 0 0 4px rgba(197,31,50, 0.08);
         }
 
         .timeline-item.is-current::before {
             background: var(--primary);
             border-color: var(--secondary);
-            box-shadow: 0 0 0 5px rgba(200,16,46, 0.14);
+            box-shadow: 0 0 0 5px rgba(197,31,50, 0.14);
             animation: timelinePulse 1.8s ease-in-out infinite;
         }
 
@@ -893,11 +893,11 @@
         @keyframes timelinePulse {
             0%, 100% {
                 opacity: 1;
-                box-shadow: 0 0 0 4px rgba(200,16,46, 0.16);
+                box-shadow: 0 0 0 4px rgba(197,31,50, 0.16);
             }
             50% {
                 opacity: 0.45;
-                box-shadow: 0 0 0 8px rgba(200,16,46, 0.04);
+                box-shadow: 0 0 0 8px rgba(197,31,50, 0.04);
             }
         }
 
@@ -1296,7 +1296,7 @@
     align-items: center;
     gap: 8px;
     background: #fff1f1;
-    color: #A50E26;
+    color: #A7192D;
     border: 1px solid #f4cccc;
     padding: 9px 15px;
     border-radius: 5px;
@@ -1471,7 +1471,7 @@
     width: 40px;
     height: 40px;
     border: 4px solid #f3f3f3;
-    border-top: 4px solid #C8102E;
+    border-top: 4px solid #C51F32;
     border-radius: 50%;
     animation: veloxDatabaseSpin 1s linear infinite;
     margin: 0 auto;
@@ -1600,7 +1600,7 @@
 
 .tracking-result-section .result-card .header .number i,
 .tracking-result-section .result-card .body h4 i {
-    color: #C8102E !important;
+    color: #C51F32 !important;
 }
 
 .tracking-result-section .result-card .header .status-badge {
@@ -1648,7 +1648,7 @@
 }
 
 .tracking-result-section .result-card .details-grid .item label i {
-    color: #C8102E !important;
+    color: #C51F32 !important;
 }
 
 .tracking-result-section .result-card .details-grid .item .value {
@@ -1697,7 +1697,7 @@
 
 .tracking-result-section .timeline-item .status i,
 .tracking-result-section .timeline-item .location i {
-    color: #C8102E !important;
+    color: #C51F32 !important;
 }
 
 .tracking-result-section .timeline-item .location {
@@ -1826,8 +1826,8 @@ footer .footer-bottom .legal{justify-content:center!important;gap:14px!important
 
         /* VELOX TRACKING EXPERIENCE — corporate visual refinement */
         :root {
-            --primary: #C8102E; --primary-dark: #A50E26;
-            --secondary: #C8102E; --secondary-dark: #A50E26;
+            --primary: #C51F32; --primary-dark: #A7192D;
+            --secondary: #C51F32; --secondary-dark: #A7192D;
             --dark: #101B2D; --dark-light: #18263B;
             --gray-50: #F6F8FB; --gray-100: #EEF1F5; --gray-200: #E1E6ED;
             --gray-400: #9AA5B4; --gray-600: #5D6878;
@@ -1835,9 +1835,9 @@ footer .footer-bottom .legal{justify-content:center!important;gap:14px!important
         }
         .tracking-hero {
             padding: clamp(58px,7vw,88px) 20px clamp(54px,6vw,72px);
-            background: radial-gradient(ellipse at 82% 12%,rgba(200,16,46,.22),transparent 34%),linear-gradient(125deg,#101B2D 0%,#18263B 58%,#101B2D 100%);
+            background: radial-gradient(ellipse at 82% 12%,rgba(197,31,50,.22),transparent 34%),linear-gradient(125deg,#101B2D 0%,#18263B 58%,#101B2D 100%);
         }
-        .tracking-hero::before { background: radial-gradient(circle,rgba(200,16,46,.13) 0%,transparent 70%); }
+        .tracking-hero::before { background: radial-gradient(circle,rgba(197,31,50,.13) 0%,transparent 70%); }
         .tracking-hero .badge { border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:#fff; }
         .tracking-hero .badge i,.tracking-hero h1 .highlight { color:#F04455; }
         .tracking-hero h1 { font-size:clamp(2.35rem,5vw,3.65rem);letter-spacing:-1.5px; }
@@ -1848,19 +1848,19 @@ footer .footer-bottom .legal{justify-content:center!important;gap:14px!important
             box-shadow:0 22px 60px rgba(0,0,0,.28);
         }
         .tracking-hero .track-widget input { min-width:0;min-height:58px;padding:16px 20px;background:#fff;color:#101B2D; }
-        .tracking-hero .track-widget input:focus { outline:2px solid rgba(200,16,46,.25);box-shadow:0 0 0 4px rgba(200,16,46,.08); }
+        .tracking-hero .track-widget input:focus { outline:2px solid rgba(197,31,50,.25);box-shadow:0 0 0 4px rgba(197,31,50,.08); }
         .tracking-hero .track-widget .btn-track {
-            min-width:142px;min-height:58px;border-radius:9px;background:#C8102E;
-            box-shadow:0 8px 18px rgba(200,16,46,.20);
+            min-width:142px;min-height:58px;border-radius:9px;background:#C51F32;
+            box-shadow:0 8px 18px rgba(197,31,50,.20);
         }
-        .tracking-hero .track-widget .btn-track:hover { background:#A50E26; }
+        .tracking-hero .track-widget .btn-track:hover { background:#A7192D; }
         .tracking-result-section { padding:clamp(32px,5vw,60px) 0;background:#F6F8FB; }
         .tracking-result-section .result-card {
             max-width:1040px;margin:0 auto;border:1px solid #E1E6ED;border-radius:16px;
             box-shadow:0 18px 48px rgba(16,27,45,.09);
         }
         .tracking-result-section .result-card .header {
-            padding:26px clamp(20px,4vw,36px);background:#101B2D;border-bottom:3px solid #C8102E;
+            padding:26px clamp(20px,4vw,36px);background:#101B2D;border-bottom:3px solid #C51F32;
         }
         .tracking-result-section .result-card .header .number { font-size:clamp(1.05rem,2.5vw,1.4rem);overflow-wrap:anywhere; }
         .tracking-result-section .result-card .header .number i { color:#F04455; }
@@ -1875,20 +1875,20 @@ footer .footer-bottom .legal{justify-content:center!important;gap:14px!important
         .tracking-result-section .result-card .details-grid .item label { color:#687487;font-size:.68rem;letter-spacing:.7px; }
         .tracking-result-section .result-card .details-grid .item .value { color:#101B2D;font-size:.98rem;font-weight:700;overflow-wrap:anywhere; }
         .tracking-result-section .result-card h4 { font-size:1.12rem;padding-bottom:14px;border-bottom:1px solid #E7EBF0; }
-        .tracking-timeline::after { background:#C8102E;box-shadow:0 0 8px rgba(200,16,46,.18); }
-        .timeline-item.is-complete::before { background:#C8102E;border-color:#C8102E;box-shadow:0 0 0 4px rgba(200,16,46,.08); }
-        .timeline-item.is-current::before { background:#fff;border-color:#C8102E;box-shadow:0 0 0 5px rgba(200,16,46,.12); }
+        .tracking-timeline::after { background:#C51F32;box-shadow:0 0 8px rgba(197,31,50,.18); }
+        .timeline-item.is-complete::before { background:#C51F32;border-color:#C51F32;box-shadow:0 0 0 4px rgba(197,31,50,.08); }
+        .timeline-item.is-current::before { background:#fff;border-color:#C51F32;box-shadow:0 0 0 5px rgba(197,31,50,.12); }
         .timeline-item .status { color:#101B2D;font-weight:750; }
         .timeline-item .date { color:#687487;font-size:.8rem; }
         .map-container { border-radius:12px;border-color:#E1E6ED;box-shadow:0 8px 24px rgba(16,27,45,.07); }
         #trackingMap { height:clamp(260px,42vw,390px); }
         .map-overlay { background:#F8FAFC;color:#536174; }
-        .map-overlay .status .dot { background:#C8102E; }
+        .map-overlay .status .dot { background:#C51F32; }
         .tracking-faq { padding:clamp(52px,7vw,80px) 0;background:#fff; }
-        .tracking-faq .section-label { background:rgba(200,16,46,.08);color:#C8102E; }
+        .tracking-faq .section-label { background:rgba(197,31,50,.08);color:#C51F32; }
         .faq-item { border-radius:10px; }
-        .faq-item:hover { border-color:rgba(200,16,46,.45); }
-        .faq-question i { color:#C8102E; }
+        .faq-item:hover { border-color:rgba(197,31,50,.45); }
+        .faq-question i { color:#C51F32; }
         @media(max-width:640px) {
             .tracking-hero { padding:54px 16px 46px; }
             .tracking-hero .track-widget { display:flex;flex-direction:column;padding:8px;border-radius:12px; }
@@ -1921,12 +1921,12 @@ footer .footer-bottom .legal{justify-content:center!important;gap:14px!important
         .tracking-result-section .result-card .body h4 i,
         .tracking-result-section .result-card .details-grid .item label i,
         .tracking-result-section .timeline-item .status i,
-        .tracking-result-section .timeline-item .location i { color:#C8102E !important; }
+        .tracking-result-section .timeline-item .location i { color:#C51F32 !important; }
         .tracking-result-section .result-card .details-grid .item label { color:#687487 !important; }
         .tracking-result-section .result-card .details-grid .item .value { color:#101B2D !important; }
-        .tracking-result-section .timeline-item.is-complete::before { background:#C8102E !important;border-color:#C8102E !important; }
-        .tracking-result-section .timeline-item.is-current::before { background:#fff !important;border-color:#C8102E !important; }
-        .loading-spinner .spinner { border-top-color:#C8102E !important; }
+        .tracking-result-section .timeline-item.is-complete::before { background:#C51F32 !important;border-color:#C51F32 !important; }
+        .tracking-result-section .timeline-item.is-current::before { background:#fff !important;border-color:#C51F32 !important; }
+        .loading-spinner .spinner { border-top-color:#C51F32 !important; }
 
     
 /* Clean, mobile-first shipment tracking results */
@@ -2045,7 +2045,7 @@ footer .footer-bottom .legal{justify-content:center!important;gap:14px!important
         .tracking-result-section .result-card { max-width: 980px; margin: 0 auto; border: 1px solid #e7eaf0; border-radius: 18px; box-shadow: 0 12px 34px rgba(10,20,40,.07); }
         .tracking-result-section .result-card .header { background: #fff; color: #111827; border-bottom: 1px solid #edf0f4; padding: 24px 30px; }
         .tracking-result-section .result-card .header .number { font-size: 1.18rem; color: #111827; overflow-wrap: anywhere; }
-        .tracking-result-section .result-card .header .number i { color: #C8102E; }
+        .tracking-result-section .result-card .header .number i { color: #C51F32; }
         .tracking-result-section .result-card .header .status-badge { background: #fff1f2; color: #a50e26; border: 1px solid #fecdd3; padding: 7px 14px; border-radius: 999px; }
         .tracking-result-section .result-card .body { padding: 28px 30px 32px; }
         .tracking-result-section .result-card .details-grid { background: #fff; border: 1px solid #edf0f4; border-radius: 14px; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px 24px; padding: 20px; }
@@ -2058,9 +2058,9 @@ footer .footer-bottom .legal{justify-content:center!important;gap:14px!important
         .timeline-item .status { font-size: .98rem; color: #172033; line-height: 1.45; }
         .timeline-item .location { margin-top: 5px; color: #596579; font-size: .84rem; }
         .timeline-item .notes { margin-top: 5px; color: #687386; font-style: normal; font-size: .84rem; line-height: 1.55; }
-        .timeline-item.is-current .status, .timeline-item.is-current .status i { color: #C8102E; }
+        .timeline-item.is-current .status, .timeline-item.is-current .status i { color: #C51F32; }
         .tracking-history-empty { display: flex; align-items: flex-start; gap: 14px; padding: 20px; border: 1px solid #edf0f4; border-radius: 14px; background: #fafbfc; color: #263247; }
-        .tracking-history-empty > i { color: #C8102E; font-size: 1.15rem; margin-top: 3px; }
+        .tracking-history-empty > i { color: #C51F32; font-size: 1.15rem; margin-top: 3px; }
         .tracking-history-empty strong { display: block; margin-bottom: 4px; }
         .tracking-history-empty p { color: #687386; font-size: .88rem; line-height: 1.55; margin: 0; }
         @media (max-width: 640px) { .tracking-result-section { padding: 28px 0 44px; } .tracking-result-section .result-card .header { padding: 20px; align-items: flex-start; flex-direction: column; gap: 12px; } .tracking-result-section .result-card .header .number { font-size: 1rem; } .tracking-result-section .result-card .body { padding: 20px; } .tracking-result-section .result-card .details-grid { padding: 16px; gap: 16px 12px; } .tracking-timeline { padding-left: 30px; } .timeline-item { padding-left: 16px; } }
@@ -3044,7 +3044,7 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
             ];
 
             polyline = L.polyline(latlngs, {
-                color: '#C8102E',
+                color: '#C51F32',
                 weight: 4,
                 opacity: 0.7,
                 dashArray: '10, 10',
