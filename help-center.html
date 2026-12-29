@@ -119,12 +119,12 @@
             
             <div class="faq-item">
                 <div class="faq-question" onclick="toggleFaq(this)" data-i18n="faq_2_q">What are your operating hours? <span>+</span></div>
-                <div class="faq-answer"><p data-i18n="faq_2_a">Customer service is available Monday to Friday, 8:00 AM to 8:00 PM EST. Support centers in other time zones may have different hours.</p></div>
+                <div class="faq-answer"><p>Customer support hours: Monday to Friday, 8:00 AM to 6:00 PM GMT; Saturday, 9:00 AM to 1:00 PM GMT.</p></div>
             </div>
 
             <div class="faq-item">
                 <div class="faq-question" onclick="toggleFaq(this)" data-i18n="faq_3_q">How long does delivery take? <span>+</span></div>
-                <div class="faq-answer"><p data-i18n="faq_3_a">Delivery times vary by service level. Express services typically arrive within 1-3 business days, while standard freight may take 5-10 business days depending on the destination.</p></div>
+                <div class="faq-answer"><p>Delivery times depend on the selected service, route, customs processing and shipment details. Available options and estimated transit times are confirmed for each enquiry.</p></div>
             </div>
         </div>
 
@@ -147,7 +147,7 @@
                 <h4 data-i18n="footer_quick">Quick Links</h4>
                 <ul>
                     <li><a href="index.html" data-i18n="back_home">Back to Home</a></li>
-                    <li><a href="locations.html" data-i18n="find_point">Find a Service Point</a></li>
+                    <li><a href="locations.html">View Location Information</a></li>
                 </ul>
             </div>
             <div class="footer-col">
@@ -189,10 +189,7 @@
         // Contact Form Submission
         function submitContact(e) {
             e.preventDefault();
-            const lang = document.querySelector('.country-select').value;
-            const t = translations[lang] || translations.en;
-            alert(t.alert_sent || "Message sent! Our team will contact you shortly.");
-            e.target.reset();
+            alert("Online contact form submission is not connected. No message was sent. Please email support@veloxlogist.com directly.");
         }
 
         // Complete Translations Object - FIXED: All quotes properly escaped
