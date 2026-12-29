@@ -136,6 +136,49 @@ html,body{min-height:100%;background:var(--vx-bg)!important;color:var(--vx-ink);
  #dashboardApp main>div:first-child{display:flex!important}
 }
 
+/* Responsive shipment operations */
+.shipment-workspace,.quick-event-card{background:#fff;border:1px solid #e3e8ef;border-radius:15px;overflow:visible}
+.shipment-section-head{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 24px;border-bottom:1px solid #e9edf2}
+.shipment-section-head h2{margin:4px 0!important}.shipment-section-head p,.quick-event-card p{margin:4px 0 0;color:#718096;font-size:12px}
+.shipment-eyebrow{display:block;color:#78869a;font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
+.shipment-primary,.shipment-secondary{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 13px;border-radius:8px;font-size:11px;font-weight:700}
+.shipment-primary{background:#173454!important;color:#fff!important;border:1px solid #173454}.shipment-primary:hover{background:#244b73!important}
+.shipment-secondary{background:#f2f4f7!important;color:#34445a!important;border:1px solid #e0e5ec}
+.shipment-mobile-list{display:none}.shipment-desktop-table{width:100%;overflow-x:auto}.shipment-desktop-table table{min-width:900px}
+.shipment-date{display:block;color:#7b8797;font-size:10px;margin-top:5px}
+.shipment-status{font-weight:750!important;border-radius:7px!important}
+.shipment-status.hold{background:#fff2d7!important;color:#714500!important;border-color:#e8c778!important}
+.shipment-status.delivered{background:#e9f6ef!important;color:#17613a!important;border-color:#b8dfc8!important}
+.shipment-status.transit,.shipment-status.delivery{background:#eaf1fb!important;color:#214c7c!important;border-color:#c6d7ee!important}
+.shipment-status.pending{background:#f1f3f6!important;color:#48566a!important;border-color:#dce2e9!important}
+.shipment-actions{position:relative;display:inline-block}.shipment-actions>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid #dfe5ec;border-radius:8px;background:#fff;color:#41536a}
+.shipment-actions>summary::-webkit-details-marker{display:none}.shipment-actions-menu{position:absolute;right:0;top:42px;z-index:30;min-width:190px;padding:5px;background:#fff;border:1px solid #e1e6ed;border-radius:10px;box-shadow:0 12px 30px rgba(18,35,56,.16)}
+.shipment-actions-menu button{display:flex;align-items:center;gap:9px;width:100%;padding:10px 11px;text-align:left;background:transparent;color:#34445a;border-radius:6px;font-size:11px}
+.shipment-actions-menu button:hover{background:#f3f5f8}.shipment-actions-menu button.danger{color:#b42332}
+.shipment-card-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.desktop-actions{flex-wrap:nowrap}
+.quick-event-card{margin-top:20px;padding:21px 23px}.quick-event-card h3{margin:2px 0!important}
+.quick-event-fields{display:grid;grid-template-columns:1fr 1.4fr 1fr auto;align-items:end;gap:12px;margin-top:17px}
+.quick-event-fields label{margin:0!important}.quick-event-fields label span{display:block;font-size:10px;font-weight:700;color:#526176;margin-bottom:5px}.quick-event-fields input{width:100%;min-width:0}
+@media(max-width:767px){
+.shipment-section-head{padding:17px 14px;align-items:flex-start}.shipment-section-head h2{font-size:17px!important}.shipment-section-head p{max-width:230px;line-height:1.5}
+.shipment-section-head>.shipment-primary{white-space:nowrap;padding:0 10px;min-height:36px}
+.shipment-desktop-table{display:none}.shipment-mobile-list{display:grid;gap:12px;padding:12px}
+.shipment-card{min-width:0;border:1px solid #e2e7ee;border-radius:12px;padding:14px;background:#fff;box-shadow:0 2px 7px rgba(20,43,73,.035)}
+.shipment-card-head{display:flex;align-items:center;justify-content:space-between;gap:9px;padding-bottom:12px;border-bottom:1px solid #edf0f4}
+.shipment-tracking{display:block;font-family:ui-monospace,monospace;font-size:13px;color:#173454;overflow-wrap:anywhere}
+.shipment-card-head .shipment-status{max-width:145px;min-width:0;font-size:10px!important;padding:6px 7px!important}
+.shipment-card-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px 12px;padding:13px 0}
+.shipment-card-grid>div{min-width:0}.shipment-card-grid strong{display:block;font-size:11px;line-height:1.5;color:#26364b;overflow-wrap:anywhere}
+.shipment-card-route{grid-column:1/-1}.shipment-card-route strong{font-size:12px}
+.shipment-card-actions{padding-top:11px;border-top:1px solid #edf0f4;gap:7px;flex-wrap:nowrap}
+.shipment-card-actions .shipment-primary,.shipment-card-actions .shipment-secondary{flex:1 1 0;padding:0 7px;font-size:10px;white-space:nowrap}
+.shipment-actions{flex:0 0 auto}.shipment-actions>summary{width:35px;height:35px}.shipment-actions-menu{right:0;top:40px}
+.quick-event-card{padding:16px 14px}.quick-event-fields{grid-template-columns:1fr;gap:10px}.quick-event-fields .shipment-primary{width:100%}
+#dashboardApp nav[aria-label="Mobile admin navigation"]{display:flex!important;overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;scrollbar-width:thin;padding:9px 14px!important;gap:7px!important;max-width:100%;-webkit-overflow-scrolling:touch}
+#dashboardApp nav[aria-label="Mobile admin navigation"] .sidebar-link{flex:0 0 auto!important}
+}
+@media(min-width:768px){.shipment-mobile-list{display:none!important}.shipment-desktop-table{display:block!important}}
+
 </style>
 </head>
 <body>
@@ -667,42 +710,23 @@ tbody tr:nth-child(even){background:#f5f7fa}
         }
     }, 250);
 }
+function formatShipmentTimestamp(value) {
+    if (!value || value === "N/A") return "No update recorded";
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return String(value);
+    return date.toLocaleString("en-US",{month:"short",day:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:true}).replace(","," •");
+}
+function shipmentStatusOptions(ship) {
+    return `<option value="pending" ${ship.status==='pending'?'selected':''}>Pending</option><option value="in_transit" ${ship.status==='in_transit'?'selected':''}>In Transit</option><option value="customs_hold" ${ship.status==='customs_hold'?'selected':''}>Customs Hold</option><option value="out_for_delivery" ${ship.status==='out_for_delivery'?'selected':''}>Out for Delivery</option><option value="delivered" ${ship.status==='delivered'?'selected':''}>Delivered</option>`;
+}
 function renderShipments() {
-        let rows = shipments.map(s => {
-            const curr = getCurrentLocation(s);
-            return `<tr class="border-b hover:bg-gray-50">
-                <td class="px-4 py-2 font-mono">${s.trackingNumber}</td>
-                <td class="px-4 py-2">${s.customer}</td>
-                <td class="px-4 py-2">${s.fromCity}, ${s.fromCountry} → ${s.toCity}, ${s.toCountry}</td>
-                <td class="px-4 py-2">
-                    <select class="status-select border rounded px-2 py-1 text-sm" data-id="${s.id}">
-                        <option value="pending" ${s.status==='pending' ? 'selected' : ''}>Pending</option>
-                        <option value="in_transit" ${s.status==='in_transit' ? 'selected' : ''}>In Transit</option>
-                        <option value="customs_hold" ${s.status==='customs_hold' ? 'selected' : ''}>Customs Hold</option>
-                        <option value="out_for_delivery" ${s.status==='out_for_delivery' ? 'selected' : ''}>Out for Delivery</option>
-                        <option value="delivered" ${s.status==='delivered' ? 'selected' : ''}>Delivered</option>
-                    </select>
-                </td>
-                <td class="px-4 py-2 text-sm"><strong>${curr.country}, ${curr.city}</strong><br><span class="text-xs text-gray-400">${curr.timestamp}</span></td>
-                <td class="px-4 py-2">
-                    <button class="updateLocationBtn bg-indigo-600 text-white px-3 py-1 rounded text-xs" data-id="${s.id}"><i class="fas fa-map-marker-alt"></i> Location</button>
-                    <button class="viewHistoryBtn bg-gray-600 text-white px-3 py-1 rounded text-xs ml-1" data-id="${s.id}"><i class="fas fa-history"></i> History</button>
-                    <button class="editShipBtn bg-blue-500 text-white px-3 py-1 rounded text-xs ml-1" data-id="${s.id}"><i class="fas fa-edit"></i> Edit</button>
-                    <button class="invoiceBtn bg-green-700 text-white px-3 py-1 rounded text-xs ml-1" data-id="${s.id}"><i class="fas fa-file-invoice"></i> Invoice</button>
-                    <button class="customsToggleBtn bg-yellow-500 text-white px-3 py-1 rounded text-xs ml-1" data-id="${s.id}"><i class="fas ${s.customsHold ? 'fa-check-circle' : 'fa-stop-circle'}"></i> Customs</button>
-
-                    <button class="deleteShipBtn bg-red-700 text-white px-3 py-1 rounded text-xs ml-1" data-id="${s.id}"><i class="fas fa-trash"></i> Delete</button>
-                </td>
-             </tr>`;
-        }).join('');
-        const panel = document.getElementById('dynamicPanel');
-        panel.innerHTML = `
-            <div class="bg-white rounded-2xl shadow-sm border overflow-hidden">
-                <div class="px-6 py-4 border-b flex justify-between flex-wrap gap-2"><h2 class="font-bold text-xl"><i class="fas fa-location-dot text-red-500"></i> Live Package Tracking</h2><div><button id="addShipBtn" class="bg-[#1268C4] text-white px-4 py-2 rounded-lg text-sm"><i class="fas fa-plus"></i> New Shipment</button></div></div>
-                <div class="overflow-x-auto"><table class="min-w-full"><thead class="bg-gray-50"><tr><th class="px-4 py-3 text-left">Tracking</th><th>Customer</th><th>Route</th><th>Status</th><th>Current Location</th><th>Actions</th></tr></thead><tbody>${rows}</tbody></table></div>
-            </div>
-            <div class="mt-6 bg-white rounded-2xl p-5 border"><h3 class="font-bold"><i class="fas fa-calendar-plus"></i> Quick Timeline Event</h3><div class="flex flex-wrap gap-3 mt-2"><input id="trackEventNum" placeholder="Tracking Number" class="border p-2 rounded flex-1"><input id="eventDesc" placeholder="Event description" class="border p-2 rounded flex-1"><input id="eventLoc" placeholder="Location" class="border p-2 rounded flex-1"><button id="addQuickEventBtn" class="bg-gray-800 text-white px-4 rounded">Add Event</button></div></div>
-        `;
+    const statusClass=status=>status==="customs_hold"?"hold":status==="delivered"?"delivered":status==="in_transit"?"transit":status==="out_for_delivery"?"delivery":"pending";
+    const locationText=curr=>[curr.city,curr.country].filter(Boolean).join(", ")||"Unknown";
+    const actionMenu=ship=>`<details class="shipment-actions"><summary aria-label="More shipment actions" title="More actions"><i class="fas fa-ellipsis"></i></summary><div class="shipment-actions-menu"><button type="button" class="editShipBtn" data-id="${ship.id}"><i class="fas fa-pen"></i> Edit shipment</button><button type="button" class="invoiceBtn" data-id="${ship.id}"><i class="fas fa-file-invoice"></i> View invoice</button><button type="button" class="customsToggleBtn" data-id="${ship.id}"><i class="fas fa-shield-halved"></i> ${ship.customsHold?"Release customs hold":"Place on customs hold"}</button><button type="button" class="deleteShipBtn danger" data-id="${ship.id}"><i class="fas fa-trash"></i> Delete shipment</button></div></details>`;
+    const cards=shipments.map(ship=>{const curr=getCurrentLocation(ship);return `<article class="shipment-card"><div class="shipment-card-head"><div><span class="shipment-eyebrow">Tracking number</span><strong class="shipment-tracking">${invoiceEscape(ship.trackingNumber)}</strong></div><select class="status-select shipment-status ${statusClass(ship.status)}" data-id="${ship.id}" aria-label="Shipment status">${shipmentStatusOptions(ship)}</select></div><div class="shipment-card-grid"><div><span class="shipment-eyebrow">Customer</span><strong>${invoiceEscape(ship.customer||"Not provided")}</strong></div><div class="shipment-card-route"><span class="shipment-eyebrow">Route</span><strong>${invoiceEscape([ship.fromCity,ship.fromCountry].filter(Boolean).join(", ")||"Origin not recorded")} → ${invoiceEscape([ship.toCity,ship.toCountry].filter(Boolean).join(", ")||"Destination not recorded")}</strong></div><div><span class="shipment-eyebrow">Current location</span><strong>${invoiceEscape(locationText(curr))}</strong></div><div><span class="shipment-eyebrow">Last updated</span><strong>${invoiceEscape(formatShipmentTimestamp(curr.timestamp))}</strong></div></div><div class="shipment-card-actions"><button type="button" class="updateLocationBtn shipment-primary" data-id="${ship.id}"><i class="fas fa-location-dot"></i> Update Location</button><button type="button" class="viewHistoryBtn shipment-secondary" data-id="${ship.id}"><i class="fas fa-clock-rotate-left"></i> History</button>${actionMenu(ship)}</div></article>`;}).join("");
+    const rows=shipments.map(ship=>{const curr=getCurrentLocation(ship);return `<tr><td class="font-mono font-semibold">${invoiceEscape(ship.trackingNumber)}</td><td>${invoiceEscape(ship.customer||"Not provided")}</td><td>${invoiceEscape([ship.fromCity,ship.fromCountry].filter(Boolean).join(", "))} → ${invoiceEscape([ship.toCity,ship.toCountry].filter(Boolean).join(", "))}</td><td><select class="status-select shipment-status ${statusClass(ship.status)}" data-id="${ship.id}" aria-label="Shipment status">${shipmentStatusOptions(ship)}</select></td><td><strong>${invoiceEscape(locationText(curr))}</strong><small class="shipment-date">${invoiceEscape(formatShipmentTimestamp(curr.timestamp))}</small></td><td><div class="shipment-card-actions desktop-actions"><button type="button" class="updateLocationBtn shipment-primary" data-id="${ship.id}">Location</button><button type="button" class="viewHistoryBtn shipment-secondary" data-id="${ship.id}">History</button>${actionMenu(ship)}</div></td></tr>`;}).join("");
+    const panel=document.getElementById('dynamicPanel');
+    panel.innerHTML=`<section class="shipment-workspace"><div class="shipment-section-head"><div><span class="shipment-eyebrow">OPERATIONS</span><h2><i class="fas fa-boxes-stacked"></i> Live Package Tracking</h2><p>Review shipment progress and manage operational updates.</p></div><button id="addShipBtn" class="shipment-primary"><i class="fas fa-plus"></i> New Shipment</button></div><div class="shipment-mobile-list">${cards||'<div class="shipment-empty">No shipments to display.</div>'}</div><div class="shipment-desktop-table"><table><thead><tr><th>Tracking</th><th>Customer</th><th>Route</th><th>Status</th><th>Current Location / Last Update</th><th>Actions</th></tr></thead><tbody>${rows||'<tr><td colspan="6">No shipments to display.</td></tr>'}</tbody></table></div></section><section class="quick-event-card"><div><span class="shipment-eyebrow">MANUAL TRACKING UPDATE</span><h3><i class="fas fa-calendar-plus"></i> Quick Timeline Event</h3><p>Add a milestone to a shipment’s tracking history.</p></div><div class="quick-event-fields"><label><span>Tracking number</span><input id="trackEventNum" placeholder="e.g. VL7521979503"></label><label><span>Event description</span><input id="eventDesc" placeholder="e.g. Arrived at sorting facility"></label><label><span>Location</span><input id="eventLoc" placeholder="City, country"></label><button id="addQuickEventBtn" class="shipment-primary">Add Event</button></div></section>`;
         // Status change via dropdown
         document.querySelectorAll('.status-select').forEach(sel => {
             sel.addEventListener('change', (e) => {
