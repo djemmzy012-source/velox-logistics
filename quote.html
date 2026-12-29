@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Request a Freight & Shipping Quote | Velox Logistics</title>
-    <meta name="description" content="Contact Velox Logistics about shipping routes, freight requirements and service options. Online quote submission is not currently connected." />
+    <meta name="description" content="Contact Velox Logistics about shipping routes, freight requirements and service options." />
     <link rel="canonical" href="https://veloxlogist.com/quote.html" />
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
     <link rel="icon" type="image/svg+xml" href="./Velox-Logistics-Logo.svg">
@@ -101,7 +101,7 @@
         <p data-i18n="quote_sub">Estimate cost to share and compare.</p>
     </section>
 
-    <!-- Quote Form --><p role="note" style="max-width:760px;margin:0 auto 18px;padding:14px 16px;border-left:4px solid #d71920;background:#fff5f5;color:#394b60;border-radius:5px;font-size:13px;">This legacy quote form is not connected to a live submission service. Do not treat it as a confirmed quote. For a formal enquiry, email <a href="mailto:sales@veloxlogist.com">sales@veloxlogist.com</a>.</p>
+    <!-- Quote Form --><p role="note" style="max-width:760px;margin:0 auto 18px;padding:14px 16px;border-left:4px solid #d71920;background:#fff5f5;color:#394b60;border-radius:5px;font-size:13px;">Submitting this form sends a quote request to Velox Logistics Support for review. It is not a confirmed quote.</p>
     <div class="quote-form">
         <form id="legacyQuoteForm" data-velox-enquiry="quote"><div class="form-group"><label>Your Name</label><input type="text" name="name" required></div>
             <div class="form-row">
@@ -187,7 +187,7 @@
             });
         }
 
-        // Online quote submission is not connected; the form displays an explicit email fallback.
+        // Quote requests are sent to the Velox Logistics Support inbox for review.
 
         // Complete Translations Object
         const translations = {
@@ -272,5 +272,5 @@ function veloxFormPayload(form,type){
  for(const [k,v] of d.entries()) if(!["name","email","phone","message","website","formStartedAt"].includes(k)) details[k]=v;
  return {type,name:d.get("name")||"",email:d.get("email")||"",phone:d.get("phone")||"",message:d.get("message")||"",details,website:d.get("website")||"",formStartedAt:Number(d.get("formStartedAt"))};
 }
-</script><script>document.addEventListener("DOMContentLoaded",()=>{const f=document.getElementById("legacyQuoteForm");if(!f)return;f.elements.formStartedAt.value=Date.now();f.addEventListener("submit",async e=>{e.preventDefault();if(!f.reportValidity())return;const ok=await window.sendVeloxEnquiry(veloxFormPayload(f,"quote"),f.querySelector(".velox-form-status"),f.querySelector('button[type="submit"]'));if(ok)f.reset();});});</script></body>
+</script><script>document.addEventListener("DOMContentLoaded",()=>{const f=document.getElementById("legacyQuoteForm");if(!f)return;f.elements.formStartedAt.value=Date.now();f.addEventListener("submit",async e=>{e.preventDefault();if(!f.reportValidity())return;const ok=await window.sendVeloxEnquiry(veloxFormPayload(f,"quote"),f.querySelector(".velox-form-status"),f.querySelector('button[type="submit"]'));if(ok){f.reset();f.querySelector('[name="formStartedAt"]').value=Date.now();}});});</script></body>
 </html>
