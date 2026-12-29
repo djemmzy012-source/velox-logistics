@@ -152,7 +152,7 @@ Deno.serve(async (req: Request) => {
   const rawBody = await req.text();
   if (rawBody.length > 20000) return response({ error: "Submission is too large." }, 413, origin);
 
-  const ip = req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const ip = req.headers.get("cf-connecting-ip")?.trim() || "unknown";
   const now = Date.now();
 
   let body: Record<string, unknown>;
