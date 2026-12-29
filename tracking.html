@@ -2250,7 +2250,7 @@ document.addEventListener("DOMContentLoaded",function(){
     <script>
         const VELOX_SUPABASE_URL = "https://msuoujruonzugtojukkq.supabase.co";
         const VELOX_SUPABASE_KEY = "sb_publishable_j9OUqblgfdmKN2PKYt1aUw_CUDauQJm";
-        const veloxSupabase = window.supabase.createClient(
+        window.veloxSupabase = window.supabase.createClient(
             VELOX_SUPABASE_URL,
             VELOX_SUPABASE_KEY
         );
@@ -2626,7 +2626,7 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
             };
         }
         async function getShipments(trackingNumber) {
-            const { data, error } = await veloxSupabase.rpc(
+            const { data, error } = await window.veloxSupabase.rpc(
                 'track_shipment',
                 { p_tracking_number: trackingNumber }
             );
