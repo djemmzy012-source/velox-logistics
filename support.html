@@ -670,7 +670,7 @@ footer{background:#0B2348!important;color:#d7e0eb!important;padding:54px 0 22px!
             chatMessageInput.value = '';
         }
 
-        function sendChatMessage() { document.getElementById('velox-support-launcher')?.click(); }
+        function sendChatMessage() { const message=chatMessageInput.value.trim(); if(!message){chatMessageInput.focus();return;} const launcher=document.getElementById("velox-support-launcher"); if(!launcher){window.location.href="mailto:support@veloxlogist.com";return;} launcher.click(); const target=document.getElementById("vx-message")||document.getElementById("vx-reply"); if(target){target.value=target.value?target.value+"\n"+message:message;target.focus();chatMessageInput.value="";chatWidget.style.display="none";} }
 
         // Allow pressing Enter in chat input
         chatMessageInput.addEventListener('keypress', function(e) {
