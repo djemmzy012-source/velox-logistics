@@ -170,3 +170,13 @@ Customer support end-to-end tests, migration tests, rate-limit threshold/window-
 - The admin shipment form no longer accepts a manually typed tracking number. It generates a `VX` reference using 16 cryptographically random bytes (128 bits) and renders the field read-only. If secure browser randomness is unavailable, generation fails rather than falling back to a predictable value.
 - The admin still performs its existing client-side duplicate check; the database unique constraint remains the authoritative collision guard.
 - This is a client-side secure-random generation improvement, not a server-side issuance service. No database change or production deployment was made. The change needs browser testing and a controlled collision/error-path test before release.
+
+
+## Support workflow UX hardening — audit branch only
+
+Two additional support-interface improvements have been committed:
+
+- The admin support inbox now catches rejected network/function calls for status changes and replies, restores the previous status selection after a failed status update, and presents a clear reply failure message. After a successful admin reply, the inbox refresh preserves the customer-email delivery result so the warning is not lost when the conversation re-renders.
+- The customer support widget checks the locally stored access-token expiry before starting its polling session. If the stored expiry has passed, it clears the expired browser session and presents the new-ticket form with an explanation that the customer can start a new conversation or contact Velox Support. Server-side token expiry enforcement remains authoritative.
+
+**Verification:** Both modified JavaScript files passed JavaScript syntax parsing and targeted source assertions. This is static verification only; no browser interaction, live ticket, email-delivery, expiry-boundary, or mobile test has been performed. Changes are on `launch-readiness-audit` only and are not deployed.
