@@ -1,0 +1,233 @@
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+
+function jsonResponse(body: Record<string, unknown>, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...corsHeaders, "Content-Type": "application/json" },
+  });
+}
+
+function cleanText(value: unknown, fallback = ""): string {
+  const result = String(value ?? "").replace(/[\r\n\t]+/g, " ").trim();
+  return result || fallback;
+}
+
+function escapeHtml(value: unknown): string {
+  return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  })[char]!);
+}
+
+function formatStatus(value: unknown): string {
+  return cleanText(value, "pending").replace(/[_-]/g, " ")
+    .replace(/\b\w/g, (letter) => letter.toUpperCase());
+}
+
+Deno.serve(async (req: Request) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  if (req.method !== "POST") return jsonResponse({ error: "Method not allowed." }, 405);
+
+  try {
+    const SUPABASE_URL = Deno.env.get("SUPABASE_URL");
+    const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY");
+    const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
+
+    if (!SUPABASE_URL || !SUPABASE_ANON_KEY || !SUPABASE_SERVICE_ROLE_KEY || !RESEND_API_KEY) {
+      console.error("Required environment variables are missing.");
+      return jsonResponse({ error: "The notification service is not fully configured." }, 500);
+    }
+
+    const authorization = req.headers.get("Authorization");
+    if (!authorization?.startsWith("Bearer ")) {
+      return jsonResponse({ error: "Authentication required." }, 401);
+    }
+    const accessToken = authorization.slice(7).trim();
+    if (!accessToken) return jsonResponse({ error: "Invalid authorization token." }, 401);
+
+    const authClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+    const { data: { user }, error: authError } = await authClient.auth.getUser(accessToken);
+    if (authError || !user) return jsonResponse({ error: "Invalid or expired session." }, 401);
+
+    const adminClient = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+    const { data: adminRecord, error: adminError } = await adminClient
+      .from("admin_users").select("user_id").eq("user_id", user.id).maybeSingle();
+
+    if (adminError) {
+      console.error("Admin authorization failed:", adminError.message);
+      return jsonResponse({ error: "Could not verify administrator access." }, 500);
+    }
+    if (!adminRecord) return jsonResponse({ error: "Administrator access required." }, 403);
+
+    const body = await req.json().catch(() => null);
+    if (!body || typeof body !== "object") return jsonResponse({ error: "Invalid request body." }, 400);
+
+    const trackingNumber = cleanText(body.tracking_number);
+    const event = cleanText(body.event);
+    if (!trackingNumber) return jsonResponse({ error: "Tracking number is required." }, 400);
+    if (!["created", "status_update"].includes(event)) {
+      return jsonResponse({ error: "Unsupported notification event." }, 400);
+    }
+
+    const { data: shipmentRow, error: shipmentError } = await adminClient
+      .from("shipments").select("tracking_number, data")
+      .eq("tracking_number", trackingNumber).maybeSingle();
+
+    if (shipmentError) {
+      console.error("Shipment lookup failed:", shipmentError.message);
+      return jsonResponse({ error: "Could not retrieve shipment." }, 500);
+    }
+    if (!shipmentRow?.data) return jsonResponse({ error: "Shipment not found." }, 404);
+
+    const shipment = shipmentRow.data as Record<string, any>;
+    const recipients = [shipment.senderEmail, shipment.receiverEmail]
+      .filter((email): email is string => typeof email === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))
+      .map((email) => email.trim().toLowerCase())
+      .filter((email, index, all) => all.indexOf(email) === index);
+
+    if (!recipients.length) {
+      return jsonResponse({ error: "No valid sender or receiver email address is saved for this shipment." }, 400);
+    }
+
+    const customer = cleanText(shipment.customer || shipment.receiverName || shipment.senderName, "Valued Customer");
+    const origin = [shipment.fromCity, shipment.fromCountry].filter(Boolean).join(", ") || "Awaiting confirmation";
+    const destination = [shipment.toCity, shipment.toCountry].filter(Boolean).join(", ") || "Awaiting confirmation";
+    const service = cleanText(shipment.service, "Standard");
+    const weight = shipment.weight ? cleanText(shipment.weight) + " kg" : "Not specified";
+    const status = cleanText(shipment.status, "pending").toLowerCase().replace(/[\s-]+/g, "_");
+    const statusLabel = formatStatus(status);
+    const isCreated = event === "created";
+
+    const messages: Record<string, { subject: string; heading: string; message: string; next: string }> = {
+      pending: {
+        subject: "Shipment Registered",
+        heading: "Your shipment has been registered",
+        message: "Your shipment has been registered in the Velox Logistics tracking system.",
+        next: "Your shipment is awaiting its next processing stage. Use your tracking reference to follow future updates.",
+      },
+      in_transit: {
+        subject: "Shipment In Transit",
+        heading: "Your shipment is on its way",
+        message: "Your shipment is currently in transit towards its destination.",
+        next: "Further tracking updates will be provided as your shipment progresses.",
+      },
+      customs_hold: {
+        subject: "Customs Clearance Update",
+        heading: "Your shipment is undergoing customs clearance",
+        message: "Your shipment is currently being held for customs processing or review.",
+        next: "If documentation or action is required, please contact our support team.",
+      },
+      out_for_delivery: {
+        subject: "Shipment Out for Delivery",
+        heading: "Your shipment is out for delivery",
+        message: "Your shipment has reached the final delivery stage and is marked as out for delivery.",
+        next: "Please make arrangements to receive your shipment and follow tracking for further updates.",
+      },
+      delivered: {
+        subject: "Shipment Delivered",
+        heading: "Your shipment has been marked as delivered",
+        message: "Our tracking system now records this shipment as delivered.",
+        next: "If you have not received your shipment or need assistance, please contact our support team.",
+      },
+    };
+
+    const notice = messages[status] || {
+      subject: "Shipment Status Update",
+      heading: "Your shipment information has been updated",
+      message: "Your shipment record has received a new status update.",
+      next: "Use your tracking reference to follow your shipment's progress or contact our support team.",
+    };
+    const heading = isCreated ? "Your shipment has been registered" : notice.heading;
+    const message = isCreated
+      ? "Thank you for choosing Velox Logistics. Your shipment has been registered in our tracking system."
+      : notice.message;
+    const subject = isCreated
+      ? `Velox Logistics | Shipment Created - ${trackingNumber}`
+      : `Velox Logistics | ${notice.subject} - ${trackingNumber}`;
+
+    const history = Array.isArray(shipment.locationHistory) ? shipment.locationHistory : [];
+    const historyRows = history.slice(-6).map((item: Record<string, any>) => {
+      const place = [item.city, item.country].filter(Boolean).join(", ") || cleanText(item.location, "Location update");
+      const label = formatStatus(item.status || item.description || "Shipment update");
+      const date = cleanText(item.date || item.timestamp || item.updatedAt);
+      return { place, label, date };
+    });
+
+    const historyHtml = historyRows.length
+      ? `<h3 style="font-size:15px;margin:26px 0 10px;color:#172b4d;">Shipment history</h3><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">${historyRows.map((row) => `<tr><td style="padding:9px 0;border-bottom:1px solid #e8edf2;font-size:13px;color:#263445;"><strong>${escapeHtml(row.label)}</strong><br>${escapeHtml(row.place)}</td><td align="right" style="padding:9px 0;border-bottom:1px solid #e8edf2;font-size:12px;color:#68778a;">${escapeHtml(row.date)}</td></tr>`).join("")}</table>`
+      : "";
+
+    const trackingUrl = "https://veloxlogist.com/tracking.html";
+    const logoUrl = "https://veloxlogist.com/Velox-Logistics-Logo.svg";
+    const safeTracking = escapeHtml(trackingNumber);
+    const safeCustomer = escapeHtml(customer);
+    const safeStatus = escapeHtml(statusLabel);
+    const safeOrigin = escapeHtml(origin);
+    const safeDestination = escapeHtml(destination);
+    const safeService = escapeHtml(service);
+    const safeWeight = escapeHtml(weight);
+    const safeHeading = escapeHtml(heading);
+    const safeMessage = escapeHtml(message);
+    const safeNext = escapeHtml(notice.next);
+    const holdReason = status === "customs_hold" && shipment.holdReason
+      ? `<p style="margin:12px 0;color:#263445;"><strong>Additional information:</strong> ${escapeHtml(shipment.holdReason)}</p>`
+      : "";
+
+    const html = `<!doctype html><html><body style="margin:0;padding:0;background:#ffffff;font-family:Arial,Helvetica,sans-serif;color:#263445;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;"><tr><td align="center" style="padding:28px 18px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;border-collapse:collapse;"><tr><td style="padding:0 0 22px;border-bottom:2px solid #173b63;"><img src="${logoUrl}" alt="Velox Logistics" width="168" style="display:block;width:168px;max-width:100%;height:auto;"></td></tr><tr><td style="padding:28px 0 8px;"><p style="margin:0 0 12px;font-size:14px;">Dear ${safeCustomer},</p><h1 style="margin:0 0 12px;font-size:23px;line-height:1.3;color:#173b63;">${safeHeading}</h1><p style="margin:0;font-size:15px;line-height:1.7;">${safeMessage}</p></td></tr><tr><td style="padding:22px 0 8px;"><h2 style="margin:0 0 12px;font-size:16px;color:#173b63;">Shipment information</h2><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;"><tr><td style="padding:9px 0;border-bottom:1px solid #e8edf2;color:#68778a;font-size:13px;">Tracking number</td><td align="right" style="padding:9px 0;border-bottom:1px solid #e8edf2;font-size:14px;font-weight:bold;">${safeTracking}</td></tr><tr><td style="padding:9px 0;border-bottom:1px solid #e8edf2;color:#68778a;font-size:13px;">Current status</td><td align="right" style="padding:9px 0;border-bottom:1px solid #e8edf2;font-size:14px;font-weight:bold;">${safeStatus}</td></tr><tr><td style="padding:9px 0;border-bottom:1px solid #e8edf2;color:#68778a;font-size:13px;">Origin</td><td align="right" style="padding:9px 0;border-bottom:1px solid #e8edf2;font-size:14px;">${safeOrigin}</td></tr><tr><td style="padding:9px 0;border-bottom:1px solid #e8edf2;color:#68778a;font-size:13px;">Destination</td><td align="right" style="padding:9px 0;border-bottom:1px solid #e8edf2;font-size:14px;">${safeDestination}</td></tr><tr><td style="padding:9px 0;border-bottom:1px solid #e8edf2;color:#68778a;font-size:13px;">Service</td><td align="right" style="padding:9px 0;border-bottom:1px solid #e8edf2;font-size:14px;">${safeService}</td></tr><tr><td style="padding:9px 0;border-bottom:1px solid #e8edf2;color:#68778a;font-size:13px;">Package weight</td><td align="right" style="padding:9px 0;border-bottom:1px solid #e8edf2;font-size:14px;">${safeWeight}</td></tr></table>${historyHtml}${holdReason}<p style="margin:24px 0 8px;font-size:14px;line-height:1.7;">${safeNext}</p><p style="margin:22px 0 28px;"><a href="${trackingUrl}" style="display:inline-block;color:#ffffff;background:#173b63;text-decoration:none;padding:12px 20px;font-size:14px;font-weight:bold;">Track your shipment</a></p><div style="border-top:1px solid #e8edf2;padding-top:18px;font-size:12px;line-height:1.8;color:#68778a;">Velox Logistics<br><a href="https://veloxlogist.com" style="color:#173b63;">veloxlogist.com</a><br><a href="mailto:support@veloxlogist.com" style="color:#173b63;">support@veloxlogist.com</a><br>+1 (559) 508-3927</div></td></tr></table></td></tr></table></body></html>`;
+
+    const textBody = [
+      `Dear ${customer},`, "", heading, "", message, "", "SHIPMENT INFORMATION",
+      `Tracking Number: ${trackingNumber}`, `Current Status: ${statusLabel}`,
+      `Origin: ${origin}`, `Destination: ${destination}`, `Service: ${service}`,
+      `Package Weight: ${weight}`, "",
+      ...historyRows.flatMap((row) => [`${row.label}: ${row.place}${row.date ? " - " + row.date : ""}`]),
+      "", notice.next, "", `Track your shipment: ${trackingUrl}`, "",
+      "Velox Logistics", "https://veloxlogist.com", "support@veloxlogist.com", "+1 (559) 508-3927",
+    ].join("\n");
+
+    const resendResponse = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: "Velox Logistics <tracking@veloxlogist.com>",
+        reply_to: "support@veloxlogist.com",
+        to: recipients,
+        subject,
+        html,
+        text: textBody,
+      }),
+    });
+
+    const resendResult = await resendResponse.json().catch(() => ({}));
+    if (!resendResponse.ok) {
+      console.error("Resend delivery error:", resendResult);
+      return jsonResponse({ error: "The notification email could not be sent.", details: resendResult }, 502);
+    }
+
+    console.log("Velox notification accepted by Resend:", {
+      trackingNumber, status, event, recipientCount: recipients.length, resendId: resendResult.id,
+    });
+    return jsonResponse({
+      success: true,
+      message: "Shipment notification accepted for delivery.",
+      tracking_number: trackingNumber,
+      shipment_status: status,
+      notification_type: isCreated ? "Shipment Created" : notice.subject,
+      recipient_count: recipients.length,
+      email_id: resendResult.id,
+    });
+  } catch (error) {
+    console.error("Shipment notification error:", error instanceof Error ? error.message : error);
+    return jsonResponse({ error: "An unexpected notification error occurred." }, 500);
+  }
+});
