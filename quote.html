@@ -273,5 +273,6 @@ function veloxFormPayload(form,type){
  return {type,name:d.get("name")||"",email:d.get("email")||"",phone:d.get("phone")||"",message:d.get("message")||"",details,website:d.get("website")||"",formStartedAt:Number(d.get("formStartedAt"))};
 }
 </script><script>document.addEventListener("DOMContentLoaded",()=>{const f=document.getElementById("legacyQuoteForm");if(!f)return;f.elements.formStartedAt.value=Date.now();f.addEventListener("submit",async e=>{e.preventDefault();if(!f.reportValidity())return;const ok=await window.sendVeloxEnquiry(veloxFormPayload(f,"quote"),f.querySelector(".velox-form-status"),f.querySelector('button[type="submit"]'));if(ok){f.reset();f.querySelector('[name="formStartedAt"]').value=Date.now();}});});</script><script src="support-widget.js" defer></script>
+<script src="language-preference.js" defer></script>
 </body>
 </html>
