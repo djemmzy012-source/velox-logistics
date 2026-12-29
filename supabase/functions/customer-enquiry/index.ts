@@ -137,7 +137,8 @@ async function handleSupportAction(req: Request, body: Record<string,unknown>, o
   if (action === "admin_status") {
     const status=clean(body.status,20);
     if(!ticketNumber || !["open","pending","resolved","closed"].includes(status)) return response({error:"Select a valid ticket status."},400,origin);
-    await dbRequest(`support_tickets?ticket_number=eq.${encodeURIComponent(ticketNumber)}`,"PATCH",{status,updated_at:new Date().toISOString()},{Prefer:"return=minimal"});
+    const updated=await dbRequest(`support_tickets?ticket_number=eq.${encodeURIComponent(ticketNumber)}&select=ticket_number`,"PATCH",{status,updated_at:new Date().toISOString()},{Prefer:"return=representation"});
+    if(!Array.isArray(updated)||updated.length!==1) return response({error:"Ticket not found or could not be updated."},404,origin);
     return response({ok:true,message:"Ticket status updated."},200,origin);
   }
   return response({error:"Unsupported support action."},400,origin);
