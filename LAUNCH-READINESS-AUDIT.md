@@ -87,7 +87,7 @@ The customer-enquiry rate-limit remediation has now been prepared in source cont
 
 - Replaced the Edge Function's instance-local in-memory limiter with a database-backed RPC call.
 - Added separate 10-minute limits for public ticket creation (4), customer replies (12), thread reads (60), and each public contact/quote/shipment form (5), keyed by a SHA-256 digest of the client IP and action category.
-- The Edge Function fails closed with HTTP 503 if the limiter cannot be reached; over-limit requests receive HTTP 429.
+- The Edge Function fails closed with HTTP 503 if the limiter cannot be reached or a client IP cannot be determined; over-limit requests receive HTTP 429.
 - Added migration `supabase/migrations/20261229090000_customer_enquiry_rate_limits.sql`, which creates a private rate-limit table and an atomic upsert RPC. The RPC is executable only by `service_role`; the private table is not granted to `anon` or `authenticated`.
 
 **Deployment status: NOT DEPLOYED.** The migration has not been applied to Supabase and the Edge Function has not been deployed. Apply the migration first, deploy the matching Edge Function second, then test allowed requests, threshold behavior, window reset, and fail-closed behavior in a controlled environment. Do not deploy the Edge Function before the RPC exists.
