@@ -355,6 +355,19 @@ html,body{min-height:100%;background:var(--vx-bg)!important;color:var(--vx-ink);
     let veloxSyncQueue = Promise.resolve();
 
     async function syncSupabaseTable(table, items, itemKey, dbKey) {
+        if (!veloxSupabase) throw new Error("Cloud database is unavailable.");
+        if (table === 'shipments') {
+            for (const item of items) {
+                const key = String(item[itemKey] || '').trim().toUpperCase();
+                if (!key) throw new Error("Shipment tracking number is missing.");
+                const { error } = await veloxSupabase
+                    .from('shipments')
+                    .upsert({ tracking_number: key, data: item }, { onConflict: 'tracking_number' });
+                if (error) throw error;
+            }
+            return;
+        }
+
         const { data: existing, error } = await veloxSupabase
             .from(table)
             .select(`id, ${dbKey}`);
@@ -919,20 +932,31 @@ function renderShipments(statusFilter = null) {
         document.getElementById('clearShipmentFilter')?.addEventListener('click', () => renderShipments());
         // Status change via dropdown
         document.querySelectorAll('.status-select').forEach(sel => {
-            sel.addEventListener('change', (e) => {
-                const id = parseInt(sel.dataset.id);
+            sel.addEventListener('change', async () => {
+                const id = parseInt(sel.dataset.id, 10);
                 const ship = shipments.find(s => s.id === id);
-                if (ship) {
-                    let newStatus = sel.value;
-                    if (newStatus === 'customs_hold') {
-                        let reason = prompt("Enter customs hold reason:", ship.holdReason || "Documentation required");
-                        if (reason === null) { sel.value = ship.status; return; }
-                        updateShipmentStatus(ship, newStatus, reason);
+                if (!ship) return;
+                const newStatus = sel.value;
+                let reason = "";
+                if (newStatus === 'customs_hold') {
+                    reason = prompt("Enter customs hold reason:", ship.holdReason || "Documentation required");
+                    if (reason === null) { sel.value = ship.status; return; }
+                }
+                sel.disabled = true;
+                try {
+                    const saved = await updateShipmentStatus(ship, newStatus, reason);
+                    if (saved) {
+                        renderShipments(statusFilter);
+                        showToast(`Status changed to ${newStatus.replace('_',' ')}`, "success");
                     } else {
-                        updateShipmentStatus(ship, newStatus);
+                        sel.value = ship.status;
                     }
-                    renderShipments(statusFilter); // refresh to show new status and dropdown
-                    showToast(`Status changed to ${newStatus.replace('_',' ')}`, "success");
+                } catch (error) {
+                    console.error("Shipment status update failed:", error);
+                    sel.value = ship.status;
+                    showToast("Status update could not be saved. Please try again.", "danger");
+                } finally {
+                    sel.disabled = false;
                 }
             });
         });
@@ -1267,27 +1291,40 @@ function renderShipments(statusFilter = null) {
             });
         });
         // Quick timeline event adder
-        document.getElementById('addQuickEventBtn')?.addEventListener('click', () => {
-            const tn = document.getElementById('trackEventNum').value.trim();
+        document.getElementById('addQuickEventBtn')?.addEventListener('click', async (event) => {
+            const button = event.currentTarget;
+            const tn = document.getElementById('trackEventNum').value.trim().toUpperCase();
             const eventDesc = document.getElementById('eventDesc').value.trim();
             const loc = document.getElementById('eventLoc').value.trim();
-            const ship = shipments.find(s => s.trackingNumber === tn);
+            const ship = shipments.find(s => String(s.trackingNumber || '').trim().toUpperCase() === tn);
             if (!ship) { showToast("Tracking number not found", "danger"); return; }
             if (!eventDesc) { showToast("Event description required", "danger"); return; }
-            const now = new Date().toISOString();
+            const previousHistory = Array.isArray(ship.locationHistory) ? ship.locationHistory.slice() : [];
+            ship.locationHistory = previousHistory.slice();
             ship.locationHistory.push({
                 country: loc || getCurrentLocation(ship).country,
                 city: loc || getCurrentLocation(ship).city,
-                timestamp: now,
+                timestamp: new Date().toISOString(),
                 event: eventDesc
             });
-            persistData();
-            addLog(`Timeline event added for ${tn}: ${eventDesc}`);
-            renderShipments();
-            showToast(`Event added for ${tn}`, "success");
-            document.getElementById('trackEventNum').value = '';
-            document.getElementById('eventDesc').value = '';
-            document.getElementById('eventLoc').value = '';
+            if (button) button.disabled = true;
+            try {
+                await syncSupabaseTable('shipments', [ship], 'trackingNumber', 'tracking_number');
+                localStorage.setItem('velox_shipments', JSON.stringify(shipments));
+                addLog(`Timeline event added for ${tn}: ${eventDesc}`);
+                renderShipments();
+                showToast(`Event added for ${tn}`, "success");
+                document.getElementById('trackEventNum').value = '';
+                document.getElementById('eventDesc').value = '';
+                document.getElementById('eventLoc').value = '';
+            } catch (error) {
+                ship.locationHistory = previousHistory;
+                localStorage.setItem('velox_shipments', JSON.stringify(shipments));
+                console.error("Timeline event save failed:", error);
+                showToast("Timeline event was not saved. Please retry.", "danger");
+            } finally {
+                if (button) button.disabled = false;
+            }
         });
     }
 
