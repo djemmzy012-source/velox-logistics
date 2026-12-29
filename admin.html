@@ -1235,7 +1235,10 @@ function renderShipments(statusFilter = null) {
                     const trackingField = document.getElementById('newTrack');
                     if (trackingField) trackingField.value = trackingNumber;
                     try {
-                        await syncSupabaseTable('shipments', [newShip], 'trackingNumber', 'tracking_number');
+                        const { error: insertError } = await veloxSupabase
+                            .from('shipments')
+                            .insert({ tracking_number: trackingNumber, data: newShip });
+                        if (insertError) throw insertError;
                         saved = true;
                     } catch (saveError) {
                         if (saveError?.code === '23505' && attempt < 2) {
