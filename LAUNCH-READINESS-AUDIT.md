@@ -207,3 +207,12 @@ Two additional support-interface improvements have been committed:
 - The shipment page now uses warning styling when the request was received but the customer acknowledgement email could not be confirmed. The request remains treated as received, so the form can reset without misleading the customer into thinking the shipment request itself failed.
 - The Edge Function now catches a network/transport exception specifically around the customer acknowledgement attempt. If Billing's notification was already accepted, an acknowledgement transport failure is reported as `customerAcknowledgementSent: false` rather than falling into the outer handler and returning a generic submission failure that could cause duplicate resubmissions.
 - **Verification:** source-level change only. No live shipment request, email, browser test, or production deployment was performed. Controlled test-inbox verification remains required.
+
+## Admin shipment creation and script integrity batch — audit branch only
+
+- New shipment IDs now use the highest existing numeric ID plus one rather than the current array length, avoiding accidental ID reuse after records have been removed.
+- Shipment issuance now uses a direct database `INSERT` rather than the general synchronization helper. This is important because the helper updates an existing row when it finds a matching tracking number; a direct insert preserves the database unique constraint as a collision guard and cannot silently overwrite another shipment.
+- If the database reports unique-constraint violation `23505`, the admin form generates a fresh cryptographically random tracking reference and retries, up to three attempts. The generated reference field is updated to match the value being saved.
+- Admin feedback now distinguishes a shipment successfully saved from a shipment whose email notification could not be confirmed.
+- Fixed an embedded invoice-template `</script>` closing tag that prematurely terminated the admin page's inline script during HTML parsing. The full inline admin script now passes a JavaScript syntax parse check after this correction.
+- **Verification:** static source inspection and JavaScript syntax parsing only. No browser interaction, Supabase insert/collision test, notification delivery test, or production deployment has been performed. Release remains NOT CLEARED pending controlled verification.
