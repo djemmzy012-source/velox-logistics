@@ -931,7 +931,7 @@
         }
 
         /* ============================================================
-               ADMIN PANEL (Simulated)
+               CLAIM REVIEW INFORMATION
             ============================================================ */
         .admin-panel {
             padding: 80px 0;
@@ -1389,7 +1389,7 @@ footer{background:#0B2348!important;color:#d7e0eb!important;padding:54px 0 22px!
                 <div class="form-header">
                     <span class="section-label"><i class="fas fa-file-invoice"></i> FILE A CLAIM</span>
                     <h2>Submit Your <span class="highlight">Claim</span></h2>
-                    <p>Use the details below to prepare your claim enquiry. This page does not submit claims online; email support@veloxlogist.com with your tracking number and supporting details.</p>
+                    <p>Submit your claim enquiry securely. Our support team will review the details and follow up by email.</p>
                 </div>
 
                 <form class="claim-form" id="claimForm" onsubmit="event.preventDefault(); submitClaim();">
@@ -1438,7 +1438,7 @@ footer{background:#0B2348!important;color:#d7e0eb!important;padding:54px 0 22px!
                     <div class="form-row full-width">
                         <div class="form-group">
                             <label for="claimEvidence">Supporting Evidence (Optional)</label>
-                            <input type="file" id="claimEvidence" accept="image/*,application/pdf" />
+                            <p style="font-size:.8rem;color:var(--gray-600);">After submitting, reply to the ticket acknowledgement email if you need to provide photographs, invoices or other supporting documents.</p>
                             <span style="font-size:0.75rem; color:var(--gray-500); margin-top:4px;">Upload photos, invoices, or other supporting documents.</span>
                         </div>
                     </div>
@@ -1446,7 +1446,7 @@ footer{background:#0B2348!important;color:#d7e0eb!important;padding:54px 0 22px!
                         <button type="reset" class="btn btn-outline"><i class="fas fa-undo"></i> Reset</button>
                         <button type="submit" class="btn btn-primary"><i class="fas fa-info-circle"></i> View Claim Instructions</button>
                     </div>
-                <div id="claimFormNotice" role="status" aria-live="polite" hidden style="margin-top:18px;padding:14px 16px;border:1px solid #d9e2ee;border-left:4px solid #C51F32;border-radius:10px;background:#f6f8fb;color:#24364b;font-size:.9rem;">Online claim submission is not connected. No claim has been submitted. Please email support@veloxlogist.com with your tracking number and claim details.</div>
+                <div id="claimFormNotice" role="status" aria-live="polite" hidden style="margin-top:18px;padding:14px 16px;border:1px solid #d9e2ee;border-left:4px solid #C51F32;border-radius:10px;background:#f6f8fb;color:#24364b;font-size:.9rem;">Your claim enquiry will be sent securely to Velox Logistics Support.</div>
                 </form>
             </div>
         </div>
@@ -1520,13 +1520,13 @@ footer{background:#0B2348!important;color:#d7e0eb!important;padding:54px 0 22px!
         // ============================================================
         // CLAIM SUBMISSION
         // ============================================================
-        function submitClaim() {
-            const notice = document.getElementById('claimFormNotice');
-            if (notice) {
-                notice.hidden = false;
-                notice.textContent = 'Online claim submission is not connected yet. Please email support@veloxlogist.com with your tracking number and claim details.';
-                notice.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }
+        async function submitClaim() {
+            const form=document.getElementById('claimForm'),notice=document.getElementById('claimFormNotice'),button=form.querySelector('button[type="submit"]');
+            const value=id=>document.getElementById(id).value.trim();
+            const name=value('claimName'),email=value('claimEmail'),tracking=value('claimTracking'),phone=value('claimPhone'),description=value('claimDescription'),claimType=document.getElementById('claimType').value,claimValue=value('claimValue');
+            if(!form.reportValidity())return;
+            button.disabled=true;button.textContent='Submitting claim enquiry…';
+            try{const r=await fetch('https://msuoujruonzugtojukkq.supabase.co/functions/v1/customer-enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'create_ticket',name,email,subject:'Shipment Claim — '+tracking,category:'claim',message:'Claim type: '+claimType+'\nTracking number: '+tracking+'\nDeclared value: USD '+claimValue+'\nPhone: '+phone+'\n\nClaim details: '+description})});const d=await r.json();if(!r.ok||!d.ok)throw new Error(d.error||'Your claim enquiry could not be submitted.');notice.hidden=false;notice.textContent='Your claim enquiry has been received. Reference: '+d.ticketNumber+'. Check your email for the secure conversation link and reply to the acknowledgement email if you need to send supporting documents.';notice.scrollIntoView({behavior:'smooth',block:'nearest'});form.reset();}catch(e){notice.hidden=false;notice.textContent=e.message;}finally{button.disabled=false;button.innerHTML='<i class="fas fa-paper-plane"></i> Submit Claim Enquiry';}
         }
 
         // TRANSLATION ENGINE (Simplified)
