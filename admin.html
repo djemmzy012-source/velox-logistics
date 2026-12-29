@@ -1001,17 +1001,28 @@ function renderShipments(statusFilter = null) {
                     const eventText = document.getElementById('locEvent').value.trim() || "Location updated";
                     let timestampRaw = document.getElementById('locTimestamp').value;
                     let displayTimestamp = timestampRaw ? new Date(timestampRaw).toISOString() : new Date().toISOString();
+                    const previousHistory = Array.isArray(ship.locationHistory) ? JSON.parse(JSON.stringify(ship.locationHistory)) : [];
+                    if (!Array.isArray(ship.locationHistory)) ship.locationHistory = [];
                     ship.locationHistory.push({ country: newCountry, city: newCity, timestamp: displayTimestamp, event: eventText });
-                    addLog(`Location added for ${ship.trackingNumber}: ${newCountry}, ${newCity}`);
-                    persistData();
-                    renderShipments();
-                    showToast(`Location added for ${ship.trackingNumber}`, "success");
+                    try {
+                        if (!veloxDataReady || !veloxSupabase) throw new Error("Shipment data is not ready.");
+                        await syncSupabaseTable('shipments', [ship], 'trackingNumber', 'tracking_number');
+                        localStorage.setItem('velox_shipments', JSON.stringify(shipments));
+                        addLog(`Location added for ${ship.trackingNumber}: ${newCountry}, ${newCity}`);
+                        renderShipments();
+                        showToast(`Location added for ${ship.trackingNumber}`, "success");
+                    } catch (error) {
+                        ship.locationHistory = previousHistory;
+                        localStorage.setItem('velox_shipments', JSON.stringify(shipments));
+                        showToast("Location update was not saved. Please retry.", "danger");
+                    }
                 });
             }
             if (historyBtn) {
                 const id = parseInt(historyBtn.dataset.id);
                 const ship = shipments.find(s => s.id === id);
                 if (!ship) return;
+                if (!Array.isArray(ship.locationHistory)) ship.locationHistory = [];
                 const renderHistory = () => {
                     const historyHtml = ship.locationHistory.map((h, index) => `
                         <div class="border-b pb-3 mb-3">
@@ -1038,16 +1049,18 @@ function renderShipments(statusFilter = null) {
                     const entry = ship.locationHistory[index];
                     if (!entry) return;
 
+                    const previousHistory = JSON.parse(JSON.stringify(ship.locationHistory));
                     if (button.dataset.historyAction === 'edit') {
                         const nextEvent = prompt("Edit event description:", entry.event || "");
                         if (nextEvent === null || !nextEvent.trim()) return;
-
                         const nextCountry = prompt("Edit country:", entry.country || "");
                         if (nextCountry === null) return;
-
                         const nextCity = prompt("Edit city:", entry.city || "");
                         if (nextCity === null) return;
-
+                        if (!nextCountry.trim() || !nextCity.trim()) {
+                            showToast("Country and city cannot be empty.", "danger");
+                            return;
+                        }
                         entry.event = nextEvent.trim();
                         entry.country = nextCountry.trim();
                         entry.city = nextCity.trim();
@@ -1058,19 +1071,33 @@ function renderShipments(statusFilter = null) {
                         return;
                     }
 
-                    persistData();
-                    addLog(`Shipment history ${button.dataset.historyAction}d for ${ship.trackingNumber}`);
-                    await veloxSyncQueue;
-                    renderHistory();
-                    showToast("Shipment history updated.", "success");
+                    button.disabled = true;
+                    try {
+                        if (!veloxDataReady || !veloxSupabase) throw new Error("Shipment data is not ready.");
+                        await veloxSyncQueue;
+                        await syncSupabaseTable('shipments', [ship], 'trackingNumber', 'tracking_number');
+                        localStorage.setItem('velox_shipments', JSON.stringify(shipments));
+                        addLog(`Shipment history ${button.dataset.historyAction}d for ${ship.trackingNumber}`);
+                        renderHistory();
+                        showToast("Shipment history updated.", "success");
+                    } catch (error) {
+                        ship.locationHistory = previousHistory;
+                        localStorage.setItem('velox_shipments', JSON.stringify(shipments));
+                        renderHistory();
+                        showToast("Timeline change was not saved. Please retry.", "danger");
+                    } finally {
+                        button.disabled = false;
+                    }
                 };
             }
             if (editBtn) {
                 const id = parseInt(editBtn.dataset.id);
                 const ship = shipments.find(s => s.id === id);
+                if (!ship) { showToast("Shipment not found.", "danger"); return; }
+                const originalShip = JSON.parse(JSON.stringify(ship));
                 openModal("Edit Shipment Details", `
                     <div class="grid grid-cols-2 gap-3">
-                        <div><label>Tracking</label><input id="editTrack" value="${ship.trackingNumber}" class="w-full border p-2"></div>
+                        <div><label>Tracking number (permanent reference)</label><input id="editTrack" value="${invoiceEscape(ship.trackingNumber)}" readonly aria-readonly="true" class="w-full border p-2 bg-slate-100"></div>
                         <div><label>Customer</label><input id="editCust" value="${invoiceEscape(ship.customer)}" class="w-full border p-2"></div>
                         <div><label>Sender Email *</label><input type="email" id="editSenderEmail" value="${invoiceEscape(ship.senderEmail || '')}" required class="w-full border p-2"></div>
                         <div><label>Sender Phone *</label><input type="tel" id="editSenderPhone" value="${invoiceEscape(ship.senderPhone || '')}" required class="w-full border p-2"></div>
@@ -1088,30 +1115,50 @@ function renderShipments(statusFilter = null) {
                         <div><label>Payment Status</label><select id="editPaymentStatus" class="w-full border p-2"><option value="unpaid" ${String(ship.paymentStatus || 'unpaid').toLowerCase() === 'unpaid' ? 'selected' : ''}>Unpaid</option><option value="paid" ${String(ship.paymentStatus || '').toLowerCase() === 'paid' ? 'selected' : ''}>Paid</option><option value="confirmed" ${String(ship.paymentStatus || '').toLowerCase() === 'confirmed' ? 'selected' : ''}>Confirmed</option></select></div>
                         ${ship.customsHold ? `<div><label>Customs Hold Reason</label><textarea id="editHoldReason" class="w-full border p-2">${ship.holdReason}</textarea></div>` : ''}
                     </div>
-                `, "Save Changes", "Cancel", () => {
-                    ship.trackingNumber = document.getElementById('editTrack').value;
-                    ship.customer = document.getElementById('editCust').value;
-                    ship.senderEmail = document.getElementById('editSenderEmail').value.trim();
-                    ship.senderPhone = document.getElementById('editSenderPhone').value.trim();
-                    ship.receiverEmail = document.getElementById('editReceiverEmail').value.trim();
-                    ship.receiverPhone = document.getElementById('editReceiverPhone').value.trim();
-                    ship.fromCountry = document.getElementById('editFromCountry').value;
-                    ship.fromCity = document.getElementById('editFromCity').value;
-                    ship.toCountry = document.getElementById('editToCountry').value;
-                    ship.toCity = document.getElementById('editToCity').value;
-                    ship.weight = document.getElementById('editWeight').value;
-                    ship.service = document.getElementById('editService').value;
-                    ship.createdAt = document.getElementById('editCreatedAt').value || ship.createdAt || "";
-                    ship.shippingCharge = document.getElementById('editShippingCharge').value;
-                    ship.currency = (document.getElementById('editCurrency').value || "USD").trim().toUpperCase();
-                    ship.paymentStatus = document.getElementById('editPaymentStatus').value;
+                `, "Save Changes", "Cancel", async () => {
+                    const validEmail = value => /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(value);
+                    const senderEmail = document.getElementById('editSenderEmail').value.trim();
+                    const receiverEmail = document.getElementById('editReceiverEmail').value.trim();
+                    const senderPhone = document.getElementById('editSenderPhone').value.trim();
+                    const receiverPhone = document.getElementById('editReceiverPhone').value.trim();
+                    const weight = document.getElementById('editWeight').value.trim();
+                    const charge = document.getElementById('editShippingCharge').value.trim();
+                    const currency = (document.getElementById('editCurrency').value || "USD").trim().toUpperCase();
+                    if (!validEmail(senderEmail) || !validEmail(receiverEmail)) throw new Error("Enter valid sender and recipient email addresses.");
+                    if (!senderPhone || !receiverPhone) throw new Error("Sender and recipient phone numbers are required.");
+                    if (!weight || !Number.isFinite(Number(weight)) || Number(weight) <= 0) throw new Error("Enter a valid shipment weight greater than zero.");
+                    if (charge && (!Number.isFinite(Number(charge)) || Number(charge) < 0)) throw new Error("Enter a valid non-negative shipping charge.");
+                    if (!/^[A-Z]{3}$/.test(currency)) throw new Error("Currency must be a valid three-letter code.");
+                    Object.assign(ship, {
+                        customer: document.getElementById('editCust').value.trim(),
+                        senderEmail, senderPhone, receiverEmail, receiverPhone,
+                        fromCountry: document.getElementById('editFromCountry').value.trim(),
+                        fromCity: document.getElementById('editFromCity').value.trim(),
+                        toCountry: document.getElementById('editToCountry').value.trim(),
+                        toCity: document.getElementById('editToCity').value.trim(),
+                        weight,
+                        service: document.getElementById('editService').value,
+                        createdAt: document.getElementById('editCreatedAt').value || ship.createdAt || "",
+                        shippingCharge: charge,
+                        currency,
+                        paymentStatus: document.getElementById('editPaymentStatus').value
+                    });
                     if (ship.customsHold && document.getElementById('editHoldReason')) {
-                        ship.holdReason = document.getElementById('editHoldReason').value;
+                        ship.holdReason = document.getElementById('editHoldReason').value.trim();
                     }
-                    persistData();
-                    renderShipments();
-                    showToast("Shipment updated", "success");
+                    try {
+                        if (!veloxDataReady || !veloxSupabase) throw new Error("Shipment data is not ready. Reload and try again.");
+                        await veloxSyncQueue;
+                        await syncSupabaseTable('shipments', [ship], 'trackingNumber', 'tracking_number');
+                        localStorage.setItem('velox_shipments', JSON.stringify(shipments));
+                    } catch (error) {
+                        Object.assign(ship, originalShip);
+                        localStorage.setItem('velox_shipments', JSON.stringify(shipments));
+                        throw new Error("Shipment changes were not saved. " + (error.message || "Please try again."));
+                    }
                     addLog(`Edited shipment ${ship.trackingNumber}`);
+                    renderShipments();
+                    showToast("Shipment updated successfully.", "success");
                 });
             }
             if (deleteBtn) {
@@ -1132,7 +1179,12 @@ function renderShipments(statusFilter = null) {
 
                         await veloxSyncQueue;
 
+                        const currentShip = shipments.find(item => item.id === id);
+                        if (!currentShip || currentShip !== ship) throw new Error("This shipment has changed or is no longer available. Refresh the shipment list.");
                         const trackingKey = String(ship.trackingNumber).trim().toUpperCase();
+                        const typedConfirmation = window.prompt(`To permanently delete shipment ${trackingKey}, type the tracking number exactly:`);
+                        if (typedConfirmation === null) return;
+                        if (typedConfirmation.trim().toUpperCase() !== trackingKey) throw new Error("Tracking number did not match. Shipment was not deleted.");
                         const { data: deletedRows, error } = await veloxSupabase
                             .from('shipments')
                             .delete()
@@ -1161,15 +1213,15 @@ function renderShipments(statusFilter = null) {
                 const ship = shipments.find(s => s.id === id);
                 if (!ship) return;
                 if (ship.customsHold) {
-                    // Release from customs
-                    updateShipmentStatus(ship, "in_transit");
-                    showToast(`Released ${ship.trackingNumber} from customs`, "success");
+                    const saved = await updateShipmentStatus(ship, "in_transit");
+                    if (saved) showToast(`Released ${ship.trackingNumber} from customs`, "success");
                 } else {
-                    // Place on hold
-                    let reason = prompt("Enter customs hold reason:", "Missing documentation");
-                    if (reason !== null) {
-                        updateShipmentStatus(ship, "customs_hold", reason);
-                        showToast(`Customs hold applied for ${ship.trackingNumber}`, "warning");
+                    const reason = prompt("Enter customs hold reason:", "Missing documentation");
+                    if (reason !== null && reason.trim()) {
+                        const saved = await updateShipmentStatus(ship, "customs_hold", reason.trim());
+                        if (saved) showToast(`Customs hold applied for ${ship.trackingNumber}`, "warning");
+                    } else if (reason !== null) {
+                        showToast("A customs hold reason is required.", "danger");
                     }
                 }
                 renderShipments();
