@@ -1185,7 +1185,7 @@ function renderShipments(statusFilter = null) {
                     <div class="col-span-2"><label>Initial Location (City)</label><input id="initCity" class="w-full border p-2"></div>
                 </div>
             `, "Create", "Cancel", async () => {
-                const newId = shipments.length+1;
+                const newId = shipments.reduce((max, item) => Math.max(max, Number(item.id) || 0), 0) + 1;
                 const newShip = {
                     id: newId,
                     trackingNumber: document.getElementById('newTrack').value,
@@ -1219,19 +1219,48 @@ function renderShipments(statusFilter = null) {
                 }
                 const validEmail = value => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
                 if (!validEmail(newShip.senderEmail) || !validEmail(newShip.receiverEmail)) throw new Error("Enter valid sender and recipient email addresses.");
-                if (!newShip.senderPhone || !newShip.receiverPhone) throw new Error("Enter both phone numbers.");                const trackingNumber = String(newShip.trackingNumber || '').trim().toUpperCase();
+                if (!newShip.senderPhone || !newShip.receiverPhone) throw new Error("Enter both phone numbers.");                let trackingNumber = String(newShip.trackingNumber || '').trim().toUpperCase();
                 if (!trackingNumber) throw new Error("Tracking number is required.");
-                if (shipments.some(s => String(s.trackingNumber).toUpperCase() === trackingNumber)) {
-                    throw new Error("Tracking number already exists.");
+
+                // Resolve local duplicates before attempting the authoritative database insert.
+                if (shipments.some(s => String(s.trackingNumber || '').trim().toUpperCase() === trackingNumber)) {
+                    trackingNumber = generateTrackingNumber();
                 }
-                newShip.trackingNumber = trackingNumber;
-                await syncSupabaseTable('shipments', [newShip], 'trackingNumber', 'tracking_number');
+
+                // The database unique constraint is authoritative. Retry with a fresh
+                // cryptographically random reference if another admin wins the race.
+                let saved = false;
+                for (let attempt = 0; attempt < 3 && !saved; attempt++) {
+                    newShip.trackingNumber = trackingNumber;
+                    const trackingField = document.getElementById('newTrack');
+                    if (trackingField) trackingField.value = trackingNumber;
+                    try {
+                        await syncSupabaseTable('shipments', [newShip], 'trackingNumber', 'tracking_number');
+                        saved = true;
+                    } catch (saveError) {
+                        if (saveError?.code === '23505' && attempt < 2) {
+                            trackingNumber = generateTrackingNumber();
+                            continue;
+                        }
+                        if (saveError?.code === '23505') {
+                            throw new Error("A tracking-number collision occurred repeatedly. Please try creating the shipment again.");
+                        }
+                        throw saveError;
+                    }
+                }
+                if (!saved) throw new Error("Shipment could not be saved. Please try again.");
+
                 shipments.push(newShip);
                 persistData();
                 addLog(`Added shipment ${newShip.trackingNumber}`);
-                await sendShipmentNotification(newShip.trackingNumber, "created");
                 renderShipments();
-                showToast("Shipment created and saved to cloud", "success");
+                const notificationSent = await sendShipmentNotification(newShip.trackingNumber, "created");
+                showToast(
+                    notificationSent
+                        ? "Shipment created and saved to cloud."
+                        : "Shipment saved successfully, but the email notification could not be confirmed.",
+                    notificationSent ? "success" : "warning"
+                );
             });
         });
         // Quick timeline event adder
