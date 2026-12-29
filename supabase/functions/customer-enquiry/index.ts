@@ -270,22 +270,27 @@ No payment has been taken. This message is not a shipment booking confirmation, 
 
 Thank you,
 Velox Logistics Billing Team`;
-      const ack = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: { "Authorization": `Bearer ${apiKey}`, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          from: "Velox Logistics Billing <billing@veloxlogist.com>",
-          to: [email],
-          reply_to: billingInbox,
-          subject: "Velox Logistics — Shipment Request Received",
-          html: acknowledgementHtml,
-          text: acknowledgementText,
-        }),
-      });
-      const ackResult = await ack.json().catch(() => ({}));
-      customerAcknowledgementSent = ack.ok && !!ackResult.id;
-      if (!customerAcknowledgementSent) {
-        console.error("Shipment request received but customer acknowledgement email failed", { status: ack.status });
+      try {
+        const ack = await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: { "Authorization": `Bearer ${apiKey}`, "Content-Type": "application/json" },
+          body: JSON.stringify({
+            from: "Velox Logistics Billing <billing@veloxlogist.com>",
+            to: [email],
+            reply_to: billingInbox,
+            subject: "Velox Logistics — Shipment Request Received",
+            html: acknowledgementHtml,
+            text: acknowledgementText,
+          }),
+        });
+        const ackResult = await ack.json().catch(() => ({}));
+        customerAcknowledgementSent = ack.ok && !!ackResult.id;
+        if (!customerAcknowledgementSent) {
+          console.error("Shipment request received but customer acknowledgement email failed", { status: ack.status });
+        }
+      } catch (ackError) {
+        customerAcknowledgementSent = false;
+        console.error("Shipment request received but customer acknowledgement request failed", ackError);
       }
     }
 
