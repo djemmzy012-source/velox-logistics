@@ -64,10 +64,25 @@ Deno.serve(async (req: Request) => {
     [clean(key, 80), clean(value, 500)] as const
   ).filter(([key, value]) => key && value);
   const detailsHtml = safeDetails.length
-    ? safeDetails.map(([key, value]) => `<tr><td style="padding:9px 12px;border-bottom:1px solid #e8edf3;color:#64748b;width:34%"><strong>${esc(key)}</strong></td><td style="padding:9px 12px;border-bottom:1px solid #e8edf3;color:#172033">${esc(value)}</td></tr>`).join("")
+    ? safeDetails.map(([key, value]) => `<p style="margin:6px 0"><strong>${esc(key)}:</strong> ${esc(value)}</p>`).join("")
     : "";
+  const detailsText = safeDetails.map(([key, value]) => `${key}: ${value}`).join("\\n");
   const subject = `Velox Logistics — ${labels[type]}`;
-  const html = `<div style="margin:0;background:#f3f6fa;padding:28px 12px;font-family:Arial,sans-serif;color:#172033"><div style="max-width:680px;margin:0 auto;background:#fff;border:1px solid #e4eaf1;border-radius:12px;overflow:hidden"><div style="padding:22px 26px;background:#fff;border-bottom:4px solid #f28c28"><img src="${logoUrl}" alt="Velox Logistics" style="display:block;max-width:210px;max-height:58px"></div><div style="padding:26px"><p style="margin:0 0 8px;color:#1268c4;font-size:12px;font-weight:bold;letter-spacing:1px;text-transform:uppercase">Website submission</p><h1 style="font-size:22px;margin:0 0 20px">${esc(labels[type])}</h1><table role="presentation" style="width:100%;border-collapse:collapse"><tr><td style="padding:9px 12px;border-bottom:1px solid #e8edf3;color:#64748b;width:34%"><strong>Name</strong></td><td style="padding:9px 12px;border-bottom:1px solid #e8edf3">${esc(name)}</td></tr><tr><td style="padding:9px 12px;border-bottom:1px solid #e8edf3;color:#64748b"><strong>Email</strong></td><td style="padding:9px 12px;border-bottom:1px solid #e8edf3">${esc(email)}</td></tr><tr><td style="padding:9px 12px;border-bottom:1px solid #e8edf3;color:#64748b"><strong>Phone</strong></td><td style="padding:9px 12px;border-bottom:1px solid #e8edf3">${esc(phone || "Not provided")}</td></tr>${detailsHtml}</table><h2 style="font-size:15px;margin:24px 0 8px">Message / Notes</h2><div style="white-space:pre-wrap;background:#f7f9fc;border:1px solid #e8edf3;border-radius:8px;padding:14px;line-height:1.55">${esc(message || "No additional message provided.")}</div><p style="margin:22px 0 0;color:#64748b;font-size:12px">Submitted through the official Velox Logistics website. Reply directly to this email to contact the customer.</p></div><div style="padding:16px 26px;background:#0b1d36;color:#dbe5f2;font-size:12px">Velox Logistics · Customer Support</div></div></div>`;
+  const html = `<div style="margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#222;background:#fff"><p style="margin:0 0 18px"><img src="${logoUrl}" alt="Velox Logistics" style="display:block;max-width:190px;max-height:54px"></p><p style="margin:0 0 8px"><strong>Velox Logistics — Website Submission</strong></p><h2 style="font-size:20px;font-weight:600;margin:0 0 18px">${esc(labels[type])}</h2><p style="margin:6px 0"><strong>Name:</strong> ${esc(name)}</p><p style="margin:6px 0"><strong>Email:</strong> ${esc(email)}</p><p style="margin:6px 0"><strong>Phone:</strong> ${esc(phone || "Not provided")}</p>${detailsHtml}<p style="margin:20px 0 6px"><strong>Message / Notes</strong></p><p style="margin:0 0 18px;white-space:pre-wrap">${esc(message || "No additional message provided.")}</p><hr style="border:0;border-top:1px solid #ddd;margin:20px 0"><p style="margin:0;color:#555;font-size:12px">Submitted through the official Velox Logistics website. Reply directly to this email to contact the customer.</p><p style="margin:14px 0 0;color:#555;font-size:12px">Velox Logistics · Customer Support</p></div>`;
+  const plainText = `Velox Logistics — Website Submission
+
+${labels[type]}
+
+Name: ${name}
+Email: ${email}
+Phone: ${phone || "Not provided"}
+${detailsText ? detailsText + "\\n" : ""}
+Message / Notes:
+${message || "No additional message provided."}
+
+Submitted through the official Velox Logistics website. Reply directly to this email to contact the customer.
+
+Velox Logistics · Customer Support`;
   const apiKey = Deno.env.get("RESEND_API_KEY");
   if (!apiKey) return response({ error: "The support email service is temporarily unavailable. Please try again later." }, 503, origin);
 
@@ -77,7 +92,7 @@ Deno.serve(async (req: Request) => {
     const sent = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { "Authorization": `Bearer ${apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: fromAddress, to: [supportInbox], reply_to: email, subject, html }),
+      body: JSON.stringify({ from: fromAddress, to: [supportInbox], reply_to: email, subject, html, text: plainText }),
     });
     const result = await sent.json().catch(() => ({}));
     if (!sent.ok || !result.id) {
