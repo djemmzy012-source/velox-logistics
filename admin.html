@@ -10,7 +10,7 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
     <style>
         * { font-family: 'Inter', sans-serif; }
-        :root { --primary: #1268C4; --primary-dark: #0B4F9C; --secondary: #F28C28; }
+        :root { --primary: #0B2348; --primary-dark: #071A36; --secondary: #C51F32; }
         body { background: #f4f6fa; }
         .sidebar-link.active { background: rgba(212,0,0,0.08); color: var(--primary); border-left: 3px solid var(--primary); }
         .sidebar-link:hover { background: rgba(0,0,0,0.04); }
@@ -25,7 +25,7 @@
             #globalModal > div.relative { margin: 12px; width: calc(100% - 24px); }
         }
     /* VELOX ADMIN — REFINED ENTERPRISE WORKSPACE */
-:root{--vx-navy:#142b49;--vx-navy-2:#1c3b60;--vx-red:#b62936;--vx-gold:#c5a56a;--vx-ink:#243247;--vx-muted:#718096;--vx-line:#e7ebf1;--vx-bg:#f5f7fa}
+:root{--vx-navy:#0B2348;--vx-navy-2:#071A36;--vx-red:#C51F32;--vx-gold:#C51F32;--vx-ink:#243247;--vx-muted:#718096;--vx-line:#e7ebf1;--vx-bg:#f5f7fa}
 html,body{min-height:100%;background:var(--vx-bg)!important;color:var(--vx-ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important}
 #loginScreen{background:radial-gradient(ellipse at 18% 15%,#29496d 0%,#142b49 45%,#0c1c30 100%)!important}
 #loginScreen>div{max-width:420px;padding:38px!important;border:1px solid rgba(255,255,255,.45);border-radius:18px!important;box-shadow:0 28px 80px rgba(0,0,0,.28)!important}
@@ -233,13 +233,13 @@ html,body{min-height:100%;background:var(--vx-bg)!important;color:var(--vx-ink);
 <div id="loginScreen" class="fixed inset-0 bg-[#0A0A1A] z-50 flex items-center justify-center">
     <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full mx-4">
         <div class="text-center mb-6">
-            <div class="velox-brand justify-center"><span class="velox-mark">V</span><span class="velox-brand-name text-3xl">VELOX <span style="color:#c9a45c">ADMIN</span></span></div>
+            <div class="velox-brand justify-center flex-col"><img src="Velox-Logistics-Logo.svg" alt="Velox Logistics" style="display:block;width:210px;max-height:66px;object-fit:contain"><span style="font-size:11px;font-weight:800;letter-spacing:.22em;color:#C51F32;margin-top:8px">ADMINISTRATION</span></div>
             <p class="text-gray-500 text-sm mt-2">Full location & timeline control</p>
         </div>
         <form id="loginForm" onsubmit="return false;" novalidate>
             <div class="mb-4"><label class="block text-gray-700 text-sm font-bold mb-2">Admin Email</label><input type="email" id="adminUser" class="w-full border border-gray-300 rounded-lg px-4 py-2.5" placeholder="Admin email" autocomplete="username" required></div>
             <div class="mb-6"><label class="block text-gray-700 text-sm font-bold mb-2">Password</label><input type="password" id="adminPass" class="w-full border border-gray-300 rounded-lg px-4 py-2.5" placeholder="Password" autocomplete="current-password"></div>
-            <button type="button" id="loginBtn" class="w-full bg-[#1268C4] hover:bg-[#0B4F9C] text-white font-bold py-2.5 rounded-lg transition"><i class="fas fa-lock mr-2"></i> Login</button>
+            <button type="button" id="loginBtn" class="w-full bg-[#0B2348] hover:bg-[#071A36] text-white font-bold py-2.5 rounded-lg transition"><i class="fas fa-lock mr-2"></i> Login</button>
         </form>
         <p class="text-xs text-center text-gray-400 mt-6">Authorized access only</p>
     </div>
@@ -248,7 +248,7 @@ html,body{min-height:100%;background:var(--vx-bg)!important;color:var(--vx-ink);
 <!-- MAIN DASHBOARD -->
 <div id="dashboardApp" class="hidden min-h-screen flex">
     <aside class="w-72 bg-white shadow-xl border-r border-gray-100 flex-shrink-0 hidden md:block overflow-y-auto" style="height:100vh;">
-        <div class="p-5 border-b"><div class="velox-brand"><span class="velox-mark">V</span><span class="velox-brand-name text-xl">VELOX <span style="color:#c9a45c">ADMIN</span></span></div><p class="text-xs text-gray-400">Real-time tracking</p></div>
+        <div class="p-5 border-b"><div class="velox-brand flex-col items-start"><img src="Velox-Logistics-Logo.svg" alt="Velox Logistics" style="display:block;width:180px;max-height:56px;object-fit:contain"><span style="font-size:10px;font-weight:800;letter-spacing:.2em;color:#C51F32;margin-top:6px">ADMINISTRATION</span></div><p class="text-xs text-gray-400">Shipment Management</p></div>
         <nav class="py-4">
             <a href="#" data-nav="dashboard" class="sidebar-link flex items-center gap-3 px-6 py-3 text-gray-700 font-medium"><i class="fas fa-tachometer-alt w-5"></i> Dashboard</a>
             <a href="#" data-nav="shipments" class="sidebar-link flex items-center gap-3 px-6 py-3 text-gray-700"><i class="fas fa-box w-5"></i> Shipments & Location</a>
@@ -306,51 +306,12 @@ html,body{min-height:100%;background:var(--vx-bg)!important;color:var(--vx-ink);
         console.error('Supabase initialization failed:', initError);
     }
     // ========== DATA MODELS ==========
-    let shipments = [
-        { id: 1, trackingNumber: "VX123456", customer: "John Smith",
-          fromCountry: "United Kingdom", fromCity: "London",
-          toCountry: "United States", toCity: "New York",
-          weight: "5.5", service: "Express", status: "in_transit", customsHold: false, holdReason: "",
-          locationHistory: [
-              { country: "United Kingdom", city: "London", timestamp: "2025-02-10 08:30", event: "Shipment created" },
-              { country: "United Kingdom", city: "Heathrow Airport", timestamp: "2025-02-12 14:20", event: "In transit" }
-          ] },
-        { id: 2, trackingNumber: "VX789012", customer: "Sarah Johnson",
-          fromCountry: "United States", fromCity: "San Francisco",
-          toCountry: "United Kingdom", toCity: "London",
-          weight: "12.0", service: "Priority", status: "delivered", customsHold: false, holdReason: "",
-          locationHistory: [
-              { country: "United States", city: "San Francisco", timestamp: "2025-02-01 09:00", event: "Shipment created" },
-              { country: "United States", city: "New York JFK", timestamp: "2025-02-03 22:15", event: "In transit" },
-              { country: "United Kingdom", city: "London Heathrow", timestamp: "2025-02-05 11:30", event: "Delivered" }
-          ] },
-        { id: 3, trackingNumber: "VX345678", customer: "Marcus Rivera",
-          fromCountry: "Germany", fromCity: "Frankfurt",
-          toCountry: "Brazil", toCity: "Sao Paulo",
-          weight: "45.0", service: "Freight", status: "customs_hold", customsHold: true, holdReason: "Missing commercial invoice",
-          locationHistory: [
-              { country: "Germany", city: "Frankfurt", timestamp: "2025-02-14 10:00", event: "Shipment created" },
-              { country: "Brazil", city: "GRU Airport - Customs", timestamp: "2025-02-15 09:20", event: "Customs hold" }
-          ] },
-        { id: 4, trackingNumber: "VX901234", customer: "Emma Chen",
-          fromCountry: "China", fromCity: "Shanghai",
-          toCountry: "Canada", toCity: "Toronto",
-          weight: "2.2", service: "Express", status: "pending", customsHold: false, holdReason: "",
-          locationHistory: [
-              { country: "China", city: "Shanghai Hub", timestamp: "2025-02-16 13:45", event: "Booking confirmed" }
-          ] }
-    ];
-    let claims = [
-        { id: 1, trackingNumber: "VX789012", customer: "Sarah Johnson", description: "Damaged", amount: 250, status: "pending", date: "2025-02-06" },
-        { id: 2, trackingNumber: "VX123456", customer: "John Smith", description: "Lost", amount: 120, status: "approved", date: "2025-02-11" }
-    ];
-    let complaints = [
-        { id: 1, trackingNumber: "VX789012", customer: "Sarah Johnson", issue: "Delay & rude driver", status: "open", date: "2025-02-07" },
-        { id: 2, trackingNumber: "VX345678", customer: "Marcus Rivera", issue: "Customs no update", status: "resolved", date: "2025-02-15" }
-    ];
-    let auditLogs = [{ timestamp: new Date().toISOString(), action: "System ready" }];
+    let shipments = [];
+    let claims = [];
+    let complaints = [];
+    let auditLogs = [];
 
-    // Supabase shared storage
+        // Supabase shared storage
     let veloxDataReady = false;
     let veloxSyncQueue = Promise.resolve();
 
@@ -421,10 +382,10 @@ html,body{min-height:100%;background:var(--vx-bg)!important;color:var(--vx-ink);
     }
 
     function persistData() {
-        localStorage.setItem('velox_shipments', JSON.stringify(shipments));
-        localStorage.setItem('velox_claims', JSON.stringify(claims));
-        localStorage.setItem('velox_complaints', JSON.stringify(complaints));
-        localStorage.setItem('velox_audit', JSON.stringify(auditLogs));
+        
+        
+        
+        
 
         if (veloxDataReady) {
             veloxSyncQueue = veloxSyncQueue
@@ -456,10 +417,10 @@ html,body{min-height:100%;background:var(--vx-bg)!important;color:var(--vx-ink);
         complaints = results[2].data.map(row => row.data);
         auditLogs = results[3].data.map(row => row.data);
 
-        localStorage.setItem('velox_shipments', JSON.stringify(shipments));
-        localStorage.setItem('velox_claims', JSON.stringify(claims));
-        localStorage.setItem('velox_complaints', JSON.stringify(complaints));
-        localStorage.setItem('velox_audit', JSON.stringify(auditLogs));
+        
+        
+        
+        
 
         veloxDataReady = true;
     }
@@ -479,7 +440,7 @@ html,body{min-height:100%;background:var(--vx-bg)!important;color:var(--vx-ink);
         document.getElementById('modalTitle').innerText = title;
         document.getElementById('modalBody').innerHTML = bodyHtml;
         const footer = document.getElementById('modalFooter');
-        footer.innerHTML = `<button id="modalCancelBtn" class="px-4 py-2 border rounded-lg text-gray-700 hover:bg-gray-100">${cancelText}</button><button id="modalConfirmBtn" class="px-4 py-2 bg-[#1268C4] text-white rounded-lg hover:bg-[#0B4F9C]">${confirmText}</button>`;
+        footer.innerHTML = `<button id="modalCancelBtn" class="px-4 py-2 border rounded-lg text-gray-700 hover:bg-gray-100">${cancelText}</button><button id="modalConfirmBtn" class="px-4 py-2 bg-[#0B2348] text-white rounded-lg hover:bg-[#071A36]">${confirmText}</button>`;
         const modal = document.getElementById('globalModal');
         modal.classList.remove('hidden'); modal.style.display='flex';
         const cancelBtn = document.getElementById('modalCancelBtn');
@@ -609,7 +570,7 @@ html,body{min-height:100%;background:var(--vx-bg)!important;color:var(--vx-ink);
 
         try {
             await veloxSyncQueue;
-            localStorage.setItem('velox_shipments', JSON.stringify(shipments));
+            
             await syncSupabaseTable('shipments', [ship], 'trackingNumber', 'tracking_number');
         } catch (error) {
             ship.status = previous.status;
@@ -618,7 +579,7 @@ html,body{min-height:100%;background:var(--vx-bg)!important;color:var(--vx-ink);
             ship.customsHold = previous.customsHold;
             ship.holdReason = previous.holdReason;
             ship.locationHistory = previous.locationHistory;
-            localStorage.setItem('velox_shipments', JSON.stringify(shipments));
+            
             console.error("Shipment cloud save failed:", error);
             showToast("Status was not saved to cloud. Please try again.", "danger");
             return false;
@@ -854,7 +815,6 @@ tbody tr:nth-child(even){background:#f5f7fa}
     <div class="footer">
         Thank you for choosing Velox Logistics.
         <div class="contact">
-            Phone: 559 508 3927<br>
             Email: support@veloxlogist.com
         </div>
     </div>
@@ -1009,13 +969,13 @@ function renderShipments(statusFilter = null) {
                         if (!veloxDataReady || !veloxSupabase) throw new Error("Shipment data is not ready.");
                         await veloxSyncQueue;
                         await syncSupabaseTable('shipments', [ship], 'trackingNumber', 'tracking_number');
-                        localStorage.setItem('velox_shipments', JSON.stringify(shipments));
+                        
                         addLog(`Location added for ${ship.trackingNumber}: ${newCountry}, ${newCity}`);
                         renderShipments();
                         showToast(`Location added for ${ship.trackingNumber}`, "success");
                     } catch (error) {
                         ship.locationHistory = previousHistory;
-                        localStorage.setItem('velox_shipments', JSON.stringify(shipments));
+                        
                         showToast("Location update was not saved. Please retry.", "danger");
                     }
                 });
@@ -1078,13 +1038,13 @@ function renderShipments(statusFilter = null) {
                         if (!veloxDataReady || !veloxSupabase) throw new Error("Shipment data is not ready.");
                         await veloxSyncQueue;
                         await syncSupabaseTable('shipments', [ship], 'trackingNumber', 'tracking_number');
-                        localStorage.setItem('velox_shipments', JSON.stringify(shipments));
+                        
                         addLog(`Shipment history ${button.dataset.historyAction}d for ${ship.trackingNumber}`);
                         renderHistory();
                         showToast("Shipment history updated.", "success");
                     } catch (error) {
                         ship.locationHistory = previousHistory;
-                        localStorage.setItem('velox_shipments', JSON.stringify(shipments));
+                        
                         renderHistory();
                         showToast("Timeline change was not saved. Please retry.", "danger");
                     } finally {
@@ -1152,10 +1112,10 @@ function renderShipments(statusFilter = null) {
                         if (!veloxDataReady || !veloxSupabase) throw new Error("Shipment data is not ready. Reload and try again.");
                         await veloxSyncQueue;
                         await syncSupabaseTable('shipments', [ship], 'trackingNumber', 'tracking_number');
-                        localStorage.setItem('velox_shipments', JSON.stringify(shipments));
+                        
                     } catch (error) {
                         Object.assign(ship, originalShip);
-                        localStorage.setItem('velox_shipments', JSON.stringify(shipments));
+                        
                         throw new Error("Shipment changes were not saved. " + (error.message || "Please try again."));
                     }
                     addLog(`Edited shipment ${ship.trackingNumber}`);
@@ -1199,7 +1159,7 @@ function renderShipments(statusFilter = null) {
                         }
 
                         shipments = shipments.filter(s => s.id !== id);
-                        localStorage.setItem('velox_shipments', JSON.stringify(shipments));
+                        
 
                         addLog(`Deleted shipment ${trackingKey}`);
                         await veloxSyncQueue;
@@ -1372,7 +1332,7 @@ function renderShipments(statusFilter = null) {
             if (button) button.disabled = true;
             try {
                 await syncSupabaseTable('shipments', [ship], 'trackingNumber', 'tracking_number');
-                localStorage.setItem('velox_shipments', JSON.stringify(shipments));
+                
                 addLog(`Timeline event added for ${tn}: ${eventDesc}`);
                 renderShipments();
                 showToast(`Event added for ${tn}`, "success");
@@ -1381,7 +1341,7 @@ function renderShipments(statusFilter = null) {
                 document.getElementById('eventLoc').value = '';
             } catch (error) {
                 ship.locationHistory = previousHistory;
-                localStorage.setItem('velox_shipments', JSON.stringify(shipments));
+                
                 console.error("Timeline event save failed:", error);
                 showToast("Timeline event was not saved. Please retry.", "danger");
             } finally {
