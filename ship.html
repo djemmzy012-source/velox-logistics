@@ -915,20 +915,23 @@ footer{background:#0B2348!important;color:#d7e0eb!important;padding:54px 0 22px!
                 }
                 doc.setFont("helvetica", "bold");
                 doc.setFontSize(12);
-                doc.text("SHIPMENT INVOICE", 20, 39);
+                doc.text("SHIPMENT COST ESTIMATE", 20, 39);
                 doc.setFont("helvetica", "normal");
                 doc.setFontSize(10);
                 doc.text(document.querySelector('.invoice-number').textContent, 20, 47);
-                doc.text("Sender:", 20, 61);
-                doc.text(document.getElementById('invoiceSenderName').textContent, 20, 68);
-                doc.text(document.getElementById('invoiceSenderAddress').textContent, 20, 75);
-                doc.text(document.getElementById('invoiceSenderCity').textContent, 20, 82);
-                doc.text("Receiver:", 20, 96);
-                doc.text(document.getElementById('invoiceReceiverName').textContent, 20, 103);
-                doc.text(document.getElementById('invoiceReceiverAddress').textContent, 20, 110);
-                doc.text(document.getElementById('invoiceReceiverCity').textContent, 20, 117);
-                doc.text("Contents: " + document.getElementById('invoicePackageContents').textContent, 20, 131);
-                doc.text("Total: " + document.getElementById('invoiceTotal').textContent, 20, 138);
+                doc.setFontSize(8);
+                doc.text("ESTIMATE ONLY - NOT AN INVOICE OR BOOKING", 20, 55);
+                doc.setFontSize(10);
+                doc.text("Sender:", 20, 67);
+                doc.text(document.getElementById('invoiceSenderName').textContent, 20, 74);
+                doc.text(document.getElementById('invoiceSenderAddress').textContent, 20, 81);
+                doc.text(document.getElementById('invoiceSenderCity').textContent, 20, 88);
+                doc.text("Receiver:", 20, 102);
+                doc.text(document.getElementById('invoiceReceiverName').textContent, 20, 109);
+                doc.text(document.getElementById('invoiceReceiverAddress').textContent, 20, 116);
+                doc.text(document.getElementById('invoiceReceiverCity').textContent, 20, 123);
+                doc.text("Contents: " + document.getElementById('invoicePackageContents').textContent, 20, 137);
+                doc.text("Estimated Total: " + document.getElementById('invoiceTotal').textContent, 20, 144);
                 doc.save("Velox-Logistics-Shipment-Estimate.pdf");
             } catch (error) {
                 console.error("Shipment estimate PDF generation failed:", error);
