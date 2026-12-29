@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Velox Logistics Return Label Information</title>
-    <meta name="description" content="Return label generation is not currently connected. Contact Velox Logistics support about an authorized return." />
+    <title>Velox Logistics Return Label Requests</title>
+    <meta name="description" content="Submit a return-label request to Velox Logistics for review. A shipping label is not issued automatically." />
     <meta name="robots" content="noindex, nofollow" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
@@ -1135,12 +1135,12 @@
         <div class="label-hero-bg"></div>
         <div class="label-hero-content">
             <div class="badge animate-pulse">
-                <i class="fas fa-file-invoice"></i> <span data-i18n="hero_badge">GET RETURN LABEL</span>
+                <i class="fas fa-file-invoice"></i> <span data-i18n="hero_badge">RETURN LABEL REQUESTS</span>
             </div>
-            <h1 class="animate-fade-up"><span data-i18n="hero_title">Generate Your</span> <span class="highlight"><span data-i18n="hero_title_highlight">Return Label</span></span></h1>
-            <p class="animate-fade-up animate-delay-1" data-i18n="hero_subtitle">Enter your tracking number below to generate a free return shipping label. No cost to you — just print, pack, and drop off.</p>
+            <h1 class="animate-fade-up"><span data-i18n="hero_title">Request a</span> <span class="highlight"><span data-i18n="hero_title_highlight">Return Label</span></span></h1>
+            <p class="animate-fade-up animate-delay-1" data-i18n="hero_subtitle">Submit your tracking number and return details. Our support team will review your request and reply with the next steps.</p>
             <div class="hero-actions animate-fade-up animate-delay-2">
-                <a href="#label-form" class="btn btn-primary" data-i18n="btn_generate_label"><i class="fas fa-arrow-down"></i> Generate Label</a>
+                <a href="#label-form" class="btn btn-primary" data-i18n="btn_generate_label"><i class="fas fa-arrow-down"></i> Request a Label</a>
                 <a href="#label-form" class="btn btn-secondary" data-i18n="btn_start_label"><i class="fas fa-pen"></i> Start Form</a>
             </div>
         </div>
@@ -1154,11 +1154,11 @@
             <div class="label-form-container">
                 <div class="form-header">
                     <span class="section-label"><i class="fas fa-file-invoice"></i> <span data-i18n="section_request_label">REQUEST LABEL</span></span>
-                    <h2><span data-i18n="section_get_return_label">Get Your</span> <span class="highlight"><span data-i18n="section_get_return_label_highlight">Return Label</span></span></h2>
-                    <p data-i18n="section_form_subtitle">Complete the form below to generate your free return shipping label.</p>
+                    <h2><span data-i18n="section_get_return_label">Request a</span> <span class="highlight"><span data-i18n="section_get_return_label_highlight">Return Label</span></span></h2>
+                    <p data-i18n="section_form_subtitle">Submit your return-label request for review. A label is not issued automatically.</p>
                 </div>
 
-                <div role="note" style="margin:16px 0;padding:14px 16px;border-left:4px solid #d71920;background:#fff5f5;color:#24364b;border-radius:6px;">Online label issuance is not connected. Do not use this page as a shipping label or proof of shipment. Contact support for assistance.</div><form class="label-form" id="labelForm" onsubmit="event.preventDefault(); generateLabel();">
+                <div role="note" style="margin:16px 0;padding:14px 16px;border-left:4px solid #d71920;background:#fff5f5;color:#24364b;border-radius:6px;">Submitting this form creates a return-label request for review. It does not issue a shipping label or confirm that a return has been approved.</div><form class="label-form" id="labelForm" onsubmit="event.preventDefault(); generateLabel();">
                     <div class="form-row">
                         <div class="form-group">
                             <label for="labelName" data-i18n="label_name">Your Name</label>
@@ -1176,7 +1176,7 @@
                         </div>
                         <div class="form-group">
                             <label for="labelReason" data-i18n="label_reason">Reason for Return</label>
-                            <select id="labelReason">
+                            <select id="labelReason" required>
                                 <option value="damaged" data-i18n="opt_damaged">Damaged Item</option>
                                 <option value="wrong" data-i18n="opt_wrong">Wrong Item Received</option>
                                 <option value="not_needed" data-i18n="opt_not_needed">No Longer Needed</option>
@@ -1192,8 +1192,10 @@
                     </div>
                     <div class="form-actions">
                         <button type="reset" class="btn btn-outline" data-i18n="btn_reset"><i class="fas fa-undo"></i> Reset</button>
-                        <button type="submit" class="btn btn-primary" data-i18n="btn_generate"><i class="fas fa-file-invoice"></i> Generate Label</button>
+                        <button type="submit" class="btn btn-primary" data-i18n="btn_generate"><i class="fas fa-paper-plane"></i> Submit Return Label Request</button>
                     </div>
+                    <div style="position:absolute;left:-10000px" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+                    <div id="labelRequestStatus" role="status" aria-live="polite" style="margin-top:14px"></div>
                 </form>
             </div>
         </div>
@@ -1202,67 +1204,7 @@
     <!-- ============================================================
     LABEL PREVIEW
     ============================================================ -->
-    <section class="label-preview-section" id="label-preview">
-        <div class="container">
-            <div class="text-center" style="margin-bottom:32px;">
-                <span class="section-label"><i class="fas fa-check-circle"></i> <span data-i18n="section_label_generated">LABEL GENERATED</span></span>
-                <h2 class="section-title"><span data-i18n="section_your_return_label">Your Return</span> <span class="highlight"><span data-i18n="section_your_return_label_highlight">Label</span></span></h2>
-                <p class="section-subtitle" data-i18n="section_print_subtitle">Print this label and attach it to your package.</p>
-            </div>
-
-            <div class="label-container" id="labelContainer">
-                <div class="label-header">
-                    <div class="brand"><img src="Velox-Logistics-Logo.svg" alt="Velox Logistics logo" style="display:block;width:180px;max-height:54px;object-fit:contain"><span class="sr-only">Velox Logistics</span></div>
-                    <div class="service-badge" data-i18n="service_badge">Return Label</div>
-                </div>
-                <div class="label-body">
-                    <div class="top-section">
-                        <div class="barcode-box">
-                            <div class="barcode">||| ||||| |||| ||||| |||</div>
-                            <div class="tracking-number" id="labelTrackingNumber">VX123456</div>
-                        </div>
-                        <div class="weight-box">
-                            <div class="weight-label" data-i18n="label_weight">Weight</div>
-                            <div class="weight-value" id="labelWeight">5.5 kg</div>
-                        </div>
-                    </div>
-
-                    <div class="addresses">
-                        <div class="address-block">
-                            <h5 data-i18n="label_return_to">Return To</h5>
-                            <p>Velox Logistics Returns<br />123 Logistics Avenue<br />London, UK</p>
-                        </div>
-                        <div class="address-block">
-                            <h5 data-i18n="label_ship_to">Ship To</h5>
-                            <p id="labelCustomerName">John Doe</p>
-                            <p id="labelCustomerAddress">123 Main Street<br />London, UK</p>
-                        </div>
-                    </div>
-
-                    <div class="details-row">
-                        <div class="detail-item">
-                            <h5 data-i18n="label_service">Service</h5>
-                            <p id="labelService" data-i18n="val_express_shipping">Express Shipping</p>
-                        </div>
-                        <div class="detail-item">
-                            <h5 data-i18n="label_reason">Reason</h5>
-                            <p id="labelReasonDisplay">Damaged Item</p>
-                        </div>
-                        <div class="detail-item">
-                            <h5 data-i18n="label_date">Date</h5>
-                            <p id="labelDate">June 5, 2026</p>
-                        </div>
-                    </div>
-
-                    <div class="label-actions">
-                        <button class="btn btn-primary" onclick="printLabel()" data-i18n="btn_print"><i class="fas fa-print"></i> Print Label</button>
-                        <button class="btn btn-secondary" onclick="downloadLabel()" data-i18n="btn_download"><i class="fas fa-download"></i> Download PDF</button>
-                        <button class="btn btn-outline" onclick="emailLabel()" data-i18n="btn_email"><i class="fas fa-envelope"></i> Email Label</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    
 
     <!-- ============================================================
     FOOTER
@@ -1375,7 +1317,49 @@
         // ============================================================
         // GENERATE LABEL
         // ============================================================
-        function generateLabel() { showToast("Online label generation is not connected. No shipping label has been issued. Please contact support@veloxlogist.com for assistance.", "error"); } // ============================================================
+        async function generateLabel() {
+            const form = document.getElementById("labelForm");
+            const status = document.getElementById("labelRequestStatus");
+            const button = form && form.querySelector('button[type="submit"]');
+            if (!form || !form.reportValidity()) return;
+            const name = document.getElementById("labelName").value.trim();
+            const email = document.getElementById("labelEmail").value.trim();
+            const tracking = document.getElementById("labelTracking").value.trim();
+            const reason = document.getElementById("labelReason").value;
+            const address = document.getElementById("labelAddress").value.trim();
+            const payload = {
+                action: "create_ticket",
+                name,
+                email,
+                subject: "Return Label Request — " + tracking,
+                category: "return_label",
+                message: "Tracking number: " + tracking + "\\nReturn reason: " + reason + "\\nReturn address: " + address,
+                website: form.querySelector('[name="website"]')?.value || ""
+            };
+            const originalText = button ? button.textContent : "Submit Return Label Request";
+            if (button) { button.disabled = true; button.textContent = "Sending…"; }
+            status.textContent = "Sending your return-label request securely…";
+            try {
+                const response = await fetch("https://msuoujruonzugtojukkq.supabase.co/functions/v1/customer-enquiry", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json().catch(() => ({}));
+                if (!response.ok || !result.ok) throw new Error(result.error || "Your request could not be sent. Please try again.");
+                status.textContent = "Your return-label request has been received. Reference: " + result.ticketNumber + ". " +
+                    (result.customerEmailSent === true ? "A secure conversation link has been sent to your email." : "The email confirmation could not be confirmed. Please contact support@veloxlogist.com and quote your reference.") +
+                    (result.internalEmailSent === true ? "" : " The support team notification could not be confirmed.") +
+                    " No shipping label has been issued yet.";
+                status.style.color = "#176b3a";
+                form.reset();
+            } catch (error) {
+                status.textContent = error.message || "Unable to send. Please email support@veloxlogist.com.";
+                status.style.color = "#b42318";
+            } finally {
+                if (button) { button.disabled = false; button.textContent = originalText; }
+            }
+        } // ============================================================
         // PRINT LABEL
         // ============================================================
         function printLabel() {
@@ -1428,12 +1412,12 @@
         const translations = {
             en: { 
                 home: "Home", tracking: "Tracking", services: "Services", freight: "Freight", customs: "Customs", logistics: "Logistics", about: "About", contact: "Contact", track: "Track", ship: "Ship", 
-                hero_badge: "GET RETURN LABEL", hero_title: "Generate Your", hero_title_highlight: "Return Label", btn_generate_label: "Generate Label", btn_start_label: "Start Form",
-                section_request_label: "REQUEST LABEL", section_get_return_label: "Get Your", section_get_return_label_highlight: "Return Label", 
+                hero_badge: "RETURN LABEL REQUESTS", hero_title: "Request a", hero_title_highlight: "Return Label", btn_generate_label: "Request a Label", btn_start_label: "Start Form",
+                section_request_label: "RETURN LABEL REQUEST", section_get_return_label: "Request a", section_get_return_label_highlight: "Return Label", 
                 label_name: "Your Name", label_email: "Email Address", label_tracking: "Tracking Number", label_reason: "Reason for Return", label_address: "Your Address",
                 ph_name: "John Doe", ph_email: "john@example.com", ph_tracking: "VX123456", ph_address: "123 Main Street, London, UK",
                 opt_damaged: "Damaged Item", opt_wrong: "Wrong Item Received", opt_not_needed: "No Longer Needed", opt_other: "Other",
-                btn_reset: "Reset", btn_generate: "Generate Label", section_label_generated: "LABEL GENERATED", btn_print: "Print Label", btn_download: "Download PDF", btn_email: "Email Label",
+                btn_reset: "Reset", btn_generate: "Submit Return Label Request", section_label_generated: "LABEL GENERATED", btn_print: "Print Label", btn_download: "Download PDF", btn_email: "Email Label",
                 label_weight: "Weight", label_service: "Service", val_express_shipping: "Express Shipping", label_date: "Date",
                 label_return_to: "Return To", label_ship_to: "Ship To", service_badge: "Return Label",
                 footer_desc: "Global express and freight solutions built on reliability, speed, and a commitment to sustainable supply chains. Supporting businesses with international logistics solutions.",
@@ -1445,48 +1429,48 @@
             },
             fr: { 
                 home: "Accueil", tracking: "Suivi", services: "Services", freight: "Fret", customs: "Douanes", logistics: "Logistique", about: "À propos", contact: "Contact", track: "Suivre", ship: "Expédier", 
-                hero_badge: "OBTENIR ÉTIQUETTE", hero_title: "Générer Votre", hero_title_highlight: "Étiquette de Retour", btn_generate_label: "Générer Étiquette", btn_start_label: "Commencer",
-                section_request_label: "DEMANDE ÉTIQUETTE", section_get_return_label: "Obtenez Votre", section_get_return_label_highlight: "Étiquette de Retour",
+                hero_badge: "DEMANDES D’ÉTIQUETTE", hero_title: "Demander une", hero_title_highlight: "Étiquette de Retour", btn_generate_label: "Demander une étiquette", btn_start_label: "Commencer",
+                section_request_label: "DEMANDE D’ÉTIQUETTE", section_get_return_label: "Demander une", section_get_return_label_highlight: "Étiquette de Retour",
                 label_name: "Votre Nom", label_email: "Adresse Email", label_tracking: "Numéro de Suivi", label_reason: "Raison du Retour", label_address: "Votre Adresse",
                 ph_name: "Jean Dupont", ph_email: "jean@example.com", ph_tracking: "VX123456", ph_address: "123 Rue Principale, Paris, FR",
                 opt_damaged: "Article Endommagé", opt_wrong: "Mauvais Article Reçu", opt_not_needed: "Plus Besoin", opt_other: "Autre",
-                btn_reset: "Réinitialiser", btn_generate: "Générer Étiquette", section_label_generated: "ÉTIQUETTE GÉNÉRÉE", btn_print: "Imprimer", btn_download: "Télécharger PDF", btn_email: "Envoyer par Email",
+                btn_reset: "Réinitialiser", btn_generate: "Envoyer la demande d’étiquette", section_label_generated: "ÉTIQUETTE GÉNÉRÉE", btn_print: "Imprimer", btn_download: "Télécharger PDF", btn_email: "Envoyer par Email",
                 label_weight: "Poids", label_service: "Service", val_express_shipping: "Expédition Express", label_date: "Date",
                 label_return_to: "Retourner À", label_ship_to: "Expédier À", service_badge: "Étiquette de Retour",
                 footer_desc: "Solutions d'express et de fret mondiales basées sur la fiabilité."
             },
             de: { 
                 home: "Startseite", tracking: "Sendungsverfolgung", services: "Dienstleistungen", freight: "Fracht", customs: "Zoll", logistics: "Logistik", about: "Über uns", contact: "Kontakt", track: "Verfolgen", ship: "Versenden", 
-                hero_badge: "RÜCKSENDEETIKETT", hero_title: "Generieren Sie Ihr", hero_title_highlight: "Rücksendeetikett", btn_generate_label: "Etikett Erstellen", btn_start_label: "Formular Starten",
-                section_request_label: "ETIKETT ANFORDERN", section_get_return_label: "Holen Sie Ihr", section_get_return_label_highlight: "Rücksendeetikett",
+                hero_badge: "RÜCKSENDEETIKETT-ANFRAGEN", hero_title: "Rücksendeetikett", hero_title_highlight: "anfordern", btn_generate_label: "Etikett anfordern", btn_start_label: "Formular starten",
+                section_request_label: "RÜCKSENDEETIKETT-ANFRAGE", section_get_return_label: "Rücksendeetikett", section_get_return_label_highlight: "anfordern",
                 label_name: "Ihr Name", label_email: "E-Mail-Adresse", label_tracking: "Sendungsnummer", label_reason: "Grund für Rücksendung", label_address: "Ihre Adresse",
                 ph_name: "Max Mustermann", ph_email: "max@beispiel.de", ph_tracking: "VX123456", ph_address: "Hauptstraße 123, Berlin, DE",
                 opt_damaged: "Beschädigter Artikel", opt_wrong: "Falscher Artikel Erhalten", opt_not_needed: "Nicht Mehr Benötigt", opt_other: "Andere",
-                btn_reset: "Zurücksetzen", btn_generate: "Etikett Erstellen", section_label_generated: "ETIKETT GENERIERT", btn_print: "Drucken", btn_download: "PDF Herunterladen", btn_email: "E-Mail Senden",
+                btn_reset: "Zurücksetzen", btn_generate: "Rücksendeetikett anfordern", section_label_generated: "ETIKETT GENERIERT", btn_print: "Drucken", btn_download: "PDF Herunterladen", btn_email: "E-Mail Senden",
                 label_weight: "Gewicht", label_service: "Service", val_express_shipping: "Expressversand", label_date: "Datum",
                 label_return_to: "Rücksendung An", label_ship_to: "Versenden An", service_badge: "Rücksendeetikett",
                 footer_desc: "Globale Express- und Frachtlösungen, die auf Zuverlässigkeit basieren."
             },
             es: { 
                 home: "Inicio", tracking: "Seguimiento", services: "Servicios", freight: "Carga", customs: "Aduanas", logistics: "Logística", about: "Sobre nosotros", contact: "Contacto", track: "Rastrear", ship: "Enviar", 
-                hero_badge: "OBTENER ETIQUETA", hero_title: "Genere Su", hero_title_highlight: "Etiqueta de Devolución", btn_generate_label: "Generar Etiqueta", btn_start_label: "Iniciar Formulario",
-                section_request_label: "SOLICITAR ETIQUETA", section_get_return_label: "Obtenga Su", section_get_return_label_highlight: "Etiqueta de Devolución",
+                hero_badge: "SOLICITUDES DE ETIQUETA", hero_title: "Solicite una", hero_title_highlight: "Etiqueta de Devolución", btn_generate_label: "Solicitar etiqueta", btn_start_label: "Iniciar formulario",
+                section_request_label: "SOLICITUD DE ETIQUETA", section_get_return_label: "Solicite una", section_get_return_label_highlight: "Etiqueta de Devolución",
                 label_name: "Su Nombre", label_email: "Correo Electrónico", label_tracking: "Número de Seguimiento", label_reason: "Razón de Devolución", label_address: "Su Dirección",
                 ph_name: "Juan Pérez", ph_email: "juan@ejemplo.com", ph_tracking: "VX123456", ph_address: "Calle Mayor 123, Madrid, ES",
                 opt_damaged: "Artículo Dañado", opt_wrong: "Artículo Incorrecto", opt_not_needed: "Ya No Lo Necesito", opt_other: "Otro",
-                btn_reset: "Restablecer", btn_generate: "Generar Etiqueta", section_label_generated: "ETIQUETA GENERADA", btn_print: "Imprimir", btn_download: "Descargar PDF", btn_email: "Enviar Correo",
+                btn_reset: "Restablecer", btn_generate: "Enviar solicitud de etiqueta", section_label_generated: "ETIQUETA GENERADA", btn_print: "Imprimir", btn_download: "Descargar PDF", btn_email: "Enviar Correo",
                 label_weight: "Peso", label_service: "Servicio", val_express_shipping: "Envío Express", label_date: "Fecha",
                 label_return_to: "Devolver A", label_ship_to: "Enviar A", service_badge: "Etiqueta de Devolución",
                 footer_desc: "Soluciones globales de carga y express basadas en la confiabilidad."
             },
             zh: { 
                 home: "主页", tracking: "追踪", services: "服务", freight: "货运", customs: "清关", logistics: "物流", about: "关于我们", contact: "联系方式", track: "追踪", ship: "寄件", 
-                hero_badge: "获取退货标签", hero_title: "生成您的", hero_title_highlight: "退货标签", btn_generate_label: "生成标签", btn_start_label: "开始填写",
-                section_request_label: "请求标签", section_get_return_label: "获取您的", section_get_return_label_highlight: "退货标签",
+                hero_badge: "退货标签申请", hero_title: "申请", hero_title_highlight: "退货标签", btn_generate_label: "申请退货标签", btn_start_label: "开始填写",
+                section_request_label: "退货标签申请", section_get_return_label: "申请", section_get_return_label_highlight: "退货标签",
                 label_name: "您的姓名", label_email: "电子邮件地址", label_tracking: "追踪号码", label_reason: "退货原因", label_address: "您的地址",
                 ph_name: "张三", ph_email: "zhangsan@example.com", ph_tracking: "VX123456", ph_address: "北京市朝阳区建国路88号",
                 opt_damaged: "物品损坏", opt_wrong: "收到错误物品", opt_not_needed: "不再需要", opt_other: "其他",
-                btn_reset: "重置", btn_generate: "生成标签", section_label_generated: "标签已生成", btn_print: "打印标签", btn_download: "下载 PDF", btn_email: "电子邮件标签",
+                btn_reset: "重置", btn_generate: "提交退货标签申请", section_label_generated: "标签已生成", btn_print: "打印标签", btn_download: "下载 PDF", btn_email: "电子邮件标签",
                 label_weight: "重量", label_service: "服务", val_express_shipping: "快速运输", label_date: "日期",
                 label_return_to: "退回至", label_ship_to: "寄送至", service_badge: "退货标签",
                 footer_desc: "全球快速和货运解决方案建立在可靠性之上。"
