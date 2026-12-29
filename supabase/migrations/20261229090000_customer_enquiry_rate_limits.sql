@@ -61,3 +61,27 @@ grant execute on function public.consume_customer_enquiry_rate_limit(text, integ
 
 -- Periodically prune expired buckets; schedule this with the project's approved
 -- scheduler after deployment, or run an equivalent maintenance job.
+
+-- Keep the rate-limit table bounded. Invoke this maintenance RPC on a schedule
+-- (for example, daily) after the migration is deployed.
+create index if not exists customer_enquiry_rate_limits_updated_at_idx
+  on private.customer_enquiry_rate_limits (updated_at);
+
+create or replace function public.prune_customer_enquiry_rate_limits()
+returns bigint
+language plpgsql
+security definer
+set search_path = pg_catalog, public, private
+as $$
+declare
+  v_deleted bigint;
+begin
+  delete from private.customer_enquiry_rate_limits
+  where updated_at < now() - interval '24 hours';
+  get diagnostics v_deleted = row_count;
+  return v_deleted;
+end;
+$$;
+
+revoke all on function public.prune_customer_enquiry_rate_limits() from public, anon, authenticated;
+grant execute on function public.prune_customer_enquiry_rate_limits() to service_role;
