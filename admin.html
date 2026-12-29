@@ -608,6 +608,7 @@ html,body{min-height:100%;background:var(--vx-bg)!important;color:var(--vx-ink);
         }
 
         try {
+            await veloxSyncQueue;
             localStorage.setItem('velox_shipments', JSON.stringify(shipments));
             await syncSupabaseTable('shipments', [ship], 'trackingNumber', 'tracking_number');
         } catch (error) {
@@ -1006,6 +1007,7 @@ function renderShipments(statusFilter = null) {
                     ship.locationHistory.push({ country: newCountry, city: newCity, timestamp: displayTimestamp, event: eventText });
                     try {
                         if (!veloxDataReady || !veloxSupabase) throw new Error("Shipment data is not ready.");
+                        await veloxSyncQueue;
                         await syncSupabaseTable('shipments', [ship], 'trackingNumber', 'tracking_number');
                         localStorage.setItem('velox_shipments', JSON.stringify(shipments));
                         addLog(`Location added for ${ship.trackingNumber}: ${newCountry}, ${newCity}`);
