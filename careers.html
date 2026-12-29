@@ -9,46 +9,46 @@
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
     <link rel="icon" type="image/svg+xml" href="./Velox-Logistics-Logo.svg">
     <style>
-        :root { --dhl-yellow: #F28C28; --dhl-red: #1268C4; --dhl-dark: #2c2c2c; --dhl-gray: #f2f2f2; }
+        :root { --velox-red: #C51F32; --velox-navy: #0B2348; --velox-dark: #2c2c2c; --velox-gray: #f2f2f2; }
         * { box-sizing: border-box; margin: 0; padding: 0; outline: none; }
         body { font-family: 'Roboto', sans-serif; background: var(--white); color: #333; min-height: 100vh; display: flex; flex-direction: column; }
         a { text-decoration: none; color: inherit; cursor: pointer; }
-        .top-bar { background: var(--dhl-yellow); padding: 8px 5%; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; border-bottom: 1px solid rgba(0,0,0,0.1); }
-        .main-nav { background: var(--white); padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid var(--dhl-yellow); position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
-        .logo { font-size: 2.2rem; font-weight: 900; color: var(--dhl-red); text-transform: uppercase; display: flex; align-items: center; cursor: pointer; }
-        .logo span { color: var(--dhl-dark); background: var(--dhl-yellow); padding: 0 8px; margin-left: 2px; }
+        .top-bar { background: var(--velox-red); padding: 8px 5%; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; border-bottom: 1px solid rgba(0,0,0,0.1); }
+        .main-nav { background: var(--white); padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid var(--velox-red); position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .logo { font-size: 2.2rem; font-weight: 900; color: var(--velox-navy); text-transform: uppercase; display: flex; align-items: center; cursor: pointer; }
+        .logo span { color: var(--velox-dark); background: var(--velox-red); padding: 0 8px; margin-left: 2px; }
         .nav-links { display: flex; gap: 30px; }
         .nav-links a { font-weight: 700; font-size: 1rem; text-transform: uppercase; }
-        .btn-start { background: var(--dhl-red); color: white; padding: 10px 20px; border-radius: 4px; font-weight: 700; text-transform: uppercase; }
+        .btn-start { background: var(--velox-navy); color: white; padding: 10px 20px; border-radius: 4px; font-weight: 700; text-transform: uppercase; }
         .menu-toggle { display: none; font-size: 1.8rem; cursor: pointer; }
         .mobile-menu-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9998; opacity: 0; visibility: hidden; transition: 0.3s; }
         .mobile-menu-overlay.active { opacity: 1; visibility: visible; }
-        .mobile-menu { position: fixed; top: 0; left: -300px; width: 300px; height: 100%; background: var(--white); z-index: 9999; transition: 0.3s; border-right: 5px solid var(--dhl-yellow); overflow-y: auto; }
+        .mobile-menu { position: fixed; top: 0; left: -300px; width: 300px; height: 100%; background: var(--white); z-index: 9999; transition: 0.3s; border-right: 5px solid var(--velox-red); overflow-y: auto; }
         .mobile-menu.active { left: 0; }
-        .mobile-header { background: var(--dhl-red); color: white; padding: 20px; font-weight: 900; display: flex; justify-content: space-between; }
+        .mobile-header { background: var(--velox-navy); color: white; padding: 20px; font-weight: 900; display: flex; justify-content: space-between; }
         .close-btn { background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; }
-        .mobile-lang select { width: 100%; padding: 10px; background: var(--dhl-gray); }
-        .hero { background: var(--dhl-dark); color: white; padding: 60px 5%; text-align: center; }
+        .mobile-lang select { width: 100%; padding: 10px; background: var(--velox-gray); }
+        .hero { background: var(--velox-dark); color: white; padding: 60px 5%; text-align: center; }
         .jobs-container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
-        .job-listing { background: var(--dhl-gray); padding: 25px; margin-bottom: 20px; border-radius: 4px; display: flex; justify-content: space-between; align-items: center; border-left: 5px solid var(--dhl-yellow); transition: transform 0.2s; }
+        .job-listing { background: var(--velox-gray); padding: 25px; margin-bottom: 20px; border-radius: 4px; display: flex; justify-content: space-between; align-items: center; border-left: 5px solid var(--velox-red); transition: transform 0.2s; }
         .job-listing:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
-        .job-info h3 { color: var(--dhl-dark); margin-bottom: 5px; font-size: 1.2rem; }
+        .job-info h3 { color: var(--velox-dark); margin-bottom: 5px; font-size: 1.2rem; }
         .job-info p { color: #666; font-size: 0.9rem; }
-        .apply-btn { background: var(--dhl-red); color: white; padding: 10px 20px; border-radius: 4px; text-decoration: none; font-weight: 700; font-size: 0.9rem; cursor: pointer; border: none; transition: background 0.3s; }
+        .apply-btn { background: var(--velox-navy); color: white; padding: 10px 20px; border-radius: 4px; text-decoration: none; font-weight: 700; font-size: 0.9rem; cursor: pointer; border: none; transition: background 0.3s; }
         .apply-btn:hover { background: #b00000; }
         .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 10000; display: none; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s; }
         .modal-overlay.active { display: flex; opacity: 1; }
         .modal-box { background: white; width: 90%; max-width: 500px; padding: 30px; border-radius: 8px; position: relative; animation: slideUp 0.3s ease-out; }
         @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
         .modal-close { position: absolute; top: 15px; right: 15px; background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; }
-        .modal-box h3 { color: var(--dhl-red); margin-bottom: 20px; text-align: center; }
+        .modal-box h3 { color: var(--velox-navy); margin-bottom: 20px; text-align: center; }
         .form-group { margin-bottom: 15px; }
         .form-group label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 0.9rem; }
         .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-family: inherit; }
-        .submit-btn { width: 100%; background: var(--dhl-yellow); color: var(--dhl-dark); padding: 12px; border: none; border-radius: 4px; font-weight: 900; text-transform: uppercase; cursor: pointer; transition: 0.3s; }
+        .submit-btn { width: 100%; background: var(--velox-red); color: var(--velox-dark); padding: 12px; border: none; border-radius: 4px; font-weight: 900; text-transform: uppercase; cursor: pointer; transition: 0.3s; }
         .submit-btn:hover { background: #e6b800; }
         .success-msg { display: none; text-align: center; color: green; font-weight: bold; margin-top: 15px; }
-        footer { background: var(--dhl-dark); color: #aaa; padding: 60px 5% 20px; margin-top: auto; }
+        footer { background: var(--velox-dark); color: #aaa; padding: 60px 5% 20px; margin-top: auto; }
         .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
         .footer-col h4 { color: white; text-transform: uppercase; margin-bottom: 20px; }
         .copyright { text-align: center; border-top: 1px solid #444; padding-top: 20px; font-size: 0.8rem; }
@@ -119,7 +119,7 @@
     </section>
 
     <!-- Current opportunities -->
-<section class="jobs-container"><h2 style="margin-bottom:18px;color:var(--dhl-red);" data-i18n="open_positions">Current Opportunities</h2><div class="job-listing"><div class="job-info"><h3>There are no verified vacancies published yet.</h3><p>New positions will be listed here after they are approved and confirmed.</p></div></div><p style="margin-top:18px;">For general employment enquiries, email <a href="mailto:support@veloxlogist.com?subject=Careers%20enquiry">support@veloxlogist.com</a>. Please attach your CV to your email. The online application form is not connected yet.</p></section>
+<section class="jobs-container"><h2 style="margin-bottom:18px;color:var(--velox-navy);" data-i18n="open_positions">Current Opportunities</h2><div class="job-listing"><div class="job-info"><h3>There are no verified vacancies published yet.</h3><p>New positions will be listed here after they are approved and confirmed.</p></div></div><p style="margin-top:18px;">For general employment enquiries, email <a href="mailto:support@veloxlogist.com?subject=Careers%20enquiry">support@veloxlogist.com</a>. Please attach your CV to your email. The online application form is not connected yet.</p></section>
 
 <!-- Application Modal -->
     <div class="modal-overlay" id="jobModal">
