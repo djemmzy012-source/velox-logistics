@@ -963,7 +963,7 @@ function renderShipments(statusFilter = null) {
         });
         // Event delegation for buttons
         const panelDiv = document.getElementById('dynamicPanel');
-        panelDiv.onclick = (e) => {
+        panelDiv.onclick = async (e) => {
             const updateBtn = e.target.closest('.updateLocationBtn');
             const historyBtn = e.target.closest('.viewHistoryBtn');
             const editBtn = e.target.closest('.editShipBtn');
@@ -994,7 +994,7 @@ function renderShipments(statusFilter = null) {
                         <div><label class="font-bold">Date & Time</label><input type="datetime-local" id="locTimestamp" class="w-full border p-2 rounded" value="${defaultDateTime}"></div>
                         <div class="text-sm text-gray-500">This will add a new location entry to the package timeline.</div>
                     </div>
-                `, "Add Location Update", "Cancel", () => {
+                `, "Add Location Update", "Cancel", async () => {
                     const newCountry = document.getElementById('locCountry').value.trim();
                     const newCity = document.getElementById('locCity').value.trim();
                     if (!newCountry || !newCity) { showToast("Country and City are required", "danger"); return; }
