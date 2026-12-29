@@ -492,7 +492,7 @@ document.addEventListener("DOMContentLoaded",function(){
                     <p >Submit your shipment details for review. Our billing team will email you with payment instructions after reviewing your request. No online payment is taken.</p>
                 </div>
 
-                <div id="shipmentStatusNotice" role="note" style="margin:16px 0;padding:14px 16px;border-left:4px solid #d71920;background:#fff5f5;color:#24364b;border-radius:6px;">Your shipment request will be sent to Velox Logistics Billing for review. You will receive an email acknowledgement shortly, followed by payment instructions after review. Submitting this form does not take payment, confirm a booking or create a tracking number.</div><form class="ship-form" id="shipForm" onsubmit="event.preventDefault(); submitShipment();">
+                <div id="shipmentStatusNotice" role="status" aria-live="polite" style="display:none;margin:16px 0;padding:12px 0;"></div><form class="ship-form" id="shipForm" onsubmit="event.preventDefault(); submitShipment();">
                     <!-- Sender Information -->
                     <div class="form-section-title"><i class="fas fa-user"></i> <span data-i18n="sender_info">Sender Information</span></div>
                     <div class="form-row">
@@ -1394,7 +1394,7 @@ document.addEventListener("DOMContentLoaded",()=>{const f=document.getElementByI
 <script id="velox-shipment-enquiry-submit">
 window.sendVeloxEnquiry = async function(payload, statusNode, submitButton) {
   if (submitButton) { submitButton.disabled = true; submitButton.dataset.originalText = submitButton.innerHTML; submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending…'; }
-  if (statusNode) { statusNode.setAttribute("role", "status"); statusNode.setAttribute("aria-live", "polite"); statusNode.textContent = "Sending your shipment request securely…"; }
+  if (statusNode) { statusNode.style.display = "block"; statusNode.setAttribute("role", "status"); statusNode.setAttribute("aria-live", "polite"); statusNode.textContent = "Sending your shipment request securely…"; }
   try {
     const r = await fetch("https://msuoujruonzugtojukkq.supabase.co/functions/v1/customer-enquiry", {
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
