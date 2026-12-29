@@ -164,7 +164,7 @@ Deno.serve(async (req: Request) => {
   let rateLimit: { bucket: string; maximum: number } | null = null;
   if (action === "create_ticket") rateLimit = { bucket: "support-create", maximum: 4 };
   else if (action === "customer_message") rateLimit = { bucket: "support-message", maximum: 12 };
-  else if (action === "get_thread") rateLimit = { bucket: "support-thread", maximum: 60 };
+  else if (action === "get_thread") rateLimit = { bucket: "support-thread", maximum: 150 };
   else if (!action && ["contact", "quote", "shipment"].includes(formType)) rateLimit = { bucket: `form-${formType}`, maximum: 5 };
 
   if (rateLimit) {
