@@ -85,7 +85,7 @@
     return "en";
   }
   function ensureLanguageSelector() {
-    if (document.querySelector("#langSelect,#mobileLangSelect,.drawer-language-select,.lang-select,.velox-language-switcher")) return;
+    if (document.querySelector("#langSelect,#mobileLangSelect,#mobileLanguageSelector,.country-select,.drawer-language-select,.lang-select,.velox-language-switcher")) return;
     const host = document.querySelector(".nav-actions") || document.querySelector(".main-nav .container") || document.querySelector("header");
     if (!host) return;
     const select = document.createElement("select");
