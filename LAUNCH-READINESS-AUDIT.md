@@ -118,3 +118,15 @@ The admin shipment-creation flow requires an operator to type the tracking numbe
 
 **Recommended gate before launch:** Adopt a server-side issuance process using a cryptographically secure random identifier with sufficient entropy (target at least 96 bits), enforce uniqueness in the database, and ensure admin creation uses that process rather than relying on manually chosen identifiers. Keep public tracking output narrowly allowlisted and add edge/WAF throttling plus monitoring. This is a recommendation only; no live issuance behavior or database constraint has been changed.
 
+
+
+## Supabase Auth password-security gate
+
+The current Supabase security checks still report **Leaked Password Protection Disabled**. Supabase documents this as an Auth setting that checks candidate passwords against known compromised passwords using the Pwned Passwords service. Supabase states this protection is available on Pro plans and above.
+
+The connected Supabase project tools available in this workflow do not expose a supported Auth password-settings update operation, so this setting has not been changed. Do not claim it is enabled.
+
+**Required dashboard action:** In Supabase Dashboard, open Authentication → Settings (Auth settings / password security), enable leaked-password protection, and review password policy. Supabase recommends a minimum length of at least 8 characters; use a stronger policy appropriate to the admin/customer account types. Confirm the setting is saved, then rerun the security checks. If the plan does not support the feature, record that limitation and consider an appropriate plan or compensating controls.
+
+Current security issue list continues to flag the public `track_shipment(text)` SECURITY DEFINER RPC for both `anon` and `authenticated`; this remains an intentional public-tracking design under review, not an item to blindly revoke.
+
