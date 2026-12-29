@@ -489,10 +489,10 @@ document.addEventListener("DOMContentLoaded",function(){
                 <div class="form-header">
                     <span class="section-label"><i class="fas fa-pen"></i> <span data-i18n="book_shipment">BOOK A SHIPMENT</span></span>
                     <h2><span data-i18n="fill_details">Fill in the</span> <span class="highlight" data-i18n="details">Details</span></h2>
-                    <p >Submit your shipment details for review. Our billing team will email you with payment instructions after reviewing your request. No online payment is taken.</p>
+                    <p>Enter your sender, receiver and package details below.</p>
                 </div>
 
-                <div id="shipmentStatusNotice" role="status" aria-live="polite" style="display:none;margin:16px 0;padding:12px 0;"></div><form class="ship-form" id="shipForm" onsubmit="event.preventDefault(); submitShipment();">
+                <div id="shipmentStatusNotice" role="status" aria-live="polite" style="display:none;margin:16px 0;padding:12px 0;"></div><form class="ship-form" id="shipForm">
                     <!-- Sender Information -->
                     <div class="form-section-title"><i class="fas fa-user"></i> <span data-i18n="sender_info">Sender Information</span></div>
                     <div class="form-row">
@@ -605,16 +605,13 @@ document.addEventListener("DOMContentLoaded",function(){
                         </div>
                     </div>
 
-                    <!-- Payment is arranged manually after shipment review -->
-                    <div class="form-section-title"><i class="fas fa-envelope"></i> Payment Instructions</div>
-                    <div id="paymentUnavailableNote" class="payment-unavailable-note">No payment is collected on this page. After reviewing your shipment request, our billing team will email you with the available payment method and payment instructions. Do not send card details through this form.</div>
-
                     <!-- Form Actions -->
                     <div class="form-actions">
                         <button type="reset" class="btn btn-outline"><i class="fas fa-undo"></i> <span data-i18n="reset">Reset</span></button>
                         <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Submit Shipment Request</button>
                     </div>
                 <div style="position:absolute;left:-10000px" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div><input type="hidden" name="formStartedAt">
+                </form>
 
                 <!-- Invoice Preview -->
                 <div class="invoice-preview" id="invoicePreview">
@@ -755,7 +752,12 @@ document.addEventListener("DOMContentLoaded",function(){
  const payload={type:"shipment",name:document.getElementById("senderName")?.value||"",email:document.getElementById("senderEmail")?.value||"",phone:document.getElementById("senderPhone")?.value||"",message:"New shipment request submitted through the Velox Logistics website. This request is pending review and is not a confirmed booking.",details,website:form.querySelector('[name="website"]')?.value||"",formStartedAt:Number(form.querySelector('[name="formStartedAt"]')?.value||0)};
  const button=form.querySelector('button[type="submit"]');
  const ok=await window.sendVeloxEnquiry(payload,status,button);
- if(ok){form.reset();const started=form.querySelector('[name="formStartedAt"]');if(started)started.value=Date.now();}
+ if(ok){
+   if(status){status.textContent="Thank you. Your shipment request has been received. You will receive an email from Velox Logistics within a few minutes.";status.style.color="#176b3a";}
+   form.reset();
+   const started=form.querySelector('[name="formStartedAt"]');
+   if(started)started.value=Date.now();
+ }
 }
 // ============================================================
         // INVOICE GENERATION
@@ -1412,7 +1414,12 @@ window.sendVeloxEnquiry = async function(payload, statusNode, submitButton) {
 };
 document.addEventListener("DOMContentLoaded", function() {
   const form = document.getElementById("shipForm");
-  if (form && form.elements.formStartedAt) form.elements.formStartedAt.value = Date.now();
+  if (!form) return;
+  if (form.elements.formStartedAt) form.elements.formStartedAt.value = Date.now();
+  form.addEventListener("submit", function(event) {
+    event.preventDefault();
+    submitShipment();
+  });
 });
 </script>
 </body>
