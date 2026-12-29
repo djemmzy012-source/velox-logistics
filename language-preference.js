@@ -19,8 +19,21 @@
     try { const value = localStorage.getItem(STORAGE_KEY); if (supported.includes(value)) return value; } catch (_) {}
     return "en";
   }
+  function ensureLanguageSelector() {
+    if (document.querySelector("#langSelect,#mobileLangSelect,.drawer-language-select,.lang-select,.velox-language-switcher")) return;
+    const host = document.querySelector(".nav-actions") || document.querySelector(".main-nav .container") || document.querySelector("header");
+    if (!host) return;
+    const select = document.createElement("select");
+    select.className = "velox-language-switcher lang-select";
+    select.setAttribute("aria-label", "Choose website language");
+    select.style.cssText = "padding:8px 9px;border:1px solid #d8e0e9;border-radius:5px;background:#fff;color:#24364b;font:600 11px Inter,Arial,sans-serif;max-width:118px";
+    [["en","English"],["de","Deutsch"],["fr","Français"],["ru","Русский"],["zh","中文"]].forEach(function (item) {
+      const option = document.createElement("option"); option.value = item[0]; option.textContent = item[1]; select.appendChild(option);
+    });
+    host.insertBefore(select, host.firstChild);
+  }
   function setSelectors(lang) {
-    document.querySelectorAll("#langSelect,#mobileLangSelect,.drawer-language-select,.lang-select").forEach(function (select) {
+    document.querySelectorAll("#langSelect,#mobileLangSelect,.drawer-language-select,.lang-select,.velox-language-switcher").forEach(function (select) {
       if ([...select.options].some(option => option.value === lang)) select.value = lang;
     });
   }
@@ -49,13 +62,14 @@
   }
   document.addEventListener("change", function (event) {
     const select = event.target;
-    if (!select.matches("#langSelect,#mobileLangSelect,.drawer-language-select,.lang-select")) return;
+    if (!select.matches("#langSelect,#mobileLangSelect,.drawer-language-select,.lang-select,.velox-language-switcher")) return;
     apply(select.value, true);
   });
   document.addEventListener("DOMContentLoaded", function () {
+    ensureLanguageSelector();
     const lang = getLanguage();
     apply(lang, false);
   });
-  if (document.readyState !== "loading") apply(getLanguage(), false);
+  if (document.readyState !== "loading") { ensureLanguageSelector(); apply(getLanguage(), false); }
   window.veloxSetLanguage = function (lang) { apply(lang, true); };
 })();
