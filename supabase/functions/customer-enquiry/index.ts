@@ -28,8 +28,8 @@ Deno.serve(async (req: Request) => {
   if (req.method !== "POST") return response({ error: "Method not allowed." }, 405, origin);
   if (!origin || !allowedOrigins.has(origin)) return response({ error: "Request origin is not allowed." }, 403, null);
 
-  const contentLength = Number(req.headers.get("content-length") || "0");
-  if (contentLength > 20000) return response({ error: "Submission is too large." }, 413, origin);
+  const rawBody = await req.text();
+  if (rawBody.length > 20000) return response({ error: "Submission is too large." }, 413, origin);
 
   const ip = req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   const now = Date.now();
@@ -37,7 +37,11 @@ Deno.serve(async (req: Request) => {
   if (now - previous < 15000) return response({ error: "Please wait before submitting another request." }, 429, origin);
 
   let body: Record<string, unknown>;
-  try { body = await req.json(); } catch { return response({ error: "Invalid submission." }, 400, origin); }
+  try {
+    const parsed: unknown = JSON.parse(rawBody);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("Invalid payload");
+    body = parsed as Record<string, unknown>;
+  } catch { return response({ error: "Invalid submission." }, 400, origin); }
 
   if (clean(body.website, 200)) return response({ ok: true }, 200, origin);
   const startedAt = Number(body.formStartedAt || 0);
