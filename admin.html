@@ -255,7 +255,7 @@ html,body{min-height:100%;background:var(--vx-bg)!important;color:var(--vx-ink);
             <a href="#" data-nav="customs" class="sidebar-link flex items-center gap-3 px-6 py-3 text-gray-700"><i class="fas fa-file-contract w-5"></i> Customs Hold</a>
             <a href="#" data-nav="claims" class="sidebar-link flex items-center gap-3 px-6 py-3 text-gray-700"><i class="fas fa-file-invoice-dollar w-5"></i> Claims</a>
             <a href="#" data-nav="complaints" class="sidebar-link flex items-center gap-3 px-6 py-3 text-gray-700"><i class="fas fa-comment-dots w-5"></i> Complaints</a>
-            <a href="#" data-nav="reports" class="sidebar-link flex items-center gap-3 px-6 py-3 text-gray-700"><i class="fas fa-chart-line w-5"></i> Reports</a>
+            <a href="#" data-nav="reports" class="sidebar-link flex items-center gap-3 px-6 py-3 text-gray-700"><i class="fas fa-chart-line w-5"></i> Reports</a><a href="#" data-nav="support" class="sidebar-link flex items-center gap-3 px-6 py-3 text-gray-700"><i class="fas fa-headset w-5"></i> Support Inbox</a>
         </nav>
         <div class="absolute bottom-6 left-0 right-0 px-5"><button id="logoutBtn" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 py-2 rounded-lg"><i class="fas fa-sign-out-alt mr-2"></i> Logout</button></div>
     </aside>
@@ -271,7 +271,7 @@ html,body{min-height:100%;background:var(--vx-bg)!important;color:var(--vx-ink);
             <a href="#" data-nav="customs" class="sidebar-link whitespace-nowrap rounded-lg px-3 py-2 text-sm text-gray-700"><i class="fas fa-file-contract mr-1"></i> Customs</a>
             <a href="#" data-nav="claims" class="sidebar-link whitespace-nowrap rounded-lg px-3 py-2 text-sm text-gray-700"><i class="fas fa-file-invoice-dollar mr-1"></i> Claims</a>
             <a href="#" data-nav="complaints" class="sidebar-link whitespace-nowrap rounded-lg px-3 py-2 text-sm text-gray-700"><i class="fas fa-comment-dots mr-1"></i> Complaints</a>
-            <a href="#" data-nav="reports" class="sidebar-link whitespace-nowrap rounded-lg px-3 py-2 text-sm text-gray-700"><i class="fas fa-chart-line mr-1"></i> Reports</a>
+            <a href="#" data-nav="reports" class="sidebar-link whitespace-nowrap rounded-lg px-3 py-2 text-sm text-gray-700"><i class="fas fa-chart-line mr-1"></i> Reports</a><a href="#" data-nav="support" class="sidebar-link whitespace-nowrap rounded-lg px-3 py-2 text-sm text-gray-700"><i class="fas fa-headset mr-1"></i> Support</a>
             <button id="mobileLogoutBtn" type="button" class="whitespace-nowrap rounded-lg px-3 py-2 text-sm text-red-700 bg-red-50"><i class="fas fa-sign-out-alt mr-1"></i> Logout</button>
         </nav>
         <div id="dynamicPanel" class="p-4 sm:p-6"></div>
@@ -843,7 +843,7 @@ tbody tr:nth-child(even){background:#f5f7fa}
             Email: support@veloxlogist.com
         </div>
     </div>
-    </body></html>`;
+    <script src="admin-support.js" defer></script></body></html>`;
     popup.document.open();
     popup.document.write(html);
     popup.document.close();
