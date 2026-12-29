@@ -237,3 +237,13 @@ Two additional support-interface improvements have been committed:
 - Customs hold/release actions now await the cloud status update before showing success. The public tracking page now preserves the database's stored event order rather than re-sorting by potentially inconsistent manually entered timestamps, and ignores malformed non-object timeline entries.
 
 **Verification:** Inline scripts in `admin.html` and `tracking.html` compile successfully in a JavaScript parser (1/1 and 2/2). No real browser session, admin login/permission test, database mutation, shipment creation/collision test, live tracking query, or production deployment was performed. Those operational tests remain release gates; changes are limited to `launch-readiness-audit`.
+
+### Shipment creation, authorization and audit-trail review — audit branch only
+
+- Shipment creation now refuses to proceed until the authenticated cloud dataset is ready and validates positive numeric weight, optional non-negative charge, and a three-letter currency code before inserting.
+- Creation continues to use a 128-bit cryptographically random `VX` reference, direct insert-only database writes, the database unique constraint, and up to three retries for SQLSTATE `23505`. No update/upsert is used for new shipment issuance.
+- Source review confirms the admin login and restored-session paths query `admin_users` for the authenticated user and sign out accounts without a matching membership. Existing Supabase RLS remains an independent server-side authorization boundary.
+- Shipment status and location/timeline writes now wait for queued synchronization to finish before writing the latest shipment record, reducing the risk of an older queued snapshot overwriting a newer operator update.
+- Shipment activity continues to be written to the audit log through the existing `addLog`/`audit_logs` synchronization path. The code path is present, but successful audit-row persistence still requires an authenticated end-to-end test.
+
+**Batch 1 verification status:** Source checks passed for edit validation and rollback, immutable tracking references, typed delete confirmation, status/timeline save ordering, location rollback, customs save feedback, creation validation, cryptographic reference generation, database unique-collision retry, admin-membership checks, and audit-log wiring. `admin.html` inline JavaScript: 1/1 compiled; `tracking.html`: 2/2 compiled. No live create/edit/delete/status operation, real tracking lookup, collision simulation, login/role test, audit-row verification, or browser/mobile test was run. Batch 1 is source-remediated but not operationally certified. Release remains **NOT CLEARED**.
