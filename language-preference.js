@@ -10,7 +10,74 @@
     ru: {home:"Главная",services:"Услуги",freight:"Грузоперевозки",customs:"Таможня",logistics:"Логистика",about:"О компании",contact:"Контакты",locations:"Отделения",tracking:"Отслеживание",customsHelp:"Помощь по таможне",track:"Отследить",ship:"Отправить",quickQuote:"Быстрый расчёт"},
     zh: {home:"首页",services:"服务",freight:"货运",customs:"海关",logistics:"物流",about:"关于我们",contact:"联系",locations:"网点",tracking:"货件追踪",customsHelp:"海关帮助",track:"追踪",ship:"立即寄件",quickQuote:"快速报价"}
   };
-  const routeKeys = {
+  const commonText = {
+    "Contact Us":{de:"Kontakt",fr:"Contactez-nous",ru:"Связаться с нами",zh:"联系我们"},
+    "We're here to help. Reach out to our team for any shipping, logistics, or customs inquiries.":{de:"Wir helfen Ihnen gerne. Kontaktieren Sie unser Team bei Fragen zu Versand, Logistik oder Zoll.",fr:"Nous sommes là pour vous aider. Contactez notre équipe pour toute question concernant l’expédition, la logistique ou les douanes.",ru:"Мы готовы помочь. Свяжитесь с нашей командой по вопросам доставки, логистики или таможни.",zh:"我们随时为您提供帮助。如有运输、物流或海关方面的问题，请联系我们。"},
+    "Get in Touch":{de:"Kontakt aufnehmen",fr:"Nous contacter",ru:"Свяжитесь с нами",zh:"联系我们"},
+    "Use the details below to contact the appropriate department. We respond within 24 hours.":{de:"Nutzen Sie die folgenden Angaben, um die zuständige Abteilung zu kontaktieren. Wir antworten innerhalb von 24 Stunden.",fr:"Utilisez les coordonnées ci-dessous pour contacter le service concerné. Nous répondons sous 24 heures.",ru:"Используйте приведённые ниже контакты, чтобы связаться с нужным отделом. Мы ответим в течение 24 часов.",zh:"请使用以下联系方式联系相应部门。我们将在24小时内回复。"},
+    "Headquarters":{de:"Hauptsitz",fr:"Siège social",ru:"Штаб-квартира",zh:"总部"},
+    "Send Us a Message":{de:"Senden Sie uns eine Nachricht",fr:"Envoyez-nous un message",ru:"Отправьте нам сообщение",zh:"给我们留言"},
+    "Full Name":{de:"Vollständiger Name",fr:"Nom complet",ru:"Полное имя",zh:"姓名"},
+    "Email Address":{de:"E-Mail-Adresse",fr:"Adresse e-mail",ru:"Электронная почта",zh:"电子邮箱"},
+    "Department":{de:"Abteilung",fr:"Service",ru:"Отдел",zh:"部门"},
+    "Customer Support":{de:"Kundendienst",fr:"Service client",ru:"Поддержка клиентов",zh:"客户支持"},
+    "Sales & Quotes":{de:"Vertrieb und Angebote",fr:"Ventes et devis",ru:"Продажи и расчёты",zh:"销售与报价"},
+    "Customs & Compliance":{de:"Zoll und Compliance",fr:"Douanes et conformité",ru:"Таможня и соблюдение требований",zh:"海关与合规"},
+    "Logistics Solutions":{de:"Logistiklösungen",fr:"Solutions logistiques",ru:"Логистические решения",zh:"物流解决方案"},
+    "Other":{de:"Sonstiges",fr:"Autre",ru:"Другое",zh:"其他"},
+    "Message":{de:"Nachricht",fr:"Message",ru:"Сообщение",zh:"留言"},
+    "Send Message":{de:"Nachricht senden",fr:"Envoyer le message",ru:"Отправить сообщение",zh:"发送留言"},
+    "Customer Support":{de:"Kundendienst",fr:"Assistance client",ru:"Поддержка клиентов",zh:"客户支持"},
+    "How Can We Help?":{de:"Wie können wir helfen?",fr:"Comment pouvons-nous vous aider ?",ru:"Чем мы можем помочь?",zh:"我们能如何帮助您？"},
+    "Support Channels":{de:"Supportkanäle",fr:"Canaux d’assistance",ru:"Каналы поддержки",zh:"支持渠道"},
+    "Choose the contact method that works best for your enquiry.":{de:"Wählen Sie den Kontaktweg, der am besten zu Ihrer Anfrage passt.",fr:"Choisissez le moyen de contact qui convient le mieux à votre demande.",ru:"Выберите наиболее удобный способ связи.",zh:"请选择最适合您咨询的联系方式。"},
+    "Email Support":{de:"E-Mail-Support",fr:"Assistance par e-mail",ru:"Поддержка по электронной почте",zh:"电子邮件支持"},
+    "Phone Support":{de:"Telefonischer Support",fr:"Assistance téléphonique",ru:"Телефонная поддержка",zh:"电话支持"},
+    "Live Support Chat":{de:"Live-Support-Chat",fr:"Chat d’assistance en direct",ru:"Онлайн-чат поддержки",zh:"在线客服聊天"},
+    "Start a Chat":{de:"Chat starten",fr:"Démarrer le chat",ru:"Начать чат",zh:"开始聊天"},
+    "Submit a Ticket":{de:"Ticket einreichen",fr:"Soumettre un ticket",ru:"Отправить заявку",zh:"提交工单"},
+    "Frequently Asked Questions":{de:"Häufig gestellte Fragen",fr:"Questions fréquentes",ru:"Часто задаваемые вопросы",zh:"常见问题"},
+    "Subject":{de:"Betreff",fr:"Objet",ru:"Тема",zh:"主题"},
+    "Submit Ticket":{de:"Ticket senden",fr:"Envoyer le ticket",ru:"Отправить заявку",zh:"提交工单"},
+    "Quick Shipping Quote":{de:"Schnelles Versandangebot",fr:"Devis d’expédition rapide",ru:"Быстрый расчёт доставки",zh:"快速运输报价"},
+    "Get an instant estimate for your shipment – no commitment, just fast numbers.":{de:"Erhalten Sie sofort eine Schätzung für Ihre Sendung – unverbindlich und schnell.",fr:"Obtenez immédiatement une estimation de votre envoi, sans engagement.",ru:"Получите предварительную оценку стоимости доставки без обязательств.",zh:"立即获取货件费用估算，无需承诺，快速便捷。"},
+    "Estimate Your Cost":{de:"Kosten schätzen",fr:"Estimez vos frais",ru:"Рассчитать стоимость",zh:"估算费用"},
+    "From Country":{de:"Abgangsland",fr:"Pays de départ",ru:"Страна отправления",zh:"寄件国家"},
+    "From City":{de:"Abgangsstadt",fr:"Ville de départ",ru:"Город отправления",zh:"寄件城市"},
+    "To Country":{de:"Zielland",fr:"Pays de destination",ru:"Страна назначения",zh:"目的地国家"},
+    "To City":{de:"Zielstadt",fr:"Ville de destination",ru:"Город назначения",zh:"目的地城市"},
+    "Weight (kg)":{de:"Gewicht (kg)",fr:"Poids (kg)",ru:"Вес (кг)",zh:"重量（公斤）"},
+    "Package Type":{de:"Paketart",fr:"Type de colis",ru:"Тип отправления",zh:"包裹类型"},
+    "Calculate Quote":{de:"Angebot berechnen",fr:"Calculer le devis",ru:"Рассчитать стоимость",zh:"计算报价"},
+    "Estimated Shipping Cost":{de:"Geschätzte Versandkosten",fr:"Coût d’expédition estimé",ru:"Расчётная стоимость доставки",zh:"预估运费"},
+    "Display currency":{de:"Währung anzeigen",fr:"Afficher la devise",ru:"Показать валюту",zh:"显示货币"},
+    "Your Name":{de:"Ihr Name",fr:"Votre nom",ru:"Ваше имя",zh:"您的姓名"},
+    "Phone (Optional)":{de:"Telefon (optional)",fr:"Téléphone (facultatif)",ru:"Телефон (необязательно)",zh:"电话（选填）"},
+    "Additional Details (Optional)":{de:"Weitere Angaben (optional)",fr:"Détails supplémentaires (facultatif)",ru:"Дополнительные сведения (необязательно)",zh:"补充信息（选填）"},
+    "Send Exact Quote Request":{de:"Verbindliches Angebot anfragen",fr:"Demander un devis précis",ru:"Запросить точный расчёт",zh:"提交准确报价请求"}
+  };
+  function translateCommonText(lang) {
+    if (lang === "en") return;
+    const attrs = ["placeholder","aria-label","title"];
+    document.querySelectorAll("body *").forEach(function (el) {
+      attrs.forEach(function (attr) {
+        if (!el.hasAttribute(attr)) return;
+        const original = el.getAttribute("data-velox-original-" + attr) || el.getAttribute(attr);
+        if (!el.hasAttribute("data-velox-original-" + attr)) el.setAttribute("data-velox-original-" + attr, original);
+        const translated = commonText[original] && commonText[original][lang];
+        if (translated) el.setAttribute(attr, translated);
+      });
+      el.childNodes.forEach(function (node) {
+        if (node.nodeType !== Node.TEXT_NODE || !node.textContent.trim()) return;
+        const original = node.__veloxOriginalText || node.textContent.trim();
+        node.__veloxOriginalText = original;
+        const translated = commonText[original] && commonText[original][lang];
+        if (translated) node.textContent = node.textContent.replace(node.textContent.trim(), translated);
+        else if (lang === "en") node.textContent = node.textContent.replace(node.textContent.trim(), original);
+      });
+    });
+  }
+    const routeKeys = {
     "index.html":"home","services.html":"services","freight.html":"freight","customs.html":"customs",
     "logistics.html":"logistics","about.html":"about","support.html":"contact","contact.html":"contact",
     "locations.html":"locations","tracking.html":"tracking","quick-quote.html":"quickQuote"
@@ -55,6 +122,7 @@
     if (!supported.includes(lang)) lang = "en";
     setSelectors(lang);
     translateNavigation(lang);
+    translateCommonText(lang);
     if (persist) { try { localStorage.setItem(STORAGE_KEY, lang); } catch (_) {} }
     if (typeof window.changeLanguage === "function") {
       try { window.changeLanguage(false, lang); } catch (_) { try { window.changeLanguage(); } catch (_) {} }
