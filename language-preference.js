@@ -56,6 +56,382 @@
     "Additional Details (Optional)":{de:"Weitere Angaben (optional)",fr:"Détails supplémentaires (facultatif)",ru:"Дополнительные сведения (необязательно)",zh:"补充信息（选填）"},
     "Send Exact Quote Request":{de:"Verbindliches Angebot anfragen",fr:"Demander un devis précis",ru:"Запросить точный расчёт",zh:"提交准确报价请求"}
   };
+
+  const additionalText = {
+  "Track Your Shipment Online": {
+    "de": "Sendung online verfolgen",
+    "fr": "Suivre votre envoi en ligne",
+    "ru": "Отслеживайте отправление онлайн",
+    "zh": "在线追踪您的货件"
+  },
+  "Track Your": {
+    "de": "Verfolgen Sie Ihre",
+    "fr": "Suivez votre",
+    "ru": "Отследите вашу",
+    "zh": "追踪您的"
+  },
+  "Shipment": {
+    "de": "Sendung",
+    "fr": "Envoi",
+    "ru": "Отправление",
+    "zh": "货件"
+  },
+  "Enter your Velox tracking number to view the latest shipment status and recorded tracking updates.": {
+    "de": "Geben Sie Ihre Velox-Sendungsnummer ein, um den aktuellen Status und erfasste Sendungsaktualisierungen anzuzeigen.",
+    "fr": "Saisissez votre numéro de suivi Velox pour consulter le statut actuel et les mises à jour enregistrées.",
+    "ru": "Введите номер отслеживания Velox, чтобы просмотреть текущий статус и зарегистрированные обновления.",
+    "zh": "输入您的 Velox 追踪号码，查看最新货件状态和已记录的追踪更新。"
+  },
+  "Searching shipment records...": {
+    "de": "Sendungsdaten werden gesucht …",
+    "fr": "Recherche des informations d’expédition…",
+    "ru": "Поиск данных об отправлении…",
+    "zh": "正在搜索货件记录…"
+  },
+  "Frequently Asked Questions": {
+    "de": "Häufig gestellte Fragen",
+    "fr": "Questions fréquentes",
+    "ru": "Часто задаваемые вопросы",
+    "zh": "常见问题"
+  },
+  "How do I track my package?": {
+    "de": "Wie verfolge ich mein Paket?",
+    "fr": "Comment suivre mon colis ?",
+    "ru": "Как отследить посылку?",
+    "zh": "如何追踪我的包裹？"
+  },
+  "What does a tracking number look like?": {
+    "de": "Wie sieht eine Sendungsnummer aus?",
+    "fr": "À quoi ressemble un numéro de suivi ?",
+    "ru": "Как выглядит номер отслеживания?",
+    "zh": "追踪号码是什么样的？"
+  },
+  "Why is my tracking number not working?": {
+    "de": "Warum funktioniert meine Sendungsnummer nicht?",
+    "fr": "Pourquoi mon numéro de suivi ne fonctionne-t-il pas ?",
+    "ru": "Почему мой номер отслеживания не работает?",
+    "zh": "为什么我的追踪号码无法使用？"
+  },
+  "Can I track multiple shipments at once?": {
+    "de": "Kann ich mehrere Sendungen gleichzeitig verfolgen?",
+    "fr": "Puis-je suivre plusieurs envois à la fois ?",
+    "ru": "Можно ли одновременно отслеживать несколько отправлений?",
+    "zh": "我可以同时追踪多个货件吗？"
+  },
+  "Search each shipment separately using its individual tracking number.": {
+    "de": "Suchen Sie jede Sendung separat mit ihrer jeweiligen Sendungsnummer.",
+    "fr": "Recherchez chaque envoi séparément à l’aide de son propre numéro de suivi.",
+    "ru": "Ищите каждое отправление отдельно по его номеру отслеживания.",
+    "zh": "请使用各自的追踪号码分别查询每件货物。"
+  },
+  "Shipment information, clearly presented": {
+    "de": "Sendungsinformationen klar dargestellt",
+    "fr": "Informations d’expédition présentées clairement",
+    "ru": "Информация об отправлении в понятном виде",
+    "zh": "清晰呈现货件信息"
+  },
+  "Quick Links": {
+    "de": "Direktlinks",
+    "fr": "Liens rapides",
+    "ru": "Быстрые ссылки",
+    "zh": "快捷链接"
+  },
+  "Track a Shipment": {
+    "de": "Sendung verfolgen",
+    "fr": "Suivre un envoi",
+    "ru": "Отследить отправление",
+    "zh": "追踪货件"
+  },
+  "Book a Shipment": {
+    "de": "Sendung buchen",
+    "fr": "Réserver un envoi",
+    "ru": "Оформить отправление",
+    "zh": "办理寄件"
+  },
+  "Customer Service": {
+    "de": "Kundenservice",
+    "fr": "Service client",
+    "ru": "Служба поддержки",
+    "zh": "客户服务"
+  },
+  "Contact Us": {
+    "de": "Kontakt",
+    "fr": "Contactez-nous",
+    "ru": "Связаться с нами",
+    "zh": "联系我们"
+  },
+  "Help Center": {
+    "de": "Hilfe-Center",
+    "fr": "Centre d’aide",
+    "ru": "Центр помощи",
+    "zh": "帮助中心"
+  },
+  "Claims & Returns": {
+    "de": "Schadensmeldungen und Rücksendungen",
+    "fr": "Réclamations et retours",
+    "ru": "Претензии и возвраты",
+    "zh": "索赔与退货"
+  },
+  "Submit a Ticket": {
+    "de": "Ticket einreichen",
+    "fr": "Soumettre un ticket",
+    "ru": "Отправить заявку",
+    "zh": "提交工单"
+  },
+  "Delivery Alerts": {
+    "de": "Zustellbenachrichtigungen",
+    "fr": "Alertes de livraison",
+    "ru": "Уведомления о доставке",
+    "zh": "配送提醒"
+  },
+  "Company": {
+    "de": "Unternehmen",
+    "fr": "Entreprise",
+    "ru": "Компания",
+    "zh": "公司"
+  },
+  "About Velox": {
+    "de": "Über Velox",
+    "fr": "À propos de Velox",
+    "ru": "О компании Velox",
+    "zh": "关于 Velox"
+  },
+  "Newsroom": {
+    "de": "Pressebereich",
+    "fr": "Actualités",
+    "ru": "Новости компании",
+    "zh": "新闻中心"
+  },
+  "Careers": {
+    "de": "Karriere",
+    "fr": "Carrières",
+    "ru": "Карьера",
+    "zh": "招聘"
+  },
+  "Privacy Policy": {
+    "de": "Datenschutzerklärung",
+    "fr": "Politique de confidentialité",
+    "ru": "Политика конфиденциальности",
+    "zh": "隐私政策"
+  },
+  "Terms of Use": {
+    "de": "Nutzungsbedingungen",
+    "fr": "Conditions d’utilisation",
+    "ru": "Условия использования",
+    "zh": "使用条款"
+  },
+  "Accessibility": {
+    "de": "Barrierefreiheit",
+    "fr": "Accessibilité",
+    "ru": "Доступность",
+    "zh": "无障碍访问"
+  },
+  "Track & Trace": {
+    "de": "Sendungsverfolgung",
+    "fr": "Suivi des envois",
+    "ru": "Отслеживание отправлений",
+    "zh": "货件追踪"
+  },
+  "Ship Now": {
+    "de": "Jetzt versenden",
+    "fr": "Expédier maintenant",
+    "ru": "Отправить сейчас",
+    "zh": "立即寄件"
+  },
+  "Quick Quote": {
+    "de": "Schnellangebot",
+    "fr": "Devis rapide",
+    "ru": "Быстрый расчёт",
+    "zh": "快速报价"
+  },
+  "Create Your": {
+    "de": "Erstellen Sie Ihre",
+    "fr": "Créez votre",
+    "ru": "Создайте ваше",
+    "zh": "创建您的"
+  },
+  "Shipment Information": {
+    "de": "Sendungsinformationen",
+    "fr": "Informations sur l’envoi",
+    "ru": "Информация об отправлении",
+    "zh": "货件信息"
+  },
+  "Sender Information": {
+    "de": "Angaben zum Absender",
+    "fr": "Informations sur l’expéditeur",
+    "ru": "Данные отправителя",
+    "zh": "寄件人信息"
+  },
+  "Receiver Information": {
+    "de": "Angaben zum Empfänger",
+    "fr": "Informations sur le destinataire",
+    "ru": "Данные получателя",
+    "zh": "收件人信息"
+  },
+  "Package Details": {
+    "de": "Paketdetails",
+    "fr": "Détails du colis",
+    "ru": "Сведения о посылке",
+    "zh": "包裹详情"
+  },
+  "Service Selection": {
+    "de": "Serviceauswahl",
+    "fr": "Sélection du service",
+    "ru": "Выбор услуги",
+    "zh": "服务选择"
+  },
+  "Service Type": {
+    "de": "Serviceart",
+    "fr": "Type de service",
+    "ru": "Тип услуги",
+    "zh": "服务类型"
+  },
+  "Delivery Speed": {
+    "de": "Liefergeschwindigkeit",
+    "fr": "Vitesse de livraison",
+    "ru": "Скорость доставки",
+    "zh": "配送速度"
+  },
+  "Reset": {
+    "de": "Zurücksetzen",
+    "fr": "Réinitialiser",
+    "ru": "Сбросить",
+    "zh": "重置"
+  },
+  "Submit Shipment Request": {
+    "de": "Versandanfrage senden",
+    "fr": "Envoyer la demande d’expédition",
+    "ru": "Отправить запрос на отправку",
+    "zh": "提交寄件请求"
+  },
+  "About Velox Logistics": {
+    "de": "Über Velox Logistics",
+    "fr": "À propos de Velox Logistics",
+    "ru": "О компании Velox Logistics",
+    "zh": "关于 Velox Logistics"
+  },
+  "Connecting the": {
+    "de": "Wir verbinden die",
+    "fr": "Connecter le",
+    "ru": "Соединяем",
+    "zh": "连接"
+  },
+  "World": {
+    "de": "Welt",
+    "fr": "monde",
+    "ru": "мир",
+    "zh": "世界"
+  },
+  "One Shipment at a Time": {
+    "de": "Eine Sendung nach der anderen",
+    "fr": "Un envoi à la fois",
+    "ru": "Шаг за шагом, отправление за отправлением",
+    "zh": "一次一件货物"
+  },
+  "WHO WE ARE": {
+    "de": "WER WIR SIND",
+    "fr": "QUI SOMMES-NOUS",
+    "ru": "КТО МЫ",
+    "zh": "关于我们"
+  },
+  "OUR VALUES": {
+    "de": "UNSERE WERTE",
+    "fr": "NOS VALEURS",
+    "ru": "НАШИ ЦЕННОСТИ",
+    "zh": "我们的价值观"
+  },
+  "Speed": {
+    "de": "Geschwindigkeit",
+    "fr": "Rapidité",
+    "ru": "Скорость",
+    "zh": "速度"
+  },
+  "Reliability": {
+    "de": "Zuverlässigkeit",
+    "fr": "Fiabilité",
+    "ru": "Надёжность",
+    "zh": "可靠性"
+  },
+  "Customer First": {
+    "de": "Kunden zuerst",
+    "fr": "Le client d’abord",
+    "ru": "Клиент прежде всего",
+    "zh": "客户至上"
+  },
+  "Sustainability": {
+    "de": "Nachhaltigkeit",
+    "fr": "Durabilité",
+    "ru": "Устойчивое развитие",
+    "zh": "可持续发展"
+  },
+  "OUR SERVICES": {
+    "de": "UNSERE LEISTUNGEN",
+    "fr": "NOS SERVICES",
+    "ru": "НАШИ УСЛУГИ",
+    "zh": "我们的服务"
+  },
+  "Complete": {
+    "de": "Umfassende",
+    "fr": "Des solutions",
+    "ru": "Комплексные",
+    "zh": "全面"
+  },
+  "Solutions": {
+    "de": "Lösungen",
+    "fr": "solutions",
+    "ru": "решения",
+    "zh": "解决方案"
+  },
+  "WHAT WE OFFER": {
+    "de": "WAS WIR ANBIETEN",
+    "fr": "CE QUE NOUS PROPOSONS",
+    "ru": "ЧТО МЫ ПРЕДЛАГАЕМ",
+    "zh": "我们的服务内容"
+  },
+  "Express Shipping": {
+    "de": "Expressversand",
+    "fr": "Expédition express",
+    "ru": "Экспресс-доставка",
+    "zh": "国际快递"
+  },
+  "Freight Forwarding": {
+    "de": "Frachtspedition",
+    "fr": "Transport de fret",
+    "ru": "Экспедирование грузов",
+    "zh": "货运代理"
+  },
+  "Customs Clearance": {
+    "de": "Zollabfertigung",
+    "fr": "Dédouanement",
+    "ru": "Таможенное оформление",
+    "zh": "清关服务"
+  },
+  "Warehousing & Distribution": {
+    "de": "Lagerung und Distribution",
+    "fr": "Entreposage et distribution",
+    "ru": "Складирование и дистрибуция",
+    "zh": "仓储与配送"
+  },
+  "Supply Chain Solutions": {
+    "de": "Lieferkettenlösungen",
+    "fr": "Solutions de chaîne logistique",
+    "ru": "Решения для цепочек поставок",
+    "zh": "供应链解决方案"
+  },
+  "Global Network": {
+    "de": "Globales Netzwerk",
+    "fr": "Réseau mondial",
+    "ru": "Глобальная сеть",
+    "zh": "全球网络"
+  },
+  "WHY CHOOSE VELOX": {
+    "de": "WARUM VELOX",
+    "fr": "POURQUOI VELOX",
+    "ru": "ПОЧЕМУ VELOX",
+    "zh": "选择 VELOX 的理由"
+  }
+};
+  Object.keys(additionalText).forEach(function (key) { if (!commonText[key]) commonText[key] = additionalText[key]; });
   function translateCommonText(lang) {
     const attrs = ["placeholder","aria-label","title"];
     document.querySelectorAll("body *").forEach(function (el) {
@@ -71,7 +447,8 @@
         if (node.nodeType !== Node.TEXT_NODE || !node.textContent.trim()) return;
         const original = node.__veloxOriginalText || node.textContent.trim();
         node.__veloxOriginalText = original;
-        const translated = commonText[original] && commonText[original][lang];
+        const language = lang === "ch" ? "zh" : lang;
+        const translated = commonText[original] && commonText[original][language];
         node.textContent = node.textContent.replace(node.textContent.trim(), translated || original);
       });
     });
@@ -88,7 +465,7 @@
   }
   function ensureLanguageSelector() {
     if (document.querySelector("#langSelect,#mobileLangSelect,#mobileLanguageSelector,.country-select,.drawer-language-select,.lang-select,.velox-language-switcher")) return;
-    const host = document.querySelector(".nav-actions") || document.querySelector(".main-nav .container") || document.querySelector("header");
+    const host = document.querySelector(".nav-actions") || document.querySelector(".main-nav .container") || document.querySelector(".navlinks") || document.querySelector("header");
     if (!host) return;
     const select = document.createElement("select");
     select.className = "velox-language-switcher lang-select";
@@ -107,7 +484,7 @@
   }
   function translateNavigation(lang) {
     const words = nav[lang] || nav.en;
-    document.querySelectorAll(".nav-links a[href],.nav-actions a[href],.mobile-drawer-quote").forEach(function (link) {
+    document.querySelectorAll(".nav-links a[href],.nav-actions a[href],.navlinks a[href],.mobile-drawer-quote").forEach(function (link) {
       const href = (link.getAttribute("href") || "").split("#")[0].split("?")[0].split("/").pop();
       let key = routeKeys[href];
       if (link.classList.contains("mobile-drawer-quote")) key = href === "quick-quote.html" ? "quickQuote" : "ship";
