@@ -227,3 +227,13 @@ Two additional support-interface improvements have been committed:
 - Status rollback now handles older records whose `locationHistory` is missing or malformed by restoring a safe prior array.
 - **Static verification:** the admin inline script and both tracking-page inline scripts pass JavaScript syntax parsing after these edits. The existing `track_shipment(text)` database function was read-only inspected; its response is a JSON object with a narrowly selected field allowlist and location-history entries ordered by their original array position.
 - **Not yet verified:** no real browser/mobile interaction, no authenticated admin save, no tracking lookup against a test shipment, no live collision test, and no email delivery test. No database migration or live deployment was performed. Release remains NOT CLEARED pending controlled end-to-end testing.
+
+
+## Shipment operations and public tracking integrity — audit branch only
+
+- Shipment edits now keep the issued tracking reference read-only, validate required sender/recipient contact details, validate weight, optional charge and currency, and wait for the shipment upsert to succeed before reporting success. Failed cloud saves restore the previous in-memory and local copy.
+- Shipment timeline edits/deletions and manual location additions now save the shipment record to Supabase before confirming success; failed writes restore the prior timeline. Timeline display values and edit-form values are HTML-escaped before rendering.
+- Permanent shipment deletion now requires the operator to type the exact tracking reference and rechecks that the selected shipment is still present before deleting the matching database row. Existing database row-count verification remains in place.
+- Customs hold/release actions now await the cloud status update before showing success. The public tracking page now preserves the database's stored event order rather than re-sorting by potentially inconsistent manually entered timestamps, and ignores malformed non-object timeline entries.
+
+**Verification:** Inline scripts in `admin.html` and `tracking.html` compile successfully in a JavaScript parser (1/1 and 2/2). No real browser session, admin login/permission test, database mutation, shipment creation/collision test, live tracking query, or production deployment was performed. Those operational tests remain release gates; changes are limited to `launch-readiness-audit`.
