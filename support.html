@@ -475,13 +475,13 @@ footer{background:#0B2348!important;color:#d7e0eb!important;padding:54px 0 22px!
                 <div class="option-card" id="liveChatCard">
                     <i class="fas fa-comments"></i>
                     <h3>Email Support</h3>
-                    <p>Live chat is not connected yet. Please use email or phone support.</p>
+                    <p>Start a secure conversation with our customer support team.</p>
                     <a href="mailto:support@veloxlogist.com" id="startChatLink"><i class="fas fa-arrow-right"></i> Email Support</a>
                 </div>
                 <div class="option-card">
                     <i class="fas fa-ticket-alt"></i>
                     <h3>Submit a Ticket</h3>
-                    <p>Online ticket creation is not connected yet. Please email our support team.</p>
+                    <p>Submit a ticket and follow replies through your secure conversation link.</p>
                     <a href="mailto:support@veloxlogist.com"><i class="fas fa-arrow-right"></i> Email Support</a>
                 </div>
             </div>
@@ -506,7 +506,7 @@ footer{background:#0B2348!important;color:#d7e0eb!important;padding:54px 0 22px!
                 </div>
                 <div class="faq-item">
                     <h4>How do I file a claim for a lost parcel?</h4>
-                    <p>Email <a href="mailto:support@veloxlogist.com" style="color:var(--primary);">support@veloxlogist.com</a> with your tracking number and details. Online ticket creation is not connected yet.</p>
+                    <p>Email <a href="mailto:support@veloxlogist.com" style="color:var(--primary);">support@veloxlogist.com</a> with your tracking number and details. Submit a support ticket using the form below.</p>
                 </div>
                 <div class="faq-item">
                     <h4>Do you offer international shipping?</h4>
@@ -533,7 +533,7 @@ footer{background:#0B2348!important;color:#d7e0eb!important;padding:54px 0 22px!
 
             <!-- Ticket Form (visible initially) -->
             <div id="ticketFormContainer" class="ticket-form">
-                <div role="note" style="margin:0 0 16px;padding:12px 14px;border-left:4px solid #d71920;background:#fff5f5;color:#394b60;border-radius:5px;font-size:13px;">The online ticket form is not connected yet. Please email support@veloxlogist.com instead.</div><form id="ticketForm" onsubmit="handleTicketSubmit(event)">
+                <div role="note" style="margin:0 0 16px;padding:12px 14px;border-left:4px solid #d71920;background:#fff5f5;color:#394b60;border-radius:5px;font-size:13px;">Submit this form to create a secure support ticket.</div><form id="ticketForm" onsubmit="handleTicketSubmit(event)">
                     <div class="form-group">
                         <label>Full Name</label>
                         <input type="text" placeholder="John Doe" required id="ticketName" />
@@ -544,7 +544,7 @@ footer{background:#0B2348!important;color:#d7e0eb!important;padding:54px 0 22px!
                     </div>
                     <div class="form-group">
                         <label>Subject</label>
-                        <select>
+                        <select id="ticketSubject">
                             <option>General Inquiry</option>
                             <option>Tracking Issue</option>
                             <option>Claims & Returns</option>
@@ -554,11 +554,11 @@ footer{background:#0B2348!important;color:#d7e0eb!important;padding:54px 0 22px!
                     </div>
                     <div class="form-group">
                         <label>Order / Tracking Number (if applicable)</label>
-                        <input type="text" placeholder="e.g., VX123456" />
+                        <input type="text" placeholder="e.g., VX123456" id="ticketTracking" />
                     </div>
                     <div class="form-group">
                         <label>Message</label>
-                        <textarea placeholder="Describe your issue..." rows="5"></textarea>
+                        <textarea placeholder="Describe your issue..." rows="5" id="ticketMessage" required></textarea>
                     </div>
                     <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Submit Ticket</button>
                 </form>
@@ -567,8 +567,8 @@ footer{background:#0B2348!important;color:#d7e0eb!important;padding:54px 0 22px!
             <!-- Success Message (hidden initially) -->
             <div id="successMessage" class="success-message">
                 <div class="green-check"><i class="fas fa-check-circle"></i></div>
-                <h3>Online Ticket Form Unavailable</h3>
-                <p>This online ticket form is not connected. Please email support@veloxlogist.com; no ticket has been created.</p>
+                <h3>Support Ticket Received</h3>
+                <p>Your support request has been received. Check your email for your secure conversation link.</p>
                 <button class="btn btn-primary" onclick="location.reload()">Submit Another Ticket</button>
             </div>
         </div>
@@ -649,7 +649,7 @@ footer{background:#0B2348!important;color:#d7e0eb!important;padding:54px 0 22px!
         }
 
         // Ticket form submission – hide form, show success
-        function handleTicketSubmit(event) { event.preventDefault(); alert('The online support ticket system is not connected yet. Please email support@veloxlogist.com. No ticket has been created.'); }
+        async function handleTicketSubmit(event) { event.preventDefault(); const f=event.target,b=f.querySelector('button[type=submit]'); if(!f.reportValidity())return; b.disabled=true; try { const r=await fetch('https://msuoujruonzugtojukkq.supabase.co/functions/v1/customer-enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'create_ticket',name:document.getElementById('ticketName').value,email:document.getElementById('ticketEmail').value,subject:document.getElementById('ticketSubject').value,message:document.getElementById('ticketMessage').value+'\nTracking reference: '+(document.getElementById('ticketTracking').value||'Not provided')})}); const d=await r.json(); if(!r.ok||!d.ok)throw new Error(d.error||'Unable to submit ticket.'); document.getElementById('ticketFormContainer').style.display='none'; document.getElementById('successMessage').style.display='block'; document.querySelector('#successMessage p').textContent='Your ticket '+d.ticketNumber+' has been created. Check your email for your secure conversation link.'; } catch(e) { alert(e.message); } finally { b.disabled=false; } }
 
         // Live chat widget
         const chatWidget = document.getElementById('chatWidget');
@@ -670,7 +670,7 @@ footer{background:#0B2348!important;color:#d7e0eb!important;padding:54px 0 22px!
             chatMessageInput.value = '';
         }
 
-        function sendChatMessage() { if (chatMessages) chatMessages.textContent = 'Live chat is not connected yet. Please email support@veloxlogist.com or call the support number shown on this page.'; if (chatInputArea) chatInputArea.style.display = 'none'; if (waitingMessage) waitingMessage.style.display = 'none'; }
+        function sendChatMessage() { document.getElementById('velox-support-launcher')?.click(); }
 
         // Allow pressing Enter in chat input
         chatMessageInput.addEventListener('keypress', function(e) {
