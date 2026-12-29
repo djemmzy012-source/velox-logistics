@@ -1452,7 +1452,7 @@ function toggleMobileNav(){veloxToggleMenu();}
             const overlay = document.getElementById("veloxTransition");
 
             if (!overlay || isHtmlPreview) {
-                window.location.href = destination;
+                window.location.href = trackingTarget;
                 return;
             }
 
@@ -1472,7 +1472,7 @@ function toggleMobileNav(){veloxToggleMenu();}
                 overlay.classList.add("is-fading");
 
                 window.setTimeout(function () {
-                    window.location.href = destination;
+                    window.location.href = trackingTarget;
                 }, 550);
             }, 3800);
         }
