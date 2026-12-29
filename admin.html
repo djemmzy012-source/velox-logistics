@@ -1157,12 +1157,9 @@ function renderShipments(statusFilter = null) {
             }
             const bytes = crypto.getRandomValues(new Uint8Array(16));
             const suffix = Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("").toUpperCase();
-            return `VX${generateTrackingNumberSuffix(bytes)}`;
+            return `VX${suffix}`;
         }
 
-        function generateTrackingNumberSuffix(bytes) {
-            return Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("").toUpperCase();
-        }
 
         // Add new shipment button
         document.getElementById('addShipBtn')?.addEventListener('click', () => {
