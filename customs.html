@@ -13,10 +13,10 @@
                ROOT & RESET
             ============================================================ */
         :root {
-            --primary: #1268C4;
-            --primary-dark: #0B4F9C;
-            --secondary: #F28C28;
-            --secondary-dark: #D97706;
+            --primary: #0B2348;
+            --primary-dark: #071A36;
+            --secondary: #C51F32;
+            --secondary-dark: #A7192D;
             --dark: #0A0A1A;
             --dark-light: #1A1A2E;
             --gray-50: #FAFAFA;
@@ -95,7 +95,7 @@
 
         .section-label {
             display: inline-block;
-            background: rgba(18, 104, 196, 0.08);
+            background: rgba(11, 35, 72, 0.08);
             color: var(--primary);
             padding: 6px 18px;
             border-radius: var(--radius-full);
@@ -164,18 +164,18 @@
         .btn-primary {
             background: var(--primary);
             color: var(--white);
-            box-shadow: 0 4px 16px rgba(18, 104, 196, 0.20);
+            box-shadow: 0 4px 16px rgba(11, 35, 72, 0.20);
         }
         .btn-primary:hover {
             background: var(--primary-dark);
             transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(18, 104, 196, 0.30);
+            box-shadow: 0 8px 24px rgba(11, 35, 72, 0.30);
         }
 
         .btn-secondary {
             background: var(--secondary);
             color: var(--dark);
-            box-shadow: 0 4px 16px rgba(242, 140, 40, 0.20);
+            box-shadow: 0 4px 16px rgba(197, 31, 50, 0.20);
         }
         .btn-secondary:hover {
             background: var(--secondary-dark);
@@ -365,7 +365,7 @@
             left: -100%;
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(242, 140, 40, 0.04), transparent);
+            background: linear-gradient(90deg, transparent, rgba(197, 31, 50, 0.04), transparent);
             animation: shimmer 6s linear infinite;
             background-size: 200% 100%;
         }
@@ -473,7 +473,7 @@
         }
 
         .top-bar .marquee-strip {
-            background: rgba(242, 140, 40, 0.04);
+            background: rgba(197, 31, 50, 0.04);
             padding: 3px 0;
             overflow: hidden;
             border-top: 1px solid rgba(255, 255, 255, 0.03);
@@ -591,7 +591,7 @@
             cursor: pointer;
             transition: var(--transition);
             font-family: inherit;
-            box-shadow: 0 4px 12px rgba(18, 104, 196, 0.20);
+            box-shadow: 0 4px 12px rgba(11, 35, 72, 0.20);
         }
         .nav-actions .btn-track:hover {
             background: var(--primary-dark);
@@ -748,7 +748,7 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(135deg, rgba(18, 104, 196, 0.10), transparent 60%);
+            background: linear-gradient(135deg, rgba(11, 35, 72, 0.10), transparent 60%);
         }
 
         .customs-overview-content .section-title {
@@ -997,7 +997,7 @@
             right: -20%;
             width: 500px;
             height: 500px;
-            background: radial-gradient(circle, rgba(242, 140, 40, 0.04) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(197, 31, 50, 0.04) 0%, transparent 70%);
             border-radius: 50%;
         }
 
@@ -1396,7 +1396,7 @@ footer .footer-bottom .legal{justify-content:center!important;gap:14px!important
 <!-- ============================================================
     TOP BAR (phone and email updated, no user menu)
     ============================================================ -->
-    <div class="top-bar"><div class="container"><div class="top-bar-left"><a href="tel:+12025550186"><i class="fas fa-phone-alt"></i> +1 (202) 555-0186</a><a href="mailto:support@veloxlogist.com"><i class="fas fa-envelope"></i> support@veloxlogist.com</a></div><div class="top-bar-right"><select class="lang-select" id="langSelect" aria-label="Choose language"><option value="en">EN — English</option><option value="de">DE — Deutsch</option><option value="fr">FR — Français</option><option value="ru">RU — Русский</option><option value="zh">中文 — Chinese</option></select><a href="quick-quote.html" class="top-cta"><i class="fas fa-bolt"></i> Quick Quote</a><a href="support.html" class="top-phone"><i class="fas fa-headset"></i> Support</a></div></div></div><header class="main-nav"><div class="container"><a class="logo" href="index.html" aria-label="Velox Logistics home"><img src="./Velox-Logistics-Logo.svg" alt="Velox Logistics"></a><nav class="nav-links" id="navLinks" aria-label="Main navigation"><div class="mobile-drawer-top"><a class="mobile-drawer-brand" href="index.html">Velox Logistics</a><a href="quick-quote.html" class="mobile-drawer-quote">Quick Quote</a><button class="mobile-drawer-close" type="button" onclick="veloxToggleMenu(false)" aria-label="Close menu">×</button></div><a href="index.html">Home</a><a href="services.html">Services</a><a href="freight.html">Freight</a><a href="customs.html" aria-current="page">Customs</a><a href="logistics.html">Logistics</a><a href="about.html">About</a><a href="support.html">Contact</a><div class="mobile-nav-divider"></div><a class="mobile-only-nav-link" href="locations.html">Locations</a><a class="mobile-only-nav-link" href="tracking.html">Track &amp; Trace</a><a class="mobile-only-nav-link" href="customs.html">Customs Help</a><div class="mobile-drawer-contact"><a href="tel:+12025550186">+1 (202) 555-0186</a><a href="mailto:support@veloxlogist.com">support@veloxlogist.com</a><select class="drawer-language-select" id="mobileLangSelect"><option value="en">EN — English</option><option value="de">DE — Deutsch</option><option value="fr">FR — Français</option><option value="ru">RU — Русский</option><option value="zh">中文 — Chinese</option></select></div></nav><div class="nav-actions"><a class="btn-track" href="tracking.html"><i class="fas fa-search"></i> Track</a><a class="btn-ship" href="ship.html"><i class="fas fa-bolt"></i> Ship Now</a><button class="menu-toggle" type="button" onclick="veloxToggleMenu()" aria-label="Open menu" aria-expanded="false"><i class="fas fa-bars"></i></button></div></div></header><div class="velox-menu-backdrop" onclick="veloxToggleMenu(false)"></div><script>
+    <div class="top-bar"><div class="container"><div class="top-bar-left"><a href="mailto:support@veloxlogist.com"><i class="fas fa-envelope"></i> support@veloxlogist.com</a></div><div class="top-bar-right"><select class="lang-select" id="langSelect" aria-label="Choose language"><option value="en">EN — English</option><option value="de">DE — Deutsch</option><option value="fr">FR — Français</option><option value="ru">RU — Русский</option><option value="zh">中文 — Chinese</option></select><a href="quick-quote.html" class="top-cta"><i class="fas fa-bolt"></i> Quick Quote</a><a href="support.html" class="top-phone"><i class="fas fa-headset"></i> Support</a></div></div></div><header class="main-nav"><div class="container"><a class="logo" href="index.html" aria-label="Velox Logistics home"><img src="./Velox-Logistics-Logo.svg" alt="Velox Logistics"></a><nav class="nav-links" id="navLinks" aria-label="Main navigation"><div class="mobile-drawer-top"><a class="mobile-drawer-brand" href="index.html">Velox Logistics</a><a href="quick-quote.html" class="mobile-drawer-quote">Quick Quote</a><button class="mobile-drawer-close" type="button" onclick="veloxToggleMenu(false)" aria-label="Close menu">×</button></div><a href="index.html">Home</a><a href="services.html">Services</a><a href="freight.html">Freight</a><a href="customs.html" aria-current="page">Customs</a><a href="logistics.html">Logistics</a><a href="about.html">About</a><a href="support.html">Contact</a><div class="mobile-nav-divider"></div><a class="mobile-only-nav-link" href="locations.html">Locations</a><a class="mobile-only-nav-link" href="tracking.html">Track &amp; Trace</a><a class="mobile-only-nav-link" href="customs.html">Customs Help</a><div class="mobile-drawer-contact"><a href="mailto:support@veloxlogist.com">support@veloxlogist.com</a><select class="drawer-language-select" id="mobileLangSelect"><option value="en">EN — English</option><option value="de">DE — Deutsch</option><option value="fr">FR — Français</option><option value="ru">RU — Русский</option><option value="zh">中文 — Chinese</option></select></div></nav><div class="nav-actions"><a class="btn-track" href="tracking.html"><i class="fas fa-search"></i> Track</a><a class="btn-ship" href="ship.html"><i class="fas fa-bolt"></i> Ship Now</a><button class="menu-toggle" type="button" onclick="veloxToggleMenu()" aria-label="Open menu" aria-expanded="false"><i class="fas fa-bars"></i></button></div></div></header><div class="velox-menu-backdrop" onclick="veloxToggleMenu(false)"></div><script>
 function veloxToggleMenu(force){
  const nav=document.getElementById("navLinks");
  const button=document.querySelector(".menu-toggle");
@@ -1588,8 +1588,8 @@ document.addEventListener("DOMContentLoaded",function(){
                 </div>
                 <div class="feature-benefit" data-delay="4">
                     <span class="icon"><i class="fas fa-headset"></i></span>
-                    <h4 data-i18n="customs_feature_5_title">24/7 Support</h4>
-                    <p>Our customs support team is available 24/7 across 25 countries to assist with customs enquiries and documentation guidance.</p>
+                    <h4 data-i18n="customs_feature_5_title">Customer Support</h4>
+                    <p>Our customs support team can assist with customs enquiries and documentation guidance. Velox Logistics serves customers in 50+ countries.</p>
                 </div>
                 <div class="feature-benefit" data-delay="5">
                     <span class="icon"><i class="fas fa-cloud-upload-alt"></i></span>
@@ -1640,7 +1640,7 @@ document.addEventListener("DOMContentLoaded",function(){
             <h2 class="cta-title" data-i18n="customs_cta_title">Let Us Handle Your Customs</h2>
             <p data-i18n="customs_cta_desc">Contact our customs team today for a free consultation and get your shipments moving across borders with confidence.</p>
             <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-                <a href="tel:+12025550186" class="btn btn-secondary"><i class="fas fa-phone-alt"></i> <span data-i18n="customs_cta_btn_1">Call Us Now</span></a>
+                
                 <a href="quick-quote.html" class="btn btn-primary"><i class="fas fa-envelope"></i> <span data-i18n="customs_cta_btn_2">Request a Quote</span></a>
             </div>
         </div>
@@ -1688,7 +1688,7 @@ document.addEventListener("DOMContentLoaded",function(){
                     </ul>
                 </div>
             </div>
-            <div class="footer-contact"><strong>Velox Logistics</strong><span>6300 Etzel Ave, Saint Louis, MO 63133, USA</span><a href="tel:+12025550186">+1 (202) 555-0186</a><a href="mailto:support@veloxlogist.com">support@veloxlogist.com</a></div>
+            <div class="footer-contact"><strong>Velox Logistics</strong><span>6300 Etzel Ave, Saint Louis, MO 63133, USA</span><a href="mailto:support@veloxlogist.com">support@veloxlogist.com</a></div>
             <div class="footer-bottom"><div class="copyright"><i class="fas fa-copyright"></i> 2026 Velox Logistics — All rights reserved.</div><div class="legal"><a href="privacy-policy.html">Privacy</a><a href="terms.html">Terms</a><a href="privacy-policy.html#cookies">Cookies</a><a href="accessibility.html">Accessibility</a></div></div>
         </div>
     </footer>
@@ -1796,16 +1796,16 @@ document.addEventListener("DOMContentLoaded",function(){
                 customs_features_sub: "We go beyond clearance to provide strategic advantages for your cross-border business.",
                 customs_feature_1_title: "Fast Clearance",
                 customs_feature_1_desc: "Our streamlined processes and customs relationships ensure your shipments clear quickly, reducing delays and storage costs.",
-                customs_feature_2_title: "Compliance Guaranteed",
+                customs_feature_2_title: "Compliance Guidance",
                 customs_feature_2_desc: "We stay current with ever-changing trade regulations to keep you compliant and avoid costly penalties.",
                 customs_feature_3_title: "Duty Optimization",
                 customs_feature_3_desc: "Our experts identify duty savings opportunities through free trade agreements and proper tariff classification.",
                 customs_feature_4_title: "Global Coverage",
-                customs_feature_4_desc: "Customs support in over 220 countries and territories, with local expertise in every major trade corridor.",
-                customs_feature_5_title: "24/7 Support",
-                customs_feature_5_desc: "Our customs team is available around the clock to address urgent issues and provide real-time guidance.",
+                customs_feature_4_desc: "Velox Logistics serves customers in 50+ countries. Customs requirements and service availability depend on destination and cargo type.",
+                customs_feature_5_title: "Customer Support",
+                customs_feature_5_desc: "Our customs team can assist with customs enquiries and documentation guidance.",
                 customs_feature_6_title: "Digital Platform",
-                customs_feature_6_desc: "Track your customs status online, access documents, and manage your shipments through our secure portal.",
+                customs_feature_6_desc: "Contact our team for customs status enquiries and documentation guidance.",
                 customs_cta_label: "Ready to Ship?",
                 customs_cta_title: "Let Us Handle Your Customs",
                 customs_cta_desc: "Contact our customs team today for a free consultation and get your shipments moving across borders with confidence.",
@@ -1897,7 +1897,7 @@ document.addEventListener("DOMContentLoaded",function(){
                 customs_feature_3_desc: "Nos experts identifient les opportunités d'économies.",
                 customs_feature_4_title: "Couverture Mondiale",
                 customs_feature_4_desc: "Soutien douanier dans plus de 220 pays.",
-                customs_feature_5_title: "Support 24/7",
+                customs_feature_5_title: "Customer Support",
                 customs_feature_5_desc: "Notre équipe est disponible 24h/24 pour les urgences.",
                 customs_feature_6_title: "Plateforme Numérique",
                 customs_feature_6_desc: "Suivez votre statut douanier en ligne.",
@@ -1992,7 +1992,7 @@ document.addEventListener("DOMContentLoaded",function(){
                 customs_feature_3_desc: "Unsere Experten identifizieren Einsparpotenziale.",
                 customs_feature_4_title: "Weltweite Abdeckung",
                 customs_feature_4_desc: "Zollunterstützung in über 220 Ländern.",
-                customs_feature_5_title: "24/7 Support",
+                customs_feature_5_title: "Customer Support",
                 customs_feature_5_desc: "Unser Team ist rund um die Uhr verfügbar.",
                 customs_feature_6_title: "Digitale Plattform",
                 customs_feature_6_desc: "Verfolgen Sie Ihren Zollstatus online.",
@@ -2087,7 +2087,7 @@ document.addEventListener("DOMContentLoaded",function(){
                 customs_feature_3_desc: "Nuestros expertos identifican oportunidades de ahorro.",
                 customs_feature_4_title: "Cobertura Global",
                 customs_feature_4_desc: "Soporte aduanero en más de 220 países.",
-                customs_feature_5_title: "Soporte 24/7",
+                customs_feature_5_title: "Atención al cliente",
                 customs_feature_5_desc: "Nuestro equipo está disponible las 24 horas.",
                 customs_feature_6_title: "Plataforma Digital",
                 customs_feature_6_desc: "Siga su estado aduanero en línea.",
@@ -2182,7 +2182,7 @@ document.addEventListener("DOMContentLoaded",function(){
                 customs_feature_3_desc: "我们的专家通过自由贸易协定和正确的关税分类识别节省机会。",
                 customs_feature_4_title: "全球覆盖",
                 customs_feature_4_desc: "在220多个国家和地区提供清关支持。",
-                customs_feature_5_title: "24/7支持",
+                customs_feature_5_title: "客户支持",
                 customs_feature_5_desc: "我们的清关团队全天候待命，处理紧急问题。",
                 customs_feature_6_title: "数字平台",
                 customs_feature_6_desc: "在线跟踪您的清关状态，访问文件，管理您的货物。",
