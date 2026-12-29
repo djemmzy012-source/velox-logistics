@@ -1,0 +1,81 @@
+# Velox Logistics — Launch Readiness Audit
+
+**Audit date:** 2026-12-29  
+**Audit branch:** `launch-readiness-audit`  
+**Baseline:** `rebrand-velox-logistics`  
+**Scope:** Repository review, Supabase project checks, Edge Function inspection, and launch-risk triage.
+
+## Executive status
+
+**Launch status: NOT CLEARED.** This is an initial technical audit, not a completed end-to-end browser or penetration test. No production data, schema, Edge Functions, DNS, or live customer-facing workflows were changed during this audit.
+
+## Confirmed findings
+
+### P1 — Customer support intake has no effective per-IP rate limit
+File: `supabase/functions/customer-enquiry/index.ts`
+
+The handler checks `recentRequests` before routing, but support actions return from `handleSupportAction` before the map is updated. The map is updated later in the standard contact/quote/shipment flow. Consequently, `create_ticket`, `customer_message`, and related support actions do not populate the per-IP limiter. The limiter is also in-memory and instance-local, so it would not be a robust production control even after moving the update.
+
+**Required:** Add durable rate limiting (e.g. database/Redis-backed counters with time windows), apply it to every public support action, and add abuse controls for ticket creation and customer replies. Verify limits across multiple Edge Function instances.
+
+### P1 — Shipment tracking RPC is publicly executable as SECURITY DEFINER
+Database function: `public.track_shipment(p_tracking_number text)`
+
+Supabase security checks flag execution by both `anon` and `authenticated`. The function currently has a fixed search path and returns a deliberately limited tracking projection (tracking number, origin/destination countries, weight, service, status, and location history), not customer names or email addresses. Public execution appears consistent with the website's unauthenticated tracking feature, so do not simply revoke access or disable tracking.
+
+**Required:** Keep public tracking intentional and narrowly scoped. Review the exposed fields against a documented public-data allowlist; confirm tracking references are sufficiently unguessable; consider a dedicated private schema/API boundary or a carefully constrained function design. Add request throttling and abuse monitoring. Re-run Supabase security checks after any change.
+
+### P2 — Brand system is inconsistent across core pages
+- `index.html`: primary `#0B2348`, secondary `#C51F32` (navy/red).
+- `tracking.html`: primary and secondary `#C8102E` (red-only).
+- `ship.html`: primary `#1268C4`, secondary `#F28C28` (blue/orange).
+- `admin.html`: uses a separate navy/red admin palette.
+
+**Required:** Confirm the official logo and approved brand palette, then standardize customer-facing pages, admin interface, status colours, buttons, focus states, and generated documents. Do not assume the tracking page's red-only palette or the shipment page's blue/orange palette is authoritative.
+
+### P2 — Leaked-password protection is disabled
+Supabase Auth security advisor reports leaked-password protection is disabled.
+
+**Required:** Enable leaked-password protection in Supabase Auth settings, then verify password sign-up/reset behaviour and administrator access. This setting change was not made during the audit.
+
+### P2 — Production-origin policy needs review
+The customer-enquiry Edge Function allows `https://raw.githack.com` as an origin alongside the production domain. That preview host is shared infrastructure, not a dedicated Velox origin.
+
+**Required:** Remove shared preview origins from production after preview testing is complete; use a dedicated controlled preview origin if preview submissions are needed. Verify production and preview behaviour separately.
+
+### P3 — Supabase security advisor reports an unused support index
+The advisor reports `support_tickets_last_message_idx` as unused. This is not a launch blocker. Review query plans and usage before removing it; do not delete an index based only on a fresh/low-volume project's usage counters.
+
+## Positive controls verified
+
+- Supabase project status: `ACTIVE_HEALTHY`.
+- RLS is enabled on all seven inspected public tables: `shipments`, `claims`, `complaints`, `audit_logs`, `admin_users`, `support_tickets`, and `support_messages`.
+- Admin table policies use membership in `admin_users` and `auth.uid()`.
+- Support ticket access uses a random 32-byte token; the database stores its SHA-256 hash rather than the raw token.
+- The shipment-notification Edge Function verifies the bearer token with Supabase Auth and checks membership in `admin_users` before allowing administrative notification actions.
+- Both `customer-enquiry` and `shipment-notification` Edge Functions are active.
+- `robots.txt` points to the site's sitemap and the CNAME targets `veloxlogist.com`.
+
+## Tests not yet performed
+
+- Live customer form submissions and real email delivery/receipt checks.
+- Support ticket creation, customer reply, admin reply, status update, and invalid-token tests in a controlled test environment.
+- Unauthenticated/low-privilege/admin authorization tests against production data.
+- Browser-based iPhone/Android/tablet/desktop layout testing and Safari/Chrome/Firefox/Edge checks.
+- Accessibility keyboard/screen-reader checks, broken-link crawl, console/network error review, and document-download/print checks.
+- DNS, TLS/SSL, production deployment and rollback verification.
+
+Live tests must use designated test records and test inboxes; do not submit invented customer details into production or send unsolicited emails.
+
+## Release gates
+
+1. Resolve or formally accept the P1 security findings with documented compensating controls.
+2. Standardize the approved brand system across all pages.
+3. Enable leaked-password protection.
+4. Restrict production CORS origins.
+5. Run controlled end-to-end form, support, email, and admin permission tests.
+6. Complete device/browser/accessibility checks.
+7. Verify production deployment, domain, TLS, monitoring, backups, and rollback.
+8. Re-run Supabase security/performance/health checks and record evidence before release.
+
+**No production release is approved by this report.**
