@@ -1540,51 +1540,16 @@ function toggleMobileNav(){veloxToggleMenu();}
             return []; // No sample or fabricated shipments are shown to customers.
         }
 
-        async function runTracking() {
-            const heroInput = document.getElementById('trackInput')?.value || '';
-            const pageInput = document.getElementById('trackInputPage')?.value || '';
-            const num = (heroInput || pageInput).trim().toUpperCase();
-
-            if (!num) {
+        function runTracking() {
+            const input = document.getElementById('trackInputPage');
+            const trackingNumber = (input?.value || '').trim().toUpperCase();
+            if (!trackingNumber) {
                 alert("Please enter a tracking number");
+                input?.focus();
                 return;
             }
-
-            const btns = document.querySelectorAll('.btn-track');
-            btns.forEach(b => { b.disabled = true; });
-
-            try {
-                const shipments = await getShipments();
-                let order = shipments.find(o => (o.trackingNumber || '').toUpperCase().trim() === num);
-
-                if (!order && num.startsWith('VX')) {
-                    const withoutPrefix = num.substring(2);
-                    order = shipments.find(o => (o.trackingNumber || '').toUpperCase().trim() === withoutPrefix);
-                }
-
-                showPage('tracking');
-                const resultContainer = document.getElementById('trackingResult');
-
-                if (order) {
-                    renderTrackingResult(order, resultContainer);
-                } else {
-                    resultContainer.innerHTML = `
-                        <div class="tracking-not-found">
-                            <i class="fas fa-search"></i>
-                            <h3>❌ Not Found</h3>
-                            <p>Tracking number "${num}" could not be found. Please check and try again.</p>
-                            <button class="btn btn-primary btn-sm" type="button" onclick="document.getElementById('trackInputPage').focus()" style="margin-top:12px;">
-                                <i class="fas fa-redo"></i> Try Again
-                            </button>
-                        </div>
-                    `;
-                    resultContainer.style.display = 'block';
-                }
-            } catch (err) {
-                alert('Error loading tracking data.');
-            } finally {
-                btns.forEach(b => { b.disabled = false; });
-            }
+            // Use the same live Supabase-backed tracking page as the homepage hero.
+            window.location.href = "tracking.html?track=" + encodeURIComponent(trackingNumber);
         }
 
         function renderTrackingResult(order, container) {
