@@ -119,14 +119,14 @@
     </section>
 
     <!-- Current opportunities -->
-<section class="jobs-container"><h2 style="margin-bottom:18px;color:var(--velox-navy);" data-i18n="open_positions">Current Opportunities</h2><div class="job-listing"><div class="job-info"><h3>There are no verified vacancies published yet.</h3><p>New positions will be listed here after they are approved and confirmed.</p></div></div><p style="margin-top:18px;">For general employment enquiries, email <a href="mailto:support@veloxlogist.com?subject=Careers%20enquiry">support@veloxlogist.com</a>. Please attach your CV to your email. The online application form is not connected yet.</p></section>
+<section class="jobs-container"><h2 style="margin-bottom:18px;color:var(--velox-navy);" data-i18n="open_positions">Current Opportunities</h2><div class="job-listing"><div class="job-info"><h3>There are no verified vacancies published yet.</h3><p>New positions will be listed here after they are approved and confirmed.</p></div></div><p style="margin-top:18px;">For employment enquiries, email <a href="mailto:careers@veloxlogist.com?subject=Careers%20enquiry">careers@veloxlogist.com</a> and attach your CV. New vacancies will be published here once they are approved.</p></section>
 
 <!-- Application Modal -->
     <div class="modal-overlay" id="jobModal">
         <div class="modal-box">
             <button class="modal-close" onclick="closeModal()">&times;</button>
             <h3 id="modalJobTitle" data-i18n="modal_title">Apply for Position</h3>
-            <div role="note" style="margin:16px 0;padding:14px 16px;border-left:4px solid #d71920;background:#fff5f5;color:#24364b;border-radius:6px;">Online applications are not connected yet. Submitting this form will not send your CV to Velox. Please email support@veloxlogist.com and attach your CV if you wish to enquire.</div><form id="applicationForm" onsubmit="submitApplication(event)">
+            <div role="note" style="margin:16px 0;padding:14px 16px;border-left:4px solid #d71920;background:#fff5f5;color:#24364b;border-radius:6px;">Online applications are not connected yet. Submitting this form will not send your CV to Velox. Please email careers@veloxlogist.com and attach your CV if you wish to enquire.</div><form id="applicationForm" onsubmit="submitApplication(event)">
                 <div class="form-group">
                     <label data-i18n="lbl_name">Full Name</label>
                     <input type="text" name="name" required placeholder="John Doe">
@@ -216,7 +216,7 @@
         modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
 
         // Form Submission
-        function submitApplication(e) { e.preventDefault(); alert("Online job applications are not connected yet. Your information has not been submitted. Please email support@veloxlogist.com and attach your CV if you wish to enquire about opportunities."); } // Complete Translations Object
+        function submitApplication(e) { e.preventDefault(); alert("Online applications are not available. Please email careers@veloxlogist.com and attach your CV to make an employment enquiry."); } // Complete Translations Object
         const translations = {
             en: {
                 back_home:"Back to Home", support:"Support", nav_home:"Home", nav_track:"Track", btn_start:"Start Shipping",
