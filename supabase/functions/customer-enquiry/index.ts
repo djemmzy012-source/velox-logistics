@@ -4,6 +4,7 @@ const billingInbox = "billing@veloxlogist.com";
 const fromAddress = "Velox Logistics Website <tracking@veloxlogist.com>";
 const logoContent = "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";
 const logoUrl = "cid:velox-logo";
+const logoAttachment = { filename: "Velox-Logistics-Logo.png", content: logoContent, content_type: "image/png", content_id: "velox-logo" };
 
 function isAllowedOrigin(origin: string | null): boolean {
   if (!origin) return false;
@@ -71,7 +72,7 @@ async function sendSupportEmail(to: string, subject: string, html: string, textB
   try {
     const sent = await fetch("https://api.resend.com/emails", {
       method:"POST", headers:{Authorization:`Bearer ${apiKey}`,"Content-Type":"application/json"},
-      body:JSON.stringify({from:fromAddress,to:[to],reply_to:replyTo,subject,html,text:textBody,attachments:[{filename:"Velox-Logistics-Logo.png",content:logoContent,content_type:"image/png",content_id:"velox-logo"}]})
+      body:JSON.stringify({from:fromAddress,to:[to],reply_to:replyTo,subject,html,text:textBody,attachments:[logoAttachment]})
     });
     const result = await sent.json().catch(()=>({}));
     return sent.ok && !!result.id;
@@ -311,7 +312,7 @@ Velox Logistics · ${type === "shipment" ? "Billing Team" : "Customer Support"}`
     const sent = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { "Authorization": `Bearer ${apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: fromAddress, to: [recipient], reply_to: email, subject, html, text: plainText }),
+      body: JSON.stringify({ from: fromAddress, to: [recipient], reply_to: email, subject, html, text: plainText, attachments: [logoAttachment] }),
     });
     const result = await sent.json().catch(() => ({}));
     if (!sent.ok || !result.id) {
@@ -348,6 +349,7 @@ Velox Logistics Billing Team`;
             subject: "Velox Logistics — Shipment Request Received",
             html: acknowledgementHtml,
             text: acknowledgementText,
+            attachments: [logoAttachment],
           }),
         });
         const ackResult = await ack.json().catch(() => ({}));
