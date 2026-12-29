@@ -112,7 +112,7 @@
         img { max-width: 100%; display: block; }
         .container { max-width: var(--container); margin: 0 auto; padding: 0 24px; width: 100%; }
         .section-padding { padding: 80px 0; }
-        .section-label { display: inline-block; background: rgba(18, 104, 196, 0.08); color: var(--primary); padding: 6px 18px; border-radius: var(--radius-full); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 16px; }
+        .section-label { display: inline-block; background: rgba(11, 35, 72, 0.08); color: var(--primary); padding: 6px 18px; border-radius: var(--radius-full); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 16px; }
         .section-title { font-size: 2.8rem; font-weight: 800; line-height: 1.15; margin-bottom: 12px; color: var(--dark); letter-spacing: -0.5px; }
         .section-title .highlight { color: var(--primary); position: relative; }
         .section-title .highlight::after { content: ''; position: absolute; bottom: 2px; left: 0; width: 100%; height: 4px; background: var(--secondary); border-radius: 2px; }
@@ -121,9 +121,9 @@
         .text-center .section-subtitle { margin: 0 auto; }
 
         .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 28px; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; border: none; cursor: pointer; transition: var(--transition); font-family: inherit; }
-        .btn-primary { background: var(--primary); color: var(--white); box-shadow: 0 4px 16px rgba(18, 104, 196, 0.20); }
-        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(18, 104, 196, 0.30); }
-        .btn-secondary { background: var(--secondary); color: var(--dark); box-shadow: 0 4px 16px rgba(242, 140, 40, 0.20); }
+        .btn-primary { background: var(--primary); color: var(--white); box-shadow: 0 4px 16px rgba(11, 35, 72, 0.20); }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(11, 35, 72, 0.30); }
+        .btn-secondary { background: var(--secondary); color: var(--dark); box-shadow: 0 4px 16px rgba(197, 31, 50, 0.20); }
         .btn-secondary:hover { background: var(--secondary-dark); transform: translateY(-2px); }
         .btn-outline { background: transparent; color: var(--dark); border: 2px solid var(--gray-300); }
         .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
@@ -324,7 +324,7 @@
             content: '';
             position: absolute;
             top: 0; left: -100%; width: 100%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(242, 140, 40, 0.04), transparent);
+            background: linear-gradient(90deg, transparent, rgba(197, 31, 50, 0.04), transparent);
             animation: shimmer 6s linear infinite;
             background-size: 200% 100%;
         }
@@ -484,8 +484,8 @@
         .hero-track { background: rgba(255, 255, 255, 0.06); backdrop-filter: blur(12px); padding: 6px; border-radius: var(--radius); display: flex; gap: 10px; max-width: 600px; margin: 0 auto 32px; border: 1px solid rgba(255, 255, 255, 0.06); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.20); }
         .hero-track input { flex: 1; padding: 16px 20px; border: none; border-radius: var(--radius-sm); font-size: 0.95rem; font-weight: 500; font-family: inherit; background: rgba(255, 255, 255, 0.95); color: var(--dark); transition: var(--transition); }
         .hero-track input::placeholder { color: var(--gray-400); }
-        .hero-track input:focus { outline: 2px solid var(--secondary); box-shadow: 0 0 0 6px rgba(242, 140, 40, 0.08); }
-        .hero-track .btn-track { background: var(--primary); color: var(--white); padding: 16px 32px; border: none; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.85rem; text-transform: uppercase; cursor: pointer; transition: var(--transition); font-family: inherit; white-space: nowrap; box-shadow: 0 4px 16px rgba(18, 104, 196, 0.25); }
+        .hero-track input:focus { outline: 2px solid var(--secondary); box-shadow: 0 0 0 6px rgba(197, 31, 50, 0.08); }
+        .hero-track .btn-track { background: var(--primary); color: var(--white); padding: 16px 32px; border: none; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.85rem; text-transform: uppercase; cursor: pointer; transition: var(--transition); font-family: inherit; white-space: nowrap; box-shadow: 0 4px 16px rgba(11, 35, 72, 0.25); }
         .hero-track .btn-track:hover { background: var(--primary-dark); transform: scale(1.02); }
         .hero-stats { display: flex; justify-content: center; gap: 48px; margin-top: 16px; flex-wrap: wrap; }
         .hero-stat { text-align: center; }
@@ -528,9 +528,9 @@
                TRUCK FLEET
         ============================================================ */
         .truck-fleet { background: var(--dark); color: var(--white); padding: 80px 0; position: relative; overflow: hidden; }
-        .truck-fleet::before { content: ''; position: absolute; top: -50%; right: -20%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(242, 140, 40, 0.04) 0%, transparent 70%); border-radius: 50%; }
+        .truck-fleet::before { content: ''; position: absolute; top: -50%; right: -20%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(197, 31, 50, 0.04) 0%, transparent 70%); border-radius: 50%; }
         .truck-fleet .container { position: relative; z-index: 1; }
-        .truck-fleet .section-label { background: rgba(242, 140, 40, 0.12); color: var(--secondary); border: 1px solid rgba(242, 140, 40, 0.08); }
+        .truck-fleet .section-label { background: rgba(197, 31, 50, 0.12); color: var(--secondary); border: 1px solid rgba(197, 31, 50, 0.08); }
         .truck-fleet .section-title { color: var(--white); }
         .truck-fleet .section-title .highlight { color: var(--secondary); }
         .truck-fleet .section-subtitle { color: rgba(255, 255, 255, 0.6); }
@@ -585,7 +585,7 @@
                TARIFF BANNER
         ============================================================ */
         .tariff-banner { background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%); padding: 70px 20px; color: var(--white); text-align: center; position: relative; overflow: hidden; }
-        .tariff-banner::before { content: ''; position: absolute; top: -50%; right: -20%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(242, 140, 40, 0.04) 0%, transparent 70%); border-radius: 50%; }
+        .tariff-banner::before { content: ''; position: absolute; top: -50%; right: -20%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(197, 31, 50, 0.04) 0%, transparent 70%); border-radius: 50%; }
         .tariff-banner .container { position: relative; z-index: 1; }
         .tariff-banner .tariff-title { font-size: 2.2rem; font-weight: 900; color: var(--secondary); margin-bottom: 12px; }
         .tariff-banner p { font-size: 1rem; opacity: 0.75; max-width: 680px; margin: 0 auto 24px; line-height: 1.8; }
@@ -623,7 +623,7 @@
         .contact-form .form-group { margin-bottom: 16px; }
         .contact-form label { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--gray-500); display: block; margin-bottom: 4px; }
         .contact-form input, .contact-form textarea, .contact-form select { width: 100%; padding: 12px 16px; border: 2px solid var(--gray-200); border-radius: var(--radius-sm); font-size: 0.92rem; font-family: inherit; transition: var(--transition); background: var(--white); color: var(--dark); }
-        .contact-form input:focus, .contact-form textarea:focus, .contact-form select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(18, 104, 196, 0.04); }
+        .contact-form input:focus, .contact-form textarea:focus, .contact-form select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(11, 35, 72, 0.04); }
         .contact-form textarea { resize: vertical; min-height: 100px; }
         .contact-form .btn { width: 100%; justify-content: center; padding: 14px; }
 
@@ -657,8 +657,8 @@
         .tracking-hero p { opacity: 0.6; margin-bottom: 24px; font-size: 1rem; }
         .tracking-hero .track-widget-simple { max-width: 560px; margin: 0 auto; display: flex; gap: 10px; background: rgba(255, 255, 255, 0.06); padding: 6px; border-radius: var(--radius); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.06); }
         .tracking-hero .track-widget-simple input { flex: 1; padding: 14px 18px; border: none; border-radius: var(--radius-sm); font-size: 0.92rem; font-weight: 500; font-family: inherit; background: rgba(255, 255, 255, 0.92); transition: var(--transition); }
-        .tracking-hero .track-widget-simple input:focus { outline: 2px solid var(--secondary); box-shadow: 0 0 0 6px rgba(242, 140, 40, 0.06); }
-        .tracking-hero .track-widget-simple .btn-track { background: var(--primary); color: var(--white); padding: 14px 28px; border: none; border-radius: var(--radius-sm); font-weight: 700; text-transform: uppercase; cursor: pointer; transition: var(--transition); font-family: inherit; white-space: nowrap; box-shadow: 0 4px 16px rgba(18, 104, 196, 0.20); }
+        .tracking-hero .track-widget-simple input:focus { outline: 2px solid var(--secondary); box-shadow: 0 0 0 6px rgba(197, 31, 50, 0.06); }
+        .tracking-hero .track-widget-simple .btn-track { background: var(--primary); color: var(--white); padding: 14px 28px; border: none; border-radius: var(--radius-sm); font-weight: 700; text-transform: uppercase; cursor: pointer; transition: var(--transition); font-family: inherit; white-space: nowrap; box-shadow: 0 4px 16px rgba(11, 35, 72, 0.20); }
         .tracking-hero .track-widget-simple .btn-track:hover { background: var(--primary-dark); transform: scale(1.02); }
         #trackingResult { max-width: 880px; margin: 40px auto; padding: 0 24px; }
         .tracking-result-card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow-lg); overflow: hidden; border: 1px solid var(--gray-200); animation: fadeUp 0.5s ease; }
@@ -674,7 +674,7 @@
         .tracking-timeline::before { content: ''; position: absolute; left: 12px; top: 4px; bottom: 4px; width: 2px; background: var(--gray-200); border-radius: 2px; }
         .timeline-item { position: relative; padding-bottom: 24px; padding-left: 20px; }
         .timeline-item:last-child { padding-bottom: 0; }
-        .timeline-item::before { content: ''; position: absolute; left: -30px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--white); border: 3px solid var(--primary); box-shadow: 0 0 0 4px rgba(18, 104, 196, 0.08); z-index: 2; transition: var(--transition); }
+        .timeline-item::before { content: ''; position: absolute; left: -30px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--white); border: 3px solid var(--primary); box-shadow: 0 0 0 4px rgba(11, 35, 72, 0.08); z-index: 2; transition: var(--transition); }
         .timeline-item:hover::before { border-color: var(--secondary); }
         .timeline-item .date { font-size: 0.7rem; color: var(--gray-400); font-weight: 500; margin-bottom: 2px; }
         .timeline-item .status { font-weight: 700; color: var(--dark); font-size: 0.92rem; display: flex; align-items: center; gap: 6px; }
@@ -966,7 +966,7 @@ footer .footer-bottom .legal{justify-content:center!important;gap:14px!important
     <!-- ============================================================
     TOP BAR
     ============================================================ -->
-    <header class="main-nav"><div class="container"><a class="logo" href="index.html" aria-label="Velox Logistics home"><img src="./Velox-Logistics-Logo.svg" alt="Velox Logistics"></a><nav class="nav-links" id="navLinks" aria-label="Main navigation"><div class="mobile-drawer-top"><a class="mobile-drawer-brand" href="index.html">Velox Logistics</a><a href="ship.html" class="mobile-drawer-quote">Ship Now</a><button class="mobile-drawer-close" type="button" onclick="veloxToggleMenu(false)" aria-label="Close menu">×</button></div><a href="index.html" aria-current="page">Home</a><a href="services.html">Services</a><a href="freight.html">Freight</a><a href="customs.html">Customs</a><a href="logistics.html">Logistics</a><a href="about.html">About</a><a href="support.html">Contact</a><div class="mobile-nav-divider"></div><a class="mobile-only-nav-link" href="locations.html">Locations</a><a class="mobile-only-nav-link" href="tracking.html">Track &amp; Trace</a><a class="mobile-only-nav-link" href="customs.html">Customs Help</a><div class="mobile-drawer-contact"><a href="tel:+12025550186">+1 (202) 555-0186</a><a href="mailto:support@veloxlogist.com">support@veloxlogist.com</a><select class="drawer-language-select" id="mobileLangSelect"><option value="en">EN — English</option><option value="de">DE — Deutsch</option><option value="fr">FR — Français</option><option value="ru">RU — Русский</option><option value="zh">中文 — Chinese</option></select></div></nav><div class="nav-actions"><a class="btn-track" href="tracking.html"><i class="fas fa-search"></i> Track</a><a class="btn-ship" href="ship.html"><i class="fas fa-paper-plane"></i> Ship Now</a><button class="menu-toggle" type="button" onclick="veloxToggleMenu()" aria-label="Open menu" aria-expanded="false"><i class="fas fa-bars"></i></button></div></div></header><div class="velox-menu-backdrop" onclick="veloxToggleMenu(false)"></div><script>
+    <header class="main-nav"><div class="container"><a class="logo" href="index.html" aria-label="Velox Logistics home"><img src="./Velox-Logistics-Logo.svg" alt="Velox Logistics"></a><nav class="nav-links" id="navLinks" aria-label="Main navigation"><div class="mobile-drawer-top"><a class="mobile-drawer-brand" href="index.html">Velox Logistics</a><a href="ship.html" class="mobile-drawer-quote">Ship Now</a><button class="mobile-drawer-close" type="button" onclick="veloxToggleMenu(false)" aria-label="Close menu">×</button></div><a href="index.html" aria-current="page">Home</a><a href="services.html">Services</a><a href="freight.html">Freight</a><a href="customs.html">Customs</a><a href="logistics.html">Logistics</a><a href="about.html">About</a><a href="support.html">Contact</a><div class="mobile-nav-divider"></div><a class="mobile-only-nav-link" href="locations.html">Locations</a><a class="mobile-only-nav-link" href="tracking.html">Track &amp; Trace</a><a class="mobile-only-nav-link" href="customs.html">Customs Help</a><div class="mobile-drawer-contact"><a href="mailto:support@veloxlogist.com">support@veloxlogist.com</a><select class="drawer-language-select" id="mobileLangSelect"><option value="en">EN — English</option><option value="de">DE — Deutsch</option><option value="fr">FR — Français</option><option value="ru">RU — Русский</option><option value="zh">中文 — Chinese</option></select></div></nav><div class="nav-actions"><a class="btn-track" href="tracking.html"><i class="fas fa-search"></i> Track</a><a class="btn-ship" href="ship.html"><i class="fas fa-paper-plane"></i> Ship Now</a><button class="menu-toggle" type="button" onclick="veloxToggleMenu()" aria-label="Open menu" aria-expanded="false"><i class="fas fa-bars"></i></button></div></div></header><div class="velox-menu-backdrop" onclick="veloxToggleMenu(false)"></div><script>
 function veloxToggleMenu(force){
  const nav=document.getElementById("navLinks");
  const button=document.querySelector(".menu-toggle");
@@ -1185,7 +1185,7 @@ document.addEventListener("DOMContentLoaded",function(){
  </div>
 </section>
 
-    <section class="testimonials-section section-padding"><div class="container text-center"><span class="section-label"><i class="fas fa-route"></i> HOW WE WORK</span><h2 class="section-title">A clearer way to manage <span class="highlight">logistics</span></h2><p class="section-subtitle">We focus on practical planning, accurate shipment information, and accessible support.</p><div class="testimonials-grid"><div class="testimonial-card"><div class="stars"><i class="fas fa-route"></i></div><blockquote>Share the origin, destination, cargo type, and handling requirements so service availability can be confirmed before booking.</blockquote><div class="author"><div class="author-avatar initials-avatar">01</div><div><div class="author-name">Route planning</div><div class="author-title">Confirm the service before booking</div></div></div></div><div class="testimonial-card"><div class="stars"><i class="fas fa-file-alt"></i></div><blockquote>Accurate item descriptions, declared values, and destination-specific paperwork help prepare cross-border shipments.</blockquote><div class="author"><div class="author-avatar initials-avatar">02</div><div><div class="author-name">Documentation</div><div class="author-title">Prepare the shipment information</div></div></div></div><div class="testimonial-card"><div class="stars"><i class="fas fa-headset"></i></div><blockquote>For questions about a shipment or the documents it needs, contact the support team using the published email or phone details.</blockquote><div class="author"><div class="author-avatar initials-avatar">03</div><div><div class="author-name">Customer support</div><div class="author-title">Get help with your enquiry</div></div></div></div></div></div></section>
+    <section class="testimonials-section section-padding"><div class="container text-center"><span class="section-label"><i class="fas fa-route"></i> HOW WE WORK</span><h2 class="section-title">A clearer way to manage <span class="highlight">logistics</span></h2><p class="section-subtitle">We focus on practical planning, accurate shipment information, and accessible support.</p><div class="testimonials-grid"><div class="testimonial-card"><div class="stars"><i class="fas fa-route"></i></div><blockquote>Share the origin, destination, cargo type, and handling requirements so service availability can be confirmed before booking.</blockquote><div class="author"><div class="author-avatar initials-avatar">01</div><div><div class="author-name">Route planning</div><div class="author-title">Confirm the service before booking</div></div></div></div><div class="testimonial-card"><div class="stars"><i class="fas fa-file-alt"></i></div><blockquote>Accurate item descriptions, declared values, and destination-specific paperwork help prepare cross-border shipments.</blockquote><div class="author"><div class="author-avatar initials-avatar">02</div><div><div class="author-name">Documentation</div><div class="author-title">Prepare the shipment information</div></div></div></div><div class="testimonial-card"><div class="stars"><i class="fas fa-headset"></i></div><blockquote>For questions about a shipment or the documents it needs, contact the support team using the published support email address.</blockquote><div class="author"><div class="author-avatar initials-avatar">03</div><div><div class="author-name">Customer support</div><div class="author-title">Get help with your enquiry</div></div></div></div></div></div></section>
 
         <!-- QUICK TOOLS -->
         <section style="background:var(--gray-50); padding:24px 0; border-top:1px solid var(--gray-200); border-bottom:1px solid var(--gray-200);">
@@ -1296,7 +1296,7 @@ document.addEventListener("DOMContentLoaded",function(){
                         <p>Velox Logistics helps customers plan shipping and freight enquiries across air, ocean, road, and logistics services. Service availability depends on the origin, destination, cargo, and confirmed operating arrangements.</p>
                         <p>Our network spans air, ocean, road, and rail — giving our customers the flexibility to ship anything from documents to heavy cargo with complete visibility.</p>
                         <button type="button" class="btn btn-primary" onclick="showPage('contact')"><i class="fas fa-paper-plane"></i> Get in Touch</button>
-                        <div class="about-stats"><div class="about-stat"><span class="number">18+</span><span class="label">Years</span></div><div class="about-stat"><span class="number">50+</span><span class="label">Countries Served</span></div><div class="about-stat"><span class="number">7M+</span><span class="label">Shipments Delivered</span></div><div class="about-stat"><span class="number">99.7%</span><span class="label">On-Time Delivery</span></div></div>
+                        <div class="about-stats"><div class="about-stat"><span class="number">50+</span><span class="label">Countries Served</span></div><div class="about-stat"><span class="number">7M+</span><span class="label">Shipments Delivered</span></div></div>
                     </div>
                 </div>
             </div>
@@ -1313,9 +1313,7 @@ document.addEventListener("DOMContentLoaded",function(){
                 <div class="contact-grid">
                     <div class="contact-info"><h3><i class="fas fa-address-card" style="color:var(--primary);"></i> Contact Information</h3><p>Reach out to us using the details below. Contact our team using the details below. Response times depend on the enquiry.</p>
                         <div class="contact-item"><div class="icon"><i class="fas fa-map-marker-alt"></i></div><div class="text"><strong>Headquarters</strong>6300 Etzel Ave, Saint Louis, MO 63133, United States</div></div>
-                        <div class="contact-item"><div class="icon"><i class="fas fa-phone-alt"></i></div><div class="text"><strong>Phone</strong>+1 (202) 555-0186</div></div>
                         <div class="contact-item"><div class="icon"><i class="fas fa-envelope"></i></div><div class="text"><strong>Email</strong>support@veloxlogist.com</div></div>
-                        <div class="contact-item"><div class="icon"><i class="fas fa-clock"></i></div><div class="text"><strong>Working Hours</strong>Mon–Fri: 8:00 AM – 6:00 PM GMT</div></div>
                     </div>
                     <div class="contact-form"><h4><i class="fas fa-file-invoice" style="color:var(--primary);"></i> Request a Quote</h4>
                         <form id="quoteForm" data-velox-enquiry="contact">
@@ -1373,7 +1371,7 @@ document.addEventListener("DOMContentLoaded",function(){
                     </ul>
                 </div>
             </div>
-            <div class="footer-contact"><strong>Velox Logistics</strong><span>6300 Etzel Ave, Saint Louis, MO 63133, USA</span><a href="tel:+12025550186">+1 (202) 555-0186</a><a href="mailto:support@veloxlogist.com">support@veloxlogist.com</a></div>
+            <div class="footer-contact"><strong>Velox Logistics</strong><span>6300 Etzel Ave, Saint Louis, MO 63133, USA</span><a href="mailto:support@veloxlogist.com">support@veloxlogist.com</a></div>
             <div class="footer-bottom"><div class="copyright"><i class="fas fa-copyright"></i> 2026 Velox Logistics — All rights reserved.</div><div class="legal"><a href="privacy-policy.html">Privacy</a><a href="terms.html">Terms</a><a href="privacy-policy.html#cookies">Cookies</a><a href="accessibility.html">Accessibility</a></div></div>
         </div>
     </footer>
@@ -1627,7 +1625,7 @@ function toggleMobileNav(){veloxToggleMenu();}
         services_sub: "End-to-end logistics solutions tailored to your business needs — from small parcels to global freight.",
         sol_1_title: "Velox for Business", sol_1_desc: "Frequent shippers enjoy volume discounts, dedicated account managers, and streamlined billing. Open an account today.",
         learn_more: "Learn More",
-        sol_2_title: "Customer Service", sol_2_desc: "Contact our support team by email or phone for help with shipment enquiries and documentation.",
+        sol_2_title: "Customer Service", sol_2_desc: "Contact our support team by email for help with shipment enquiries and documentation.",
         customer_portal: "Customer Portal",
         sol_3_title: "Sustainability", sol_3_desc: "Sustainable business begins with low-carbon supply chains. Explore our Velox EcoRoute program for lower-carbon shipping options.",
         gogreen: "Velox EcoRoute",
