@@ -1210,7 +1210,7 @@
 
             <div class="label-container" id="labelContainer">
                 <div class="label-header">
-                    <div class="brand">Velox<span>Logistics</span></div>
+                    <div class="brand"><img src="Velox-Logistics-Logo.svg" alt="Velox Logistics logo" style="display:block;width:180px;max-height:54px;object-fit:contain"><span class="sr-only">Velox Logistics</span></div>
                     <div class="service-badge" data-i18n="service_badge">Return Label</div>
                 </div>
                 <div class="label-body">
@@ -1377,6 +1377,9 @@
         // PRINT LABEL
         // ============================================================
         function printLabel() {
+            showToast("A return label has not been issued. Online label generation is not connected, so this sample cannot be printed as a shipping label.", "warning");
+            return;
+            
             const container = document.getElementById('labelContainer');
             if(!container) return;
             
@@ -1409,12 +1412,11 @@
         // ACTIONS
         // ============================================================
         function downloadLabel() {
-            showToast("Download started: Label_PDF_V1.pdf");
+            showToast("A downloadable return label is not available because label generation is not connected.", "warning");
         }
 
         function emailLabel() {
-            const email = document.getElementById('labelEmail').value || 'your email';
-            showToast(`Label sent to: ${email}`);
+            showToast("Email delivery is not connected. No label has been sent.", "warning");
         }
 
         // ============================================================
