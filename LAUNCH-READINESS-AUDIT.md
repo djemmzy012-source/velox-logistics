@@ -71,7 +71,7 @@ Live tests must use designated test records and test inboxes; do not submit inve
 
 1. Resolve or formally accept the P1 security findings with documented compensating controls.
 2. Standardize the approved brand system across all pages.
-3. Enable leaked-password protection.
+3. Leaked-password protection remains disabled by user decision; record as an accepted residual risk and reassess if plan/settings change. Do not treat it as an active work item unless the user reopens it.
 4. Restrict production CORS origins.
 5. Run controlled end-to-end form, support, email, and admin permission tests.
 6. Complete device/browser/accessibility checks.
@@ -130,3 +130,15 @@ The connected Supabase project tools available in this workflow do not expose a 
 
 Current security issue list continues to flag the public `track_shipment(text)` SECURITY DEFINER RPC for both `anon` and `authenticated`; this remains an intentional public-tracking design under review, not an item to blindly revoke.
 
+
+
+## Shipment-request acknowledgement reliability review
+
+Static inspection of `ship.html` and `supabase/functions/customer-enquiry/index.ts` found that the billing notification email is sent first, then a customer acknowledgement is attempted. If the acknowledgement failed, the Edge Function still returned a generic success response and the page promised the customer an email within a few minutes.
+
+**Prepared correction on the audit branch (not deployed):**
+- The Edge Function now returns an explicit `customerAcknowledgementSent` result for shipment requests.
+- The shipment page now distinguishes a sent acknowledgement from a failed acknowledgement and tells the customer to contact `billing@veloxlogist.com` if the request was received but the email confirmation could not be sent.
+- This does not change billing review, payment, booking, or tracking behavior.
+
+The source was inspected statically only. No production form submission or email was sent. The change requires controlled test-inbox verification before deployment.
