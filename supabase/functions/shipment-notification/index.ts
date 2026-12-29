@@ -64,7 +64,7 @@ Deno.serve(async (req: Request) => {
       .from("admin_users").select("user_id").eq("user_id", user.id).maybeSingle();
 
     if (adminError) {
-      console.error("Admin authorization failed:", adminError.message);
+      console.error("Admin authorization failed.");
       return jsonResponse({ error: "Could not verify administrator access." }, 500);
     }
     if (!adminRecord) return jsonResponse({ error: "Administrator access required." }, 403);
@@ -110,7 +110,7 @@ Deno.serve(async (req: Request) => {
       });
       const testResult = await testResponse.json().catch(() => ({}));
       if (!testResponse.ok) {
-        console.error("Velox owner inbox test failed:", { status: testResponse.status, error: testResult });
+        console.error("Velox owner inbox test failed:", { status: testResponse.status });
         return jsonResponse({ success: false, test_mode: true, error: "The owner inbox test could not be accepted by the email provider." }, 502);
       }
       console.log("Velox owner inbox test accepted by Resend:", { test_mode: true, reference: testTracking, providerAccepted: true });
@@ -136,7 +136,7 @@ Deno.serve(async (req: Request) => {
       .eq("tracking_number", trackingNumber).maybeSingle();
 
     if (shipmentError) {
-      console.error("Shipment lookup failed:", shipmentError.message);
+      console.error("Shipment lookup failed.");
       return jsonResponse({ error: "Could not retrieve shipment." }, 500);
     }
     if (!shipmentRow?.data) return jsonResponse({ error: "Shipment not found." }, 404);
@@ -293,7 +293,7 @@ Deno.serve(async (req: Request) => {
 
       const resendResult = await resendResponse.json().catch(() => ({}));
       if (!resendResponse.ok) {
-        console.error("Resend delivery error:", { recipient, result: resendResult });
+        console.error("Resend delivery failed:", { status: resendResponse.status });
         deliveryResults.push({ recipient, error: resendResult });
       } else {
         deliveryResults.push({ recipient, id: resendResult.id });
@@ -329,7 +329,7 @@ Deno.serve(async (req: Request) => {
       email_ids: deliveryResults.map((result) => result.id),
     });
   } catch (error) {
-    console.error("Shipment notification error:", error instanceof Error ? error.message : error);
+    console.error("Shipment notification failed.");
     return jsonResponse({ error: "An unexpected notification error occurred." }, 500);
   }
 });
