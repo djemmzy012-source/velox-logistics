@@ -100,6 +100,42 @@ html,body{min-height:100%;background:var(--vx-bg)!important;color:var(--vx-ink);
 }
 @media(max-width:380px){#dynamicPanel{padding:13px 10px!important}#loginScreen>div{padding:25px!important}}
 
+
+/* PREVIEW-SAFE LAYOUT FALLBACKS — do not depend on Tailwind CDN */
+*,*::before,*::after{box-sizing:border-box}
+.hidden,#loginScreen.hidden,#dashboardApp.hidden,#globalModal.hidden{display:none!important}
+#loginScreen{position:fixed!important;inset:0!important;z-index:1000!important;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+#loginScreen:not(.hidden){display:flex!important}
+#loginScreen>div{width:min(100%,420px)!important;margin:auto!important;flex:0 1 420px}
+#loginScreen .velox-brand{display:flex;align-items:center;justify-content:center;gap:10px}
+#loginScreen .velox-mark{display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;border-radius:11px;line-height:1}
+#loginScreen .velox-brand-name{display:inline-block;white-space:nowrap;line-height:1.2}
+#loginScreen form{display:block;width:100%;margin-top:22px}
+#loginScreen form>div{display:block;width:100%;margin:0 0 17px}
+#loginScreen form label{display:block!important;width:100%;margin:0 0 7px!important;color:#34445a!important;font-size:12px!important;font-weight:700;line-height:1.4}
+#loginScreen form input{display:block!important;width:100%!important;max-width:100%!important;height:46px!important;margin:0!important;padding:0 13px!important;box-sizing:border-box!important;position:static!important;float:none!important}
+#loginScreen form button{display:block;width:100%;margin-top:5px}
+#loginScreen>div>p:last-child{color:#718096!important}
+#dashboardApp:not(.hidden){display:flex!important;min-height:100vh;width:100%;align-items:stretch}
+#dashboardApp>aside{display:flex!important;flex:0 0 248px;flex-direction:column;align-self:stretch;position:sticky;top:0;height:100vh!important;min-height:100vh}
+#dashboardApp>aside nav{display:block;width:100%}
+#dashboardApp>aside nav .sidebar-link{display:flex!important;width:auto}
+#dashboardApp>aside>div:last-child{position:sticky!important;margin-top:auto;bottom:0;left:auto;right:auto;padding:18px 16px!important;background:#fff}
+#dashboardApp main{display:block;flex:1 1 auto;width:calc(100% - 248px);min-width:0;overflow-x:hidden}
+#dashboardApp main>div:first-child{display:flex!important;align-items:center;justify-content:space-between;gap:12px}
+#dashboardApp nav[aria-label="Mobile admin navigation"]{display:none!important}
+#globalModal.hidden{display:none!important}
+#globalModal:not(.hidden){display:flex!important;position:fixed;inset:0;align-items:center;justify-content:center;padding:16px}
+#globalModal>div.relative{width:min(100%,672px);max-height:90vh;overflow-y:auto}
+@media(max-width:767px){
+ #dashboardApp:not(.hidden){display:block!important}
+ #dashboardApp>aside{display:none!important}
+ #dashboardApp main{width:100%!important;min-width:0}
+ #dashboardApp nav[aria-label="Mobile admin navigation"]{display:flex!important;position:sticky;top:60px;z-index:20;width:100%;overflow-x:auto;white-space:nowrap}
+ #dashboardApp nav[aria-label="Mobile admin navigation"] .sidebar-link{display:inline-flex!important;flex:0 0 auto}
+ #dashboardApp main>div:first-child{display:flex!important}
+}
+
 </style>
 </head>
 <body>
