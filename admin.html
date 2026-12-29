@@ -1295,8 +1295,15 @@ function renderShipments(statusFilter = null) {
                     newShip.locationHistory.push({ country: "Origin", city: "Unknown", timestamp: new Date().toISOString(), event: "Registered" });
                 }
                 const validEmail = value => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+                if (!veloxDataReady || !veloxSupabase) throw new Error("Shipment data is not ready. Reload the admin page and try again.");
                 if (!validEmail(newShip.senderEmail) || !validEmail(newShip.receiverEmail)) throw new Error("Enter valid sender and recipient email addresses.");
-                if (!newShip.senderPhone || !newShip.receiverPhone) throw new Error("Enter both phone numbers.");                let trackingNumber = String(newShip.trackingNumber || '').trim().toUpperCase();
+                if (!newShip.senderPhone || !newShip.receiverPhone) throw new Error("Enter both phone numbers.");
+                const newWeight = String(newShip.weight || '').trim();
+                const newCharge = String(newShip.shippingCharge || '').trim();
+                if (!newWeight || !Number.isFinite(Number(newWeight)) || Number(newWeight) <= 0) throw new Error("Enter a valid shipment weight greater than zero.");
+                if (newCharge && (!Number.isFinite(Number(newCharge)) || Number(newCharge) < 0)) throw new Error("Enter a valid non-negative shipping charge.");
+                if (!/^[A-Z]{3}$/.test(newShip.currency)) throw new Error("Currency must be a valid three-letter code.");
+                let trackingNumber = String(newShip.trackingNumber || '').trim().toUpperCase();
                 if (!trackingNumber) throw new Error("Tracking number is required.");
 
                 // Resolve local duplicates before attempting the authoritative database insert.
