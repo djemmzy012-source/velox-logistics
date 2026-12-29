@@ -4,9 +4,22 @@ const billingInbox = "billing@veloxlogist.com";
 const fromAddress = "Velox Logistics Website <tracking@veloxlogist.com>";
 const logoUrl = "https://veloxlogist.com/Velox-Logistics-Logo-Email.png";
 
+function isAllowedOrigin(origin: string | null): boolean {
+  if (!origin) return false;
+  if (allowedOrigins.has(origin)) return true;
+  try {
+    const parsed = new URL(origin);
+    return parsed.protocol === "https:"
+      && parsed.hostname.endsWith(".vercel.app")
+      && parsed.hostname.startsWith("velox-logistics-9rnr-");
+  } catch {
+    return false;
+  }
+}
+
 function response(body: Record<string, unknown>, status: number, origin: string | null) {
   const headers = new Headers({ "Content-Type": "application/json", "Vary": "Origin" });
-  if (origin && allowedOrigins.has(origin)) {
+  if (isAllowedOrigin(origin)) {
     headers.set("Access-Control-Allow-Origin", origin);
     headers.set("Access-Control-Allow-Headers", "content-type, authorization");
     headers.set("Access-Control-Allow-Methods", "POST, OPTIONS");
