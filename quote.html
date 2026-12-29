@@ -187,18 +187,7 @@
             });
         }
 
-        // Form Submission Handler
-        function submitQuote(e) {
-            // Let Formspree handle the actual submission
-            // Just show a translated success message after a delay
-            const lang = document.querySelector('.country-select').value;
-            const t = translations[lang] || translations.en;
-            
-            // Show success message (Formspree will still process the form)
-            setTimeout(() => {
-                alert(t.alert_sent || "Thank you! Your quote request has been sent. We'll contact you shortly.");
-            }, 100);
-        }
+        // Online quote submission is not connected; the form displays an explicit email fallback.
 
         // Complete Translations Object
         const translations = {
