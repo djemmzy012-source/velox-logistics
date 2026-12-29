@@ -180,3 +180,12 @@ Two additional support-interface improvements have been committed:
 - The customer support widget checks the locally stored access-token expiry before starting its polling session. If the stored expiry has passed, it clears the expired browser session and presents the new-ticket form with an explanation that the customer can start a new conversation or contact Velox Support. Server-side token expiry enforcement remains authoritative.
 
 **Verification:** Both modified JavaScript files passed JavaScript syntax parsing and targeted source assertions. This is static verification only; no browser interaction, live ticket, email-delivery, expiry-boundary, or mobile test has been performed. Changes are on `launch-readiness-audit` only and are not deployed.
+
+
+## Support follow-up reliability batch — audit branch only
+
+- Admin ticket status update failures now remain visible inline in the support inbox; the selected status is restored without replacing the entire inbox view.
+- If a customer support link expires or is rejected while the conversation is open and polling, the widget now stops polling, clears the expired local session, and returns to the new-conversation form with an explanatory message. Server-side expiry checks remain authoritative.
+- Both `admin-support.js` and `support-widget.js` passed JavaScript syntax parsing and targeted source assertions after these changes.
+
+**Limitations:** Static verification only. No live API, database, browser, email, or mobile tests were performed. These changes remain on `launch-readiness-audit` and are not deployed.
