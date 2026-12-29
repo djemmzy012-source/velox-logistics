@@ -714,7 +714,7 @@ function formatShipmentTimestamp(value) {
     if (!value || value === "N/A") return "No update recorded";
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return String(value);
-    return date.toLocaleString("en-US",{month:"short",day:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:true}).replace(","," •");
+    const datePart=date.toLocaleDateString("en-US",{month:"short",day:"2-digit",year:"numeric"}); const timePart=date.toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit",hour12:true}); return `${datePart} • ${timePart}`;
 }
 function shipmentStatusOptions(ship) {
     return `<option value="pending" ${ship.status==='pending'?'selected':''}>Pending</option><option value="in_transit" ${ship.status==='in_transit'?'selected':''}>In Transit</option><option value="customs_hold" ${ship.status==='customs_hold'?'selected':''}>Customs Hold</option><option value="out_for_delivery" ${ship.status==='out_for_delivery'?'selected':''}>Out for Delivery</option><option value="delivered" ${ship.status==='delivered'?'selected':''}>Delivered</option>`;
