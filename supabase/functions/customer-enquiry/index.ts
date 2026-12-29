@@ -11,7 +11,7 @@ function response(body: Record<string, unknown>, status: number, origin: string 
     headers.set("Access-Control-Allow-Headers", "content-type");
     headers.set("Access-Control-Allow-Methods", "POST, OPTIONS");
   }
-  return new Response(JSON.stringify(body), { status, headers });
+  return new Response(status === 204 ? null : JSON.stringify(body), { status, headers });
 }
 function clean(value: unknown, max = 2000): string {
   return String(value ?? "").replace(/[\u0000-\u001F\u007F]/g, " ").trim().slice(0, max);
