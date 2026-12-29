@@ -219,7 +219,8 @@ Deno.serve(async (req: Request) => {
   const action = clean(body.action, 40);
   const formType = clean(body.type, 40);
   let rateLimit: { bucket: string; maximum: number } | null = null;
-  if (action === "ai_chat") rateLimit = { bucket: "support-ai-chat", maximum: 20 };\n  else if (action === "create_ticket") rateLimit = { bucket: "support-create", maximum: 4 };
+  if (action === "ai_chat") rateLimit = { bucket: "support-ai-chat", maximum: 20 };
+  else if (action === "create_ticket") rateLimit = { bucket: "support-create", maximum: 4 };
   else if (action === "customer_message") rateLimit = { bucket: "support-message", maximum: 12 };
   else if (action === "get_thread") rateLimit = { bucket: "support-thread", maximum: 150 };
   else if (!action && ["contact", "quote", "shipment"].includes(formType)) rateLimit = { bucket: `form-${formType}`, maximum: 5 };
