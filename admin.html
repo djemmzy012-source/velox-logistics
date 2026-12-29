@@ -551,6 +551,7 @@ html,body{min-height:100%;background:var(--vx-bg)!important;color:var(--vx-ink);
         const previous = {
             status: ship.status,
             approved: ship.approved,
+            approvedAt: ship.approvedAt,
             customsHold: ship.customsHold,
             holdReason: ship.holdReason,
             historyLength: ship.locationHistory.length
@@ -598,6 +599,7 @@ html,body{min-height:100%;background:var(--vx-bg)!important;color:var(--vx-ink);
         } catch (error) {
             ship.status = previous.status;
             ship.approved = previous.approved;
+            ship.approvedAt = previous.approvedAt;
             ship.customsHold = previous.customsHold;
             ship.holdReason = previous.holdReason;
             ship.locationHistory.length = previous.historyLength;
