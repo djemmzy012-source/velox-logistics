@@ -79,9 +79,60 @@ async function adminUser(req: Request) {
 }
 async function handleSupportAction(req: Request, body: Record<string,unknown>, origin: string | null) {
   const action = clean(body.action,40);
-  if (!["create_ticket","customer_message","get_thread","admin_reply","admin_status"].includes(action)) return null;
+  if (!["ai_chat","create_ticket","customer_message","get_thread","admin_reply","admin_status"].includes(action)) return null;
   const ticketNumber = clean(body.ticketNumber,40).toUpperCase();
   const message = clean(body.message,4000);
+  if (action === "ai_chat") {
+    const gatewayKey = Deno.env.get("AI_GATEWAY_API_KEY") || "";
+    if (!gatewayKey) return response({ error: "The AI assistant is being configured. Please create a support ticket or email support@veloxlogist.com." }, 503, origin);
+    const rawMessages = Array.isArray(body.messages) ? body.messages.slice(-10) : [];
+    const messages = rawMessages.flatMap((item) => {
+      if (!item || typeof item !== "object") return [];
+      const role = (item as Record<string, unknown>).role;
+      const content = clean((item as Record<string, unknown>).content, 2000);
+      if ((role !== "user" && role !== "assistant") || !content) return [];
+      return [{ role, content }];
+    });
+    if (!messages.length || messages[messages.length - 1].role !== "user" ||
+        messages.reduce((total, item) => total + item.content.length, 0) > 9000) {
+      return response({ error: "Please send a shorter message so I can help." }, 400, origin);
+    }
+    const systemPrompt = [
+      "You are the Velox Logistics virtual customer-care representative.",
+      "Be professional, warm, concise, and clear. Use plain language.",
+      "Help with general logistics services, shipment preparation, tracking guidance, support tickets, and how to contact Velox Logistics.",
+      "Never invent shipment status, prices, delivery dates, service coverage, warehouse addresses, policies, or completed actions.",
+      "You do not have access to live shipment records, billing systems, customer accounts, or ticket records. Never claim that you checked or changed them.",
+      "For live shipment status, direct the customer to https://veloxlogist.com/tracking.html and ask them to enter their tracking number.",
+      "For account-specific, payment, claims, missing shipment, or unresolved matters, offer a secure support ticket or support@veloxlogist.com.",
+      "Never ask customers to share passwords, full payment-card details, bank credentials, or one-time codes.",
+      "Do not promise a booking, pickup, refund, compensation, delivery time, or resolution.",
+      "If uncertain, say so and offer to connect the customer with the Velox support team."
+    ].join(" ");
+    try {
+      const completion = await fetch("https://ai-gateway.vercel.sh/v1/chat/completions", {
+        method: "POST",
+        headers: { "Authorization": `Bearer ${gatewayKey}`, "Content-Type": "application/json", "http-referer": "https://veloxlogist.com", "x-title": "Velox Logistics Customer Care" },
+        body: JSON.stringify({
+          model: "openai/gpt-5.4-mini",
+          messages: [{ role: "system", content: systemPrompt }, ...messages],
+          max_tokens: 450,
+          temperature: 0.25
+        }),
+        signal: AbortSignal.timeout(25000)
+      });
+      const result = await completion.json().catch(() => ({}));
+      const reply = clean(result?.choices?.[0]?.message?.content, 3000);
+      if (!completion.ok || !reply) {
+        console.error("Velox AI assistant request failed", { status: completion.status, code: result?.error?.code || null });
+        return response({ error: "I’m having trouble responding right now. Please try again or create a support ticket." }, 502, origin);
+      }
+      return response({ ok: true, reply }, 200, origin);
+    } catch (error) {
+      console.error("Velox AI assistant request timed out or failed");
+      return response({ error: "I’m temporarily unable to respond. Please try again or create a support ticket." }, 502, origin);
+    }
+  }
   if (action === "create_ticket") {
     const name=clean(body.name,120), email=clean(body.email,254).toLowerCase(), phone=clean(body.phone,60);
     const subject=clean(body.subject,180) || "Customer Support Request";
@@ -168,7 +219,7 @@ Deno.serve(async (req: Request) => {
   const action = clean(body.action, 40);
   const formType = clean(body.type, 40);
   let rateLimit: { bucket: string; maximum: number } | null = null;
-  if (action === "create_ticket") rateLimit = { bucket: "support-create", maximum: 4 };
+  if (action === "ai_chat") rateLimit = { bucket: "support-ai-chat", maximum: 20 };\n  else if (action === "create_ticket") rateLimit = { bucket: "support-create", maximum: 4 };
   else if (action === "customer_message") rateLimit = { bucket: "support-message", maximum: 12 };
   else if (action === "get_thread") rateLimit = { bucket: "support-thread", maximum: 150 };
   else if (!action && ["contact", "quote", "shipment"].includes(formType)) rateLimit = { bucket: `form-${formType}`, maximum: 5 };
