@@ -608,7 +608,7 @@ document.addEventListener("DOMContentLoaded",function(){
                     <!-- Form Actions -->
                     <div class="form-actions">
                         <button type="reset" class="btn btn-outline"><i class="fas fa-undo"></i> <span data-i18n="reset">Reset</span></button>
-                        <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Submit Shipment Request</button>
+                        <button type="button" id="submitShipmentRequest" class="btn btn-primary" onclick="submitShipment()"><i class="fas fa-paper-plane"></i> Submit Shipment Request</button>
                     </div>
                 <div style="position:absolute;left:-10000px" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div><input type="hidden" name="formStartedAt">
                 </form>
@@ -1417,6 +1417,11 @@ document.addEventListener("DOMContentLoaded", function() {
   if (!form) return;
   if (form.elements.formStartedAt) form.elements.formStartedAt.value = Date.now();
   form.addEventListener("submit", function(event) {
+    event.preventDefault();
+    submitShipment();
+  });
+  const submit = document.getElementById("submitShipmentRequest");
+  if (submit) submit.addEventListener("click", function(event) {
     event.preventDefault();
     submitShipment();
   });
