@@ -127,7 +127,7 @@ Deno.serve(async (req: Request) => {
     const trackingNumber = cleanText(body.tracking_number);
     const event = cleanText(body.event);
     if (!trackingNumber) return jsonResponse({ error: "Tracking number is required." }, 400);
-    if (!["created", "status_update"].includes(event)) {
+    if (!["created", "approved", "status_update"].includes(event)) {
       return jsonResponse({ error: "Unsupported notification event." }, 400);
     }
 
@@ -142,13 +142,23 @@ Deno.serve(async (req: Request) => {
     if (!shipmentRow?.data) return jsonResponse({ error: "Shipment not found." }, 404);
 
     const shipment = shipmentRow.data as Record<string, any>;
-    const recipients = [shipment.senderEmail, shipment.receiverEmail]
-      .filter((email): email is string => typeof email === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))
-      .map((email) => email.trim().toLowerCase())
-      .filter((email, index, all) => all.indexOf(email) === index);
+    const status = cleanText(shipment.status, "pending").toLowerCase().replace(/[\s-]+/g, "_");
+    const approved = shipment.approved === true || status !== "pending";
+    if (event === "approved" && !approved) {
+      return jsonResponse({ error: "This shipment has not been approved. No tracking notification was sent." }, 409);
+    }
+    if (event === "status_update" && !approved) {
+      return jsonResponse({ error: "Shipment is awaiting approval. Status notifications are disabled." }, 409);
+    }
+
+    const sender = typeof shipment.senderEmail === "string" ? shipment.senderEmail.trim().toLowerCase() : "";
+    const receiver = typeof shipment.receiverEmail === "string" ? shipment.receiverEmail.trim().toLowerCase() : "";
+    const validEmail = (email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    const recipients = (event === "created" || event === "approved" ? [sender] : [sender, receiver])
+      .filter((email, index, all) => validEmail(email) && all.indexOf(email) === index);
 
     if (!recipients.length) {
-      return jsonResponse({ error: "No valid sender or receiver email address is saved for this shipment." }, 400);
+      return jsonResponse({ error: "A valid sender email address is required for this notification." }, 400);
     }
 
     const customer = cleanText(shipment.customer || shipment.receiverName || shipment.senderName, "Valued Customer");
@@ -156,9 +166,9 @@ Deno.serve(async (req: Request) => {
     const destination = [shipment.toCity, shipment.toCountry].filter(Boolean).join(", ") || "Awaiting confirmation";
     const service = cleanText(shipment.service, "Standard");
     const weight = shipment.weight ? cleanText(shipment.weight) + " kg" : "Not specified";
-    const status = cleanText(shipment.status, "pending").toLowerCase().replace(/[\s-]+/g, "_");
     const statusLabel = formatStatus(status);
     const isCreated = event === "created";
+    const isApproved = event === "approved";
 
     const messages: Record<string, { subject: string; heading: string; message: string; next: string }> = {
       pending: {
@@ -199,13 +209,21 @@ Deno.serve(async (req: Request) => {
       message: "Your shipment record has received a new status update.",
       next: "Use your tracking reference to follow your shipment's progress or contact our support team.",
     };
-    const heading = isCreated ? "Your shipment has been registered" : notice.heading;
+    const heading = isCreated
+      ? "We have received your shipment request"
+      : isApproved
+        ? "Your shipment has been approved"
+        : notice.heading;
     const message = isCreated
-      ? "Thank you for choosing Velox Logistics. Your shipment has been registered in our tracking system."
-      : notice.message;
+      ? "Thank you for choosing Velox Logistics. We have received your shipment details and our team will review them. Your shipment is not yet approved, and tracking information will be issued after approval."
+      : isApproved
+        ? "Your shipment request has been reviewed and approved. Your tracking number is now active, and you can use the tracking link below to follow its progress."
+        : notice.message;
     const subject = isCreated
-      ? `Velox Logistics | Shipment Created - ${trackingNumber}`
-      : `Velox Logistics | ${notice.subject} - ${trackingNumber}`;
+      ? "Velox Logistics | Shipment Request Received"
+      : isApproved
+        ? `Velox Logistics | Shipment Approved - ${trackingNumber}`
+        : `Velox Logistics | ${notice.subject} - ${trackingNumber}`;
 
     const history = Array.isArray(shipment.locationHistory) ? shipment.locationHistory : [];
     const historyRows = history.slice(-6).map((item: Record<string, any>) => {
@@ -235,15 +253,20 @@ Deno.serve(async (req: Request) => {
       ? `<p style="margin:12px 0;color:#263445;"><strong>Additional information:</strong> ${escapeHtml(shipment.holdReason)}</p>`
       : "";
 
-    const html = `<!doctype html><html><body style="margin:0;padding:0;background:#f3f6fa;font-family:Arial,Helvetica,sans-serif;color:#263445;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;"><tr><td align="center" style="padding:28px 18px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;border-collapse:separate;border-spacing:0;background:#ffffff;border:1px solid #dce4ee;border-radius:14px;overflow:hidden;box-shadow:0 4px 18px rgba(20,45,75,0.08);"><tr><td style="padding:24px 26px 20px;border-bottom:3px solid #173b63;background:#ffffff;"><img src="${logoUrl}" alt="Velox Logistics" width="168" style="display:block;width:168px;max-width:100%;height:auto;"></td></tr><tr><td style="padding:28px 26px 8px;"><p style="margin:0 0 12px;font-size:14px;">Dear ${safeCustomer},</p><h1 style="margin:0 0 12px;font-size:23px;line-height:1.3;color:#173b63;">${safeHeading}</h1><p style="margin:0;font-size:15px;line-height:1.7;">${safeMessage}</p></td></tr><tr><td style="padding:22px 26px 8px;"><h2 style="margin:0 0 12px;font-size:16px;color:#173b63;">Shipment information</h2><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;"><tr><td style="padding:9px 0;border-bottom:1px solid #e8edf2;color:#68778a;font-size:13px;">Tracking number</td><td align="right" style="padding:9px 0;border-bottom:1px solid #e8edf2;font-size:14px;font-weight:bold;">${safeTracking}</td></tr><tr><td style="padding:9px 0;border-bottom:1px solid #e8edf2;color:#68778a;font-size:13px;">Current status</td><td align="right" style="padding:9px 0;border-bottom:1px solid #e8edf2;font-size:14px;font-weight:bold;">${safeStatus}</td></tr><tr><td style="padding:9px 0;border-bottom:1px solid #e8edf2;color:#68778a;font-size:13px;">Origin</td><td align="right" style="padding:9px 0;border-bottom:1px solid #e8edf2;font-size:14px;">${safeOrigin}</td></tr><tr><td style="padding:9px 0;border-bottom:1px solid #e8edf2;color:#68778a;font-size:13px;">Destination</td><td align="right" style="padding:9px 0;border-bottom:1px solid #e8edf2;font-size:14px;">${safeDestination}</td></tr><tr><td style="padding:9px 0;border-bottom:1px solid #e8edf2;color:#68778a;font-size:13px;">Service</td><td align="right" style="padding:9px 0;border-bottom:1px solid #e8edf2;font-size:14px;">${safeService}</td></tr><tr><td style="padding:9px 0;border-bottom:1px solid #e8edf2;color:#68778a;font-size:13px;">Package weight</td><td align="right" style="padding:9px 0;border-bottom:1px solid #e8edf2;font-size:14px;">${safeWeight}</td></tr></table>${historyHtml}${holdReason}<p style="margin:24px 0 8px;padding:16px 18px;background:#f5f8fc;border-left:3px solid #173b63;border-radius:6px;font-size:14px;line-height:1.7;">${safeNext}</p><p style="margin:22px 0 28px;"><a href="${trackingUrl}" style="display:inline-block;color:#ffffff;background:#173b63;text-decoration:none;padding:12px 20px;font-size:14px;font-weight:bold;">Track your shipment</a></p><div style="border-top:1px solid #e8edf2;padding:20px 0 4px;font-size:12px;line-height:1.8;color:#68778a;">Velox Logistics<br><a href="https://veloxlogist.com" style="color:#173b63;">veloxlogist.com</a><br><a href="mailto:support@veloxlogist.com" style="color:#173b63;">support@veloxlogist.com</a><br>+1 (559) 508-3927</div></td></tr></table></td></tr></table></body></html>`;
+    const shipmentDetails = `<tr><td style="padding:9px 0;border-bottom:1px solid #e8edf2;color:#68778a;font-size:13px;">Origin</td><td align="right" style="padding:9px 0;border-bottom:1px solid #e8edf2;font-size:14px;">${safeOrigin}</td></tr><tr><td style="padding:9px 0;border-bottom:1px solid #e8edf2;color:#68778a;font-size:13px;">Destination</td><td align="right" style="padding:9px 0;border-bottom:1px solid #e8edf2;font-size:14px;">${safeDestination}</td></tr><tr><td style="padding:9px 0;border-bottom:1px solid #e8edf2;color:#68778a;font-size:13px;">Service</td><td align="right" style="padding:9px 0;border-bottom:1px solid #e8edf2;font-size:14px;">${safeService}</td></tr><tr><td style="padding:9px 0;border-bottom:1px solid #e8edf2;color:#68778a;font-size:13px;">Package weight</td><td align="right" style="padding:9px 0;border-bottom:1px solid #e8edf2;font-size:14px;">${safeWeight}</td></tr>`;
+    const trackingDetails = isCreated ? "" : `<tr><td style="padding:9px 0;border-bottom:1px solid #e8edf2;color:#68778a;font-size:13px;">Tracking number</td><td align="right" style="padding:9px 0;border-bottom:1px solid #e8edf2;font-size:14px;font-weight:bold;">${safeTracking}</td></tr><tr><td style="padding:9px 0;border-bottom:1px solid #e8edf2;color:#68778a;font-size:13px;">Current status</td><td align="right" style="padding:9px 0;border-bottom:1px solid #e8edf2;font-size:14px;font-weight:bold;">${safeStatus}</td></tr>`;
+    const trackingAction = isCreated ? "" : `<p style="margin:22px 0 28px;"><a href="${trackingUrl}" style="display:inline-block;color:#ffffff;background:#173b63;text-decoration:none;padding:12px 20px;font-size:14px;font-weight:bold;">Track your shipment</a></p>`;
+    const html = `<!doctype html><html><body style="margin:0;padding:0;background:#f3f6fa;font-family:Arial,Helvetica,sans-serif;color:#263445;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;"><tr><td align="center" style="padding:28px 18px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;border-collapse:separate;border-spacing:0;background:#ffffff;border:1px solid #dce4ee;border-radius:14px;overflow:hidden;box-shadow:0 4px 18px rgba(20,45,75,0.08);"><tr><td style="padding:24px 26px 20px;border-bottom:3px solid #173b63;background:#ffffff;"><img src="${logoUrl}" alt="Velox Logistics" width="168" style="display:block;width:168px;max-width:100%;height:auto;"></td></tr><tr><td style="padding:28px 26px 8px;"><p style="margin:0 0 12px;font-size:14px;">Dear ${safeCustomer},</p><h1 style="margin:0 0 12px;font-size:23px;line-height:1.3;color:#173b63;">${safeHeading}</h1><p style="margin:0;font-size:15px;line-height:1.7;">${safeMessage}</p></td></tr><tr><td style="padding:22px 26px 8px;"><h2 style="margin:0 0 12px;font-size:16px;color:#173b63;">${isCreated ? "Request details" : "Shipment information"}</h2><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">${trackingDetails}${shipmentDetails}</table>${isCreated ? "" : historyHtml}${isCreated ? "" : holdReason}<p style="margin:24px 0 8px;padding:16px 18px;background:#f5f8fc;border-left:3px solid #173b63;border-radius:6px;font-size:14px;line-height:1.7;">${escapeHtml(isCreated ? "Our team will contact you once the review is complete. No tracking number or shipment receipt has been issued at this stage." : notice.next)}</p>${trackingAction}<div style="border-top:1px solid #e8edf2;padding:20px 0 4px;font-size:12px;line-height:1.8;color:#68778a;">Velox Logistics<br><a href="https://veloxlogist.com" style="color:#173b63;">veloxlogist.com</a><br><a href="mailto:support@veloxlogist.com" style="color:#173b63;">support@veloxlogist.com</a><br>+1 (559) 508-3927</div></td></tr></table></td></tr></table></body></html>`;
 
     const textBody = [
-      `Dear ${customer},`, "", heading, "", message, "", "SHIPMENT INFORMATION",
-      `Tracking Number: ${trackingNumber}`, `Current Status: ${statusLabel}`,
+      `Dear ${customer},`, "", heading, "", message, "",
+      isCreated ? "REQUEST DETAILS" : "SHIPMENT INFORMATION",
+      ...(isCreated ? [] : [`Tracking Number: ${trackingNumber}`, `Current Status: ${statusLabel}`]),
       `Origin: ${origin}`, `Destination: ${destination}`, `Service: ${service}`,
       `Package Weight: ${weight}`, "",
-      ...historyRows.flatMap((row) => [`${row.label}: ${row.place}${row.date ? " - " + row.date : ""}`]),
-      "", notice.next, "", `Track your shipment: ${trackingUrl}`, "",
+      ...(isCreated ? [] : historyRows.flatMap((row) => [`${row.label}: ${row.place}${row.date ? " - " + row.date : ""}`])),
+      "", isCreated ? "Our team will contact you once the review is complete. No tracking number or shipment receipt has been issued at this stage." : notice.next,
+      ...(isCreated ? [] : ["", `Track your shipment: ${trackingUrl}`]), "",
       "Velox Logistics", "https://veloxlogist.com", "support@veloxlogist.com", "+1 (559) 508-3927",
     ].join("\n");
 
