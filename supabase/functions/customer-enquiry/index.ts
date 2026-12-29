@@ -3,7 +3,6 @@ const supportInbox = "support@veloxlogist.com";
 const billingInbox = "billing@veloxlogist.com";
 const fromAddress = "Velox Logistics Website <tracking@veloxlogist.com>";
 const logoUrl = "https://veloxlogist.com/Velox-Logistics-Logo-Email.png";
-const recentRequests = new Map();
 
 function response(body: Record<string, unknown>, status: number, origin: string | null) {
   const headers = new Headers({ "Content-Type": "application/json", "Vary": "Origin" });
@@ -33,6 +32,16 @@ async function dbRequest(path: string, method = "GET", payload?: unknown, extra:
   const data = await result.json().catch(() => null);
   if (!result.ok) throw new Error(data?.message || "Support database request failed.");
   return data;
+}
+async function consumeRateLimit(ip: string, action: string, maxRequests: number, windowSeconds = 600): Promise<boolean> {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${action}:${ip}`));
+  const bucketKey = Array.from(new Uint8Array(digest)).map(x => x.toString(16).padStart(2, "0")).join("");
+  const allowed = await dbRequest("rpc/consume_customer_enquiry_rate_limit", "POST", {
+    p_bucket_key: bucketKey,
+    p_window_seconds: windowSeconds,
+    p_max_requests: maxRequests
+  });
+  return allowed === true;
 }
 async function hashToken(token: string) {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token));
@@ -138,8 +147,6 @@ Deno.serve(async (req: Request) => {
 
   const ip = req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   const now = Date.now();
-  const previous = recentRequests.get(ip) || 0;
-  if (now - previous < 2000) return response({ error: "Please wait before submitting another request." }, 429, origin);
 
   let body: Record<string, unknown>;
   try {
@@ -149,6 +156,25 @@ Deno.serve(async (req: Request) => {
   } catch { return response({ error: "Invalid submission." }, 400, origin); }
 
   if (clean(body.website, 200)) return response({ ok: true }, 200, origin);
+
+  const action = clean(body.action, 40);
+  const formType = clean(body.type, 40);
+  let rateLimit: { bucket: string; maximum: number } | null = null;
+  if (action === "create_ticket") rateLimit = { bucket: "support-create", maximum: 4 };
+  else if (action === "customer_message") rateLimit = { bucket: "support-message", maximum: 12 };
+  else if (action === "get_thread") rateLimit = { bucket: "support-thread", maximum: 60 };
+  else if (!action && ["contact", "quote", "shipment"].includes(formType)) rateLimit = { bucket: `form-${formType}`, maximum: 5 };
+
+  if (rateLimit) {
+    try {
+      const allowed = await consumeRateLimit(ip, rateLimit.bucket, rateLimit.maximum, 600);
+      if (!allowed) return response({ error: "Too many requests. Please wait a few minutes and try again." }, 429, origin);
+    } catch (error) {
+      console.error("Customer enquiry rate limiter unavailable", error);
+      return response({ error: "We are temporarily unable to accept submissions. Please try again shortly." }, 503, origin);
+    }
+  }
+
   const supportResult = await handleSupportAction(req, body, origin);
   if (supportResult) return supportResult;
   const startedAt = Number(body.formStartedAt || 0);
@@ -203,8 +229,6 @@ Velox Logistics · ${type === "shipment" ? "Billing Team" : "Customer Support"}`
   const apiKey = Deno.env.get("RESEND_API_KEY");
   if (!apiKey) return response({ error: "The support email service is temporarily unavailable. Please try again later." }, 503, origin);
 
-  recentRequests.set(ip, now);
-  for (const [key, timestamp] of recentRequests) if (now - timestamp > 60000) recentRequests.delete(key);
   try {
     const recipient = type === "shipment" ? billingInbox : supportInbox;
     const sent = await fetch("https://api.resend.com/emails", {
