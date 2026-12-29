@@ -583,9 +583,9 @@ html,body{min-height:100%;background:var(--vx-bg)!important;color:var(--vx-ink);
     };
     function renderDashboard() {
         const total = shipments.length;
-        const customHold = shipments.filter(s => s.customsHold || s.status === "customs_hold").length;
-        const pendingClaims = claims.filter(c => c.status === "pending").length;
-        const openComplaints = complaints.filter(c => c.status === "open").length;
+        const held = shipments.filter(s => s.customsHold || s.status === "customs_hold");
+        const pendingClaims = claims.filter(c => c.status === "pending");
+        const openComplaints = complaints.filter(c => c.status === "open");
         const panel = document.getElementById("dynamicPanel");
         const statusCounts = Object.fromEntries(Object.keys(shipmentStatusMeta).map(key => [key, 0]));
         shipments.forEach(ship => { const key = Object.prototype.hasOwnProperty.call(statusCounts, ship.status) ? ship.status : "pending"; statusCounts[key]++; });
@@ -593,12 +593,45 @@ html,body{min-height:100%;background:var(--vx-bg)!important;color:var(--vx-ink);
             const count = statusCounts[key], percent = total ? Math.round(count / total * 100) : 0;
             return `<button type="button" class="status-legend-item" data-status-filter="${key}" aria-label="Show ${meta.label}: ${count} shipments, ${percent} percent"><span class="status-legend-dot" style="background:${meta.color}"></span><span class="status-legend-name">${meta.label}</span><strong>${count}</strong><small>${percent}%</small></button>`;
         }).join("");
+
+        const countryMap = new Map();
+        shipments.forEach(ship => {
+            [[ship.fromCountry,"Origin"],[ship.toCountry,"Destination"]].forEach(([raw,kind]) => {
+                const country = String(raw || "").trim();
+                if (!country) return;
+                const key = country.toLowerCase();
+                if (!countryMap.has(key)) countryMap.set(key,{name:country,origins:0,destinations:0,total:0,delivered:0});
+                const item = countryMap.get(key);
+                item.total++;
+                if (kind === "Origin") item.origins++; else item.destinations++;
+                if (ship.status === "delivered") item.delivered++;
+            });
+        });
+        const countryRows = [...countryMap.values()].sort((a,b)=>b.total-a.total || a.name.localeCompare(b.name)).slice(0,6);
+        const countryMarkup = countryRows.map(item => {
+            const share = item.total ? Math.round(item.delivered/item.total*100) : 0;
+            return `<div class="global-country-row"><div class="global-country-name"><strong>${invoiceEscape(item.name)}</strong><small>${item.origins} origin · ${item.destinations} destination</small></div><div class="global-country-bar"><i style="width:${total?Math.round(item.total/Math.max(...countryRows.map(x=>x.total))*100):0}%"></i></div><div class="global-country-count"><strong>${item.total}</strong><small>${share}% delivered</small></div></div>`;
+        }).join("");
+
+        const exceptions = [
+            ...held.map(ship=>({ship,kind:"Customs hold",detail:ship.holdReason || "Customs hold reason not recorded",tone:"amber"})),
+            ...shipments.filter(ship=>!ship.fromCountry || !ship.toCountry).map(ship=>({ship,kind:"Route details incomplete",detail:"Origin or destination country is missing",tone:"red"})),
+            ...shipments.filter(ship=>{const loc=getCurrentLocation(ship);return !loc.city || loc.city==="Unknown" || !loc.country || loc.country==="Unknown";}).map(ship=>({ship,kind:"Location update missing",detail:"No current location is recorded in shipment history",tone:"red"}))
+        ];
+        const exceptionMarkup = exceptions.slice(0,7).map(item=>`<button type="button" class="global-exception-row" data-exception-id="${invoiceEscape(item.ship.id)}"><span class="global-exception-icon ${item.tone}"><i class="fas ${item.tone==="amber"?"fa-passport":"fa-triangle-exclamation"}"></i></span><span class="global-exception-copy"><strong>${invoiceEscape(item.ship.trackingNumber || "Shipment record")}</strong><small>${invoiceEscape(item.kind)} · ${invoiceEscape(item.detail)}</small></span><i class="fas fa-chevron-right"></i></button>`).join("");
+        const careMarkup = [
+            {label:"Claims awaiting review",count:pendingClaims.length,nav:"claims",icon:"fa-file-invoice",tone:"blue"},
+            {label:"Open customer complaints",count:openComplaints.length,nav:"complaints",icon:"fa-headset",tone:"purple"},
+            {label:"Claims approved",count:claims.filter(c=>c.status==="approved").length,nav:"claims",icon:"fa-circle-check",tone:"green"},
+            {label:"Claims rejected",count:claims.filter(c=>c.status==="rejected").length,nav:"claims",icon:"fa-circle-xmark",tone:"red"}
+        ].map(item=>`<button type="button" class="global-care-row" data-care-nav="${item.nav}"><span class="global-care-icon ${item.tone}"><i class="fas ${item.icon}"></i></span><span>${item.label}</span><strong>${item.count}</strong><i class="fas fa-chevron-right"></i></button>`).join("");
+
         panel.innerHTML = `
             <div class="dashboard-kpi-grid">
                 <button type="button" class="dashboard-kpi-card" data-dashboard-nav="shipments"><span><small>Total Shipments</small><strong>${total}</strong><em>View shipment records</em></span><i class="fas fa-box kpi-icon kpi-red"></i></button>
-                <button type="button" class="dashboard-kpi-card" data-dashboard-filter="customs_hold"><span><small>Customs Hold</small><strong>${customHold}</strong><em>Review held shipments</em></span><i class="fas fa-file-contract kpi-icon kpi-amber"></i></button>
-                <button type="button" class="dashboard-kpi-card" data-dashboard-nav="claims"><span><small>Pending Claims</small><strong>${pendingClaims}</strong><em>Review open claims</em></span><i class="fas fa-file-invoice-dollar kpi-icon kpi-blue"></i></button>
-                <button type="button" class="dashboard-kpi-card" data-dashboard-nav="complaints"><span><small>Open Complaints</small><strong>${openComplaints}</strong><em>Review customer issues</em></span><i class="fas fa-comment-dots kpi-icon kpi-purple"></i></button>
+                <button type="button" class="dashboard-kpi-card" data-dashboard-filter="customs_hold"><span><small>Customs Hold</small><strong>${held.length}</strong><em>Review held shipments</em></span><i class="fas fa-file-contract kpi-icon kpi-amber"></i></button>
+                <button type="button" class="dashboard-kpi-card" data-dashboard-nav="claims"><span><small>Pending Claims</small><strong>${pendingClaims.length}</strong><em>Review open claims</em></span><i class="fas fa-file-invoice-dollar kpi-icon kpi-blue"></i></button>
+                <button type="button" class="dashboard-kpi-card" data-dashboard-nav="complaints"><span><small>Open Complaints</small><strong>${openComplaints.length}</strong><em>Review customer issues</em></span><i class="fas fa-comment-dots kpi-icon kpi-purple"></i></button>
             </div>
             <div class="dashboard-content-grid">
                 <section class="dashboard-panel status-chart-panel"><div class="dashboard-panel-heading"><div><span class="shipment-eyebrow">OPERATIONS OVERVIEW</span><h3>Shipment Status</h3></div><span class="dashboard-panel-note">Current distribution</span></div>
@@ -609,8 +642,19 @@ html,body{min-height:100%;background:var(--vx-bg)!important;color:var(--vx-ink);
                     <div class="dashboard-activity-list">${auditLogs.slice(0,8).map(l=>`<div><time>${invoiceEscape(formatShipmentTimestamp(l.timestamp))}</time><span>${invoiceEscape(l.action)}</span></div>`).join("") || '<p class="dashboard-empty">No recent activity recorded.</p>'}</div><button id="clearAuditBtn" class="dashboard-clear-logs" type="button">Clear activity logs</button>
                 </section>
             </div>
+            <div class="global-ops-grid">
+                <section class="dashboard-panel global-ops-panel"><div class="dashboard-panel-heading"><div><span class="shipment-eyebrow">NETWORK FOOTPRINT</span><h3>Country activity</h3></div><span class="dashboard-panel-note">Based on recorded routes</span></div>
+                    ${countryMarkup || '<p class="dashboard-empty">Country activity will appear when shipment routes are recorded.</p>'}
+                    <p class="global-ops-footnote">Counts represent shipment records mentioning each country as an origin or destination. Delivered share is the proportion of those records currently marked delivered; it is not a transit-time or service-quality score.</p>
+                </section>
+                <section class="dashboard-panel global-ops-panel"><div class="dashboard-panel-heading"><div><span class="shipment-eyebrow">EXCEPTIONS & FOLLOW-UP</span><h3>Shipment attention queue</h3></div><span class="global-count-pill">${exceptions.length} flagged</span></div>
+                    ${exceptionMarkup || '<p class="dashboard-empty">No recorded shipment exceptions require attention.</p>'}
+                    <p class="global-ops-footnote">Flags are generated from recorded customs holds and missing route or location details.</p>
+                </section>
+            </div>
+            <section class="dashboard-panel global-care-panel"><div class="dashboard-panel-heading"><div><span class="shipment-eyebrow">CUSTOMER EXPERIENCE</span><h3>Customer care workload</h3></div><span class="dashboard-panel-note">Current case records</span></div><div class="global-care-grid">${careMarkup}</div><p class="global-ops-footnote">Claim decisions shown here are administrative records and do not initiate or confirm payments.</p></section>
             <section class="dashboard-panel dashboard-customs-panel"><div class="dashboard-panel-heading"><div><span class="shipment-eyebrow">ATTENTION REQUIRED</span><h3>Customs Alerts</h3></div><button type="button" class="dashboard-text-link" data-dashboard-nav="customs">View customs queue <i class="fas fa-arrow-right"></i></button></div>
-                ${shipments.filter(s=>s.customsHold || s.status==="customs_hold").map(s=>`<div class="dashboard-customs-alert"><span><strong>${invoiceEscape(s.trackingNumber)}</strong><small>${invoiceEscape(s.holdReason || "Customs review in progress")}</small></span><button class="releaseCustomsBtn" type="button" data-id="${s.id}">Release</button></div>`).join("") || '<p class="dashboard-empty">No shipments are currently on customs hold.</p>'}
+                ${held.map(s=>`<div class="dashboard-customs-alert"><span><strong>${invoiceEscape(s.trackingNumber)}</strong><small>${invoiceEscape(s.holdReason || "Customs review in progress")}</small></span><button class="releaseCustomsBtn" type="button" data-id="${s.id}">Release</button></div>`).join("") || '<p class="dashboard-empty">No shipments are currently on customs hold.</p>'}
             </section>`;
         if (statusChartInstance) statusChartInstance.destroy();
         const ctx = document.getElementById("statusChart")?.getContext("2d");
@@ -621,7 +665,9 @@ html,body{min-height:100%;background:var(--vx-bg)!important;color:var(--vx-ink);
         });
         panel.querySelectorAll("[data-dashboard-nav]").forEach(button=>button.addEventListener("click",()=>loadNav(button.dataset.dashboardNav)));
         panel.querySelectorAll("[data-status-filter], [data-dashboard-filter]").forEach(button=>button.addEventListener("click",()=>loadNav("shipments",button.dataset.statusFilter || button.dataset.dashboardFilter)));
-        panel.querySelectorAll(".releaseCustomsBtn").forEach(btn=>btn.addEventListener("click",async()=>{const ship=shipments.find(s=>s.id===parseInt(btn.dataset.id,10));if(ship){const ok=await updateShipmentStatus(ship,"in_transit");if(ok){renderDashboard();showToast("Released from customs");}}}));
+        panel.querySelectorAll("[data-care-nav]").forEach(button=>button.addEventListener("click",()=>loadNav(button.dataset.careNav)));
+        panel.querySelectorAll("[data-exception-id]").forEach(button=>button.addEventListener("click",()=>loadNav("shipments")));
+        panel.querySelectorAll(".releaseCustomsBtn").forEach(btn=>btn.addEventListener("click",async()=>{const ship=shipments.find(s=>String(s.id)===btn.dataset.id);if(ship){const ok=await updateShipmentStatus(ship,"in_transit");if(ok){renderDashboard();showToast("Released from customs");}}}));
         document.getElementById("clearAuditBtn")?.addEventListener("click",()=>{auditLogs=[];addLog("Logs cleared");renderDashboard();});
     }
 
@@ -695,7 +741,38 @@ th,td{border:1px solid #d9e0e9;padding:10px;text-align:left;vertical-align:top}
 th{background:#172b4d;color:#fff;font-size:9px;text-transform:uppercase;letter-spacing:.5px}
 tbody tr:nth-child(even){background:#f5f7fa}
 .footer{margin-top:25px;border-top:2px solid #172b4d;padding-top:13px;color:#64748b;text-align:center;line-height:1.6}
-@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}.top,.paid,th{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style></head><body>
+@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}.top,.paid,th{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+/* GLOBAL OPERATIONS OVERVIEW */
+.global-ops-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+.global-ops-panel{min-width:0}
+.global-country-row{display:grid;grid-template-columns:minmax(110px,1.1fr) minmax(65px,1fr) 76px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #edf0f4}
+.global-country-row:last-of-type{border-bottom:0}
+.global-country-name,.global-country-count{display:flex;flex-direction:column;gap:3px;min-width:0}
+.global-country-name strong{font-size:12px;color:#24364c;overflow-wrap:anywhere}
+.global-country-name small,.global-country-count small{font-size:9px;color:#8792a1}
+.global-country-count{text-align:right}.global-country-count strong{font-size:13px;color:#142b49}
+.global-country-bar{height:7px;border-radius:99px;background:#edf1f5;overflow:hidden}
+.global-country-bar i{display:block;height:100%;border-radius:99px;background:#b62936}
+.global-ops-footnote{margin:12px 0 0;color:#8792a1;font-size:9px;line-height:1.55}
+.global-count-pill{display:inline-flex;align-items:center;padding:5px 9px;border-radius:99px;background:#fff4e2;color:#8b570b;font-size:10px;font-weight:750;white-space:nowrap}
+.global-exception-row{display:flex;align-items:center;gap:10px;width:100%;padding:11px 0;text-align:left;background:transparent;border:0;border-bottom:1px solid #edf0f4;border-radius:0!important}
+.global-exception-row:last-of-type{border-bottom:0}
+.global-exception-icon,.global-care-icon{width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;border-radius:9px;font-size:12px}
+.global-exception-icon.amber{background:#fff3dc;color:#a96b0a}.global-exception-icon.red{background:#fff0f1;color:#b62936}
+.global-exception-copy{display:flex;flex:1;flex-direction:column;gap:4px;min-width:0}
+.global-exception-copy strong{font-size:11px;color:#23364c}.global-exception-copy small{font-size:9px;color:#7a8797;line-height:1.4}
+.global-exception-row>i{font-size:10px;color:#a2adba}
+.global-care-panel{margin-top:16px}
+.global-care-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.global-care-row{display:flex;align-items:center;gap:9px;min-width:0;padding:12px;background:#fafbfd;border:1px solid #edf0f4;border-radius:9px!important;text-align:left;color:#405066}
+.global-care-row>span:nth-child(2){flex:1;font-size:10px;font-weight:650;line-height:1.35}
+.global-care-row>strong{font-size:17px;color:#142b49}
+.global-care-row>i{font-size:9px;color:#9aa5b3}
+.global-care-icon.blue{background:#edf4ff;color:#2563eb}.global-care-icon.purple{background:#f3efff;color:#7c3aed}.global-care-icon.green{background:#e9f6ef;color:#16804a}.global-care-icon.red{background:#fff0f1;color:#b62936}
+@media(max-width:900px){.global-ops-grid{grid-template-columns:1fr}.global-care-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.global-country-row{grid-template-columns:minmax(100px,1fr) minmax(48px,.8fr) 65px;gap:8px}.global-care-grid{grid-template-columns:1fr}.global-care-row{padding:11px}}
+
+</style></head><body>
     <div class="top"><div style="display:flex;align-items:center;gap:14px"><img src="${new URL("Velox-Logistics-Logo.svg", window.location.href).href}" alt="Velox Logistics Logo" style="width:58px;height:58px;object-fit:contain;border-radius:8px;background:#fff;padding:3px"><div><h1>VELOX LOGISTICS</h1><div class="muted">SHIPMENT INVOICE &amp; TRACKING</div></div></div>
     <div style="text-align:right"><div class="label">Payment status</div><div class="${paymentStatus === "PAID" ? "paid" : "unpaid"}">${invoiceEscape(paymentStatus)}</div></div></div>
     <div class="grid">
