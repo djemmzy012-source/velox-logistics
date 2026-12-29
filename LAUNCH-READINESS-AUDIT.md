@@ -94,3 +94,17 @@ The customer-enquiry rate-limit remediation has now been prepared in source cont
 
 The limiter table requires periodic cleanup of expired buckets. Configure an approved scheduled cleanup after deployment and monitor table growth.
 
+
+
+## Public shipment tracking RPC review
+
+Reviewed the live definition and grants for `public.track_shipment(text)`:
+
+- It is `SECURITY DEFINER` and executable by `anon` and `authenticated`, which is why the Supabase advisor flags it.
+- The function uses a fixed search path and explicitly reads `public.shipments`.
+- It returns a narrow projection: tracking number, origin/destination countries, weight, service, status, and location-history city/country/timestamp/event. It does not return customer name, email, phone, or the raw shipment JSON.
+- The `shipments` table has RLS enabled and its only inspected policy grants row access to authenticated users who are members of `admin_users`. Direct table grants were present for `authenticated` and `service_role`, not `anon`.
+- Neither `anon` nor `authenticated` can create objects in the `public` schema.
+
+**Decision:** Do not blindly revoke public execution: unauthenticated tracking appears to be an intentional customer-facing feature, and doing so may break the website. Keep the narrow RPC projection, but verify tracking-number unpredictability/entropy, prevent sensitive location-history values from being stored, and add request throttling/monitoring at the edge. Revisit whether `authenticated` needs execute separately. The RPC has not been changed.
+
