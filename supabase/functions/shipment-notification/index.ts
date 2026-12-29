@@ -277,7 +277,9 @@ Deno.serve(async (req: Request) => {
         method: "POST",
         headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
         body: JSON.stringify({
-          from: "Velox Logistics <tracking@veloxlogist.com>",
+          from: isCreated
+            ? "Velox Logistics Shipment Desk <info@veloxlogist.com>"
+            : "Velox Logistics Tracking & Trace <tracking@veloxlogist.com>",
           reply_to: "support@veloxlogist.com",
           to: [recipient],
           subject,
@@ -318,7 +320,7 @@ Deno.serve(async (req: Request) => {
       message: "Shipment notification accepted for delivery.",
       tracking_number: trackingNumber,
       shipment_status: status,
-      notification_type: isCreated ? "Shipment Created" : notice.subject,
+      notification_type: isCreated ? "Shipment Request Received" : isApproved ? "Shipment Approved" : notice.subject,
       recipient_count: recipients.length,
       sent_count: sentCount,
       email_ids: deliveryResults.map((result) => result.id),
