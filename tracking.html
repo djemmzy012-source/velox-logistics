@@ -2912,7 +2912,12 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
                 `;
             });
 
-            const hasCoords = (order.fromLat != null && order.toLat != null);
+            const validCoordinate = value => value !== null && value !== undefined &&
+                value !== '' && Number.isFinite(Number(value));
+            const hasCoords = validCoordinate(order.fromLat) && validCoordinate(order.fromLng) &&
+                validCoordinate(order.toLat) && validCoordinate(order.toLng) &&
+                Math.abs(Number(order.fromLat)) <= 90 && Math.abs(Number(order.toLat)) <= 90 &&
+                Math.abs(Number(order.fromLng)) <= 180 && Math.abs(Number(order.toLng)) <= 180;
             let mapHTML = '';
             if (hasCoords) {
                 mapHTML = `
@@ -2921,7 +2926,7 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
                         <div class="map-overlay">
                             <div class="status">
                                 <span class="dot"></span>
-                                <span>Route Overview&nbsp; ${order.fromCountry} &rarr; ${order.toCountry}</span>
+                                <span>Route Overview&nbsp; ${escapeHTML(order.fromCountry)} &rarr; ${escapeHTML(order.toCountry)}</span>
                             </div>
                             <span>Route details are based on the shipment information available</span>
                         </div>
@@ -3006,6 +3011,8 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
             const centerLat = (order.fromLat + order.toLat) / 2;
             const centerLng = (order.fromLng + order.toLng) / 2;
 
+            if (typeof L === 'undefined' || !Number.isFinite(centerLat) || !Number.isFinite(centerLng)) return;
+
             mapInstance = L.map('trackingMap', {
                 center: [centerLat, centerLng],
                 zoom: 4,
@@ -3020,12 +3027,12 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
 
             L.marker([order.fromLat, order.fromLng])
                 .addTo(mapInstance)
-                .bindPopup(`<strong>Origin:</strong> ${order.fromCountry}`)
+                .bindPopup(`<strong>Origin:</strong> ${escapeHTML(order.fromCountry)}`)
                 .openPopup();
 
             L.marker([order.toLat, order.toLng])
                 .addTo(mapInstance)
-                .bindPopup(`<strong>Destination:</strong> ${order.toCountry}`);
+                .bindPopup(`<strong>Destination:</strong> ${escapeHTML(order.toCountry)}`);
 
             const latlngs = [
                 [order.fromLat, order.fromLng],
@@ -3077,12 +3084,23 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
                             const candidate = JSON.parse(stored);
                             const age = Date.now() - Number(candidate.createdAt);
 
+                            const requestedReference = trackNum.toUpperCase();
+                            const cachedReference = String(candidate?.data?.trackingNumber || "").trim().toUpperCase();
+                            const referenceMatches = cachedReference === requestedReference ||
+                                (!requestedReference.startsWith("VX") && cachedReference === "VX" + requestedReference);
                             if (
-                                candidate.trackingNumber === trackNum.toUpperCase() &&
+                                candidate.trackingNumber === requestedReference &&
                                 Number.isFinite(age) &&
                                 age >= 0 &&
                                 age <= 120000 &&
-                                typeof candidate.found === "boolean"
+                                typeof candidate.found === "boolean" &&
+                                (!candidate.found || (
+                                    candidate.data &&
+                                    typeof candidate.data === "object" &&
+                                    !Array.isArray(candidate.data) &&
+                                    referenceMatches
+                                )) &&
+                                (candidate.found || candidate.data == null)
                             ) {
                                 prefetchedResult = candidate;
                             }
