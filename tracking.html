@@ -2064,6 +2064,71 @@ footer .footer-bottom .legal{justify-content:center!important;gap:14px!important
         .tracking-history-empty strong { display: block; margin-bottom: 4px; }
         .tracking-history-empty p { color: #687386; font-size: .88rem; line-height: 1.55; margin: 0; }
         @media (max-width: 640px) { .tracking-result-section { padding: 28px 0 44px; } .tracking-result-section .result-card .header { padding: 20px; align-items: flex-start; flex-direction: column; gap: 12px; } .tracking-result-section .result-card .header .number { font-size: 1rem; } .tracking-result-section .result-card .body { padding: 20px; } .tracking-result-section .result-card .details-grid { padding: 16px; gap: 16px 12px; } .tracking-timeline { padding-left: 30px; } .timeline-item { padding-left: 16px; } }
+
+        /* VELOX CUSTOMER TRACKING — open editorial layout */
+        .tracking-result-section { background:#f7f9fc !important; padding:clamp(32px,5vw,58px) 0 !important; }
+        .tracking-result-section > .container { max-width:1120px !important; }
+        .tracking-result-section .result-card {
+            max-width:none !important; width:100% !important; margin:0 !important;
+            background:transparent !important; border:0 !important; border-radius:0 !important;
+            box-shadow:none !important; overflow:visible !important;
+        }
+        .tracking-result-section .result-card > .header {
+            background:transparent !important; border:0 !important;
+            border-bottom:1px solid #dfe6ee !important; border-radius:0 !important;
+            box-shadow:none !important; padding:0 0 22px !important; margin:0 0 24px !important;
+            display:flex !important; flex-direction:row !important; align-items:center !important;
+            justify-content:space-between !important; gap:14px !important;
+        }
+        .tracking-result-section .result-card .header .number { color:#102744 !important; font-size:clamp(1.05rem,2.5vw,1.4rem) !important; }
+        .tracking-result-section .result-card .header .number i { color:#C51F32 !important; }
+        .tracking-result-section .result-card .header .status-badge {
+            background:#fff4e8 !important; color:#995018 !important; border:1px solid #efd5b6 !important;
+            border-radius:999px !important; padding:8px 13px !important; white-space:normal !important;
+        }
+        .tracking-result-section .result-card > .body { padding:0 !important; background:transparent !important; }
+        .tracking-result-section .shipment-route {
+            display:grid; grid-template-columns:minmax(0,1fr) minmax(90px,.55fr) minmax(0,1fr);
+            align-items:center; gap:18px; padding:26px clamp(18px,3vw,34px);
+            margin:0 0 24px; background:#fff; border:1px solid #e3e9f0;
+            border-radius:12px; box-shadow:0 8px 24px rgba(16,39,68,.045);
+        }
+        .tracking-result-section .route-point { min-width:0; display:flex; flex-direction:column; gap:7px; }
+        .tracking-result-section .route-kicker { color:#8491a3; font-size:.68rem; font-weight:800; letter-spacing:.1em; }
+        .tracking-result-section .route-point strong { color:#102744; font-size:clamp(1rem,2.3vw,1.35rem); font-weight:800; overflow-wrap:anywhere; }
+        .tracking-result-section .route-destination { text-align:right; }
+        .tracking-result-section .route-connector { display:flex; align-items:center; justify-content:center; gap:8px; color:#C51F32; }
+        .tracking-result-section .route-connector span { height:2px; flex:1; background:#d7dee8; }
+        .tracking-result-section .route-connector i { font-size:1rem; transform:rotate(0deg); }
+        .tracking-result-section .result-card .details-grid {
+            display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+            gap:0 28px !important; padding:0 0 25px !important; margin:0 0 28px !important;
+            background:transparent !important; border:0 !important; border-bottom:1px solid #dfe6ee !important;
+            border-radius:0 !important; box-shadow:none !important;
+        }
+        .tracking-result-section .result-card .details-grid .item {
+            min-height:0 !important; padding:12px 0 !important; background:transparent !important;
+            border:0 !important; border-radius:0 !important; box-shadow:none !important;
+        }
+        .tracking-result-section .result-card .details-grid .item label { color:#77869a !important; font-size:.68rem !important; font-weight:800 !important; letter-spacing:.08em !important; }
+        .tracking-result-section .result-card .details-grid .item label i { display:inline !important; margin:0 6px 0 0 !important; color:#C51F32 !important; }
+        .tracking-result-section .result-card .details-grid .item .value { color:#102744 !important; font-size:.98rem !important; font-weight:750 !important; }
+        .tracking-result-section .result-card .body h4 { color:#102744 !important; border:0 !important; padding:0 0 14px !important; margin:0 0 20px !important; border-bottom:1px solid #dfe6ee !important; }
+        .tracking-result-section .tracking-timeline { max-width:850px !important; }
+        .tracking-result-section .timeline-item.is-current { background:#fff !important; border:1px solid #f0d9dd !important; border-radius:10px !important; }
+        .tracking-result-section .tracking-history-empty { background:#fff !important; }
+        @media(max-width:640px) {
+            .tracking-result-section > .container { padding-left:18px !important; padding-right:18px !important; }
+            .tracking-result-section .result-card > .header { align-items:flex-start !important; flex-direction:column !important; }
+            .tracking-result-section .shipment-route { grid-template-columns:minmax(0,1fr); gap:12px; padding:20px; }
+            .tracking-result-section .route-destination { text-align:left; }
+            .tracking-result-section .route-connector { justify-content:flex-start; max-width:160px; padding-left:2px; }
+            .tracking-result-section .result-card .details-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:8px 18px !important; }
+        }
+        @media(max-width:380px) {
+            .tracking-result-section .result-card .details-grid { grid-template-columns:1fr !important; }
+        }
+
     </style>
 </head>
 <body>
@@ -2909,6 +2974,20 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
                 `;
             }
 
+            const routeHTML = `
+                <div class="shipment-route" aria-label="Shipment route">
+                    <div class="route-point">
+                        <span class="route-kicker">ORIGIN</span>
+                        <strong>${escapeHTML(order.fromCountry || 'Awaiting confirmation')}</strong>
+                    </div>
+                    <div class="route-connector" aria-hidden="true"><span></span><i class="fas fa-plane"></i><span></span></div>
+                    <div class="route-point route-destination">
+                        <span class="route-kicker">DESTINATION</span>
+                        <strong>${escapeHTML(order.toCountry || 'Awaiting confirmation')}</strong>
+                    </div>
+                </div>
+            `;
+
             const html = `
                 <div class="result-card">
                     <div class="header">
@@ -2924,17 +3003,8 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
                     </div>
 
                     <div class="body">
+                        ${routeHTML}
                         <div class="details-grid">
-
-                            <div class="item">
-                                <label><i class="fas fa-map-marker-alt"></i> Origin</label>
-                                <div class="value">${escapeHTML(order.fromCountry || 'Awaiting confirmation')}</div>
-                            </div>
-
-                            <div class="item">
-                                <label><i class="fas fa-location-dot"></i> Destination</label>
-                                <div class="value">${escapeHTML(order.toCountry || 'Awaiting confirmation')}</div>
-                            </div>
 
                             <div class="item">
                                 <label><i class="fas fa-shipping-fast"></i> Shipping Service</label>
