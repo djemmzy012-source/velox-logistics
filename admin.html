@@ -203,10 +203,19 @@ html,body{min-height:100%;background:var(--vx-bg)!important;color:var(--vx-ink);
 <script>
     const VELOX_SUPABASE_URL = "https://msuoujruonzugtojukkq.supabase.co";
     const VELOX_SUPABASE_KEY = "sb_publishable_j9OUqblgfdmKN2PKYt1aUw_CUDauQJm";
-    const veloxSupabase = window.supabase.createClient(
-        VELOX_SUPABASE_URL,
-        VELOX_SUPABASE_KEY
-    );
+    let veloxSupabase = null;
+    try {
+        if (window.supabase && typeof window.supabase.createClient === 'function') {
+            veloxSupabase = window.supabase.createClient(
+                VELOX_SUPABASE_URL,
+                VELOX_SUPABASE_KEY
+            );
+        } else {
+            console.error('Supabase SDK did not load. Check the network or preview environment.');
+        }
+    } catch (initError) {
+        console.error('Supabase initialization failed:', initError);
+    }
     // ========== DATA MODELS ==========
     let shipments = [
         { id: 1, trackingNumber: "VX123456", customer: "John Smith",
@@ -1085,6 +1094,11 @@ function renderShipments() {
     }
 
     async function handleAdminLogin() {
+        if (!veloxSupabase) {
+            alert('The login service could not load. Please open the live admin page or try again when the connection is available.');
+            return;
+        }
+
         const email = document.getElementById('adminUser').value.trim();
         const password = document.getElementById('adminPass').value;
         const loginButton = document.getElementById('loginBtn');
