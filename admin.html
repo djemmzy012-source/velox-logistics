@@ -1150,11 +1150,25 @@ function renderShipments(statusFilter = null) {
                 renderShipments();
             }
         };
+        // Generate unguessable tracking references with 128 bits of cryptographic randomness.
+        function generateTrackingNumber() {
+            if (!globalThis.crypto?.getRandomValues) {
+                throw new Error("Secure tracking-number generation is unavailable in this browser.");
+            }
+            const bytes = crypto.getRandomValues(new Uint8Array(16));
+            const suffix = Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("").toUpperCase();
+            return `VX${generateTrackingNumberSuffix(bytes)}`;
+        }
+
+        function generateTrackingNumberSuffix(bytes) {
+            return Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("").toUpperCase();
+        }
+
         // Add new shipment button
         document.getElementById('addShipBtn')?.addEventListener('click', () => {
             openModal("Create New Shipment", `
                 <div class="grid grid-cols-2 gap-3">
-                    <div><label>Tracking #</label><input id="newTrack" class="w-full border p-2"></div>
+                    <div><label>Tracking # (automatically generated)</label><input id="newTrack" value="\${generateTrackingNumber()}" readonly aria-readonly="true" class="w-full border p-2 bg-slate-100"></div>
                     <div><label>Customer</label><input id="newCust" class="w-full border p-2"></div>
                     <div><label>Sender Email *</label><input type="email" id="newSenderEmail" required class="w-full border p-2"></div>
                     <div><label>Sender Phone *</label><input type="tel" id="newSenderPhone" required class="w-full border p-2"></div>
