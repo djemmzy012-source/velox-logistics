@@ -79,7 +79,7 @@ ${detailsHtml}
 <p><strong>Message / Notes</strong><br>
 ${esc(message || "No additional message provided.").replace(/\\n/g, "<br>")}</p>
 <p>Submitted through the official Velox Logistics website. Reply directly to this email to contact the customer.</p>
-<p>Velox Logistics · Customer Support</p>`;
+<p>Velox Logistics · ${type === "shipment" ? "Billing Team" : "Customer Support"}</p>`;
   const plainText = `Velox Logistics — Website Submission
 
 ${labels[type]}
@@ -93,7 +93,7 @@ ${message || "No additional message provided."}
 
 Submitted through the official Velox Logistics website. Reply directly to this email to contact the customer.
 
-Velox Logistics · Customer Support`;
+Velox Logistics · ${type === "shipment" ? "Billing Team" : "Customer Support"}`;
   const apiKey = Deno.env.get("RESEND_API_KEY");
   if (!apiKey) return response({ error: "The support email service is temporarily unavailable. Please try again later." }, 503, origin);
 
