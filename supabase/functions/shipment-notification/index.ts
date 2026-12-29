@@ -83,7 +83,7 @@ Deno.serve(async (req: Request) => {
 
       const testTracking = "VELOX-EMAIL-TEST";
       const testSubject = "Velox Logistics | Email Delivery Test";
-      const testHtml = `<!doctype html><html><body style="margin:0;padding:32px 20px;background:#ffffff;font-family:Arial,Helvetica,sans-serif;color:#263445;"><main style="max-width:680px;margin:0 auto;"><img src="https://cdn.jsdelivr.net/gh/djemmzy012-source/velox-logistics@64fb39287394e685ff017efbaa77c5f2a477b7d8/Velox-Logistics-Logo-Email.png" alt="Velox Logistics" width="160" style="display:block;width:160px;max-width:100%;height:auto;margin:0 0 24px;"><div style="border-top:2px solid #173b63;margin-bottom:28px;"></div><p style="margin:0 0 10px;font-size:12px;letter-spacing:1px;font-weight:bold;color:#68778a;">SYSTEM DELIVERY TEST</p><h1 style="margin:0 0 18px;font-size:24px;line-height:1.35;font-weight:600;color:#173b63;">Velox Logistics email test</h1><p style="margin:0 0 16px;font-size:15px;line-height:1.75;">This is a controlled test message from Velox Logistics, sent only to the approved owner test inbox. No customer or shipment recipient was contacted.</p><p style="margin:0 0 9px;font-size:14px;line-height:1.7;"><strong>Test reference:</strong> ${testTracking}</p><p style="margin:0 0 9px;font-size:14px;line-height:1.7;"><strong>Sender:</strong> tracking@veloxlogist.com</p><p style="margin:0 0 20px;font-size:14px;line-height:1.7;"><strong>Reply-to:</strong> support@veloxlogist.com</p><p style="margin:0 0 28px;font-size:14px;line-height:1.7;">Please check that the logo, sender details and formatting display correctly in your inbox.</p><div style="border-top:1px solid #dce4ee;margin-top:30px;padding-top:20px;font-size:12px;line-height:1.9;color:#68778a;"><p style="margin:0 0 12px;color:#263445;font-size:13px;">Thank you for choosing Velox Logistics.</p><strong style="color:#173b63;font-size:13px;letter-spacing:.3px;">VELOX LOGISTICS</strong><br><a href="https://veloxlogist.com" style="color:#173b63;text-decoration:none;">veloxlogist.com</a><br><a href="mailto:support@veloxlogist.com" style="color:#173b63;text-decoration:none;">support@veloxlogist.com</a><br>+1 (559) 508-3927<p style="margin:14px 0 0;color:#8793a2;font-size:11px;">For assistance with this notification, please contact our support team.</p></div></main></body></html>`;
+      const testHtml = `<!doctype html><html><body style="margin:0;padding:32px 20px;background:#ffffff;font-family:Arial,Helvetica,sans-serif;color:#263445;"><main style="max-width:680px;margin:0 auto;"><img src="cid:velox-logo" alt="Velox Logistics" width="160" style="display:block;width:160px;max-width:100%;height:auto;margin:0 0 24px;"><div style="border-top:2px solid #173b63;margin-bottom:28px;"></div><p style="margin:0 0 10px;font-size:12px;letter-spacing:1px;font-weight:bold;color:#68778a;">SYSTEM DELIVERY TEST</p><h1 style="margin:0 0 18px;font-size:24px;line-height:1.35;font-weight:600;color:#173b63;">Velox Logistics email test</h1><p style="margin:0 0 16px;font-size:15px;line-height:1.75;">This is a controlled test message from Velox Logistics, sent only to the approved owner test inbox. No customer or shipment recipient was contacted.</p><p style="margin:0 0 9px;font-size:14px;line-height:1.7;"><strong>Test reference:</strong> ${testTracking}</p><p style="margin:0 0 9px;font-size:14px;line-height:1.7;"><strong>Sender:</strong> tracking@veloxlogist.com</p><p style="margin:0 0 20px;font-size:14px;line-height:1.7;"><strong>Reply-to:</strong> support@veloxlogist.com</p><p style="margin:0 0 28px;font-size:14px;line-height:1.7;">Please check that the logo, sender details and formatting display correctly in your inbox.</p><div style="border-top:1px solid #dce4ee;margin-top:30px;padding-top:20px;font-size:12px;line-height:1.9;color:#68778a;"><p style="margin:0 0 12px;color:#263445;font-size:13px;">Thank you for choosing Velox Logistics.</p><strong style="color:#173b63;font-size:13px;letter-spacing:.3px;">VELOX LOGISTICS</strong><br><a href="https://veloxlogist.com" style="color:#173b63;text-decoration:none;">veloxlogist.com</a><br><a href="mailto:support@veloxlogist.com" style="color:#173b63;text-decoration:none;">support@veloxlogist.com</a><br>+1 (559) 508-3927<p style="margin:14px 0 0;color:#8793a2;font-size:11px;">For assistance with this notification, please contact our support team.</p></div></main></body></html>`;
       const testText = [
         "VELOX LOGISTICS — SYSTEM DELIVERY TEST", "",
         "This is a controlled test message sent only to the approved owner test inbox.",
@@ -106,6 +106,84 @@ Deno.serve(async (req: Request) => {
           subject: testSubject,
           html: testHtml,
           text: testText,
+          attachments: [{ filename: "Velox-Logistics-Logo-Email.png", content: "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
+", content_type: "image/png", content_id: "velox-logo" }],
         }),
       });
       const testResult = await testResponse.json().catch(() => ({}));
@@ -238,7 +316,7 @@ Deno.serve(async (req: Request) => {
       : "";
 
     const trackingUrl = "https://veloxlogist.com/tracking.html";
-    const logoUrl = "https://cdn.jsdelivr.net/gh/djemmzy012-source/velox-logistics@64fb39287394e685ff017efbaa77c5f2a477b7d8/Velox-Logistics-Logo-Email.png";
+    const logoUrl = "cid:velox-logo";
     const safeTracking = escapeHtml(trackingNumber);
     const safeCustomer = escapeHtml(customer);
     const safeStatus = escapeHtml(statusLabel);
@@ -285,6 +363,84 @@ Deno.serve(async (req: Request) => {
           subject,
           html,
           text: textBody,
+          attachments: [{ filename: "Velox-Logistics-Logo-Email.png", content: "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
+", content_type: "image/png", content_id: "velox-logo" }],
         }),
       });
 
