@@ -247,3 +247,18 @@ Two additional support-interface improvements have been committed:
 - Shipment activity continues to be written to the audit log through the existing `addLog`/`audit_logs` synchronization path. The code path is present, but successful audit-row persistence still requires an authenticated end-to-end test.
 
 **Batch 1 verification status:** Source checks passed for edit validation and rollback, immutable tracking references, typed delete confirmation, status/timeline save ordering, location rollback, customs save feedback, creation validation, cryptographic reference generation, database unique-collision retry, admin-membership checks, and audit-log wiring. `admin.html` inline JavaScript: 1/1 compiled; `tracking.html`: 2/2 compiled. No live create/edit/delete/status operation, real tracking lookup, collision simulation, login/role test, audit-row verification, or browser/mobile test was run. Batch 1 is source-remediated but not operationally certified. Release remains **NOT CLEARED**.
+
+## Batch 2 — customer tracking accuracy and reliability — audit branch only
+
+- Fixed the homepage tracking redirect: both the static-preview path and animated production transition now navigate to the computed `tracking.html?track=...` target instead of an undefined `destination` variable.
+- Fixed the tracking section embedded in the homepage: its Track button and Enter key now validate the reference and route to the dedicated tracking page, rather than calling a `runTracking()` function that was not defined on the homepage.
+- Hardened the short-lived session prefetch cache: a cached positive result is accepted only when its returned tracking reference matches the requested reference (including the existing `VX`-prefix fallback); malformed or mismatched cached data falls back to a fresh server lookup.
+- Corrected timeline status interpretation so `Status changed from <old> to <new>` events are mapped using the destination status, not an earlier status mentioned in the same event. Underscore/hyphen status spellings are normalized. Targeted checks passed for processing, delivered, out-for-delivery, customs hold, and customs release.
+- Public tracking continues to call the narrow `track_shipment` RPC and render only operational fields. The read-only RPC check confirmed a known reference returned a matching record and an 18-event array, unknown and blank references returned no record, and the RPC response did not include sender/recipient contact details, customer identity, or billing/payment fields.
+- Tracking map rendering now requires all four coordinates to be numeric and within geographic bounds; route labels and map popup text are escaped, and the map safely skips rendering if Leaflet is unavailable.
+
+**Batch 2 verification:** `index.html` executable inline scripts: 4/4 compiled; `tracking.html`: 2/2 compiled. Read-only database checks confirmed the current dataset contains one shipment record with a non-empty reference, a valid history array and status. The known-reference RPC test passed. No real browser session, customer device test, network-failure simulation, or live end-user journey was run.
+
+**Security item carried to Batch 4:** `public.track_shipment(text)` is a `SECURITY DEFINER` function executable by `anon` and `authenticated`. Its current response is narrowly allowlisted and the read-only test did not expose customer/contact or billing fields. Do not revoke public execution without breaking the intended public tracking feature; Batch 4 must review rate limiting/abuse controls, grants, and monitoring.
+
+**Release remains NOT CLEARED.** Batch 2 source remediation is complete; operational browser and mobile certification remains part of Batch 5.
