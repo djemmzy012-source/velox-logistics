@@ -750,10 +750,10 @@ document.addEventListener("DOMContentLoaded",function(){
  const fields=["senderCompany","senderAddress","senderCity","receiverName","receiverCompany","receiverAddress","receiverCity","receiverEmail","receiverPhone","packageWeight","packageDimensions","packageContents","packageValue","shippingService","shippingSpeed"];
  for(const id of fields){const el=document.getElementById(id);if(el)details[id]=el.value;}
  const payload={type:"shipment",name:document.getElementById("senderName")?.value||"",email:document.getElementById("senderEmail")?.value||"",phone:document.getElementById("senderPhone")?.value||"",message:"New shipment request submitted through the Velox Logistics website. This request is pending review and is not a confirmed booking.",details,website:form.querySelector('[name="website"]')?.value||"",formStartedAt:Number(form.querySelector('[name="formStartedAt"]')?.value||0)};
- const button=form.querySelector('button[type="submit"]');
+ const button=document.getElementById("submitShipmentRequest");
  const ok=await window.sendVeloxEnquiry(payload,status,button);
  if(ok){
-   if(status){status.textContent="Thank you. Your shipment request has been received. You will receive an email from Velox Logistics within a few minutes.";status.style.color="#176b3a";}
+   generateInvoice();
    form.reset();
    const started=form.querySelector('[name="formStartedAt"]');
    if(started)started.value=Date.now();
@@ -812,7 +812,7 @@ document.addEventListener("DOMContentLoaded",function(){
             const date = new Date();
             const year = date.getFullYear();
             const random = Math.floor(Math.random() * 9000) + 1000;
-            document.querySelector('.invoice-number').textContent = 'INVOICE #INV-' + year + '-' + random;
+            document.querySelector('.invoice-number').textContent = 'ESTIMATE #EST-' + year + '-' + random;
 
             document.getElementById('invoicePreview').classList.add('visible');
             setTimeout(() => { document.getElementById('invoicePreview').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 100);
