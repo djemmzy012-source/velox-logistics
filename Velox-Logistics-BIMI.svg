@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="tiny-ps" viewBox="0 0 512 512">
+  <title>VELOX LOGISTICS</title>
+  <desc>Official Velox Logistics brand mark with a forward-moving navy V emblem and red motion accents, above the VELOX LOGISTICS wordmark.</desc>
+  <rect x="0" y="0" width="512" height="512" fill="#FFFFFF"/>
+  <g transform="translate(112 58) scale(1.2)">
+    <path d="M12 16h62l48 111 48-111h62l-83 160h-54Z" fill="#0B2348"/>
+    <path d="M104 110 230 16h-76L24 111l27 42Z" fill="#C51F32"/>
+    <path d="M174 176 239 126l-21-39-83 89Z" fill="#C51F32"/>
+  </g>
+  <g fill="#0B2348" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <text x="256" y="370" font-size="76" font-weight="900" letter-spacing="-3">VELOX</text>
+  </g>
+  <text x="256" y="421" fill="#C51F32" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="800" letter-spacing="8" text-anchor="middle">LOGISTICS</text>
+</svg>
