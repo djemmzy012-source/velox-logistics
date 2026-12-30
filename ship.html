@@ -1378,7 +1378,7 @@ document.addEventListener("DOMContentLoaded",()=>{const f=document.getElementByI
         };
 
         function changeLanguage() {
-            const lang = document.getElementById('langSelect').value;
+            const lang = document.getElementById('langSelect')?.value || document.getElementById('mobileLangSelect')?.value || 'en';
             const t = translations[lang] || translations.en;
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
