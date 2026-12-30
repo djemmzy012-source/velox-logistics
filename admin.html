@@ -1195,13 +1195,15 @@ function renderShipments(statusFilter = null) {
                 renderShipments();
             }
         };
-        // Generate unguessable tracking references with 128 bits of cryptographic randomness.
+        // Generate compact tracking references: VX + 8 uppercase alphanumeric characters.
+        // Database uniqueness checks below handle the very rare chance of a collision.
         function generateTrackingNumber() {
             if (!globalThis.crypto?.getRandomValues) {
                 throw new Error("Secure tracking-number generation is unavailable in this browser.");
             }
-            const bytes = crypto.getRandomValues(new Uint8Array(16));
-            const suffix = Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("").toUpperCase();
+            const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+            const bytes = crypto.getRandomValues(new Uint8Array(8));
+            const suffix = Array.from(bytes, byte => alphabet[byte & 31]).join("");
             return `VX${suffix}`;
         }
 
