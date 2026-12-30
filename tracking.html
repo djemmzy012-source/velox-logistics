@@ -2604,6 +2604,16 @@ document.addEventListener("DOMContentLoaded",function(){
     }
 };
 
+        const trackingResultTranslations = {
+            en: { pending:"Pending", processing:"Processing", in_transit:"In Transit", customs_hold:"Customs Hold", out_for_delivery:"Out for Delivery", delivered:"Delivered", update:"Shipment Update", origin:"ORIGIN", destination:"DESTINATION", service:"Shipping Service", weight:"Shipment Weight", progress:"${escapeHTML(resultText.progress)}", noHistory:"No tracking history recorded yet", noHistoryHelp:"The current shipment status is shown above. New tracking events will appear here when they are recorded.", mapUnavailable:"Route map unavailable for the selected locations.", awaiting:"Awaiting confirmation" },
+            de: { pending:"Ausstehend", processing:"In Bearbeitung", in_transit:"Unterwegs", customs_hold:"Zoll zurückgehalten", out_for_delivery:"In Zustellung", delivered:"Zugestellt", update:"Sendungsaktualisierung", origin:"ABSENDER", destination:"EMPFÄNGER", service:"Versandservice", weight:"Sendungsgewicht", progress:"Sendungsverlauf", noHistory:"Noch kein Sendungsverlauf erfasst", noHistoryHelp:"Der aktuelle Sendungsstatus wird oben angezeigt. Neue Ereignisse erscheinen hier, sobald sie erfasst wurden.", mapUnavailable:"Für die ausgewählten Standorte ist keine Routenkarte verfügbar.", awaiting:"Wird bestätigt" },
+            fr: { pending:"En attente", processing:"En traitement", in_transit:"En transit", customs_hold:"Retenue en douane", out_for_delivery:"En cours de livraison", delivered:"Livré", update:"Mise à jour de l’expédition", origin:"ORIGINE", destination:"DESTINATION", service:"Service d’expédition", weight:"Poids de l’envoi", progress:"Suivi de l’expédition", noHistory:"Aucun historique de suivi enregistré", noHistoryHelp:"Le statut actuel de l’expédition est affiché ci-dessus. Les nouveaux événements apparaîtront ici dès leur enregistrement.", mapUnavailable:"Carte de l’itinéraire indisponible pour les lieux sélectionnés.", awaiting:"En attente de confirmation" },
+            ru: { pending:"Ожидает", processing:"Обрабатывается", in_transit:"В пути", customs_hold:"Задержано таможней", out_for_delivery:"Передано курьеру", delivered:"Доставлено", update:"Обновление отправления", origin:"ОТПРАВЛЕНИЕ", destination:"ПОЛУЧЕНИЕ", service:"Служба доставки", weight:"Вес отправления", progress:"История отправления", noHistory:"История отслеживания пока не записана", noHistoryHelp:"Текущий статус отправления указан выше. Новые события появятся здесь после их регистрации.", mapUnavailable:"Карта маршрута для выбранных мест недоступна.", awaiting:"Ожидает подтверждения" },
+            zh: { pending:"待处理", processing:"处理中", in_transit:"运输途中", customs_hold:"海关暂扣", out_for_delivery:"派送中", delivered:"已送达", update:"货件更新", origin:"起运地", destination:"目的地", service:"运输服务", weight:"货件重量", progress:"货件进度", noHistory:"暂无追踪记录", noHistoryHelp:"当前货件状态如上所示。记录新的追踪事件后，将显示在这里。", mapUnavailable:"所选地点暂无路线地图。", awaiting:"等待确认" }
+        };
+        const trackingDateLocales = { en:"en-US", de:"de-DE", fr:"fr-FR", ru:"ru-RU", zh:"zh-CN" };
+        let lastTrackingOrder = null;
+
         function changeLanguage(useSaved = false) {
     const selector = document.getElementById('langSelect');
     if (!selector) return;
@@ -2626,6 +2636,12 @@ document.addEventListener("DOMContentLoaded",function(){
     try {
         localStorage.setItem('veloxLanguage', lang);
     } catch (e) {}
+
+    // Re-render an already displayed shipment so its history follows the selected language.
+    if (lastTrackingOrder) {
+        const resultContainer = document.getElementById('trackingResult');
+        if (resultContainer) renderTrackingResult(lastTrackingOrder, resultContainer);
+    }
 }
 
 document.getElementById('langSelect')?.addEventListener('change', () => changeLanguage(false));
@@ -2828,6 +2844,10 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
             }
         }
         function renderTrackingResult(order, container) {
+            lastTrackingOrder = order;
+            const selectedLanguage = document.getElementById('langSelect')?.value || 'en';
+            const resultText = trackingResultTranslations[selectedLanguage] || trackingResultTranslations.en;
+            const dateLocale = trackingDateLocales[selectedLanguage] || 'en-US';
             const countryTimeZones = {
                 Germany: 'Europe/Berlin',
                 China: 'Asia/Shanghai',
@@ -2838,7 +2858,7 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
 
             const shipmentTimeZone = countryTimeZones[order.toCountry] || 'UTC';
 
-            const formatShipmentTime = date => date.toLocaleString('en-US', {
+            const formatShipmentTime = date => date.toLocaleString(dateLocale, {
                 timeZone: shipmentTimeZone,
                 month: 'short',
                 day: 'numeric',
@@ -2848,13 +2868,13 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
                 hour12: true
             });
             const statusLabels = {
-                pending: 'Pending',
-                processing: 'Processing',
-                in_transit: 'In Transit',
-                customs_hold: 'Customs Hold',
-                out_for_delivery: 'Out for Delivery',
-                delivered: 'Delivered',
-                update: 'Shipment Update'
+                pending: resultText.pending,
+                processing: resultText.processing,
+                in_transit: resultText.in_transit,
+                customs_hold: resultText.customs_hold,
+                out_for_delivery: resultText.out_for_delivery,
+                delivered: resultText.delivered,
+                update: resultText.update
             };
 
             const statusIcons = {
@@ -2980,18 +3000,18 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
             const fromCenter = resolveCountryCenter(order.fromCountry);
             const toCenter = resolveCountryCenter(order.toCountry);
             const hasCoords = !!(fromCenter && toCenter);
-            const mapHTML = hasCoords ? `<div class="map-container compact-route-map"><div id="trackingMap"></div><div class="map-overlay"><div class="status"><span class="dot"></span><span>${escapeHTML(order.fromCountry)} &rarr; ${escapeHTML(order.toCountry)}</span></div></div></div>` : `<div class="compact-route-placeholder">Route map unavailable for the selected locations.</div>`;
+            const mapHTML = hasCoords ? `<div class="map-container compact-route-map"><div id="trackingMap"></div><div class="map-overlay"><div class="status"><span class="dot"></span><span>${escapeHTML(order.fromCountry)} &rarr; ${escapeHTML(order.toCountry)}</span></div></div></div>` : `<div class="compact-route-placeholder">${escapeHTML(resultText.mapUnavailable)}</div>`;
 
             const routeHTML = `
                 <div class="shipment-route" aria-label="Shipment route">
                     <div class="route-point">
-                        <span class="route-kicker">ORIGIN</span>
-                        <strong>${escapeHTML(order.fromCountry || 'Awaiting confirmation')}</strong>
+                        <span class="route-kicker">${escapeHTML(resultText.origin)}</span>
+                        <strong>${escapeHTML(order.fromCountry || resultText.awaiting)}</strong>
                     </div>
                     <div class="route-connector" aria-hidden="true"><span></span><i class="fas fa-plane"></i><span></span></div>
                     <div class="route-point route-destination">
-                        <span class="route-kicker">DESTINATION</span>
-                        <strong>${escapeHTML(order.toCountry || 'Awaiting confirmation')}</strong>
+                        <span class="route-kicker">${escapeHTML(resultText.destination)}</span>
+                        <strong>${escapeHTML(order.toCountry || resultText.awaiting)}</strong>
                     </div>
                 </div>
             `;
@@ -3015,12 +3035,12 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
                         <div class="details-grid">
 
                             <div class="item">
-                                <label><i class="fas fa-shipping-fast"></i> Shipping Service</label>
+                                <label><i class="fas fa-shipping-fast"></i> ${escapeHTML(resultText.service)}</label>
                                 <div class="value">${escapeHTML(order.serviceType || 'Standard')}</div>
                             </div>
 
                             <div class="item">
-                                <label><i class="fas fa-weight-hanging"></i> Shipment Weight</label>
+                                <label><i class="fas fa-weight-hanging"></i> ${escapeHTML(resultText.weight)}</label>
                                 <div class="value">${escapeHTML(order.weight ?? '—')} kg</div>
                             </div>
 
@@ -3033,7 +3053,7 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
                             Shipment Progress
                         </h4>
 
-                        ${rows.length ? `<div class="tracking-timeline" style="--timeline-progress: ${timelineProgress};">${timelineHTML}</div>` : `<div class="tracking-history-empty"><i class="fas fa-clock"></i><div><strong>No tracking history recorded yet</strong><p>The current shipment status is shown above. New tracking events will appear here when they are recorded.</p></div></div>`}
+                        ${rows.length ? `<div class="tracking-timeline" style="--timeline-progress: ${timelineProgress};">${timelineHTML}</div>` : `<div class="tracking-history-empty"><i class="fas fa-clock"></i><div><strong>${escapeHTML(resultText.noHistory)}</strong><p>${escapeHTML(resultText.noHistoryHelp)}</p></div></div>`}
                     </div>
                 </div>
             `;
