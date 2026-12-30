@@ -1811,6 +1811,9 @@
     const observer = new MutationObserver(function (records) {
       const lang = getLanguage();
       records.forEach(function (record) {
+        if (record.type === "characterData" && record.target) {
+          translateCommonText(lang, record.target);
+        }
         record.addedNodes.forEach(function (node) {
           if (node.nodeType === Node.ELEMENT_NODE || node.nodeType === Node.TEXT_NODE) {
             translateCommonText(lang, node);
@@ -1818,7 +1821,7 @@
         });
       });
     });
-    observer.observe(document.body, { childList: true, subtree: true });
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
   document.addEventListener("DOMContentLoaded", function () {
     ensureLanguageSelector();
