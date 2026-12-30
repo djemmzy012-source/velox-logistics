@@ -340,7 +340,6 @@
     "Modes":{de:"Arten",fr:"Modes",ru:"Виды",zh:"方式"},
     "We Offer":{de:"Unser Angebot",fr:"Que nous proposons",ru:"Которые мы предлагаем",zh:"我们提供的"},
     "WHY CHOOSE VELOX FREIGHT":{de:"WARUM VELOX FRACHT",fr:"POURQUOI CHOISIR VELOX FREIGHT",ru:"ПОЧЕМУ ВЫБИРАЮТ VELOX FREIGHT",zh:"为何选择 VELOX 货运"},
-    "The":{de:"Der",fr:"Le",ru:"—",zh:""},
     "Velox":{de:"Velox",fr:"Velox",ru:"Velox",zh:"Velox"},
     "Difference":{de:"Unterschied",fr:"Différence",ru:"Отличие",zh:"优势"},
     "Fast Transit":{de:"Schneller Transport",fr:"Transit rapide",ru:"Быстрая перевозка",zh:"快速运输"},
