@@ -928,6 +928,29 @@ footer .footer-bottom .legal{justify-content:center!important;gap:14px!important
 .velox-news-foot{margin-top:17px;color:#64748b;font-size:.74rem}
 @media(max-width:760px){.velox-news-head{align-items:flex-start;flex-direction:column}.velox-news-grid{grid-template-columns:1fr}.velox-news-card{min-height:0;padding:17px}.velox-news-preview{padding:46px 0}}
 </style>
+<style id="velox-home-mobile-viewport-fix">
+/* Keep the homepage fitted to the full phone viewport without browser zoom. */
+@media (max-width: 820px) {
+  html, body {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  body {
+    align-items: stretch !important;
+    overflow-x: hidden !important;
+  }
+  body > .top-bar,
+  body > .main-nav,
+  body > main,
+  body > section,
+  body > footer {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+}
+</style>
 </head>
 <body>
 
