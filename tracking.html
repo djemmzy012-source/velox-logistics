@@ -2130,6 +2130,35 @@ footer .footer-bottom .legal{justify-content:center!important;gap:14px!important
         }
 
     </style>
+
+<style id="velox-tracking-responsive-launch-fix">
+/* Fit shipment tracking to phones; preserve normal accessibility zoom. */
+@media (max-width: 820px) {
+  html, body { width:100%; min-width:0; max-width:100%; overflow-x:hidden; }
+  .container { width:100%; max-width:100%; min-width:0; padding-left:16px; padding-right:16px; }
+  .tracking-hero { padding:54px 0 38px; }
+  .tracking-hero h1 { font-size:clamp(2rem, 8vw, 3rem); overflow-wrap:anywhere; }
+  .tracking-hero p { font-size:1rem; }
+  .track-widget { width:100%; max-width:100%; min-width:0; }
+  .track-widget input { min-width:0; width:100%; }
+  .tracking-result-section, .result-card, .result-card .body { min-width:0; max-width:100%; }
+  .details-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  .shipment-route { min-width:0; gap:10px; }
+  .route-point { min-width:0; overflow-wrap:anywhere; }
+  .tracking-timeline, .timeline-item { min-width:0; overflow-wrap:anywhere; }
+  img, svg, video { max-width:100%; }
+}
+@media (max-width: 560px) {
+  .tracking-hero .track-widget { flex-direction:column; align-items:stretch; }
+  .tracking-hero .track-widget input,
+  .tracking-hero .track-widget .btn-track { width:100%; min-width:0; }
+  .tracking-hero .track-widget .btn-track { justify-content:center; }
+  .details-grid { grid-template-columns:minmax(0, 1fr); }
+  .shipment-route { grid-template-columns:minmax(0, 1fr); }
+  .route-connector { transform:rotate(90deg); }
+  .result-card .header { flex-wrap:wrap; gap:12px; }
+}
+</style>
 </head>
 <body>
 
