@@ -150,12 +150,23 @@ async function handleSupportAction(req: Request, body: Record<string,unknown>, o
     const name=clean(body.name,120), email=clean(body.email,254).toLowerCase(), phone=clean(body.phone,60);
     const subject=clean(body.subject,180) || "Customer Support Request";
     const category=clean(body.category,40) || "general";
+    const idempotencyKey=clean(body.idempotencyKey,64).toLowerCase();
     if (!name || !validEmail(email) || message.length < 3) return response({error:"Enter your name, a valid email address and a message."},400,origin);
-    const token=makeToken(), tokenHash=await hashToken(token);
+    if (!/^[a-f0-9]{64}$/.test(idempotencyKey)) return response({error:"Please refresh the form and try again."},400,origin);
+    const existing=await dbRequest(`support_tickets?idempotency_key=eq.${encodeURIComponent(idempotencyKey)}&select=ticket_number,access_token_expires_at&limit=1`);
+    if(existing?.[0]) return response({ok:true,ticketNumber:existing[0].ticket_number,accessToken:idempotencyKey,accessTokenExpiresAt:existing[0].access_token_expires_at,internalEmailSent:false,customerEmailSent:false,duplicate:true,message:"Your support request is already received."},200,origin);
+    const token=idempotencyKey, tokenHash=await hashToken(token);
     const date=new Date();
     const tokenExpiresAt=new Date(date.getTime()+30*24*60*60*1000).toISOString();
     const ticketNo=`VX-${date.toISOString().slice(0,10).replace(/-/g,"")}-${crypto.randomUUID().slice(0,6).toUpperCase()}`;
-    const created=await dbRequest("support_tickets","POST",{ticket_number:ticketNo,customer_name:name,customer_email:email,customer_phone:phone,subject,category,status:"open",access_token_hash:tokenHash,access_token_expires_at:tokenExpiresAt,last_message_at:date.toISOString()},{Prefer:"return=representation"});
+    let created;
+    try {
+      created=await dbRequest("support_tickets","POST",{ticket_number:ticketNo,idempotency_key:idempotencyKey,customer_name:name,customer_email:email,customer_phone:phone,subject,category,status:"open",access_token_hash:tokenHash,access_token_expires_at:tokenExpiresAt,last_message_at:date.toISOString()},{Prefer:"return=representation"});
+    } catch (error) {
+      const duplicate=await dbRequest(`support_tickets?idempotency_key=eq.${encodeURIComponent(idempotencyKey)}&select=ticket_number,access_token_expires_at&limit=1`);
+      if(duplicate?.[0]) return response({ok:true,ticketNumber:duplicate[0].ticket_number,accessToken:idempotencyKey,accessTokenExpiresAt:duplicate[0].access_token_expires_at,internalEmailSent:false,customerEmailSent:false,duplicate:true,message:"Your support request is already received."},200,origin);
+      throw error;
+    }
     const ticket=created?.[0];
     if(!ticket?.id) throw new Error("The support ticket could not be created.");
     await dbRequest("support_messages","POST",{ticket_id:ticket.id,sender_type:"customer",sender_name:name,message},{Prefer:"return=minimal"});
