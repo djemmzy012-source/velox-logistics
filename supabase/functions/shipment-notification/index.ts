@@ -38,7 +38,7 @@ Deno.serve(async (req: Request) => {
     const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY");
     const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
     const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
-    const logoHtml = '<img src="https://raw.githubusercontent.com/djemmzy012-source/velox-logistics/2f7cb0523d7a63791167bba596dfaced2a8f627f/Velox-Logistics-Logo-Email.png" alt="Velox Logistics" width="220" style="display:block;height:auto;border:0;margin:0 0 24px;">';
+    const logoHtml = '<div style="margin:0 0 22px;font-family:Arial,Helvetica,sans-serif;font-size:23px;line-height:1.2;font-weight:800;letter-spacing:1.4px;color:#0B2348;">VELOX <span style="color:#E6A323;">LOGISTICS</span></div>';
 
     if (!SUPABASE_URL || !SUPABASE_ANON_KEY || !SUPABASE_SERVICE_ROLE_KEY || !RESEND_API_KEY) {
       console.error("Required environment variables are missing.");
