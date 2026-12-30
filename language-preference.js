@@ -1658,6 +1658,38 @@
     "Freight Services | Velox Logistics":{de:"Frachtdienstleistungen | Velox Logistics",fr:"Services de fret | Velox Logistics",ru:"Грузовые услуги | Velox Logistics",zh:"Velox Logistics 货运服务"}
   });
 
+  Object.assign(commonText, {
+    "Services":{de:"Dienstleistungen",fr:"Services",ru:"Услуги",zh:"服务"},
+    "Freight":{de:"Fracht",fr:"Fret",ru:"Грузоперевозки",zh:"货运"},
+    "Customs":{de:"Zoll",fr:"Douanes",ru:"Таможня",zh:"海关"},
+    "Logistics":{de:"Logistik",fr:"Logistique",ru:"Логистика",zh:"物流"},
+    "About":{de:"Über uns",fr:"À propos",ru:"О компании",zh:"关于我们"},
+    "Contact":{de:"Kontakt",fr:"Contact",ru:"Контакты",zh:"联系"},
+    "Support":{de:"Support",fr:"Assistance",ru:"Поддержка",zh:"支持"},
+    "Tracking":{de:"Sendungsverfolgung",fr:"Suivi",ru:"Отслеживание",zh:"追踪"},
+    "Ship":{de:"Versenden",fr:"Expédier",ru:"Отправить",zh:"寄件"},
+    "© 2026 Velox Logistics - all rights reserved":{de:"© 2026 Velox Logistics – alle Rechte vorbehalten",fr:"© 2026 Velox Logistics – tous droits réservés",ru:"© 2026 Velox Logistics — все права защищены",zh:"© 2026 Velox Logistics — 保留所有权利"},
+    "© 2026 Velox Logistics":{de:"© 2026 Velox Logistics",fr:"© 2026 Velox Logistics",ru:"© 2026 Velox Logistics",zh:"© 2026 Velox Logistics"},
+    "Application Received! We will contact you shortly.":{de:"Bewerbung eingegangen! Wir werden uns in Kürze bei Ihnen melden.",fr:"Candidature reçue ! Nous vous contacterons prochainement.",ru:"Заявка получена! Мы свяжемся с вами в ближайшее время.",zh:"已收到申请！我们会尽快与您联系。"},
+    "Velox Logistics. All rights reserved.":{de:"Velox Logistics. Alle Rechte vorbehalten.",fr:"Velox Logistics. Tous droits réservés.",ru:"Velox Logistics. Все права защищены.",zh:"Velox Logistics。保留所有权利。"},
+    "Velox Logistics":{de:"Velox Logistics",fr:"Velox Logistics",ru:"Velox Logistics",zh:"Velox Logistics"},
+    "EN — English":{de:"EN — Englisch",fr:"EN — Anglais",ru:"EN — Английский",zh:"EN — 英语"},
+    "DE — Deutsch":{de:"DE — Deutsch",fr:"DE — Allemand",ru:"DE — Немецкий",zh:"DE — 德语"},
+    "FR — Français":{de:"FR — Französisch",fr:"FR — Français",ru:"FR — Французский",zh:"FR — 法语"},
+    "RU — Русский":{de:"RU — Russisch",fr:"RU — Russe",ru:"RU — Русский",zh:"RU — 俄语"},
+    "中文 — Chinese":{de:"中文 — Chinesisch",fr:"中文 — Chinois",ru:"中文 — Китайский",zh:"中文 — 中文"},
+    "🇬 EN":{de:"🇬 EN",fr:"🇬 EN",ru:"🇬 EN",zh:"🇬 EN"},
+    "🇷 RU":{de:"🇷 RU",fr:"🇷 RU",ru:"🇷 RU",zh:"🇷 RU"},
+    "🇨 CN":{de:"🇨 CN",fr:"🇨 CN",ru:"🇨 CN",zh:"🇨 CN"},
+    "🇩 DE":{de:"🇩 DE",fr:"🇩 DE",ru:"🇩 DE",zh:"🇩 DE"},
+    "🇫 FR":{de:"🇫 FR",fr:"🇫 FR",ru:"🇫 FR",zh:"🇫 FR"},
+    "🇬🇧 EN":{de:"🇬🇧 EN",fr:"🇬🇧 EN",ru:"🇬🇧 EN",zh:"🇬🇧 EN"},
+    "🇫🇷 FR":{de:"🇫🇷 FR",fr:"🇫🇷 FR",ru:"🇫🇷 FR",zh:"🇫🇷 FR"},
+    "🇩🇪 DE":{de:"🇩🇪 DE",fr:"🇩🇪 DE",ru:"🇩🇪 DE",zh:"🇩🇪 DE"},
+    "🇷🇺 RU":{de:"🇷🇺 RU",fr:"🇷🇺 RU",ru:"🇷🇺 RU",zh:"🇷🇺 RU"},
+    "🇨🇳 中文":{de:"🇨🇳 中文",fr:"🇨🇳 中文",ru:"🇨🇳 中文",zh:"🇨🇳 中文"}
+  });
+
   const additionalText = {
   "Track Your Shipment Online": {
     "de": "Sendung online verfolgen",
