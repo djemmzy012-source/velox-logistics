@@ -2966,10 +2966,22 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
 
             // Country-centre reference points: an approximate overview, not live GPS.
             const countryCenters = {germany:[51.1657,10.4515],china:[35.8617,104.1954],nigeria:[9.082,8.6753],"united states":[39.8283,-98.5795],usa:[39.8283,-98.5795],"united kingdom":[55.3781,-3.436],uk:[55.3781,-3.436],canada:[56.1304,-106.3468],france:[46.2276,2.2137],italy:[41.8719,12.5674],spain:[40.4637,-3.7492],netherlands:[52.1326,5.2913],belgium:[50.5039,4.4699],india:[20.5937,78.9629],japan:[36.2048,138.2529],australia:[-25.2744,133.7751],"south africa":[-30.5595,22.9375],"united arab emirates":[23.4241,53.8478],uae:[23.4241,53.8478],singapore:[1.3521,103.8198],brazil:[-14.235,-51.9253],mexico:[23.6345,-102.5528],turkey:[38.9637,35.2433],switzerland:[46.8182,8.2275],poland:[51.9194,19.1451],ireland:[53.1424,-7.6921],ghana:[7.9465,-1.0232],kenya:[-0.0236,37.9062],egypt:[26.8201,30.8025],"saudi arabia":[23.8859,45.0792]};
-            const fromCenter = countryCenters[String(order.fromCountry || '').trim().toLowerCase()];
-            const toCenter = countryCenters[String(order.toCountry || '').trim().toLowerCase()];
+            const resolveCountryCenter = value => {
+                const normalized = String(value || '').trim().toLowerCase();
+                if (countryCenters[normalized]) return countryCenters[normalized];
+                const parts = normalized.split(',').map(part => part.trim()).filter(Boolean);
+                for (const part of parts.reverse()) {
+                    if (countryCenters[part]) return countryCenters[part];
+                    const match = Object.keys(countryCenters).find(country => part.endsWith(country) || country.endsWith(part));
+                    if (match) return countryCenters[match];
+                }
+                const match = Object.keys(countryCenters).find(country => normalized.includes(country));
+                return match ? countryCenters[match] : null;
+            };
+            const fromCenter = resolveCountryCenter(order.fromCountry);
+            const toCenter = resolveCountryCenter(order.toCountry);
             const hasCoords = !!(fromCenter && toCenter);
-            const mapHTML = hasCoords ? `<div class="map-container compact-route-map"><div id="trackingMap"></div><div class="map-overlay"><div class="status"><span class="dot"></span><span>${escapeHTML(order.fromCountry)} &rarr; ${escapeHTML(order.toCountry)}</span></div><span class="simulation-note">Illustrative route simulation · Not live GPS</span></div></div>` : `<div class="compact-route-placeholder">Route map unavailable for the selected locations.</div>`;
+            const mapHTML = hasCoords ? `<div class="map-container compact-route-map"><div id="trackingMap"></div><div class="map-overlay"><div class="status"><span class="dot"></span><span>${escapeHTML(order.fromCountry)} &rarr; ${escapeHTML(order.toCountry)}</span></div></div></div>` : `<div class="compact-route-placeholder">Route map unavailable for the selected locations.</div>`;
 
             const routeHTML = `
                 <div class="shipment-route" aria-label="Shipment route">
@@ -3045,8 +3057,9 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
                 center: [centerLat, centerLng], zoom: 3,
                 zoomControl: true, scrollWheelZoom: false, dragging: true, tap: true
             });
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                maxZoom: 19, attribution: '© OpenStreetMap contributors'
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+                maxZoom: 19, subdomains: 'abcd',
+                attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
             }).addTo(mapInstance);
 
             const origin = L.latLng(fromCenter);
