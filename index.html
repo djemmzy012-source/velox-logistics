@@ -1181,10 +1181,10 @@ document.addEventListener("DOMContentLoaded",function(){
                 <div class="badge" id="heroKicker"><i class="fas fa-globe"></i> ROAD FREIGHT</div>
                 <h1 class="animate-fade-up" id="heroTitle">Move business forward.<br><span class="highlight">Every mile.</span></h1>
                 <p class="animate-fade-up animate-delay-1" id="heroDescription">Road freight solutions for shipments that need dependable movement across local and regional routes.</p>
-                <div class="hero-track animate-fade-up animate-delay-2">
-                    <input type="text" id="trackInput" placeholder="Enter tracking number" onkeypress="if(event.key==='Enter') openTracking(event)" />
-                    <button class="btn-track" type="button" onclick="openTracking(event)"><i class="fas fa-search"></i> Track</button>
-                </div>
+                <form class="hero-track animate-fade-up animate-delay-2" action="tracking.html" method="get">
+                    <input type="text" id="trackInput" name="track" placeholder="Enter tracking number" autocomplete="off" />
+                    <button class="btn-track" type="submit"><i class="fas fa-search"></i> Track</button>
+                </form>
                 <div class="hero-stats animate-fade-up animate-delay-3">
                     <div class="hero-stat"><span class="number">GLOBAL</span><span class="label">Logistics Solutions</span></div>
                     <div class="hero-stat"><span class="number">OCEAN</span><span class="label">Ocean Freight</span></div>
