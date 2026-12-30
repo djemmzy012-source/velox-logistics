@@ -3071,7 +3071,7 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
 
                         <h4 style="margin-bottom:16px; font-weight:800; color:var(--dark); display:flex; align-items:center; gap:8px;">
                             <i class="fas fa-timeline" style="color:var(--primary);"></i>
-                            Shipment Progress
+                            ${escapeHTML(resultText.progress)}
                         </h4>
 
                         ${rows.length ? `<div class="tracking-timeline" style="--timeline-progress: ${timelineProgress};">${timelineHTML}</div>` : `<div class="tracking-history-empty"><i class="fas fa-clock"></i><div><strong>${escapeHTML(resultText.noHistory)}</strong><p>${escapeHTML(resultText.noHistoryHelp)}</p></div></div>`}
@@ -3096,8 +3096,17 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
             const controlY = Math.max(28, Math.min(390, Math.min(origin.y,destination.y) - Math.max(35, Math.abs(destination.x-origin.x)*0.12)));
             const routePath = `M ${origin.x.toFixed(1)} ${origin.y.toFixed(1)} Q ${midX.toFixed(1)} ${controlY.toFixed(1)} ${destination.x.toFixed(1)} ${destination.y.toFixed(1)}`;
             const safe = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-            const originLabel = safe(order.fromCountry || 'Origin');
-            const destinationLabel = safe(order.toCountry || 'Destination');
+            const mapWords = {
+                en:{origin:"Origin",destination:"Destination"},
+                de:{origin:"Start",destination:"Ziel"},
+                fr:{origin:"Départ",destination:"Destination"},
+                ru:{origin:"Отправление",destination:"Назначение"},
+                zh:{origin:"起点",destination:"目的地"}
+            };
+            const mapLanguage = document.getElementById('langSelect')?.value || 'en';
+            const mapText = mapWords[mapLanguage] || mapWords.en;
+            const originLabel = safe(order.fromCountry || mapText.origin);
+            const destinationLabel = safe(order.toCountry || mapText.destination);
             mapContainer.innerHTML = `
                 <svg class="velox-route-simulation" viewBox="0 0 1000 420" role="img" aria-label="Simulated shipment route from ${originLabel} to ${destinationLabel}" preserveAspectRatio="xMidYMid slice">
                     <defs>
