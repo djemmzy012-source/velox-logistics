@@ -1154,7 +1154,7 @@ function renderShipments(statusFilter = null) {
         document.getElementById('addShipBtn')?.addEventListener('click', () => {
             openModal("Create New Shipment", `
                 <div class="grid grid-cols-2 gap-3">
-                    <div><label>Tracking #</label><input id="newTrack" class="w-full border p-2"></div>
+                    <div><label>Tracking # <span class="text-xs text-gray-500">(auto-generated if blank)</span></label><input id="newTrack" class="w-full border p-2" placeholder="Leave blank to generate a short VX number" maxlength="10" autocomplete="off"></div>
                     <div><label>Customer</label><input id="newCust" class="w-full border p-2"></div>
                     <div><label>Sender Email *</label><input type="email" id="newSenderEmail" required class="w-full border p-2"></div>
                     <div><label>Sender Phone *</label><input type="tel" id="newSenderPhone" required class="w-full border p-2"></div>
@@ -1175,9 +1175,20 @@ function renderShipments(statusFilter = null) {
                 </div>
             `, "Create", "Cancel", async () => {
                 const newId = shipments.length+1;
+                const enteredTrackingNumber = String(document.getElementById('newTrack').value || '').trim().toUpperCase();
+                const createShortTrackingNumber = () => {
+                    const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+                    const bytes = new Uint8Array(8);
+                    let candidate = '';
+                    do {
+                        crypto.getRandomValues(bytes);
+                        candidate = 'VX' + Array.from(bytes, byte => alphabet[byte % alphabet.length]).join('');
+                    } while (shipments.some(item => String(item.trackingNumber || '').toUpperCase() === candidate));
+                    return candidate;
+                };
                 const newShip = {
                     id: newId,
-                    trackingNumber: document.getElementById('newTrack').value,
+                    trackingNumber: enteredTrackingNumber || createShortTrackingNumber(),
                     customer: document.getElementById('newCust').value,
                     senderEmail: document.getElementById('newSenderEmail').value.trim(),
                     senderPhone: document.getElementById('newSenderPhone').value.trim(),
