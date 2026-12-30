@@ -542,6 +542,28 @@
     "Sustainable Supply Chains":{de:"Nachhaltige Lieferketten",fr:"Chaînes logistiques durables",ru:"Устойчивые цепочки поставок",zh:"可持续供应链"}
   });
 
+  Object.assign(commonText, {
+    "Accessibility Statement | Velox Logistics":{de:"Erklärung zur Barrierefreiheit | Velox Logistics",fr:"Déclaration d’accessibilité | Velox Logistics",ru:"Заявление о доступности | Velox Logistics",zh:"无障碍声明 | Velox Logistics"},
+    "Shipment Claims & Returns Support | Velox Logistics":{de:"Unterstützung bei Schadensfällen und Rücksendungen | Velox Logistics",fr:"Assistance pour les réclamations et les retours | Velox Logistics",ru:"Поддержка по претензиям и возвратам | Velox Logistics",zh:"索赔与退货支持 | Velox Logistics"},
+    "Contact Velox Logistics | Get in Touch":{de:"Kontakt zu Velox Logistics | Kontakt aufnehmen",fr:"Contacter Velox Logistics | Nous joindre",ru:"Связаться с Velox Logistics",zh:"联系 Velox Logistics"},
+    "Global Freight Forwarding | Velox Logistics":{de:"Globale Spedition | Velox Logistics",fr:"Transport international de marchandises | Velox Logistics",ru:"Международная экспедиция грузов | Velox Logistics",zh:"全球货运代理 | Velox Logistics"},
+    "Delivery Notifications & Shipment Updates | Velox Logistics":{de:"Zustellbenachrichtigungen und Sendungsaktualisierungen | Velox Logistics",fr:"Notifications de livraison et mises à jour des envois | Velox Logistics",ru:"Уведомления о доставке и обновления отправлений | Velox Logistics",zh:"配送通知与货件更新 | Velox Logistics"},
+    "Logistics Solutions & Coordination | Velox Logistics":{de:"Logistiklösungen und -koordination | Velox Logistics",fr:"Solutions et coordination logistiques | Velox Logistics",ru:"Логистические решения и координация | Velox Logistics",zh:"物流解决方案与协调 | Velox Logistics"},
+    "Velox Logistics News & Company Updates":{de:"Nachrichten und Unternehmensmeldungen von Velox Logistics",fr:"Actualités et informations de Velox Logistics",ru:"Новости и обновления компании Velox Logistics",zh:"Velox Logistics 新闻与公司动态"},
+    "Privacy Policy | Velox Logistics":{de:"Datenschutzerklärung | Velox Logistics",fr:"Politique de confidentialité | Velox Logistics",ru:"Политика конфиденциальности | Velox Logistics",zh:"隐私政策 | Velox Logistics"},
+    "Terms of Use | Velox Logistics":{de:"Nutzungsbedingungen | Velox Logistics",fr:"Conditions d’utilisation | Velox Logistics",ru:"Условия использования | Velox Logistics",zh:"使用条款 | Velox Logistics"},
+    "Shipping Help Center | Velox Logistics":{de:"Versand-Hilfe-Center | Velox Logistics",fr:"Centre d’aide à l’expédition | Velox Logistics",ru:"Справочный центр по отправке | Velox Logistics",zh:"寄件帮助中心 | Velox Logistics"},
+    "Freight Services | Velox Logistics":{de:"Frachtdienstleistungen | Velox Logistics",fr:"Services de fret | Velox Logistics",ru:"Грузовые услуги | Velox Logistics",zh:"货运服务 | Velox Logistics"},
+    "Customs Clearance Services | Velox Logistics":{de:"Zollabfertigungsdienste | Velox Logistics",fr:"Services de dédouanement | Velox Logistics",ru:"Услуги таможенного оформления | Velox Logistics",zh:"清关服务 | Velox Logistics"},
+    "Velox Logistics Services & Divisions":{de:"Dienstleistungen und Geschäftsbereiche von Velox Logistics",fr:"Services et divisions de Velox Logistics",ru:"Услуги и подразделения Velox Logistics",zh:"Velox Logistics 服务与业务部门"},
+    "Velox Logistics Customer Portal Access":{de:"Zugang zum Kundenportal von Velox Logistics",fr:"Accès au portail client Velox Logistics",ru:"Доступ к клиентскому порталу Velox Logistics",zh:"Velox Logistics 客户门户访问"},
+    "Velox Logistics Return Label Requests":{de:"Anfragen für Rücksendeetiketten | Velox Logistics",fr:"Demandes d’étiquettes de retour | Velox Logistics",ru:"Запросы этикеток для возврата | Velox Logistics",zh:"Velox Logistics 退货标签申请"},
+    "Velox Logistics Account Registration":{de:"Kontoregistrierung bei Velox Logistics",fr:"Inscription au compte Velox Logistics",ru:"Регистрация аккаунта Velox Logistics",zh:"Velox Logistics 账户注册"},
+    "Velox Logistics Customer Sign In":{de:"Kundenanmeldung bei Velox Logistics",fr:"Connexion client Velox Logistics",ru:"Вход клиента Velox Logistics",zh:"Velox Logistics 客户登录"},
+    "Velox Logistics Customer Support":{de:"Kundendienst von Velox Logistics",fr:"Assistance client Velox Logistics",ru:"Служба поддержки Velox Logistics",zh:"Velox Logistics 客户支持"},
+    "Velox Logistics | Global Logistics & Freight Services":{de:"Velox Logistics | Globale Logistik- und Frachtdienste",fr:"Velox Logistics | Services logistiques et de fret mondiaux",ru:"Velox Logistics | Глобальные логистические и грузовые услуги",zh:"Velox Logistics | 全球物流与货运服务"}
+  });
+
   const additionalText = {
   "Track Your Shipment Online": {
     "de": "Sendung online verfolgen",
@@ -934,7 +956,7 @@
       if (scope.textContent !== nextValue) scope.textContent = nextValue;
       return;
     }
-    const attrs = ["placeholder", "aria-label", "title"];
+    const attrs = ["placeholder", "aria-label", "title", "alt", "value"];
     const elements = [];
     if (scope.nodeType === Node.ELEMENT_NODE) elements.push(scope);
     if (scope.querySelectorAll) elements.push(...scope.querySelectorAll("*"));
@@ -959,6 +981,23 @@
     });
   }
     nav.ch = nav.zh;
+  function translateDocumentMetadata(lang) {
+    const language = normalizeLanguage(lang);
+    const title = document.querySelector("head title");
+    if (title) {
+      const original = title.dataset.veloxOriginalTitle || title.textContent.trim();
+      title.dataset.veloxOriginalTitle = original;
+      const translated = commonText[original] && commonText[original][language];
+      if (translated && title.textContent !== translated) title.textContent = translated;
+    }
+    const description = document.querySelector('meta[name="description"]');
+    if (description) {
+      const original = description.dataset.veloxOriginalContent || description.getAttribute("content") || "";
+      description.dataset.veloxOriginalContent = original;
+      const translated = commonText[original] && commonText[original][language];
+      if (translated && description.getAttribute("content") !== translated) description.setAttribute("content", translated);
+    }
+  }
   const routeKeys = {
     "index.html":"home","services.html":"services","freight.html":"freight","customs.html":"customs",
     "logistics.html":"logistics","about.html":"about","support.html":"contact","contact.html":"contact",
@@ -1008,6 +1047,7 @@
     document.documentElement.lang = normalizeLanguage(lang);
     translateNavigation(lang);
     translateCommonText(lang);
+    translateDocumentMetadata(lang);
     if (persist) { try { localStorage.setItem(STORAGE_KEY, lang); } catch (_) {} }
     if (typeof window.changeLanguage === "function") {
       try { window.changeLanguage(false, lang); } catch (_) { try { window.changeLanguage(); } catch (_) {} }
