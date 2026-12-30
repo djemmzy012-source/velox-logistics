@@ -1282,6 +1282,34 @@
     "Velox Logistics Customer Service & Support":{de:"Kundenservice und Support von Velox Logistics",fr:"Service client et assistance Velox Logistics",ru:"Обслуживание и поддержка клиентов Velox Logistics",zh:"Velox Logistics 客户服务与支持"}
   });
 
+  Object.assign(commonText, {
+    "CLAIMS & RETURNS":{de:"SCHADENSFÄLLE UND RÜCKSENDUNGEN",fr:"RÉCLAMATIONS ET RETOURS",ru:"ПРЕТЕНЗИИ И ВОЗВРАТЫ",zh:"索赔与退货"},
+    "Click-N-Ship® Available":{de:"Click-N-Ship® verfügbar",fr:"Click-N-Ship® disponible",ru:"Click-N-Ship® доступен",zh:"提供 Click-N-Ship®"},
+    "Free Package Pickup":{de:"Kostenlose Paketabholung",fr:"Enlèvement gratuit des colis",ru:"Бесплатный забор посылок",zh:"免费包裹取件"},
+    "Get Label":{de:"Etikett erhalten",fr:"Obtenir une étiquette",ru:"Получить этикетку",zh:"获取标签"},
+    "Return eligibility is reviewed by support":{de:"Die Rückgabeberechtigung wird vom Support geprüft",fr:"L’éligibilité au retour est examinée par l’assistance",ru:"Право на возврат проверяется службой поддержки",zh:"退货资格由支持团队审核"},
+    "Any applicable return charges are confirmed before issuance":{de:"Etwaige Rücksendekosten werden vor der Ausstellung bestätigt",fr:"Les éventuels frais de retour sont confirmés avant l’émission",ru:"Все применимые сборы за возврат подтверждаются до оформления",zh:"任何适用的退货费用都会在签发前确认"},
+    "Label instructions are provided if a return is authorized":{de:"Anweisungen zum Etikett werden bereitgestellt, wenn eine Rücksendung genehmigt wird",fr:"Les instructions relatives à l’étiquette sont fournies si le retour est autorisé",ru:"Инструкции по этикетке предоставляются в случае одобрения возврата",zh:"退货获批后将提供标签使用说明"},
+    "View Label Instructions":{de:"Etikettanweisungen anzeigen",fr:"Voir les instructions de l’étiquette",ru:"Посмотреть инструкции к этикетке",zh:"查看标签说明"},
+    "Returns":{de:"Rücksendungen",fr:"Retours",ru:"Возвраты",zh:"退货"},
+    "Find answers to the most common questions about returns.":{de:"Finden Sie Antworten auf häufig gestellte Fragen zu Rücksendungen.",fr:"Trouvez des réponses aux questions les plus fréquentes sur les retours.",ru:"Найдите ответы на самые распространённые вопросы о возвратах.",zh:"查找有关退货的常见问题解答。"},
+    "How long do I have to return an item?":{de:"Wie lange habe ich Zeit, einen Artikel zurückzusenden?",fr:"De combien de temps est-ce que je dispose pour retourner un article ?",ru:"Сколько времени у меня есть на возврат товара?",zh:"我有多长时间可以退货？"},
+    "You have up to 30 days from the date of delivery to initiate a return. Items must be in their original condition.":{de:"Sie haben bis zu 30 Tage ab Zustelldatum Zeit, eine Rücksendung einzuleiten. Die Artikel müssen sich im Originalzustand befinden.",fr:"Vous disposez de 30 jours à compter de la date de livraison pour initier un retour. Les articles doivent être dans leur état d’origine.",ru:"Вы можете оформить возврат в течение 30 дней с даты доставки. Товары должны быть в первоначальном состоянии.",zh:"您可以在交付日期起 30 天内发起退货。商品必须保持原始状态。"},
+    "Is return shipping free?":{de:"Ist der Rückversand kostenlos?",fr:"Les frais de retour sont-ils gratuits ?",ru:"Обратная доставка бесплатна?",zh:"退货运费是否免费？"},
+    "Yes! We provide free return shipping labels for all returns initiated through our portal.":{de:"Ja! Für alle über unser Portal eingeleiteten Rücksendungen stellen wir kostenlose Rücksendeetiketten bereit.",fr:"Oui ! Nous fournissons des étiquettes de retour gratuites pour tous les retours initiés via notre portail.",ru:"Да! Мы предоставляем бесплатные этикетки для всех возвратов, оформленных через наш портал.",zh:"是的！通过我们的门户发起的所有退货均可获得免费退货标签。"},
+    "How long does it take to get my refund?":{de:"Wie lange dauert es, bis ich meine Rückerstattung erhalte?",fr:"Combien de temps faut-il pour recevoir mon remboursement ?",ru:"Сколько времени занимает возврат средств?",zh:"退款需要多长时间？"},
+    "Once we receive and inspect the returned item, refunds are typically processed within 5-7 business days.":{de:"Sobald wir den zurückgesendeten Artikel erhalten und geprüft haben, werden Rückerstattungen in der Regel innerhalb von 5–7 Werktagen bearbeitet.",fr:"Une fois l’article retourné reçu et inspecté, les remboursements sont généralement traités sous 5 à 7 jours ouvrables.",ru:"После получения и проверки возвращённого товара возврат средств обычно обрабатывается в течение 5–7 рабочих дней.",zh:"收到并检查退回商品后，退款通常会在 5–7 个工作日内处理。"},
+    "Can I return an item without a tracking number?":{de:"Kann ich einen Artikel ohne Sendungsnummer zurücksenden?",fr:"Puis-je retourner un article sans numéro de suivi ?",ru:"Можно ли вернуть товар без номера отслеживания?",zh:"没有追踪号码可以退货吗？"},
+    "We strongly recommend using the tracking number to initiate the return. If you don't have it, please contact our customer service team for assistance.":{de:"Wir empfehlen dringend, für die Rücksendung die Sendungsnummer zu verwenden. Wenn Sie diese nicht haben, wenden Sie sich bitte an unseren Kundendienst.",fr:"Nous vous recommandons vivement d’utiliser le numéro de suivi pour initier le retour. Si vous ne l’avez pas, contactez notre service client pour obtenir de l’aide.",ru:"Мы настоятельно рекомендуем использовать номер отслеживания для оформления возврата. Если у вас его нет, обратитесь за помощью в службу поддержки клиентов.",zh:"我们强烈建议使用追踪号码发起退货。如果您没有追踪号码，请联系我们的客户服务团队寻求帮助。"},
+    "careers@veloxlogist.com":{de:"careers@veloxlogist.com",fr:"careers@veloxlogist.com",ru:"careers@veloxlogist.com",zh:"careers@veloxlogist.com"},
+    "Application Received! We will contact you shortly.":{de:"Bewerbung eingegangen! Wir werden uns in Kürze bei Ihnen melden.",fr:"Candidature reçue ! Nous vous contacterons prochainement.",ru:"Заявка получена! Мы свяжемся с вами в ближайшее время.",zh:"已收到申请！我们会尽快与您联系。"},
+    "Report":{de:"Melden",fr:"Signaler",ru:"Сообщить",zh:"报告"},
+    "Submit":{de:"Absenden",fr:"Soumettre",ru:"Отправить",zh:"提交"},
+    "About Us":{de:"Über uns",fr:"À propos de nous",ru:"О нас",zh:"关于我们"},
+    "All rights reserved.":{de:"Alle Rechte vorbehalten.",fr:"Tous droits réservés.",ru:"Все права защищены.",zh:"版权所有。"},
+    "Cookies":{de:"Cookies",fr:"Cookies",ru:"Файлы cookie",zh:"Cookie"}
+  });
+
   const additionalText = {
   "Track Your Shipment Online": {
     "de": "Sendung online verfolgen",
