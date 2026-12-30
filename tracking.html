@@ -9,7 +9,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <!-- Leaflet CSS for the map -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';" />
     <style>
         /* ============================================================
                ROOT & RESET  Same as Index
@@ -2357,7 +2356,6 @@ document.addEventListener("DOMContentLoaded",function(){
     </footer>
 
     <!-- Leaflet JS -->
-    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" onerror="if(!window.__veloxLeafletFallback){window.__veloxLeafletFallback=true;var s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';document.head.appendChild(s);}"></script>
     
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -2738,7 +2736,7 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
             }
 
             const btn = document.querySelector('.track-widget .btn-track');
-            const originalText = btn?.innerHTML;
+            const originalText = btn?.innerHTML;
             const loadingSpinner = document.getElementById('loadingSpinner');
             const resultSection = document.getElementById('trackingResultSection');
 
@@ -2821,7 +2819,7 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
 
                     section.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
-            } finally {
+            } finally {
                 if (loadingSpinner) loadingSpinner.classList.remove('active');
                 if (btn && !prefetchedResult) {
                     btn.innerHTML = originalText;
@@ -3045,119 +3043,51 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
 }
 
         function initMap(order, fromCenter, toCenter) {
-            if (mapAnimationFrame) { cancelAnimationFrame(mapAnimationFrame); mapAnimationFrame = null; }
-            if (mapInstance) { mapInstance.remove(); mapInstance = null; }
             const mapContainer = document.getElementById('trackingMap');
-            if (!mapContainer) return;
-            if (typeof L === 'undefined') {
-                mapContainer.innerHTML = '<div class="map-load-error" role="status">Loading the shipment map…</div>';
-                let attempts = 0;
-                const waitForLeaflet = () => {
-                    if (typeof L !== 'undefined') { mapContainer.innerHTML = ''; initMap(order, fromCenter, toCenter); return; }
-                    if (++attempts < 30) { setTimeout(waitForLeaflet, 250); return; }
-                    mapContainer.innerHTML = '<div class="map-load-error" role="status">The map could not connect. Please check your connection and try tracking again.</div>';
-                };
-                waitForLeaflet();
-                return;
-            }
-
-            const centerLat = (fromCenter[0] + toCenter[0]) / 2;
-            const centerLng = (fromCenter[1] + toCenter[1]) / 2;
-            if (!Number.isFinite(centerLat) || !Number.isFinite(centerLng)) return;
-
-            mapInstance = L.map('trackingMap', {
-                center: [centerLat, centerLng], zoom: 3,
-                zoomControl: true, scrollWheelZoom: false, dragging: true, tap: true
+            if (!mapContainer || !Array.isArray(fromCenter) || !Array.isArray(toCenter)) return;
+            // Self-contained route simulation: no external map library or tile server.
+            const project = ([lat, lng]) => ({
+                x: Math.max(0, Math.min(1000, ((lng + 180) / 360) * 1000)),
+                y: Math.max(0, Math.min(420, ((90 - lat) / 180) * 420))
             });
-            L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-                maxZoom: 19, subdomains: 'abcd',
-                attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
-            }).addTo(mapInstance);
-
-            const origin = L.latLng(fromCenter);
-            const destination = L.latLng(toCenter);
-            const bounds = L.latLngBounds([origin, destination]);
-            const safeMapLabel = value => String(value ?? '').replace(/[&<>"']/g, character => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-            })[character]);
-            L.circleMarker(origin, {
-                radius: 6, color: '#fff', weight: 2, fillColor: '#16865B', fillOpacity: 1
-            }).addTo(mapInstance).bindPopup('<strong>Origin:</strong> ' + safeMapLabel(order.fromCountry));
-            L.circleMarker(destination, {
-                radius: 6, color: '#fff', weight: 2, fillColor: '#C51F32', fillOpacity: 1
-            }).addTo(mapInstance).bindPopup('<strong>Destination:</strong> ' + safeMapLabel(order.toCountry));
-
-            // Smooth great-circle arc for an illustrative route, not a measured shipment position.
-            const toRad = degrees => degrees * Math.PI / 180;
-            const toDeg = radians => radians * 180 / Math.PI;
-            const lat1 = toRad(fromCenter[0]), lon1 = toRad(fromCenter[1]);
-            const lat2 = toRad(toCenter[0]), lon2 = toRad(toCenter[1]);
-            const angularDistance = 2 * Math.asin(Math.sqrt(
-                Math.sin((lat2 - lat1) / 2) ** 2 +
-                Math.cos(lat1) * Math.cos(lat2) * Math.sin((lon2 - lon1) / 2) ** 2
-            ));
-            const routePoints = [];
-            const steps = 80;
-            for (let i = 0; i <= steps; i++) {
-                const fraction = i / steps;
-                if (angularDistance < 0.000001) {
-                    routePoints.push(L.latLng(fromCenter[0], fromCenter[1]));
-                    continue;
-                }
-                const a = Math.sin((1 - fraction) * angularDistance) / Math.sin(angularDistance);
-                const b = Math.sin(fraction * angularDistance) / Math.sin(angularDistance);
-                const x = a * Math.cos(lat1) * Math.cos(lon1) + b * Math.cos(lat2) * Math.cos(lon2);
-                const y = a * Math.cos(lat1) * Math.sin(lon1) + b * Math.cos(lat2) * Math.sin(lon2);
-                const z = a * Math.sin(lat1) + b * Math.sin(lat2);
-                routePoints.push(L.latLng(
-                    toDeg(Math.atan2(z, Math.sqrt(x * x + y * y))),
-                    toDeg(Math.atan2(y, x))
-                ));
-            }
-
-            L.polyline(routePoints, {
-                color: '#C51F32', weight: 3, opacity: .18, lineCap: 'round'
-            }).addTo(mapInstance);
-            polyline = L.polyline(routePoints, {
-                color: '#C51F32', weight: 3, opacity: .9,
-                dashArray: '9, 11', className: 'route-simulation-line', lineCap: 'round'
-            }).addTo(mapInstance);
-
-            const movingIcon = L.divIcon({
-                className: 'route-simulation-icon',
-                html: '<span class="route-simulation-marker"><i class="fas fa-plane"></i></span>',
-                iconSize: [30, 30], iconAnchor: [15, 15]
-            });
-            const movingMarker = L.marker(routePoints[0], {
-                icon: movingIcon, interactive: false, keyboard: false, zIndexOffset: 1000
-            }).addTo(mapInstance);
-
-            const duration = 18000;
-            const startedAt = performance.now();
-            const animateRoute = now => {
-                if (!mapInstance) return;
-                const progress = ((now - startedAt) % duration) / duration;
-                const scaled = progress * (routePoints.length - 1);
-                const index = Math.min(Math.floor(scaled), routePoints.length - 2);
-                const segmentProgress = scaled - index;
-                const pointA = routePoints[index], pointB = routePoints[index + 1];
-                movingMarker.setLatLng([
-                    pointA.lat + (pointB.lat - pointA.lat) * segmentProgress,
-                    pointA.lng + (pointB.lng - pointA.lng) * segmentProgress
-                ]);
-                mapAnimationFrame = requestAnimationFrame(animateRoute);
-            };
-            mapAnimationFrame = requestAnimationFrame(animateRoute);
-
-            mapInstance.fitBounds(bounds, { padding: [35, 35], maxZoom: 3 });
-            setTimeout(() => {
-                if (!mapInstance) return;
-                mapInstance.invalidateSize();
-                mapInstance.fitBounds(bounds, { padding: [35, 35], maxZoom: 3, animate: false });
-            }, 200);
+            const origin = project(fromCenter), destination = project(toCenter);
+            const midX = (origin.x + destination.x) / 2;
+            const controlY = Math.max(28, Math.min(390, Math.min(origin.y,destination.y) - Math.max(35, Math.abs(destination.x-origin.x)*0.12)));
+            const routePath = `M ${origin.x.toFixed(1)} ${origin.y.toFixed(1)} Q ${midX.toFixed(1)} ${controlY.toFixed(1)} ${destination.x.toFixed(1)} ${destination.y.toFixed(1)}`;
+            const safe = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+            const originLabel = safe(order.fromCountry || 'Origin');
+            const destinationLabel = safe(order.toCountry || 'Destination');
+            mapContainer.innerHTML = `
+                <svg class="velox-route-simulation" viewBox="0 0 1000 420" role="img" aria-label="Simulated shipment route from ${originLabel} to ${destinationLabel}" preserveAspectRatio="xMidYMid slice">
+                    <defs>
+                        <linearGradient id="veloxMapBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#102b4c"/><stop offset="100%" stop-color="#07182d"/></linearGradient>
+                        <linearGradient id="veloxRouteGlow"><stop offset="0%" stop-color="#e6a323"/><stop offset="100%" stop-color="#55c8f2"/></linearGradient>
+                        <pattern id="veloxMapGrid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#8eb1d0" stroke-opacity=".10"/></pattern>
+                        <filter id="veloxMapGlow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                    </defs>
+                    <rect width="1000" height="420" fill="url(#veloxMapBg)"/><rect width="1000" height="420" fill="url(#veloxMapGrid)"/>
+                    <g fill="#284866" stroke="#52728c" stroke-width="1.5" stroke-opacity=".7">
+                        <path d="M70 88L105 58 158 52 190 70 222 65 252 90 244 119 216 128 204 157 176 171 160 205 132 198 119 171 93 157 81 126 57 113Z"/>
+                        <path d="M210 211L244 205 273 224 282 258 267 290 257 328 237 367 221 346 218 309 199 276 191 241Z"/>
+                        <path d="M420 83L453 65 490 73 511 95 541 94 561 115 548 137 520 142 501 162 469 151 446 132 420 128 401 105Z"/>
+                        <path d="M467 164L506 151 543 169 561 205 547 251 524 292 493 312 472 282 459 239 443 203Z"/>
+                        <path d="M550 90L593 68 650 72 688 93 730 83 782 101 821 91 869 115 904 145 884 169 842 167 819 190 785 181 758 205 719 193 690 171 653 178 627 155 590 161 563 135Z"/>
+                        <path d="M760 246L799 229 839 242 861 269 845 300 815 310 786 291 764 271Z"/>
+                    </g>
+                    <g fill="none" stroke="#9bb7ce" stroke-opacity=".18"><path d="M0 105H1000M0 210H1000M0 315H1000M250 0V420M500 0V420M750 0V420"/></g>
+                    <path d="${routePath}" fill="none" stroke="#e6a323" stroke-opacity=".22" stroke-width="10" stroke-linecap="round"/>
+                    <path d="${routePath}" fill="none" stroke="url(#veloxRouteGlow)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="9 9"/>
+                    <circle cx="${origin.x}" cy="${origin.y}" r="13" fill="#e6a323" opacity=".18" filter="url(#veloxMapGlow)"/><circle cx="${origin.x}" cy="${origin.y}" r="6.5" fill="#e6a323" stroke="#fff" stroke-width="2"/>
+                    <circle cx="${destination.x}" cy="${destination.y}" r="13" fill="#55c8f2" opacity=".18" filter="url(#veloxMapGlow)"/><circle cx="${destination.x}" cy="${destination.y}" r="6.5" fill="#55c8f2" stroke="#fff" stroke-width="2"/>
+                    <g font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#fff">
+                        <text x="${Math.max(14,Math.min(850,origin.x+17))}" y="${Math.max(24,origin.y-15)}">${originLabel}</text>
+                        <text x="${Math.max(14,Math.min(850,destination.x+17))}" y="${Math.max(24,destination.y-15)}">${destinationLabel}</text>
+                    </g>
+                    <g><circle r="15" fill="#fff" opacity=".12"/><circle r="8" fill="#e6a323" stroke="#fff" stroke-width="2"/><animateMotion dur="9s" repeatCount="indefinite" rotate="auto" path="${routePath}"/></g>
+                    <g font-family="Inter,Arial,sans-serif" fill="#d8e7f4" font-size="11" letter-spacing="2" opacity=".65"><text x="22" y="30">VELOX GLOBAL ROUTE</text><text x="978" y="398" text-anchor="end">ROUTE SIMULATION</text></g>
+                </svg>`;
         }
 
-        // ============================================================
         // AUTO-RUN TRACKING IF COMING FROM INDEX PAGE
         // ============================================================
         window.addEventListener('DOMContentLoaded', () => {
