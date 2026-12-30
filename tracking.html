@@ -2923,9 +2923,12 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
             const displayToCountry = localizedCountry(order.toCountry);
             const serviceNames = {
                 express:{de:"Express",fr:"Express",ru:"Экспресс",zh:"特快"},
+                "express shipping":{de:"Expressversand",fr:"Expédition express",ru:"Экспресс-доставка",zh:"特快运输"},
                 standard:{de:"Standard",fr:"Standard",ru:"Стандарт",zh:"标准"},
+                "standard shipping":{de:"Standardversand",fr:"Expédition standard",ru:"Стандартная доставка",zh:"标准运输"},
                 economy:{de:"Economy",fr:"Économique",ru:"Эконом",zh:"经济"},
-                freight:{de:"Fracht",fr:"Fret",ru:"Грузоперевозка",zh:"货运"}
+                freight:{de:"Fracht",fr:"Fret",ru:"Грузоперевозка",zh:"货运"},
+                "freight forwarding":{de:"Frachtspedition",fr:"Transport de fret",ru:"Экспедирование грузов",zh:"货运代理"}
             };
             const serviceKey = String(order.serviceType || 'Standard').trim().toLowerCase();
             const displayService = (serviceNames[serviceKey] || {})[selectedLanguage] || order.serviceType || 'Standard';
@@ -3054,12 +3057,12 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
                 <div class="shipment-route" aria-label="Shipment route">
                     <div class="route-point">
                         <span class="route-kicker">${escapeHTML(resultText.origin)}</span>
-                        <strong>${escapeHTML(order.fromCountry || resultText.awaiting)}</strong>
+                        <strong>${escapeHTML(displayFromCountry)}</strong>
                     </div>
                     <div class="route-connector" aria-hidden="true"><span></span><i class="fas fa-plane"></i><span></span></div>
                     <div class="route-point route-destination">
                         <span class="route-kicker">${escapeHTML(resultText.destination)}</span>
-                        <strong>${escapeHTML(order.toCountry || resultText.awaiting)}</strong>
+                        <strong>${escapeHTML(displayToCountry)}</strong>
                     </div>
                 </div>
             `;
