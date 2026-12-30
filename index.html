@@ -1607,8 +1607,12 @@ function toggleMobileNav(){veloxToggleMenu();}
                 return;
             }
 
-            const trackingTarget = "tracking.html" + (trackNum ? "?track=" + encodeURIComponent(trackNum) : "");
-            startVeloxTrackingTransition(trackingTarget);
+            const trackingTarget = new URL("tracking.html", window.location.href);
+            if (trackNum) trackingTarget.searchParams.set("track", trackNum);
+
+            // Navigate directly so homepage tracking does not depend on the
+            // optional animated transition overlay or its timer.
+            window.location.assign(trackingTarget.href);
         }
 
         function startVeloxTrackingTransition(target) {
