@@ -1,4 +1,4 @@
-const allowedOrigins = new Set(["https://veloxlogist.com", "https://www.veloxlogist.com", "https://raw.githack.com"]);
+const allowedOrigins = new Set(["https://veloxlogist.com", "https://www.veloxlogist.com"]);
 const supportInbox = "support@veloxlogist.com";
 const billingInbox = "billing@veloxlogist.com";
 const fromAddress = "Velox Logistics Website <tracking@veloxlogist.com>";
