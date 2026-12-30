@@ -54,8 +54,7 @@
     "Your Name":{de:"Ihr Name",fr:"Votre nom",ru:"Ваше имя",zh:"您的姓名"},
     "Phone (Optional)":{de:"Telefon (optional)",fr:"Téléphone (facultatif)",ru:"Телефон (необязательно)",zh:"电话（选填）"},
     "Additional Details (Optional)":{de:"Weitere Angaben (optional)",fr:"Détails supplémentaires (facultatif)",ru:"Дополнительные сведения (необязательно)",zh:"补充信息（选填）"},
-    "Send Exact Quote Request":{de:"Verbindliches Angebot anfragen",fr:"Demander un devis précis",ru:"Запросить точный расчёт",zh:"提交准确报价请求"}
-
+    "Send Exact Quote Request":{de:"Verbindliches Angebot anfragen",fr:"Demander un devis précis",ru:"Запросить точный расчёт",zh:"提交准确报价请求"},
     "Tracking details are displayed as shipment updates are recorded in our system. The availability and timing of updates depend on the information received for each shipment.": {
       de: "Sendungsverfolgungsdetails werden angezeigt, sobald Aktualisierungen in unserem System erfasst sind. Ob und wann Aktualisierungen verfügbar sind, hängt von den Informationen ab, die wir zur jeweiligen Sendung erhalten.",
       fr: "Les détails du suivi s’affichent au fur et à mesure que les mises à jour sont enregistrées dans notre système. Leur disponibilité et leur délai dépendent des informations reçues pour chaque envoi.",
