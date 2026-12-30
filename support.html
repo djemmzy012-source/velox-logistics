@@ -648,8 +648,52 @@ footer{background:#0B2348!important;color:#d7e0eb!important;padding:54px 0 22px!
             icon.className = links.classList.contains('open') ? 'fas fa-times' : 'fas fa-bars';
         }
 
+        // Reuse the same key if a customer retries after a network or server error.
+        let ticketIdempotencyKey = null;
+        function createTicketIdempotencyKey() {
+            const bytes = crypto.getRandomValues(new Uint8Array(32));
+            return Array.from(bytes, value => value.toString(16).padStart(2, "0")).join("");
+        }
+
         // Ticket form submission – hide form, show success
-        async function handleTicketSubmit(event) { event.preventDefault(); const f=event.target,b=f.querySelector('button[type=submit]'); if(!f.reportValidity())return; b.disabled=true; try { const r=await fetch('https://msuoujruonzugtojukkq.supabase.co/functions/v1/customer-enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'create_ticket',name:document.getElementById('ticketName').value,email:document.getElementById('ticketEmail').value,subject:document.getElementById('ticketSubject').value,message:document.getElementById('ticketMessage').value+'\nTracking reference: '+(document.getElementById('ticketTracking').value||'Not provided')})}); const d=await r.json(); if(!r.ok||!d.ok)throw new Error(d.error||'Unable to submit ticket.'); document.getElementById('ticketFormContainer').style.display='none'; document.getElementById('successMessage').style.display='block'; document.querySelector("#successMessage p").textContent="Your ticket "+d.ticketNumber+" has been created. "+(d.customerEmailSent===true?"A secure conversation link has been sent to your email.":"The customer email could not be confirmed. Please contact support@veloxlogist.com and quote your ticket reference.")+(d.internalEmailSent===true?"":" The support team email notification could not be confirmed."); } catch(e) { alert(e.message); } finally { b.disabled=false; } }
+        async function handleTicketSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const button = form.querySelector('button[type=submit]');
+            if (!form.reportValidity()) return;
+            button.disabled = true;
+            try {
+                if (!ticketIdempotencyKey) ticketIdempotencyKey = createTicketIdempotencyKey();
+                const payload = {
+                    action: 'create_ticket',
+                    idempotencyKey: ticketIdempotencyKey,
+                    name: document.getElementById('ticketName').value,
+                    email: document.getElementById('ticketEmail').value,
+                    subject: document.getElementById('ticketSubject').value,
+                    message: document.getElementById('ticketMessage').value + '\nTracking reference: ' + (document.getElementById('ticketTracking').value || 'Not provided')
+                };
+                const response = await fetch('https://msuoujruonzugtojukkq.supabase.co/functions/v1/customer-enquiry', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json();
+                if (!response.ok || !result.ok) throw new Error(result.error || 'Unable to submit ticket.');
+                ticketIdempotencyKey = null;
+                document.getElementById('ticketFormContainer').style.display = 'none';
+                document.getElementById('successMessage').style.display = 'block';
+                document.querySelector("#successMessage p").textContent =
+                    "Your ticket " + result.ticketNumber + " has been created. " +
+                    (result.customerEmailSent === true
+                        ? "A secure conversation link has been sent to your email."
+                        : "The customer email could not be confirmed. Please contact support@veloxlogist.com and quote your ticket reference.") +
+                    (result.internalEmailSent === true ? "" : " The support team email notification could not be confirmed.");
+            } catch (error) {
+                alert(error.message);
+            } finally {
+                button.disabled = false;
+            }
+        }
 
         // Live chat widget
         const chatWidget = document.getElementById('chatWidget');
