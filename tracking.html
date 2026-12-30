@@ -1445,6 +1445,8 @@
 
 
 .shipment-tools-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(220px,.8fr);gap:18px;margin:8px 0 30px;align-items:stretch}.shipment-tools-grid .map-container{margin:0;min-width:0}#trackingMap{height:330px;width:100%;background:var(--gray-100)}.route-map-note{padding:9px 14px;background:var(--gray-50);color:var(--gray-600);font-size:.75rem;border-top:1px solid var(--gray-200)}.shipment-qr-card{border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-width:0;background:#fff}.shipment-qr-card h4{font-size:.95rem;font-weight:800;color:var(--dark);margin-bottom:6px}.shipment-qr-card p{font-size:.78rem;color:var(--gray-600);line-height:1.5;margin-bottom:12px}#shipmentQr{width:156px;height:156px;padding:8px;background:#fff;border:1px solid var(--gray-200);border-radius:8px;display:flex;align-items:center;justify-content:center}#shipmentQr img,#shipmentQr canvas{max-width:100%;height:auto}.shipment-qr-ref{font-size:.7rem;font-weight:700;color:var(--gray-700);margin-top:10px;overflow-wrap:anywhere}@media(max-width:700px){.shipment-tools-grid{grid-template-columns:1fr;gap:14px}#trackingMap{height:260px}.shipment-qr-card{padding:18px}}
+
+.shipment-map-slot{margin-top:20px;width:100%;min-width:0}.shipment-map-slot .compact-route-map{margin:0;border:1px solid var(--gray-200);border-radius:10px;overflow:hidden;box-shadow:none}.shipment-map-slot #trackingMap{height:175px;width:100%;background:var(--gray-100)}.shipment-map-slot .map-overlay{padding:9px 13px;font-size:.78rem;gap:6px}.shipment-map-slot .route-map-note{display:none}.compact-route-placeholder{padding:14px;border:1px solid var(--gray-200);border-radius:10px;background:var(--gray-50);color:var(--gray-600);font-size:.8rem}@media(max-width:700px){.shipment-map-slot #trackingMap{height:165px}.shipment-map-slot{margin-top:16px}}
 </style>
 <style id="vellox-logo-override">
 .logo { display: flex; align-items: center; flex-shrink: 0; }
@@ -2341,7 +2343,7 @@ document.addEventListener("DOMContentLoaded",function(){
 
     <!-- Leaflet JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
@@ -2953,10 +2955,7 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
             const fromCenter = countryCenters[String(order.fromCountry || '').trim().toLowerCase()];
             const toCenter = countryCenters[String(order.toCountry || '').trim().toLowerCase()];
             const hasCoords = !!(fromCenter && toCenter);
-            const trackingUrl = new URL('tracking.html', window.location.origin);
-            trackingUrl.searchParams.set('track', String(order.trackingNumber || ''));
-            const mapHTML = hasCoords ? `<div class="map-container"><div id="trackingMap"></div><div class="map-overlay"><div class="status"><span class="dot"></span><span>Route Overview&nbsp; ${escapeHTML(order.fromCountry)} &rarr; ${escapeHTML(order.toCountry)}</span></div><span>Country-level route overview</span></div><div class="route-map-note">Markers show approximate country centres, not a live shipment position or exact transport path.</div></div>` : `<div class="map-container"><div style="padding:24px;background:var(--gray-50);color:var(--gray-600);font-size:.85rem;text-align:center">A route map will appear when supported origin and destination countries are available.</div></div>`;
-            const qrHTML = `<aside class="shipment-qr-card" aria-label="Shipment tracking QR code"><h4><i class="fas fa-qrcode" style="color:var(--primary)"></i> Scan to Track</h4><p>Scan this code to open this shipment's tracking details.</p><div id="shipmentQr" role="img" aria-label="QR code linking to this shipment's tracking page"></div><div class="shipment-qr-ref">${escapeHTML(order.trackingNumber || '')}</div></aside>`;
+            const mapHTML = hasCoords ? `<div class="map-container compact-route-map"><div id="trackingMap"></div><div class="map-overlay"><div class="status"><span class="dot"></span><span>${escapeHTML(order.fromCountry)} &rarr; ${escapeHTML(order.toCountry)}</span></div><span>Route overview</span></div></div>` : `<div class="compact-route-placeholder">Route map unavailable for the selected locations.</div>`;
 
             const routeHTML = `
                 <div class="shipment-route" aria-label="Shipment route">
@@ -3002,7 +3001,7 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
 
                         </div>
 
-                        <div class="shipment-tools-grid">${mapHTML}${qrHTML}</div>
+                        <div class="shipment-map-slot">${mapHTML}</div>
 
                         <h4 style="margin-bottom:16px; font-weight:800; color:var(--dark); display:flex; align-items:center; gap:8px;">
                             <i class="fas fa-timeline" style="color:var(--primary);"></i>
@@ -3016,11 +3015,7 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
 
             container.innerHTML = html;
             if (hasCoords) setTimeout(() => initMap(order, fromCenter, toCenter), 100);
-            const qrNode = document.getElementById("shipmentQr");
-            if (qrNode && typeof QRCode !== "undefined" && order.trackingNumber) {
-                new QRCode(qrNode, { text: trackingUrl.toString(), width: 140, height: 140, colorDark: "#0A0A1A", colorLight: "#FFFFFF", correctLevel: QRCode.CorrectLevel.M });
-            }
-        }
+}
 
         function initMap(order, fromCenter, toCenter) {
             if (mapInstance) {
