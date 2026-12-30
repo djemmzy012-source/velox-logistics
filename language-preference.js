@@ -1310,6 +1310,22 @@
     "Cookies":{de:"Cookies",fr:"Cookies",ru:"Файлы cookie",zh:"Cookie"}
   });
 
+  Object.assign(commonText, {
+    "Freight Services":{de:"Frachtdienstleistungen",fr:"Services de fret",ru:"Грузовые услуги",zh:"货运服务"},
+    "Global Freight":{de:"Globale Fracht",fr:"Fret mondial",ru:"Международные грузоперевозки",zh:"全球货运"},
+    "Get Customs Help":{de:"Zollhilfe erhalten",fr:"Obtenir de l’aide douanière",ru:"Получить помощь по таможне",zh:"获取海关帮助"},
+    "Contact Support":{de:"Support kontaktieren",fr:"Contacter l’assistance",ru:"Связаться с поддержкой",zh:"联系支持团队"},
+    "Understand invoices, item descriptions and documents commonly needed for cross-border shipping.":{de:"Verstehen Sie Rechnungen, Warenbeschreibungen und häufig benötigte Dokumente für den grenzüberschreitenden Versand.",fr:"Comprenez les factures, les descriptions des articles et les documents couramment nécessaires aux expéditions transfrontalières.",ru:"Разберитесь в счетах, описаниях товаров и документах, которые обычно требуются для трансграничных перевозок.",zh:"了解跨境运输常用的发票、物品描述和文件要求。"},
+    "Find official Velox notices and service information as updates are published.":{de:"Hier finden Sie offizielle Mitteilungen und Serviceinformationen von Velox, sobald Aktualisierungen veröffentlicht werden.",fr:"Retrouvez les avis officiels de Velox et les informations sur les services au fur et à mesure de leur publication.",ru:"Здесь публикуются официальные уведомления Velox и информация об услугах по мере обновления.",zh:"查看 Velox 发布的官方通知和服务信息。"},
+    "Important service notices will be verified before publication.":{de:"Wichtige Servicehinweise werden vor der Veröffentlichung überprüft.",fr:"Les avis importants sur les services sont vérifiés avant publication.",ru:"Важные уведомления об услугах проверяются перед публикацией.",zh:"重要服务通知将在发布前核实。"},
+    "Cookies":{de:"Cookies",fr:"Cookies",ru:"Файлы cookie",zh:"Cookie"},
+    "Global express and freight solutions built on reliability, speed, and a commitment to sustainable supply chains. Supporting businesses with international logistics solutions.":{de:"Globale Express- und Frachtlösungen, die auf Zuverlässigkeit, Geschwindigkeit und nachhaltigen Lieferketten basieren. Wir unterstützen Unternehmen mit internationalen Logistiklösungen.",fr:"Des solutions express et de fret mondiales fondées sur la fiabilité, la rapidité et l’engagement en faveur de chaînes logistiques durables. Nous accompagnons les entreprises avec des solutions logistiques internationales.",ru:"Глобальные экспресс- и грузовые решения, основанные на надёжности, скорости и приверженности устойчивым цепочкам поставок. Мы поддерживаем бизнес международными логистическими решениями.",zh:"以可靠、快速和可持续供应链承诺为基础的全球快递与货运解决方案。为企业提供国际物流支持。"},
+    "About Us":{de:"Über uns",fr:"À propos de nous",ru:"О нас",zh:"关于我们"},
+    "Initiate Return":{de:"Rücksendung einleiten",fr:"Initier un retour",ru:"Оформить возврат",zh:"发起退货"},
+    "Feedback":{de:"Feedback",fr:"Commentaires",ru:"Отзывы",zh:"反馈"},
+    "2026 Velox Logistics — All rights reserved.":{de:"2026 Velox Logistics — Alle Rechte vorbehalten.",fr:"2026 Velox Logistics — Tous droits réservés.",ru:"2026 Velox Logistics — Все права защищены.",zh:"2026 Velox Logistics — 版权所有。"}
+  });
+
   const additionalText = {
   "Track Your Shipment Online": {
     "de": "Sendung online verfolgen",
