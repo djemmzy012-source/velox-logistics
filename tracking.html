@@ -2903,6 +2903,33 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
                 "'": '&#39;'
             })[ch]);
 
+            const countryCodes = {
+                Germany:"DE", China:"CN", "United States":"US", "United Kingdom":"GB", France:"FR", Italy:"IT", Spain:"ES",
+                Netherlands:"NL", Belgium:"BE", Switzerland:"CH", Austria:"AT", Poland:"PL", Portugal:"PT", Ireland:"IE",
+                Nigeria:"NG", Ghana:"GH", Kenya:"KE", "South Africa":"ZA", Egypt:"EG", Morocco:"MA", India:"IN",
+                Japan:"JP", Singapore:"SG", Australia:"AU", Canada:"CA", Mexico:"MX", Brazil:"BR", Turkey:"TR",
+                Türkiye:"TR", "United Arab Emirates":"AE", "Saudi Arabia":"SA", "South Korea":"KR", Russia:"RU",
+                Ukraine:"UA", Sweden:"SE", Norway:"NO", Denmark:"DK", Finland:"FI", Greece:"GR", Romania:"RO",
+                "Czech Republic":"CZ", "Czechia":"CZ", Hungary:"HU", Thailand:"TH", Vietnam:"VN", Indonesia:"ID",
+                Malaysia:"MY", Philippines:"PH", Pakistan:"PK", Bangladesh:"BD", "New Zealand":"NZ"
+            };
+            const localizedCountry = name => {
+                const code = countryCodes[String(name || '').trim()];
+                if (!code || selectedLanguage === 'en') return name || resultText.awaiting;
+                try { return new Intl.DisplayNames([trackingDateLocales[selectedLanguage] || selectedLanguage], {type:'region'}).of(code) || name; }
+                catch (_) { return name; }
+            };
+            const displayFromCountry = localizedCountry(order.fromCountry);
+            const displayToCountry = localizedCountry(order.toCountry);
+            const serviceNames = {
+                express:{de:"Express",fr:"Express",ru:"Экспресс",zh:"特快"},
+                standard:{de:"Standard",fr:"Standard",ru:"Стандарт",zh:"标准"},
+                economy:{de:"Economy",fr:"Économique",ru:"Эконом",zh:"经济"},
+                freight:{de:"Fracht",fr:"Fret",ru:"Грузоперевозка",zh:"货运"}
+            };
+            const serviceKey = String(order.serviceType || 'Standard').trim().toLowerCase();
+            const displayService = (serviceNames[serviceKey] || {})[selectedLanguage] || order.serviceType || 'Standard';
+
             const orderStatusRaw = String(order.status || 'pending').toLowerCase();
             const orderStatus = statusLabels[orderStatusRaw]
                 ? orderStatusRaw
@@ -3021,7 +3048,7 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
             const fromCenter = resolveCountryCenter(order.fromCountry);
             const toCenter = resolveCountryCenter(order.toCountry);
             const hasCoords = !!(fromCenter && toCenter);
-            const mapHTML = hasCoords ? `<div class="map-container compact-route-map"><div id="trackingMap"></div><div class="map-overlay"><div class="status"><span class="dot"></span><span>${escapeHTML(order.fromCountry)} &rarr; ${escapeHTML(order.toCountry)}</span></div></div></div>` : `<div class="compact-route-placeholder">${escapeHTML(resultText.mapUnavailable)}</div>`;
+            const mapHTML = hasCoords ? `<div class="map-container compact-route-map"><div id="trackingMap"></div><div class="map-overlay"><div class="status"><span class="dot"></span><span>${escapeHTML(displayFromCountry)} &rarr; ${escapeHTML(displayToCountry)}</span></div></div></div>` : `<div class="compact-route-placeholder">${escapeHTML(resultText.mapUnavailable)}</div>`;
 
             const routeHTML = `
                 <div class="shipment-route" aria-label="Shipment route">
@@ -3057,7 +3084,7 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
 
                             <div class="item">
                                 <label><i class="fas fa-shipping-fast"></i> ${escapeHTML(resultText.service)}</label>
-                                <div class="value">${escapeHTML(order.serviceType || 'Standard')}</div>
+                                <div class="value">${escapeHTML(displayService)}</div>
                             </div>
 
                             <div class="item">
@@ -3105,8 +3132,8 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
             };
             const mapLanguage = document.getElementById('langSelect')?.value || 'en';
             const mapText = mapWords[mapLanguage] || mapWords.en;
-            const originLabel = safe(order.fromCountry || mapText.origin);
-            const destinationLabel = safe(order.toCountry || mapText.destination);
+            const originLabel = safe(displayFromCountry || mapText.origin);
+            const destinationLabel = safe(displayToCountry || mapText.destination);
             mapContainer.innerHTML = `
                 <svg class="velox-route-simulation" viewBox="0 0 1000 420" role="img" aria-label="Simulated shipment route from ${originLabel} to ${destinationLabel}" preserveAspectRatio="xMidYMid slice">
                     <defs>
