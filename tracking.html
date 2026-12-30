@@ -1443,6 +1443,8 @@
     }
 }
 
+
+.shipment-tools-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(220px,.8fr);gap:18px;margin:8px 0 30px;align-items:stretch}.shipment-tools-grid .map-container{margin:0;min-width:0}#trackingMap{height:330px;width:100%;background:var(--gray-100)}.route-map-note{padding:9px 14px;background:var(--gray-50);color:var(--gray-600);font-size:.75rem;border-top:1px solid var(--gray-200)}.shipment-qr-card{border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-width:0;background:#fff}.shipment-qr-card h4{font-size:.95rem;font-weight:800;color:var(--dark);margin-bottom:6px}.shipment-qr-card p{font-size:.78rem;color:var(--gray-600);line-height:1.5;margin-bottom:12px}#shipmentQr{width:156px;height:156px;padding:8px;background:#fff;border:1px solid var(--gray-200);border-radius:8px;display:flex;align-items:center;justify-content:center}#shipmentQr img,#shipmentQr canvas{max-width:100%;height:auto}.shipment-qr-ref{font-size:.7rem;font-weight:700;color:var(--gray-700);margin-top:10px;overflow-wrap:anywhere}@media(max-width:700px){.shipment-tools-grid{grid-template-columns:1fr;gap:14px}#trackingMap{height:260px}.shipment-qr-card{padding:18px}}
 </style>
 <style id="vellox-logo-override">
 .logo { display: flex; align-items: center; flex-shrink: 0; }
@@ -2339,6 +2341,7 @@ document.addEventListener("DOMContentLoaded",function(){
 
     <!-- Leaflet JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
@@ -2945,27 +2948,15 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
                 `;
             });
 
-            const validCoordinate = value => value !== null && value !== undefined &&
-                value !== '' && Number.isFinite(Number(value));
-            const hasCoords = validCoordinate(order.fromLat) && validCoordinate(order.fromLng) &&
-                validCoordinate(order.toLat) && validCoordinate(order.toLng) &&
-                Math.abs(Number(order.fromLat)) <= 90 && Math.abs(Number(order.toLat)) <= 90 &&
-                Math.abs(Number(order.fromLng)) <= 180 && Math.abs(Number(order.toLng)) <= 180;
-            let mapHTML = '';
-            if (hasCoords) {
-                mapHTML = `
-                    <div class="map-container">
-                        <div id="trackingMap"></div>
-                        <div class="map-overlay">
-                            <div class="status">
-                                <span class="dot"></span>
-                                <span>Route Overview&nbsp; ${escapeHTML(order.fromCountry)} &rarr; ${escapeHTML(order.toCountry)}</span>
-                            </div>
-                            <span>Route details are based on the shipment information available</span>
-                        </div>
-                    </div>
-                `;
-            }
+            // Country-centre reference points: an approximate overview, not live GPS.
+            const countryCenters = {germany:[51.1657,10.4515],china:[35.8617,104.1954],nigeria:[9.082,8.6753],"united states":[39.8283,-98.5795],usa:[39.8283,-98.5795],"united kingdom":[55.3781,-3.436],uk:[55.3781,-3.436],canada:[56.1304,-106.3468],france:[46.2276,2.2137],italy:[41.8719,12.5674],spain:[40.4637,-3.7492],netherlands:[52.1326,5.2913],belgium:[50.5039,4.4699],india:[20.5937,78.9629],japan:[36.2048,138.2529],australia:[-25.2744,133.7751],"south africa":[-30.5595,22.9375],"united arab emirates":[23.4241,53.8478],uae:[23.4241,53.8478],singapore:[1.3521,103.8198],brazil:[-14.235,-51.9253],mexico:[23.6345,-102.5528],turkey:[38.9637,35.2433],switzerland:[46.8182,8.2275],poland:[51.9194,19.1451],ireland:[53.1424,-7.6921],ghana:[7.9465,-1.0232],kenya:[-0.0236,37.9062],egypt:[26.8201,30.8025],"saudi arabia":[23.8859,45.0792]};
+            const fromCenter = countryCenters[String(order.fromCountry || '').trim().toLowerCase()];
+            const toCenter = countryCenters[String(order.toCountry || '').trim().toLowerCase()];
+            const hasCoords = !!(fromCenter && toCenter);
+            const trackingUrl = new URL('tracking.html', window.location.origin);
+            trackingUrl.searchParams.set('track', String(order.trackingNumber || ''));
+            const mapHTML = hasCoords ? `<div class="map-container"><div id="trackingMap"></div><div class="map-overlay"><div class="status"><span class="dot"></span><span>Route Overview&nbsp; ${escapeHTML(order.fromCountry)} &rarr; ${escapeHTML(order.toCountry)}</span></div><span>Country-level route overview</span></div><div class="route-map-note">Markers show approximate country centres, not a live shipment position or exact transport path.</div></div>` : `<div class="map-container"><div style="padding:24px;background:var(--gray-50);color:var(--gray-600);font-size:.85rem;text-align:center">A route map will appear when supported origin and destination countries are available.</div></div>`;
+            const qrHTML = `<aside class="shipment-qr-card" aria-label="Shipment tracking QR code"><h4><i class="fas fa-qrcode" style="color:var(--primary)"></i> Scan to Track</h4><p>Scan this code to open this shipment's tracking details.</p><div id="shipmentQr" role="img" aria-label="QR code linking to this shipment's tracking page"></div><div class="shipment-qr-ref">${escapeHTML(order.trackingNumber || '')}</div></aside>`;
 
             const routeHTML = `
                 <div class="shipment-route" aria-label="Shipment route">
@@ -3011,7 +3002,7 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
 
                         </div>
 
-                        ${mapHTML}
+                        <div class="shipment-tools-grid">${mapHTML}${qrHTML}</div>
 
                         <h4 style="margin-bottom:16px; font-weight:800; color:var(--dark); display:flex; align-items:center; gap:8px;">
                             <i class="fas fa-timeline" style="color:var(--primary);"></i>
@@ -3032,7 +3023,7 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
             }
         }
 
-        function initMap(order) {
+        function initMap(order, fromCenter, toCenter) {
             if (mapInstance) {
                 mapInstance.remove();
                 mapInstance = null;
@@ -3058,12 +3049,12 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
                 attribution: '© OpenStreetMap contributors'
             }).addTo(mapInstance);
 
-            L.marker([order.fromLat, order.fromLng])
+            L.marker(fromCenter)
                 .addTo(mapInstance)
                 .bindPopup(`<strong>Origin:</strong> ${escapeHTML(order.fromCountry)}`)
                 .openPopup();
 
-            L.marker([order.toLat, order.toLng])
+            L.marker(toCenter)
                 .addTo(mapInstance)
                 .bindPopup(`<strong>Destination:</strong> ${escapeHTML(order.toCountry)}`);
 
