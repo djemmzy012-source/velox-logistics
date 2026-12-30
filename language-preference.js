@@ -465,6 +465,14 @@
     const language = normalizeLanguage(lang);
     const scope = root && root.nodeType ? root : document.body;
     if (!scope) return;
+    if (scope.nodeType === Node.TEXT_NODE && scope.textContent.trim()) {
+      const original = scope.__veloxOriginalText ?? scope.textContent.trim();
+      scope.__veloxOriginalText = original;
+      const translated = commonText[original] && commonText[original][language];
+      const nextValue = scope.textContent.replace(scope.textContent.trim(), translated || original);
+      if (scope.textContent !== nextValue) scope.textContent = nextValue;
+      return;
+    }
     const attrs = ["placeholder", "aria-label", "title"];
     const elements = [];
     if (scope.nodeType === Node.ELEMENT_NODE) elements.push(scope);
