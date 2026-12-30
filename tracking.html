@@ -2602,7 +2602,9 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
 
         function formatShipmentEvent(eventText) {
             const text = String(eventText || '').trim();
-            const match = text.match(/status_changed_from_[a-z_]+_to_([a-z_]+)/i);
+            const safeText = text.replace(/\$\{\s*escapeHTML\([^}]*\)\s*\}/g, '').trim();
+            if (!safeText || /^\$\{.*resultText.*\}$/i.test(text)) return 'Shipment update recorded';
+            const match = safeText.match(/status_changed_from_[a-z_]+_to_([a-z_]+)/i);
 
             if (match) {
                 const labels = {
@@ -2617,7 +2619,7 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
                 return labels[match[1].toLowerCase()] || 'Shipment Updated';
             }
 
-            return text.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+            return safeText.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
         }
         function convertLocationHistoryToUpdates(locationHistory) {
             if (!Array.isArray(locationHistory) || locationHistory.length === 0) return [];
@@ -2637,15 +2639,36 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
             });
         }
 
+        function getCountryCoordinates(country) {
+            const key = String(country || '').trim().toLowerCase().replace(/\s+/g, ' ');
+            const countryCoordinates = {
+                'united states': [39.8283, -98.5795], 'usa': [39.8283, -98.5795],
+                'united states of america': [39.8283, -98.5795], 'philippines': [12.8797, 121.7740],
+                'united kingdom': [55.3781, -3.4360], 'uk': [55.3781, -3.4360],
+                'canada': [56.1304, -106.3468], 'china': [35.8617, 104.1954],
+                'germany': [51.1657, 10.4515], 'brazil': [-14.2350, -51.9253],
+                'mexico': [23.6345, -102.5528], 'japan': [36.2048, 138.2529],
+                'australia': [-25.2744, 133.7751], 'india': [20.5937, 78.9629],
+                'singapore': [1.3521, 103.8198], 'france': [46.2276, 2.2137],
+                'italy': [41.8719, 12.5674], 'spain': [40.4637, -3.7492],
+                'netherlands': [52.1326, 5.2913], 'south korea': [35.9078, 127.7669],
+                'south africa': [-30.5595, 22.9375], 'new zealand': [-40.9006, 174.8860],
+                'united arab emirates': [23.4241, 53.8478], 'uae': [23.4241, 53.8478]
+            };
+            return countryCoordinates[key] || null;
+        }
+
         function convertTrackingResponse(data) {
+            const origin = getCountryCoordinates(data.fromCountry);
+            const destination = getCountryCoordinates(data.toCountry);
             return {
                 trackingNumber: data.trackingNumber,
                 fromCountry: data.fromCountry || 'Unknown',
                 toCountry: data.toCountry || 'Unknown',
-                fromLat: null,
-                fromLng: null,
-                toLat: null,
-                toLng: null,
+                fromLat: origin ? origin[0] : null,
+                fromLng: origin ? origin[1] : null,
+                toLat: destination ? destination[0] : null,
+                toLng: destination ? destination[1] : null,
                 weight: data.weight || '0',
                 serviceType: data.service || 'Standard',
                 status: data.status || 'pending',
@@ -2677,7 +2700,7 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
             }
 
             const btn = document.querySelector('.track-widget .btn-track');
-            const originalText = btn?.innerHTML;
+            const originalText = btn?.innerHTML;
             const loadingSpinner = document.getElementById('loadingSpinner');
             const resultSection = document.getElementById('trackingResultSection');
 
@@ -2760,7 +2783,7 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
 
                     section.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
-            } finally {
+            } finally {
                 if (loadingSpinner) loadingSpinner.classList.remove('active');
                 if (btn && !prefetchedResult) {
                     btn.innerHTML = originalText;
