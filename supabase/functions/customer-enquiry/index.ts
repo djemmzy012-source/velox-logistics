@@ -2,7 +2,7 @@ const allowedOrigins = new Set(["https://veloxlogist.com", "https://www.veloxlog
 const supportInbox = "support@veloxlogist.com";
 const billingInbox = "billing@veloxlogist.com";
 const fromAddress = "Velox Logistics Website <tracking@veloxlogist.com>";
-const logoUrl = "https://raw.githubusercontent.com/djemmzy012-source/velox-logistics/2f7cb0523d7a63791167bba596dfaced2a8f627f/Velox-Logistics-Logo-Email.png";
+const brandHeader = '<div style="margin:0 0 22px;font-family:Arial,Helvetica,sans-serif;font-size:22px;line-height:1.25;font-weight:800;letter-spacing:1.2px;color:#0B2348;">VELOX <span style="color:#E6A323;">LOGISTICS</span></div>';
 
 function isAllowedOrigin(origin: string | null): boolean {
   if (!origin) return false;
@@ -161,8 +161,8 @@ async function handleSupportAction(req: Request, body: Record<string,unknown>, o
     await dbRequest("support_messages","POST",{ticket_id:ticket.id,sender_type:"customer",sender_name:name,message},{Prefer:"return=minimal"});
     const link=`https://veloxlogist.com/support.html?ticket=${encodeURIComponent(ticketNo)}&key=${encodeURIComponent(token)}`;
     const safeName=esc(name), safeSubject=esc(subject), safeMessage=esc(message);
-    const internalHtml=`<p><img src="${logoUrl}" alt="Velox Logistics" width="180"></p><p><strong>New customer support ticket</strong></p><p><strong>Reference:</strong> ${ticketNo}<br><strong>Customer:</strong> ${safeName}<br><strong>Email:</strong> ${esc(email)}<br><strong>Phone:</strong> ${esc(phone||"Not provided")}<br><strong>Subject:</strong> ${safeSubject}</p><p>${safeMessage}</p><p>Reply from the Support Inbox in the Velox admin dashboard.</p>`;
-    const customerHtml=`<p><img src="${logoUrl}" alt="Velox Logistics" width="180"></p><p>Hello ${safeName},</p><p>Your support request has been received. Your reference is <strong>${ticketNo}</strong>.</p><p>Continue the conversation securely using this link: <a href="${link}">Open your support conversation</a>.</p><p>Velox Logistics Customer Support</p>`;
+    const internalHtml=`${brandHeader}<p><strong>New customer support ticket</strong></p><p><strong>Reference:</strong> ${ticketNo}<br><strong>Customer:</strong> ${safeName}<br><strong>Email:</strong> ${esc(email)}<br><strong>Phone:</strong> ${esc(phone||"Not provided")}<br><strong>Subject:</strong> ${safeSubject}</p><p>${safeMessage}</p><p>Reply from the Support Inbox in the Velox admin dashboard.</p>`;
+    const customerHtml=`${brandHeader}<p>Hello ${safeName},</p><p>Your support request has been received. Your reference is <strong>${ticketNo}</strong>.</p><p>Continue the conversation securely using this link: <a href="${link}">Open your support conversation</a>.</p><p>Velox Logistics Customer Support</p>`;
     const [internalSent,customerSent]=await Promise.all([
       sendSupportEmail(supportInbox,`Velox Logistics — New Ticket ${ticketNo}: ${subject}`,internalHtml,`New ticket ${ticketNo}\n${name} <${email}>\n${subject}\n\n${message}`,email),
       sendSupportEmail(email,`Velox Logistics — Support Ticket ${ticketNo} Received`,customerHtml,`Hello ${name}, your support ticket ${ticketNo} has been received. Continue here: ${link}`,supportInbox)
@@ -183,7 +183,7 @@ async function handleSupportAction(req: Request, body: Record<string,unknown>, o
     if (message.length < 1) return response({error:"Enter a message before sending."},400,origin);
     await dbRequest("support_messages","POST",{ticket_id:ticket.id,sender_type:"customer",sender_name:ticket.customer_name,message},{Prefer:"return=minimal"});
     await dbRequest(`support_tickets?id=eq.${ticket.id}`,"PATCH",{last_message_at:new Date().toISOString(),status:"open"},{Prefer:"return=minimal"});
-    const supportEmailSent=await sendSupportEmail(supportInbox,`Velox Logistics — Customer Reply ${ticketNumber}`,`<p><img src="${logoUrl}" width="180" alt="Velox Logistics"></p><p>New message on ticket <strong>${ticketNumber}</strong> from ${esc(ticket.customer_name)} (${esc(ticket.customer_email)}):</p><p>${esc(message)}</p><p>Open the Support Inbox in the admin dashboard to reply.</p>`,message,ticket.customer_email);
+    const supportEmailSent=await sendSupportEmail(supportInbox,`Velox Logistics — Customer Reply ${ticketNumber}`,`${brandHeader}<p>New message on ticket <strong>${ticketNumber}</strong> from ${esc(ticket.customer_name)} (${esc(ticket.customer_email)}):</p><p>${esc(message)}</p><p>Open the Support Inbox in the admin dashboard to reply.</p>`,message,ticket.customer_email);
     return response({ok:true,supportEmailSent,message:supportEmailSent?"Your message has been sent.":"Your message is saved to the ticket, but the support email notification could not be confirmed."},200,origin);
   }
   const user=await adminUser(req);
@@ -195,7 +195,7 @@ async function handleSupportAction(req: Request, body: Record<string,unknown>, o
     const sender=clean(user.email,254) || "Velox Support";
     await dbRequest("support_messages","POST",{ticket_id:ticket.id,sender_type:"admin",sender_name:"Velox Logistics Support",message},{Prefer:"return=minimal"});
     await dbRequest(`support_tickets?id=eq.${ticket.id}`,"PATCH",{last_message_at:new Date().toISOString(),status:"pending"},{Prefer:"return=minimal"});
-    const sent=await sendSupportEmail(ticket.customer_email,`Velox Logistics — Reply to Ticket ${ticketNumber}`,`<p><img src="${logoUrl}" width="180" alt="Velox Logistics"></p><p>Hello ${esc(ticket.customer_name)},</p><p>Our support team replied to your ticket <strong>${ticketNumber}</strong>:</p><blockquote>${esc(message)}</blockquote><p>Continue the conversation using your original secure support link.</p><p>Velox Logistics Customer Support</p>`,message,supportInbox);
+    const sent=await sendSupportEmail(ticket.customer_email,`Velox Logistics — Reply to Ticket ${ticketNumber}`,`${brandHeader}<p>Hello ${esc(ticket.customer_name)},</p><p>Our support team replied to your ticket <strong>${ticketNumber}</strong>:</p><blockquote>${esc(message)}</blockquote><p>Continue the conversation using your original secure support link.</p><p>Velox Logistics Customer Support</p>`,message,supportInbox);
     return response({ok:true,emailSent:sent,message:"Your reply has been added to the ticket."},200,origin);
   }
   if (action === "admin_status") {
@@ -277,7 +277,7 @@ Deno.serve(async (req: Request) => {
     : "";
   const detailsText = safeDetails.map(([key, value]) => `${key}: ${value}`).join("\n");
   const subject = `Velox Logistics — ${labels[type]}`;
-  const html = `<p><img src="${logoUrl}" alt="Velox Logistics" width="180" style="display:block;height:auto;max-width:180px"></p>
+  const html = `${brandHeader}
 <p><strong>Velox Logistics — Website Submission</strong></p>
 <p><strong>${esc(labels[type])}</strong></p>
 <p><strong>Name:</strong> ${esc(name)}<br>
@@ -320,7 +320,7 @@ Velox Logistics · ${type === "shipment" ? "Billing Team" : "Customer Support"}`
 
     let customerAcknowledgementSent: boolean | null = null;
     if (type === "shipment") {
-      const acknowledgementHtml = `<p><img src="${logoUrl}" alt="Velox Logistics" width="180" style="display:block;height:auto;max-width:180px"></p>
+      const acknowledgementHtml = `${brandHeader}
 <p>Hello ${esc(name)},</p>
 <p>We have received your shipment request. Our billing team is reviewing the details you submitted.</p>
 <p>You will receive a follow-up email shortly with the next steps and payment instructions once the review is complete.</p>
