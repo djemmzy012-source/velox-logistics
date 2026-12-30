@@ -3112,7 +3112,7 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
 
                         <h4 style="margin-bottom:16px; font-weight:800; color:var(--dark); display:flex; align-items:center; gap:8px;">
                             <i class="fas fa-timeline" style="color:var(--primary);"></i>
-                            ${escapeHTML(resultText.progress)}
+                            Shipment Progress
                         </h4>
 
                         ${rows.length ? `<div class="tracking-timeline" style="--timeline-progress: ${timelineProgress};">${timelineHTML}</div>` : `<div class="tracking-history-empty"><i class="fas fa-clock"></i><div><strong>${escapeHTML(resultText.noHistory)}</strong><p>${escapeHTML(resultText.noHistoryHelp)}</p></div></div>`}
