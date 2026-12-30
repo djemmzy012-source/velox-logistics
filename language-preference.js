@@ -1248,6 +1248,40 @@
     "View Location Information":{de:"Standortinformationen anzeigen",fr:"Voir les informations sur l’emplacement",ru:"Посмотреть информацию о местоположении",zh:"查看地点信息"}
   });
 
+  Object.assign(commonText, {
+    "Use your tracking reference to view recorded shipment updates and contact our team if you need assistance.":{de:"Verwenden Sie Ihre Sendungsreferenz, um erfasste Aktualisierungen einzusehen. Kontaktieren Sie unser Team, wenn Sie Unterstützung benötigen.",fr:"Utilisez votre référence de suivi pour consulter les mises à jour enregistrées et contactez notre équipe si vous avez besoin d’aide.",ru:"Используйте номер отслеживания для просмотра зарегистрированных обновлений и обратитесь в нашу команду, если вам нужна помощь.",zh:"使用您的追踪编号查看已记录的货件更新，如需帮助，请联系我们的团队。"},
+    "Check your shipment's recorded progress using the Velox tracking page.":{de:"Prüfen Sie den erfassten Fortschritt Ihrer Sendung auf der Velox-Trackingseite.",fr:"Consultez l’avancement enregistré de votre envoi sur la page de suivi Velox.",ru:"Проверяйте зарегистрированный ход перевозки на странице отслеживания Velox.",zh:"通过 Velox 追踪页面查看货件已记录的运输进度。"},
+    "View available shipment status updates and tracking history with your tracking reference.":{de:"Sehen Sie verfügbare Sendungsstatusmeldungen und den Sendungsverlauf mit Ihrer Sendungsreferenz ein.",fr:"Consultez les mises à jour de statut disponibles et l’historique de suivi à l’aide de votre référence.",ru:"Просматривайте доступные обновления статуса и историю отслеживания по номеру отправления.",zh:"使用追踪编号查看可用的货件状态更新和追踪历史。"},
+    "Open the Velox tracking page from your phone, tablet, or computer.":{de:"Öffnen Sie die Velox-Trackingseite auf Ihrem Smartphone, Tablet oder Computer.",fr:"Ouvrez la page de suivi Velox depuis votre téléphone, votre tablette ou votre ordinateur.",ru:"Откройте страницу отслеживания Velox на телефоне, планшете или компьютере.",zh:"您可以通过手机、平板电脑或计算机打开 Velox 追踪页面。"},
+    "You do not need to register a street address to check a shipment. Use the tracking reference supplied for your shipment.":{de:"Sie müssen keine Straßenadresse registrieren, um eine Sendung zu prüfen. Verwenden Sie die für Ihre Sendung bereitgestellte Sendungsreferenz.",fr:"Vous n’avez pas besoin d’enregistrer une adresse postale pour consulter un envoi. Utilisez la référence de suivi fournie pour votre envoi.",ru:"Чтобы проверить отправление, не нужно регистрировать почтовый адрес. Используйте номер отслеживания, предоставленный для вашей отправки.",zh:"查询货件无需登记街道地址。请使用货件提供的追踪编号。"},
+    "Online enrollment and account-based delivery alerts are not currently available. No personal or address information is collected on this page.":{de:"Die Online-Anmeldung und kontobasierte Zustellbenachrichtigungen sind derzeit nicht verfügbar. Auf dieser Seite werden keine persönlichen Daten oder Adressinformationen erfasst.",fr:"L’inscription en ligne et les alertes de livraison liées à un compte ne sont actuellement pas disponibles. Aucune information personnelle ou adresse n’est collectée sur cette page.",ru:"Онлайн-регистрация и уведомления о доставке, привязанные к аккаунту, пока недоступны. На этой странице не собираются личные данные или адресная информация.",zh:"目前无法在线注册或使用基于账户的配送提醒。此页面不会收集个人信息或地址信息。"},
+    "Enter your tracking reference on the Velox tracking page to view available updates.":{de:"Geben Sie Ihre Sendungsreferenz auf der Velox-Trackingseite ein, um verfügbare Aktualisierungen anzuzeigen.",fr:"Saisissez votre référence de suivi sur la page de suivi Velox pour consulter les mises à jour disponibles.",ru:"Введите номер отслеживания на странице Velox, чтобы просмотреть доступные обновления.",zh:"在 Velox 追踪页面输入追踪编号，即可查看可用更新。"},
+    "No. This page does not require or collect a street address.":{de:"Nein. Diese Seite erfordert oder erfasst keine Straßenadresse.",fr:"Non. Cette page ne demande ni ne collecte d’adresse postale.",ru:"Нет. Эта страница не требует и не собирает почтовый адрес.",zh:"不需要。此页面不会要求或收集街道地址。"},
+    "Contact Velox Support with your tracking reference for assistance.":{de:"Wenden Sie sich mit Ihrer Sendungsreferenz an den Velox-Support.",fr:"Contactez l’assistance Velox en indiquant votre référence de suivi.",ru:"Обратитесь в службу поддержки Velox и укажите номер отслеживания.",zh:"如需帮助，请联系 Velox 支持团队并提供追踪编号。"},
+    "RETURN LABEL REQUESTS":{de:"ANFRAGEN FÜR RÜCKSENDEETIKETTEN",fr:"DEMANDES D’ÉTIQUETTES DE RETOUR",ru:"ЗАПРОСЫ ЭТИКЕТОК ДЛЯ ВОЗВРАТА",zh:"退货标签申请"},
+    "Submit your tracking number and return details. Our support team will review your request and reply with the next steps.":{de:"Geben Sie Ihre Sendungsnummer und Rücksendedetails an. Unser Support-Team prüft Ihre Anfrage und informiert Sie über die nächsten Schritte.",fr:"Indiquez votre numéro de suivi et les détails du retour. Notre équipe d’assistance examinera votre demande et vous indiquera les prochaines étapes.",ru:"Укажите номер отслеживания и сведения о возврате. Наша служба поддержки рассмотрит запрос и сообщит о дальнейших действиях.",zh:"提交您的追踪号码和退货详情。我们的支持团队将审核申请并回复后续步骤。"},
+    "Request a Label":{de:"Etikett anfordern",fr:"Demander une étiquette",ru:"Запросить этикетку",zh:"申请标签"},
+    "Start Form":{de:"Formular starten",fr:"Ouvrir le formulaire",ru:"Открыть форму",zh:"开始填写"},
+    "REQUEST LABEL":{de:"ETIKETT ANFORDERN",fr:"DEMANDER UNE ÉTIQUETTE",ru:"ЗАПРОСИТЬ ЭТИКЕТКУ",zh:"申请标签"},
+    "Your Address":{de:"Ihre Adresse",fr:"Votre adresse",ru:"Ваш адрес",zh:"您的地址"},
+    "BOOK A SHIPMENT":{de:"SENDUNG BUCHEN",fr:"RÉSERVER UN ENVOI",ru:"ЗАБРОНИРОВАТЬ ОТПРАВЛЕНИЕ",zh:"预订货件"},
+    "Fill in the":{de:"Füllen Sie",fr:"Remplissez",ru:"Заполните",zh:"填写"},
+    "Details":{de:"Details",fr:"les détails",ru:"данные",zh:"详情"},
+    "Insurance":{de:"Versicherung",fr:"Assurance",ru:"Страхование",zh:"保险"},
+    "TOTAL":{de:"GESAMT",fr:"TOTAL",ru:"ИТОГО",zh:"总计"},
+    "Let Us Handle Your Freight":{de:"Überlassen Sie uns Ihre Fracht",fr:"Confiez-nous votre fret",ru:"Доверьте нам ваш груз",zh:"让我们为您处理货运"},
+    "Contact our freight team today for a free consultation and discover how Velox Logistics can move your cargo efficiently and reliably.":{de:"Kontaktieren Sie noch heute unser Frachtteam für eine kostenlose Beratung und erfahren Sie, wie Velox Logistics Ihre Güter effizient und zuverlässig transportieren kann.",fr:"Contactez dès aujourd’hui notre équipe fret pour une consultation gratuite et découvrez comment Velox Logistics peut transporter vos marchandises efficacement et en toute fiabilité.",ru:"Свяжитесь сегодня с нашей командой грузоперевозок для бесплатной консультации и узнайте, как Velox Logistics может перевозить ваши грузы эффективно и надёжно.",zh:"立即联系我们的货运团队进行免费咨询，了解 Velox Logistics 如何高效可靠地运输您的货物。"},
+    "Request a Quote →":{de:"Angebot anfordern →",fr:"Demander un devis →",ru:"Запросить расчёт →",zh:"申请报价 →"},
+    "Get Shipment Assistance →":{de:"Hilfe zur Sendung erhalten →",fr:"Obtenir de l’aide pour l’envoi →",ru:"Получить помощь по отправлению →",zh:"获取货件帮助 →"},
+    "Explore Freight Options →":{de:"Frachtoptionen entdecken →",fr:"Découvrir les options de fret →",ru:"Изучить варианты перевозки →",zh:"探索货运选项 →"},
+    "Track Your Shipment →":{de:"Sendung verfolgen →",fr:"Suivre votre envoi →",ru:"Отследить отправление →",zh:"追踪货件 →"},
+    "Air":{de:"Luft",fr:"Aérien",ru:"Авиа",zh:"空运"},
+    "Ocean":{de:"See",fr:"Maritime",ru:"Море",zh:"海运"},
+    "Road":{de:"Straße",fr:"Route",ru:"Авто",zh:"公路"},
+    "Rail":{de:"Schiene",fr:"Rail",ru:"Железная дорога",zh:"铁路"},
+    "Velox Logistics Customer Service & Support":{de:"Kundenservice und Support von Velox Logistics",fr:"Service client et assistance Velox Logistics",ru:"Обслуживание и поддержка клиентов Velox Logistics",zh:"Velox Logistics 客户服务与支持"}
+  });
+
   const additionalText = {
   "Track Your Shipment Online": {
     "de": "Sendung online verfolgen",
