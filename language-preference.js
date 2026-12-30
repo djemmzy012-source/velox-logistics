@@ -1176,6 +1176,33 @@
     "Business Shipping & Freight Solutions | Velox Logistics":{de:"Geschäftlicher Versand und Frachtlösungen | Velox Logistics",fr:"Solutions d’expédition et de fret pour les entreprises | Velox Logistics",ru:"Деловые перевозки и грузовые решения | Velox Logistics",zh:"企业运输与货运解决方案 | Velox Logistics"}
   });
 
+  Object.assign(commonText, {
+    "Shipping Cost Estimator | Velox Logistics":{de:"Versandkostenrechner | Velox Logistics",fr:"Estimateur des frais d’expédition | Velox Logistics",ru:"Калькулятор стоимости доставки | Velox Logistics",zh:"运输费用估算器 | Velox Logistics"},
+    "Velox Logistics | Global Logistics & Freight Services":{de:"Velox Logistics | Globale Logistik- und Frachtdienste",fr:"Velox Logistics | Services logistiques et de fret mondiaux",ru:"Velox Logistics | Глобальные логистические и грузовые услуги",zh:"Velox Logistics | 全球物流与货运服务"},
+    "About Velox Logistics | Our Company":{de:"Über Velox Logistics | Unser Unternehmen",fr:"À propos de Velox Logistics | Notre entreprise",ru:"О Velox Logistics | Наша компания",zh:"关于 Velox Logistics | 公司介绍"},
+    "Velox Logistics Headquarters & Shared Warehousing Facilities":{de:"Hauptsitz und gemeinsam genutzte Lageranlagen von Velox Logistics",fr:"Siège social et installations d’entreposage partagées de Velox Logistics",ru:"Штаб-квартира и общие складские объекты Velox Logistics",zh:"Velox Logistics 总部及共享仓储设施"},
+    "Velox Logistics Services & Divisions":{de:"Dienstleistungen und Geschäftsbereiche von Velox Logistics",fr:"Services et divisions de Velox Logistics",ru:"Услуги и подразделения Velox Logistics",zh:"Velox Logistics 服务与业务部门"},
+    "Velox Logistics Customer Portal Access":{de:"Zugang zum Kundenportal von Velox Logistics",fr:"Accès au portail client Velox Logistics",ru:"Доступ к клиентскому порталу Velox Logistics",zh:"Velox Logistics 客户门户访问"},
+    "Velox Logistics Account Registration":{de:"Kontoregistrierung bei Velox Logistics",fr:"Inscription au compte Velox Logistics",ru:"Регистрация аккаунта Velox Logistics",zh:"Velox Logistics 账户注册"},
+    "Velox Logistics Customer Support":{de:"Kundendienst von Velox Logistics",fr:"Assistance client Velox Logistics",ru:"Служба поддержки Velox Logistics",zh:"Velox Logistics 客户支持"},
+    "Contact Velox Logistics | Get in Touch":{de:"Kontakt zu Velox Logistics | Kontakt aufnehmen",fr:"Contacter Velox Logistics | Nous joindre",ru:"Связаться с Velox Logistics",zh:"联系 Velox Logistics"},
+    "Velox Logistics Customer Sign In":{de:"Kundenanmeldung bei Velox Logistics",fr:"Connexion client Velox Logistics",ru:"Вход клиента Velox Logistics",zh:"Velox Logistics 客户登录"},
+    "Velox Logistics Return Label Requests":{de:"Anfragen für Rücksendeetiketten | Velox Logistics",fr:"Demandes d’étiquettes de retour | Velox Logistics",ru:"Запросы этикеток для возврата | Velox Logistics",zh:"Velox Logistics 退货标签申请"},
+    "Returns Information & Support | Velox Logistics":{de:"Informationen und Unterstützung zu Rücksendungen | Velox Logistics",fr:"Informations et assistance pour les retours | Velox Logistics",ru:"Информация и поддержка по возвратам | Velox Logistics",zh:"退货信息与支持 | Velox Logistics"},
+    "Customs Clearance Services | Velox Logistics":{de:"Zollabfertigungsdienste | Velox Logistics",fr:"Services de dédouanement | Velox Logistics",ru:"Услуги таможенного оформления | Velox Logistics",zh:"清关服务 | Velox Logistics"},
+    "Shipping Help Center | Velox Logistics":{de:"Versand-Hilfe-Center | Velox Logistics",fr:"Centre d’aide à l’expédition | Velox Logistics",ru:"Справочный центр по отправке | Velox Logistics",zh:"寄件帮助中心 | Velox Logistics"},
+    "Logistics Services | Velox Logistics":{de:"Logistikdienstleistungen | Velox Logistics",fr:"Services logistiques | Velox Logistics",ru:"Логистические услуги | Velox Logistics",zh:"物流服务 | Velox Logistics"},
+    "Velox Logistics News & Company Updates":{de:"Velox Logistics Nachrichten und Unternehmensmeldungen",fr:"Actualités et informations de Velox Logistics",ru:"Новости и обновления компании Velox Logistics",zh:"Velox Logistics 新闻与公司动态"},
+    "Global Freight Forwarding | Velox Logistics":{de:"Globale Spedition | Velox Logistics",fr:"Transport international de marchandises | Velox Logistics",ru:"Международная экспедиция грузов | Velox Logistics",zh:"全球货运代理 | Velox Logistics"},
+    "Shipment Information & Shipping Enquiries | Velox Logistics":{de:"Sendungsinformationen und Versandanfragen | Velox Logistics",fr:"Informations sur les envois et demandes d’expédition | Velox Logistics",ru:"Информация об отправлениях и запросы на доставку | Velox Logistics",zh:"货件信息与运输咨询 | Velox Logistics"},
+    "Request a Freight & Shipping Quote | Velox Logistics":{de:"Fracht- und Versandangebot anfordern | Velox Logistics",fr:"Demander un devis de fret et d’expédition | Velox Logistics",ru:"Запросить расчёт стоимости перевозки и доставки | Velox Logistics",zh:"申请货运与运输报价 | Velox Logistics"},
+    "Track Your Shipment Online | Velox Logistics":{de:"Sendung online verfolgen | Velox Logistics",fr:"Suivre votre envoi en ligne | Velox Logistics",ru:"Отслеживайте отправление онлайн | Velox Logistics",zh:"在线追踪货件 | Velox Logistics"},
+    "About Velox Logistics":{de:"Über Velox Logistics",fr:"À propos de Velox Logistics",ru:"О Velox Logistics",zh:"关于 Velox Logistics"},
+    "Privacy Policy | Velox Logistics":{de:"Datenschutzerklärung | Velox Logistics",fr:"Politique de confidentialité | Velox Logistics",ru:"Политика конфиденциальности | Velox Logistics",zh:"隐私政策 | Velox Logistics"},
+    "Terms of Use | Velox Logistics":{de:"Nutzungsbedingungen | Velox Logistics",fr:"Conditions d’utilisation | Velox Logistics",ru:"Условия использования Velox Logistics",zh:"使用条款 | Velox Logistics"},
+    "Accessibility Statement | Velox Logistics":{de:"Erklärung zur Barrierefreiheit | Velox Logistics",fr:"Déclaration d’accessibilité | Velox Logistics",ru:"Заявление о доступности | Velox Logistics",zh:"无障碍声明 | Velox Logistics"}
+  });
+
   const additionalText = {
   "Track Your Shipment Online": {
     "de": "Sendung online verfolgen",
