@@ -659,7 +659,7 @@ footer{background:#0B2348!important;color:#d7e0eb!important;padding:54px 0 22px!
         const chatMessages = document.getElementById('chatMessages');
         const chatMessageInput = document.getElementById('chatMessageInput');
 
-        startChatLink.addEventListener('click', function(e) { e.preventDefault(); window.location.href = 'mailto:support@veloxlogist.com'; });
+        // Keep the live support launcher as the single chat entry point. Do not redirect chat clicks to email.
 
         function closeChat() {
             chatWidget.style.display = 'none';
