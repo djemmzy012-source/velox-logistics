@@ -2,7 +2,7 @@ const allowedOrigins = new Set(["https://veloxlogist.com", "https://www.veloxlog
 const supportInbox = "support@veloxlogist.com";
 const billingInbox = "billing@veloxlogist.com";
 const fromAddress = "Velox Logistics Website <tracking@veloxlogist.com>";
-const brandHeader = '<div style="margin:0 0 22px;font-family:Arial,Helvetica,sans-serif;font-size:22px;line-height:1.25;font-weight:800;letter-spacing:1.2px;color:#0B2348;">VELOX <span style="color:#E6A323;">LOGISTICS</span></div>';
+const brandHeader = '<div style="margin:0 0 14px;font-family:Arial,Helvetica,sans-serif;font-size:21px;line-height:1.2;font-weight:800;letter-spacing:1.2px;color:#0B2348;">VELOX <span style="color:#E6A323;">LOGISTICS</span></div>';
 
 function isAllowedOrigin(origin: string | null): boolean {
   if (!origin) return false;
