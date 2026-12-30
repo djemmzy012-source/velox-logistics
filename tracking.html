@@ -3070,10 +3070,11 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
 
 
             const bounds = L.latLngBounds([fromCenter, toCenter]);
-            mapInstance.fitBounds(bounds, { padding: [50, 50] });
+            mapInstance.fitBounds(bounds, { padding: [70, 70], maxZoom: 3 });
 
             setTimeout(() => {
                 mapInstance.invalidateSize();
+                mapInstance.fitBounds(bounds, { padding: [70, 70], maxZoom: 3, animate: false });
             }, 200);
         }
 
