@@ -2602,7 +2602,7 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
 
         function formatShipmentEvent(eventText) {
             const text = String(eventText || '').trim();
-            const safeText = text.replace(/\$\{\s*escapeHTML\([^}]*\)\s*\}/g, '').trim();
+            const safeText = text.replace(/\$\{\s*escapeHTML\([^)]*\)?\s*\}?/g, '').trim();
             if (!safeText || /^\$\{.*resultText.*\}$/i.test(text)) return 'Shipment update recorded';
             const match = safeText.match(/status_changed_from_[a-z_]+_to_([a-z_]+)/i);
 
