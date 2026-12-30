@@ -3015,11 +3015,10 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
             `;
 
             container.innerHTML = html;
-
-            if (hasCoords) {
-                setTimeout(() => {
-                    initMap(order);
-                }, 100);
+            if (hasCoords) setTimeout(() => initMap(order, fromCenter, toCenter), 100);
+            const qrNode = document.getElementById("shipmentQr");
+            if (qrNode && typeof QRCode !== "undefined" && order.trackingNumber) {
+                new QRCode(qrNode, { text: trackingUrl.toString(), width: 140, height: 140, colorDark: "#0A0A1A", colorLight: "#FFFFFF", correctLevel: QRCode.CorrectLevel.M });
             }
         }
 
@@ -3032,8 +3031,8 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
             const mapContainer = document.getElementById('trackingMap');
             if (!mapContainer) return;
 
-            const centerLat = (order.fromLat + order.toLat) / 2;
-            const centerLng = (order.fromLng + order.toLng) / 2;
+            const centerLat = (fromCenter[0] + toCenter[0]) / 2;
+            const centerLng = (fromCenter[1] + toCenter[1]) / 2;
 
             if (typeof L === 'undefined' || !Number.isFinite(centerLat) || !Number.isFinite(centerLng)) return;
 
@@ -3058,10 +3057,7 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
                 .addTo(mapInstance)
                 .bindPopup(`<strong>Destination:</strong> ${escapeHTML(order.toCountry)}`);
 
-            const latlngs = [
-                [order.fromLat, order.fromLng],
-                [order.toLat, order.toLng]
-            ];
+            const latlngs = [fromCenter, toCenter];
 
             polyline = L.polyline(latlngs, {
                 color: '#C51F32',
