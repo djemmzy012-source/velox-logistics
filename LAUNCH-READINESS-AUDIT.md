@@ -314,3 +314,22 @@ Two additional support-interface improvements have been committed:
 - **Next release gates:** after the Vercel deployment quota resets, create a preview from the current audit branch; test the AI chat from the preview on desktop and mobile; confirm a real AI reply and review Supabase function logs for version 10; test support-ticket handoff and shipment tracking; then complete the remaining Batch 1–5 browser/E2E checks. No production deployment or branch merge is authorized by this update.
 
 **Current status: backend deployed; customer-facing AI assistant not yet end-to-end verified; website preview deployment and full launch certification remain pending. Release remains NOT CLEARED.**
+
+## Batch 4 — security remediation and live verification update (30 December 2026)
+
+**Completed and verified**
+- Confirmed the applied `harden_public_table_grants` migration is present in Supabase migration history.
+- Verified that `anon` has no table privileges on the seven application tables and that `authenticated` has no `TRUNCATE` privilege. Admin CRUD remains governed by the existing administrator-membership RLS policies.
+- Verified that the public tracking RPC remains executable by `anon`, while `authenticated` no longer has EXECUTE. The narrow customer tracking response is preserved; the remaining Supabase SECURITY DEFINER warning is intentional because anonymous customer tracking depends on this RPC.
+- Verified the private rate-limit table remains RLS-enabled with no public policies, and its rate-limit RPC is executable by `service_role` only.
+- Removed the shared `https://raw.githack.com` origin from the customer-enquiry Edge Function CORS allowlist. Updated the `launch-readiness-audit` branch and deployed the matching function to Supabase as **version 16**. Post-deployment verification confirmed ACTIVE status, production domains retained, and the shared preview origin absent.
+- Verified the deployed customer-enquiry function uses the database-backed rate limiter and the trusted `cf-connecting-ip` header.
+
+**Residual limitations / release gates**
+- Leaked-password protection cannot be enabled on this Free-plan organization; Supabase documents that it is Pro and above. No paid-plan upgrade was made or authorized. The Auth warning therefore remains open until the organization is upgraded and the setting is enabled.
+- The public tracking SECURITY DEFINER warning is an intentional exception, not a defect to suppress by breaking public tracking. Continue to monitor abuse and retain the restricted output projection.
+- The private rate-limit table's no-policy informational finding is intentional. The SQL environment does not currently expose a `cron.job` relation, so scheduled pruning was not configured in this pass; monitor table growth and add a supported scheduled cleanup before sustained high-volume operation.
+- The live Supabase security advisor now reports only the intentional public tracking warning, the Free-plan leaked-password warning, and the private-table informational notice. No broad RLS relaxation was introduced.
+- Browser-based admin CRUD, public tracking, support rate-limit threshold/reset, and email delivery still require controlled end-to-end testing. The website branch has not been deployed to Vercel, and no Vercel deployment was attempted.
+
+**Batch 4 status:** Database privilege hardening and production CORS cleanup are completed and verified. Batch 4 is technically remediated except for the plan-gated leaked-password setting and the documented operational monitoring/cleanup items. Overall launch remains subject to final controlled customer/admin journey and device/browser checks.
