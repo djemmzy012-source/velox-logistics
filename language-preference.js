@@ -1690,6 +1690,38 @@
     "🇨🇳 中文":{de:"🇨🇳 中文",fr:"🇨🇳 中文",ru:"🇨🇳 中文",zh:"🇨🇳 中文"}
   });
 
+  Object.assign(commonText, {
+    "You can find your tracking number in your shipping confirmation or receipt. Enter it exactly as provided, including all letters and numbers.":{de:"Sie finden Ihre Sendungsnummer in Ihrer Versandbestätigung oder auf Ihrem Beleg. Geben Sie sie genau wie angegeben ein, einschließlich aller Buchstaben und Zahlen.",fr:"Vous trouverez votre numéro de suivi dans votre confirmation d’expédition ou sur votre reçu. Saisissez-le exactement comme indiqué, y compris toutes les lettres et tous les chiffres.",ru:"Номер отслеживания указан в подтверждении отправки или квитанции. Введите его точно в указанном виде, включая все буквы и цифры.",zh:"您可以在发货确认邮件或收据中找到追踪号码。请按原样输入，包括所有字母和数字。"},
+    "Search for each shipment individually using its unique tracking number.":{de:"Suchen Sie jede Sendung einzeln mit ihrer eindeutigen Sendungsnummer.",fr:"Recherchez chaque envoi individuellement à l’aide de son numéro de suivi unique.",ru:"Ищите каждое отправление отдельно по его уникальному номеру отслеживания.",zh:"请使用每件货物的唯一追踪号码单独查询。"},
+    "Global Forwarding":{de:"Globale Spedition",fr:"Transport international de fret",ru:"Международное экспедирование грузов",zh:"全球货运代理"},
+    "ADMINISTRATION":{de:"ADMINISTRATION",fr:"ADMINISTRATION",ru:"АДМИНИСТРИРОВАНИЕ",zh:"管理后台"},
+    "Full location & timeline control":{de:"Vollständige Standort- und Zeitachsensteuerung",fr:"Contrôle complet des lieux et de la chronologie",ru:"Полное управление местоположением и хронологией",zh:"完整的位置与时间线管理"},
+    "Admin Email":{de:"Administrator-E-Mail",fr:"E-mail administrateur",ru:"Электронная почта администратора",zh:"管理员邮箱"},
+    "Password":{de:"Passwort",fr:"Mot de passe",ru:"Пароль",zh:"密码"},
+    "Login":{de:"Anmelden",fr:"Connexion",ru:"Войти",zh:"登录"},
+    "Authorized access only":{de:"Nur autorisierter Zugriff",fr:"Accès réservé aux personnes autorisées",ru:"Только авторизованный доступ",zh:"仅限授权人员访问"},
+    "Shipment Management":{de:"Sendungsverwaltung",fr:"Gestion des envois",ru:"Управление отправлениями",zh:"货件管理"},
+    "Dashboard":{de:"Übersicht",fr:"Tableau de bord",ru:"Панель управления",zh:"控制面板"},
+    "Shipments & Location":{de:"Sendungen und Standort",fr:"Envois et localisation",ru:"Отправления и местоположение",zh:"货件与位置"},
+    "Customs Hold":{de:"Zollhalt",fr:"Blocage douanier",ru:"Задержка на таможне",zh:"海关暂扣"},
+    "Claims":{de:"Schadensfälle",fr:"Réclamations",ru:"Претензии",zh:"索赔"},
+    "Complaints":{de:"Beschwerden",fr:"Plaintes",ru:"Жалобы",zh:"投诉"},
+    "Reports":{de:"Berichte",fr:"Rapports",ru:"Отчёты",zh:"报告"},
+    "Support Inbox":{de:"Support-Posteingang",fr:"Boîte de réception de l’assistance",ru:"Входящие обращения поддержки",zh:"支持收件箱"},
+    "Logout":{de:"Abmelden",fr:"Déconnexion",ru:"Выйти",zh:"退出登录"},
+    "Package Location Manager":{de:"Paketstandortverwaltung",fr:"Gestionnaire de localisation des colis",ru:"Управление местоположением посылок",zh:"包裹位置管理器"},
+    "Send Test Email":{de:"Test-E-Mail senden",fr:"Envoyer un e-mail de test",ru:"Отправить тестовое письмо",zh:"发送测试邮件"},
+    "Super Admin":{de:"Superadministrator",fr:"Super administrateur",ru:"Суперадминистратор",zh:"超级管理员"},
+    "Shipments":{de:"Sendungen",fr:"Envois",ru:"Отправления",zh:"货件"},
+    "Modal":{de:"Dialogfenster",fr:"Fenêtre modale",ru:"Модальное окно",zh:"弹出窗口"},
+    "John Doe":{de:"Max Mustermann",fr:"Jean Dupont",ru:"Иван Иванов",zh:"张三"},
+    "Company Name":{de:"Firmenname",fr:"Nom de l’entreprise",ru:"Название компании",zh:"公司名称"},
+    "123 Main Street":{de:"123 Hauptstraße",fr:"123 rue Principale",ru:"ул. Главная, 123",zh:"主街 123 号"},
+    "London, UK":{de:"London, Vereinigtes Königreich",fr:"Londres, Royaume-Uni",ru:"Лондон, Великобритания",zh:"英国伦敦"},
+    "Jane Smith":{de:"Erika Musterfrau",fr:"Jeanne Dupont",ru:"Мария Иванова",zh:"李四"},
+    "456 High Street":{de:"456 Hauptstraße",fr:"456 rue Haute",ru:"ул. Хай-стрит, 456",zh:"高街 456 号"}
+  });
+
   const additionalText = {
   "Track Your Shipment Online": {
     "de": "Sendung online verfolgen",
