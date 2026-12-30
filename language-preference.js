@@ -456,24 +456,36 @@
   }
 };
   Object.keys(additionalText).forEach(function (key) { if (!commonText[key]) commonText[key] = additionalText[key]; });
-  function translateCommonText(lang) {
-    const attrs = ["placeholder","aria-label","title"];
-    document.querySelectorAll("body *").forEach(function (el) {
+  function normalizeLanguage(value) {
+    const code = String(value || "en").toLowerCase();
+    if (code === "ch" || code === "zh-cn" || code === "zh-hans") return "zh";
+    return supported.includes(code) ? code : "en";
+  }
+  function translateCommonText(lang, root) {
+    const language = normalizeLanguage(lang);
+    const scope = root && root.nodeType ? root : document.body;
+    if (!scope) return;
+    const attrs = ["placeholder", "aria-label", "title"];
+    const elements = [];
+    if (scope.nodeType === Node.ELEMENT_NODE) elements.push(scope);
+    if (scope.querySelectorAll) elements.push(...scope.querySelectorAll("*"));
+    elements.forEach(function (el) {
       attrs.forEach(function (attr) {
         if (!el.hasAttribute(attr)) return;
-        const original = el.getAttribute("data-velox-original-" + attr) || el.getAttribute(attr);
-        if (!el.hasAttribute("data-velox-original-" + attr)) el.setAttribute("data-velox-original-" + attr, original);
-        const language = lang === "ch" ? "zh" : lang;
+        const dataKey = "data-velox-original-" + attr;
+        const original = el.getAttribute(dataKey) ?? el.getAttribute(attr);
+        if (!el.hasAttribute(dataKey)) el.setAttribute(dataKey, original);
         const translated = commonText[original] && commonText[original][language];
-        el.setAttribute(attr, translated || original);
+        const nextValue = translated || original;
+        if (el.getAttribute(attr) !== nextValue) el.setAttribute(attr, nextValue);
       });
       el.childNodes.forEach(function (node) {
         if (node.nodeType !== Node.TEXT_NODE || !node.textContent.trim()) return;
-        const original = node.__veloxOriginalText || node.textContent.trim();
+        const original = node.__veloxOriginalText ?? node.textContent.trim();
         node.__veloxOriginalText = original;
-        const language = lang === "ch" ? "zh" : lang;
         const translated = commonText[original] && commonText[original][language];
-        node.textContent = node.textContent.replace(node.textContent.trim(), translated || original);
+        const nextValue = node.textContent.replace(node.textContent.trim(), translated || original);
+        if (node.textContent !== nextValue) node.textContent = nextValue;
       });
     });
   }
@@ -523,6 +535,7 @@
   function apply(lang, persist) {
     if (!supported.includes(lang)) lang = "en";
     setSelectors(lang);
+    document.documentElement.lang = normalizeLanguage(lang);
     translateNavigation(lang);
     translateCommonText(lang);
     if (persist) { try { localStorage.setItem(STORAGE_KEY, lang); } catch (_) {} }
@@ -535,11 +548,32 @@
     if (!select.matches("#langSelect,#mobileLangSelect,#mobileLanguageSelector,.country-select,.drawer-language-select,.lang-select,.velox-language-switcher")) return;
     apply(select.value, true);
   });
+  let translationObserverStarted = false;
+  function startTranslationObserver() {
+    if (translationObserverStarted || !document.body || typeof MutationObserver === "undefined") return;
+    translationObserverStarted = true;
+    const observer = new MutationObserver(function (records) {
+      const lang = getLanguage();
+      records.forEach(function (record) {
+        record.addedNodes.forEach(function (node) {
+          if (node.nodeType === Node.ELEMENT_NODE || node.nodeType === Node.TEXT_NODE) {
+            translateCommonText(lang, node);
+          }
+        });
+      });
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+  }
   document.addEventListener("DOMContentLoaded", function () {
     ensureLanguageSelector();
     const lang = getLanguage();
     apply(lang, false);
+    startTranslationObserver();
   });
-  if (document.readyState !== "loading") { ensureLanguageSelector(); apply(getLanguage(), false); }
+  if (document.readyState !== "loading") {
+    ensureLanguageSelector();
+    apply(getLanguage(), false);
+    startTranslationObserver();
+  }
   window.veloxSetLanguage = function (lang) { apply(lang, true); };
 })();
