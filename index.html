@@ -1181,7 +1181,7 @@ document.addEventListener("DOMContentLoaded",function(){
                 <div class="badge" id="heroKicker"><i class="fas fa-globe"></i> ROAD FREIGHT</div>
                 <h1 class="animate-fade-up" id="heroTitle">Move business forward.<br><span class="highlight">Every mile.</span></h1>
                 <p class="animate-fade-up animate-delay-1" id="heroDescription">Road freight solutions for shipments that need dependable movement across local and regional routes.</p>
-                <form class="hero-track animate-fade-up animate-delay-2" action="tracking.html" method="get">
+                <form class="hero-track animate-fade-up animate-delay-2" action="tracking.html" method="get" onsubmit="return openTracking(event)">
                     <input type="text" id="trackInput" name="track" placeholder="Enter tracking number" autocomplete="off" />
                     <button class="btn-track" type="submit"><i class="fas fa-search"></i> Track</button>
                 </form>
@@ -1610,9 +1610,9 @@ function toggleMobileNav(){veloxToggleMenu();}
             const trackingTarget = new URL("tracking.html", window.location.href);
             if (trackNum) trackingTarget.searchParams.set("track", trackNum);
 
-            // Navigate directly so homepage tracking does not depend on the
-            // optional animated transition overlay or its timer.
-            window.location.assign(trackingTarget.href);
+            // Preserve the premium route animation before opening tracking.
+            startVeloxTrackingTransition(trackingTarget.href);
+            return false;
         }
 
         function startVeloxTrackingTransition(target) {
