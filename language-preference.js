@@ -1647,6 +1647,17 @@
     "Your tracking number can be found in your shipping confirmation or receipt. Enter it exactly as provided, including all letters and numbers.":{de:"Ihre Sendungsnummer finden Sie in Ihrer Versandbestätigung oder auf Ihrem Beleg. Geben Sie sie genau wie angegeben ein, einschließlich aller Buchstaben und Zahlen.",fr:"Vous trouverez votre numéro de suivi dans votre confirmation d’expédition ou sur votre reçu. Saisissez-le exactement comme indiqué, y compris toutes les lettres et tous les chiffres.",ru:"Номер отслеживания указан в подтверждении отправки или квитанции. Введите его точно в указанном виде, включая все буквы и цифры.",zh:"追踪号码可在发货确认邮件或收据中找到。请按原样输入，包括所有字母和数字。"}
   });
 
+  Object.assign(commonText, {
+    "Sustainable":{de:"Nachhaltig",fr:"Durable",ru:"Устойчивый",zh:"可持续"},
+    "Get Delivery Support":{de:"Unterstützung zur Zustellung erhalten",fr:"Obtenir de l’aide pour la livraison",ru:"Получить помощь по доставке",zh:"获取配送支持"},
+    "Explore Logistics":{de:"Logistik entdecken",fr:"Découvrir la logistique",ru:"Изучить логистику",zh:"了解物流"},
+    "VE LOX LOGISTICS · CUSTOMER INFORMATION":{de:"VE LOX LOGISTICS · KUNDENINFORMATIONEN",fr:"VE LOX LOGISTICS · INFORMATIONS CLIENTS",ru:"VE LOX LOGISTICS · ИНФОРМАЦИЯ ДЛЯ КЛИЕНТОВ",zh:"VE LOX LOGISTICS · 客户信息"},
+    "contact our support team":{de:"unser Support-Team kontaktieren",fr:"contactez notre équipe d’assistance",ru:"свяжитесь с нашей службой поддержки",zh:"联系我们的支持团队"},
+    "logistics":{de:"Logistik",fr:"logistique",ru:"логистика",zh:"物流"},
+    "Velox Logistics | Global Logistics & Freight Services":{de:"Velox Logistics | Globale Logistik- und Frachtdienste",fr:"Velox Logistics | Services logistiques et de fret mondiaux",ru:"Velox Logistics | Глобальные логистические и грузовые услуги",zh:"Velox Logistics | 全球物流与货运服务"},
+    "Freight Services | Velox Logistics":{de:"Frachtdienstleistungen | Velox Logistics",fr:"Services de fret | Velox Logistics",ru:"Грузовые услуги | Velox Logistics",zh:"Velox Logistics 货运服务"}
+  });
+
   const additionalText = {
   "Track Your Shipment Online": {
     "de": "Sendung online verfolgen",
