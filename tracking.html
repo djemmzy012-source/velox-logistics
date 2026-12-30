@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <!-- Leaflet CSS for the map -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';" />
     <style>
         /* ============================================================
                ROOT & RESET  Same as Index
@@ -767,6 +767,7 @@
             width: 10px; height: 10px; border-radius: 50%;
             background: var(--secondary); animation: pulse 1.5s ease-in-out infinite;
         }
+        .map-load-error { min-height:165px; display:flex; align-items:center; justify-content:center; padding:20px; text-align:center; color:var(--gray-600); background:#F5F7FA; font-size:.82rem; }
         .compact-route-map { margin: 0 0 28px; position: relative; }
         .compact-route-map #trackingMap { height: 185px; }
         .compact-route-map .map-overlay { padding: 9px 13px; font-size: .72rem; }
@@ -2356,7 +2357,7 @@ document.addEventListener("DOMContentLoaded",function(){
     </footer>
 
     <!-- Leaflet JS -->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" onerror="if(!window.__veloxLeafletFallback){window.__veloxLeafletFallback=true;var s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';document.head.appendChild(s);}"></script>
     
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -3047,7 +3048,18 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
             if (mapAnimationFrame) { cancelAnimationFrame(mapAnimationFrame); mapAnimationFrame = null; }
             if (mapInstance) { mapInstance.remove(); mapInstance = null; }
             const mapContainer = document.getElementById('trackingMap');
-            if (!mapContainer || typeof L === 'undefined') return;
+            if (!mapContainer) return;
+            if (typeof L === 'undefined') {
+                mapContainer.innerHTML = '<div class="map-load-error" role="status">Loading the shipment map…</div>';
+                let attempts = 0;
+                const waitForLeaflet = () => {
+                    if (typeof L !== 'undefined') { mapContainer.innerHTML = ''; initMap(order, fromCenter, toCenter); return; }
+                    if (++attempts < 30) { setTimeout(waitForLeaflet, 250); return; }
+                    mapContainer.innerHTML = '<div class="map-load-error" role="status">The map could not connect. Please check your connection and try tracking again.</div>';
+                };
+                waitForLeaflet();
+                return;
+            }
 
             const centerLat = (fromCenter[0] + toCenter[0]) / 2;
             const centerLng = (fromCenter[1] + toCenter[1]) / 2;
@@ -3065,12 +3077,15 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
             const origin = L.latLng(fromCenter);
             const destination = L.latLng(toCenter);
             const bounds = L.latLngBounds([origin, destination]);
+            const safeMapLabel = value => String(value ?? '').replace(/[&<>"']/g, character => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            })[character]);
             L.circleMarker(origin, {
                 radius: 6, color: '#fff', weight: 2, fillColor: '#16865B', fillOpacity: 1
-            }).addTo(mapInstance).bindPopup('<strong>Origin:</strong> ' + escapeHTML(order.fromCountry));
+            }).addTo(mapInstance).bindPopup('<strong>Origin:</strong> ' + safeMapLabel(order.fromCountry));
             L.circleMarker(destination, {
                 radius: 6, color: '#fff', weight: 2, fillColor: '#C51F32', fillOpacity: 1
-            }).addTo(mapInstance).bindPopup('<strong>Destination:</strong> ' + escapeHTML(order.toCountry));
+            }).addTo(mapInstance).bindPopup('<strong>Destination:</strong> ' + safeMapLabel(order.toCountry));
 
             // Smooth great-circle arc for an illustrative route, not a measured shipment position.
             const toRad = degrees => degrees * Math.PI / 180;
