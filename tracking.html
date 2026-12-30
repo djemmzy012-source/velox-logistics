@@ -3013,7 +3013,18 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
                 "customs clearance in progress": {de:"Zollabfertigung läuft",fr:"Dédouanement en cours",ru:"Идёт таможенное оформление",zh:"正在清关"},
                 "released from customs": {de:"Vom Zoll freigegeben",fr:"Libéré par la douane",ru:"Выпущено таможней",zh:"海关已放行"},
                 "out for delivery": {de:"In Zustellung",fr:"En cours de livraison",ru:"Передано курьеру",zh:"正在派送"},
-                "delivered": {de:"Zugestellt",fr:"Livré",ru:"Доставлено",zh:"已送达"}
+                "delivered": {de:"Zugestellt",fr:"Livré",ru:"Доставлено",zh:"已送达"},
+                "estimated arrival at international export hub": {de:"Voraussichtliche Ankunft am internationalen Exportzentrum",fr:"Arrivée estimée au centre d’exportation international",ru:"Ожидаемое прибытие в международный экспортный центр",zh:"预计抵达国际出口枢纽"},
+                "estimated export processing; awaiting international dispatch": {de:"Voraussichtliche Exportbearbeitung; wartet auf internationalen Versand",fr:"Traitement d’exportation estimé ; en attente d’expédition internationale",ru:"Ожидается экспортная обработка; ожидание международной отправки",zh:"预计出口处理；等待国际发运"},
+                "export documentation verification and international dispatch preparation": {de:"Prüfung der Exportdokumente und Vorbereitung des internationalen Versands",fr:"Vérification des documents d’exportation et préparation de l’expédition internationale",ru:"Проверка экспортных документов и подготовка к международной отправке",zh:"出口文件核验及国际发运准备"},
+                "transit hub arrival": {de:"Ankunft am Transitdrehkreuz",fr:"Arrivée au centre de transit",ru:"Прибытие в транзитный узел",zh:"抵达中转枢纽"},
+                "released from customs hold": {de:"Vom Zoll zurückgehaltene Sendung freigegeben",fr:"Envoi libéré de la retenue douanière",ru:"Отправление освобождено от таможенного задержания",zh:"货件已解除海关扣留"},
+                "in transit": {de:"Unterwegs",fr:"En transit",ru:"В пути",zh:"运输途中"},
+                "transit hub processing": {de:"Bearbeitung am Transitdrehkreuz",fr:"Traitement au centre de transit",ru:"Обработка в транзитном узле",zh:"中转枢纽处理中"},
+                "transit hub processing and customs screening (if selected)": {de:"Bearbeitung am Transitdrehkreuz und Zollprüfung (falls ausgewählt)",fr:"Traitement au centre de transit et contrôle douanier (si sélectionné)",ru:"Обработка в транзитном узле и таможенная проверка (при необходимости)",zh:"中转枢纽处理及海关检查（如适用）"},
+                "status changed to customs hold: customs inspection / clearance fee": {de:"Status geändert: Zoll zurückgehalten – Zollprüfung / Abfertigungsgebühr",fr:"Statut modifié : retenue douanière – inspection / frais de dédouanement",ru:"Статус изменён: задержано таможней — досмотр / сбор за оформление",zh:"状态变更为海关扣留：海关查验／清关费用"},
+                "status changed to customs hold: documentation required": {de:"Status geändert: Zoll zurückgehalten – Unterlagen erforderlich",fr:"Statut modifié : retenue douanière – documents requis",ru:"Статус изменён: задержано таможней — требуются документы",zh:"状态变更为海关扣留：需要补充文件"},
+                "shipment registered": {de:"Sendung registriert",fr:"Envoi enregistré",ru:"Отправление зарегистрировано",zh:"货件已登记"}
             };
             const noteKey = String(u.notes || "").trim().toLowerCase().replace(/[.!]/g, "");
             const translatedNote = (eventNoteTranslations[noteKey] || {})[selectedLanguage] || u.notes;
@@ -3110,10 +3121,10 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
             `;
 
             container.innerHTML = html;
-            if (hasCoords) setTimeout(() => initMap(order, fromCenter, toCenter), 100);
+            if (hasCoords) setTimeout(() => initMap(order, fromCenter, toCenter, displayFromCountry, displayToCountry), 100);
 }
 
-        function initMap(order, fromCenter, toCenter) {
+        function initMap(order, fromCenter, toCenter, displayFromCountry, displayToCountry) {
             const mapContainer = document.getElementById('trackingMap');
             if (!mapContainer || !Array.isArray(fromCenter) || !Array.isArray(toCenter)) return;
             // Self-contained route simulation: no external map library or tile server.
