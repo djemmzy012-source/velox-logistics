@@ -26,20 +26,24 @@
           "url": "https://veloxlogist.com/",
           "logo": "https://veloxlogist.com/Velox-Logistics-Logo.svg",
           "description": "Velox Logistics provides shipment tracking, freight, global forwarding and logistics support, with 7M+ shipments delivered and service coverage across 50+ countries.",
-          "email": "support@veloxlogist.com",
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "6300 Etzel Ave",
-            "addressLocality": "Saint Louis",
-            "addressRegion": "MO",
-            "postalCode": "63133",
-            "addressCountry": "US"
-          },
-          "contactPoint": {
-            "@type": "ContactPoint",
-            "contactType": "customer support",
-            "email": "support@veloxlogist.com"
-          }
+          "email": [
+            "info@veloxlogist.com",
+            "support@veloxlogist.com",
+            "sales@veloxlogist.com",
+            "billing@veloxlogist.com",
+            "claims@veloxlogist.com",
+            "careers@veloxlogist.com",
+            "operations@veloxlogist.com"
+          ],
+          "contactPoint": [
+            { "@type": "ContactPoint", "contactType": "general enquiries", "email": "info@veloxlogist.com" },
+            { "@type": "ContactPoint", "contactType": "customer support", "email": "support@veloxlogist.com" },
+            { "@type": "ContactPoint", "contactType": "sales", "email": "sales@veloxlogist.com" },
+            { "@type": "ContactPoint", "contactType": "billing", "email": "billing@veloxlogist.com" },
+            { "@type": "ContactPoint", "contactType": "claims", "email": "claims@veloxlogist.com" },
+            { "@type": "ContactPoint", "contactType": "careers", "email": "careers@veloxlogist.com" },
+            { "@type": "ContactPoint", "contactType": "operations", "email": "operations@veloxlogist.com" }
+          ]
         },
         {
           "@type": "WebSite",
@@ -1471,8 +1475,7 @@ document.addEventListener("DOMContentLoaded",function(){
                 <div class="text-center" style="margin-bottom:40px;"><span class="section-label"><i class="fas fa-envelope"></i> Get in Touch</span><h2 class="section-title">Ready to Ship? <span class="highlight">Let's Talk</span></h2><p class="section-subtitle">Request a quote, ask a question, or get expert advice from our logistics team.</p></div>
                 <div class="contact-grid">
                     <div class="contact-info"><h3><i class="fas fa-address-card" style="color:var(--primary);"></i> Contact Information</h3><p>Reach out to us using the details below. Contact our team using the details below. Response times depend on the enquiry.</p>
-                        <div class="contact-item"><div class="icon"><i class="fas fa-map-marker-alt"></i></div><div class="text"><strong>Headquarters</strong>6300 Etzel Ave, Saint Louis, MO 63133, United States</div></div>
-                        <div class="contact-item"><div class="icon"><i class="fas fa-envelope"></i></div><div class="text"><strong>Email</strong>support@veloxlogist.com</div></div>
+                        <div class="contact-item"><div class="icon"><i class="fas fa-envelope"></i></div><div class="text"><strong>Department Contacts</strong><a href="contact.html">View all department email addresses</a></div></div>
                     </div>
                     <div class="contact-form"><h4><i class="fas fa-file-invoice" style="color:var(--primary);"></i> Request a Quote</h4>
                         <form id="quoteForm" data-velox-enquiry="contact">
@@ -1530,7 +1533,7 @@ document.addEventListener("DOMContentLoaded",function(){
                     </ul>
                 </div>
             </div>
-            <div class="footer-contact"><strong>Velox Logistics</strong><span>6300 Etzel Ave, Saint Louis, MO 63133, USA</span><a href="mailto:support@veloxlogist.com">support@veloxlogist.com</a></div>
+            <div class="footer-contact"><strong>Velox Logistics</strong><a href="contact.html">Contact our departments</a><a href="mailto:support@veloxlogist.com">support@veloxlogist.com</a></div>
             <div class="footer-bottom"><div class="copyright"><i class="fas fa-copyright"></i> 2026 Velox Logistics — All rights reserved.</div><div class="legal"><a href="privacy-policy.html">Privacy</a><a href="terms.html">Terms</a><a href="privacy-policy.html#cookies">Cookies</a><a href="accessibility.html">Accessibility</a></div></div>
         </div>
     </footer>
