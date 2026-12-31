@@ -3079,7 +3079,7 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
             `;
 
             const rawWeight = order.weight == null ? '' : String(order.weight).trim();
-            const displayWeight = rawWeight ? `${rawWeight.replace(/\\s*kg\\s*$/i, '').trim()} kg` : '—';
+            const displayWeight = rawWeight ? `${rawWeight.replace(/\s*kg\s*$/i, '').trim()} kg` : '—';
 
             const html = `
                 <div class="result-card">
