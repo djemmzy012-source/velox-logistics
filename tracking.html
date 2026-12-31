@@ -3078,6 +3078,9 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
                 </div>
             `;
 
+            const rawWeight = order.weight == null ? '' : String(order.weight).trim();
+            const displayWeight = rawWeight ? `${rawWeight.replace(/\s*kg\s*$/i, '').trim()} kg` : '—';
+
             const html = `
                 <div class="result-card">
                     <div class="header">
@@ -3103,7 +3106,7 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
 
                             <div class="item">
                                 <label><i class="fas fa-weight-hanging"></i> ${escapeHTML(resultText.weight)}</label>
-                                <div class="value">${escapeHTML(order.weight ?? '—')} kg</div>
+                                <div class="value">${escapeHTML(displayWeight)}</div>
                             </div>
 
                         </div>
