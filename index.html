@@ -25,12 +25,12 @@
           "name": "Velox Logistics",
           "url": "https://veloxlogist.com/",
           "logo": "https://veloxlogist.com/Velox-Logistics-Logo.svg",
-          "email": "support@veloxlogist.com",
-          "contactPoint": {
-            "@type": "ContactPoint",
-            "contactType": "customer support",
-            "email": "support@veloxlogist.com"
-          }
+          "email": ["info@veloxlogist.com", "support@veloxlogist.com"],
+          "telephone": "+1-580-827-1214",
+          "contactPoint": [
+            {"@type":"ContactPoint","contactType":"general enquiries","email":"info@veloxlogist.com","telephone":"+1-580-827-1214"},
+            {"@type":"ContactPoint","contactType":"customer support","email":"support@veloxlogist.com","telephone":"+1-580-827-1214"}
+          ]
         },
         {
           "@type": "WebSite",
@@ -1082,7 +1082,7 @@ document.addEventListener("DOMContentLoaded",function(){
                 <p class="section-subtitle" data-i18n="services_sub">End-to-end logistics solutions tailored to your business needs — from small parcels to global freight.</p>
                 <div class="services-grid">
                     <div class="service-item" data-delay="0"><div class="service-icon"><i class="fas fa-briefcase"></i></div><h4 data-i18n="sol_1_title">Velox for Business</h4><p data-i18n="sol_1_desc">Frequent shippers enjoy volume discounts, dedicated account managers, and streamlined billing. Open an account today.</p><a onclick="showPage('contact')" class="service-link" data-i18n="learn_more">Learn More <i class="fas fa-arrow-right"></i></a></div>
-                    <div class="service-item" data-delay="1"><div class="service-icon"><i class="fas fa-headset"></i></div><h4 data-i18n="sol_2_title">Customer Service</h4><p>Our customer support team can help with shipment enquiries and documentation.ation.</p><a onclick="showPage('contact')" class="service-link">Contact Support <i class="fas fa-arrow-right"></i></a></div>
+                    <div class="service-item" data-delay="1"><div class="service-icon"><i class="fas fa-headset"></i></div><h4 data-i18n="sol_2_title">Customer Service</h4><p>Our customer support team can help with shipment enquiries and shipping documentation.</p><a onclick="showPage('contact')" class="service-link">Contact Support <i class="fas fa-arrow-right"></i></a></div>
                     <div class="service-item" data-delay="2"><div class="service-icon"><i class="fas fa-leaf"></i></div><h4 data-i18n="sol_3_title">Sustainability</h4><p data-i18n="sol_3_desc">Sustainable business begins with low-carbon supply chains. Explore our Velox EcoRoute program for lower-carbon shipping options.</p><a href="services.html" class="service-link" data-i18n="gogreen">Velox EcoRoute <i class="fas fa-arrow-right"></i></a></div>
                 </div>
             </div>
@@ -1142,9 +1142,9 @@ document.addEventListener("DOMContentLoaded",function(){
         <!-- LOGISTICS -->
         <section class="logistics-section section-padding">
             <div class="container text-center">
-                <span class="section-label" data-i18n="logistics_label"><i class="fas fa-truck-moving"></i> Logistics Solutions</span>
-                <h2 class="section-title" data-i18n="logistics_title">Integrated Supply Chain</h2>
-                <p class="section-subtitle" data-i18n="logistics_sub">Streamline your supply chain with our comprehensive logistics services.</p>
+                <span class="section-label" data-i18n="logistics_label"><i class="fas fa-truck-moving"></i> SUPPLY CHAIN CAPABILITIES</span>
+                <h2 class="section-title" data-i18n="logistics_title">Connected Support for Every Stage</h2>
+                <p class="section-subtitle" data-i18n="logistics_sub">Explore the operational services that can support storage, inventory coordination, and delivery planning.</p>
                 <div class="logistics-grid">
                     <div class="logistics-item" data-delay="0"><span class="icon"><i class="fas fa-warehouse"></i></span><h4 data-i18n="logistics_warehouse">Warehousing</h4><p data-i18n="logistics_warehouse_desc">Strategic storage solutions with inventory management, picking, packing, and distribution services.</p></div>
                     <div class="logistics-item" data-delay="1"><span class="icon"><i class="fas fa-boxes"></i></span><h4 data-i18n="logistics_inventory">Inventory Management</h4><p data-i18n="logistics_inventory_desc">Inventory visibility and stock-reporting requirements can be discussed as part of a logistics enquiry.</p></div>
@@ -1309,10 +1309,11 @@ document.addEventListener("DOMContentLoaded",function(){
             <div class="container">
                 <div class="text-center" style="margin-bottom:40px;"><span class="section-label"><i class="fas fa-envelope"></i> Get in Touch</span><h2 class="section-title">Ready to Ship? <span class="highlight">Let's Talk</span></h2><p class="section-subtitle">Request a quote, ask a question, or get expert advice from our logistics team.</p></div>
                 <div class="contact-grid">
-                    <div class="contact-info"><h3><i class="fas fa-address-card" style="color:var(--primary);"></i> Contact Information</h3><p>Reach out to us using the details below. Contact our team using the details below. Response times depend on the enquiry.</p>
+                    <div class="contact-info"><h3><i class="fas fa-address-card" style="color:var(--primary);"></i> Contact Information</h3><p>Contact our team by phone or email. Choose the address that best matches your enquiry.</p>
                         
-                        <div class="contact-item"><div class="icon"><i class="fas fa-phone-alt"></i></div><div class="text"><strong>Phone</strong>+1 (202) 555-0186</div></div>
-                        <div class="contact-item"><div class="icon"><i class="fas fa-envelope"></i></div><div class="text"><strong>Email</strong>support@veloxlogist.com</div></div>
+                        <div class="contact-item"><div class="icon"><i class="fas fa-phone-alt"></i></div><div class="text"><strong>Phone</strong><a href="tel:+15808271214">+1 (580) 827-1214</a></div></div>
+                        <div class="contact-item"><div class="icon"><i class="fas fa-envelope"></i></div><div class="text"><strong>General Enquiries</strong><a href="mailto:info@veloxlogist.com">info@veloxlogist.com</a></div></div>
+                        <div class="contact-item"><div class="icon"><i class="fas fa-headset"></i></div><div class="text"><strong>Customer Support</strong><a href="mailto:support@veloxlogist.com">support@veloxlogist.com</a></div></div>
                         <div class="contact-item"><div class="icon"><i class="fas fa-clock"></i></div><div class="text"><strong>Working Hours</strong>Mon–Fri: 8:00 AM – 6:00 PM GMT</div></div>
                     </div>
                     <div class="contact-form"><h4><i class="fas fa-file-invoice" style="color:var(--primary);"></i> Request a Quote</h4>
@@ -1371,7 +1372,7 @@ document.addEventListener("DOMContentLoaded",function(){
                     </ul>
                 </div>
             </div>
-            <div class="footer-contact"><strong>Velox Logistics</strong><a href="tel:+12025550186">+1 (202) 555-0186</a><a href="mailto:support@veloxlogist.com">support@veloxlogist.com</a></div>
+            <div class="footer-contact"><strong>Velox Logistics</strong><a href="tel:+15808271214">+1 (580) 827-1214</a><a href="mailto:info@veloxlogist.com">info@veloxlogist.com</a><a href="mailto:support@veloxlogist.com">support@veloxlogist.com</a></div>
             <div class="footer-bottom"><div class="copyright"><i class="fas fa-copyright"></i> 2026 Velox Logistics — All rights reserved.</div><div class="legal"><a href="privacy-policy.html">Privacy</a><a href="terms.html">Terms</a><a href="privacy-policy.html#cookies">Cookies</a><a href="accessibility.html">Accessibility</a></div></div>
         </div>
     </footer>
