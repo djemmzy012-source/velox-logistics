@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quick Quote | Vellox Logistics</title>
+    <title>Shipping Cost Estimator | Velox Logistics</title>
+    <meta name="description" content="Estimate international shipping costs using route, billable weight, service level and display currency. Estimates are indicative and subject to formal confirmation." />
+    <link rel="canonical" href="https://veloxlogist.com/quick-quote.html" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
@@ -11,10 +13,10 @@
                ROOT & RESET (exactly as in your index.html)
         ============================================================ */
         :root {
-            --primary: #D40000;
-            --primary-dark: #B00000;
-            --secondary: #FFCC00;
-            --secondary-dark: #E6B800;
+            --primary: #1268C4;
+            --primary-dark: #0B4F9C;
+            --secondary: #F28C28;
+            --secondary-dark: #D97706;
             --dark: #0A0A1A;
             --dark-light: #1A1A2E;
             --gray-50: #FAFAFA;
@@ -93,7 +95,7 @@
 
         .section-label {
             display: inline-block;
-            background: rgba(212, 0, 0, 0.08);
+            background: rgba(18, 104, 196, 0.08);
             color: var(--primary);
             padding: 6px 18px;
             border-radius: var(--radius-full);
@@ -162,18 +164,18 @@
         .btn-primary {
             background: var(--primary);
             color: var(--white);
-            box-shadow: 0 4px 16px rgba(212, 0, 0, 0.20);
+            box-shadow: 0 4px 16px rgba(18, 104, 196, 0.20);
         }
         .btn-primary:hover {
             background: var(--primary-dark);
             transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(212, 0, 0, 0.30);
+            box-shadow: 0 8px 24px rgba(18, 104, 196, 0.30);
         }
 
         .btn-secondary {
             background: var(--secondary);
             color: var(--dark);
-            box-shadow: 0 4px 16px rgba(255, 204, 0, 0.20);
+            box-shadow: 0 4px 16px rgba(242, 140, 40, 0.20);
         }
         .btn-secondary:hover {
             background: var(--secondary-dark);
@@ -374,7 +376,7 @@
             text-transform: uppercase;
             border: none;
             cursor: pointer;
-            box-shadow: 0 4px 12px rgba(212, 0, 0, 0.20);
+            box-shadow: 0 4px 12px rgba(18, 104, 196, 0.20);
         }
         .nav-actions .btn-track:hover {
             background: var(--primary-dark);
@@ -391,7 +393,7 @@
             text-transform: uppercase;
             border: none;
             cursor: pointer;
-            box-shadow: 0 4px 12px rgba(212, 0, 0, 0.25);
+            box-shadow: 0 4px 12px rgba(18, 104, 196, 0.25);
         }
         .nav-actions .btn-ship:hover {
             background: var(--primary-dark);
@@ -496,7 +498,7 @@
         .form-group select:focus {
             outline: none;
             border-color: var(--primary);
-            box-shadow: 0 0 0 4px rgba(212, 0, 0, 0.04);
+            box-shadow: 0 0 0 4px rgba(18, 104, 196, 0.04);
         }
 
         .form-row {
@@ -753,60 +755,137 @@
 @media (max-width: 480px) {
     .logo img { width: 155px; max-height: 48px; }
 }
+
+/* Velox unified corporate design system — page-level refinement */
+:root{--velox-navy:#102744;--velox-red:#c51f32;--velox-ink:#172b43;--velox-muted:#64748b;--velox-line:#e3e9f0;--velox-soft:#f4f7fa}
+html{scroll-behavior:smooth}body{color:var(--velox-ink);background:#fff;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.main-nav{position:sticky;top:0;z-index:1200;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-bottom:1px solid #e5eaf0;box-shadow:0 5px 22px rgba(16,39,68,.055)}
+.main-nav .container{min-height:78px;display:flex;align-items:center;gap:24px}.main-nav .logo img{width:190px;max-height:58px;object-fit:contain}.nav-links{gap:clamp(12px,1.6vw,24px)}.nav-links a{color:#30445c;font-size:.88rem;font-weight:650;text-decoration:none;transition:color .2s}.nav-links a:hover,.nav-links a[aria-current=page]{color:var(--velox-red)}
+.nav-actions button,.btn,.btn-track,.btn-ship{border-radius:6px;font-weight:700;letter-spacing:.01em;transition:transform .18s,box-shadow .18s,background .18s}.btn-primary,.btn-ship{background:var(--velox-red);border-color:var(--velox-red);color:#fff}.btn-primary:hover,.btn-ship:hover{background:#a9182a;box-shadow:0 8px 20px rgba(197,31,50,.2);transform:translateY(-1px)}.btn-track{background:var(--velox-navy);color:#fff}.btn-track:hover{background:#183b64}
+section{scroll-margin-top:96px}.section-title{color:var(--velox-navy);font-weight:800;letter-spacing:-.025em;line-height:1.15}.section-subtitle,.section-description{color:var(--velox-muted);line-height:1.75}.hero,.page-hero,.inner-hero{position:relative;overflow:hidden}.hero h1,.page-hero h1,.inner-hero h1{letter-spacing:-.035em;font-weight:850;line-height:1.08}.hero p,.page-hero p,.inner-hero p{line-height:1.75}
+.card,.service-card,.service-item,.freight-card,.logistics-card,.feature-card,.info-card,.content-card{border:1px solid var(--velox-line);border-radius:12px;box-shadow:0 10px 30px rgba(16,39,68,.055);transition:transform .2s,box-shadow .2s}.card:hover,.service-card:hover,.service-item:hover,.freight-card:hover,.logistics-card:hover,.feature-card:hover,.info-card:hover,.content-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(16,39,68,.1)}
+input,select,textarea{border-radius:6px!important;border-color:#d5dee8!important}input:focus,select:focus,textarea:focus{outline:0!important;border-color:#4775a5!important;box-shadow:0 0 0 3px rgba(71,117,165,.13)!important}
+footer,.site-footer{background:#0d2038!important;color:#d7e0eb!important}footer a,.site-footer a{color:#cbd7e5!important}footer a:hover,.site-footer a:hover{color:#fff!important}footer h4,.site-footer h4{color:#fff!important;font-weight:800;letter-spacing:.02em}footer .footer-bottom,.site-footer .footer-bottom{border-top:1px solid rgba(255,255,255,.14)}
+@media(max-width:900px){.main-nav .container{min-height:68px;gap:10px}.main-nav .logo img{width:clamp(148px,39vw,176px);max-height:52px}.nav-links{gap:0}}
+@media(max-width:768px){.main-nav .container{flex-wrap:nowrap}.nav-links{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;width:min(92vw,390px)!important;height:100dvh!important;max-height:100dvh;overflow-y:auto!important;z-index:2000!important;background:#fff!important;padding:18px 22px 26px!important;box-shadow:-18px 0 50px rgba(4,15,30,.22)!important;display:none;flex-direction:column!important;align-items:stretch!important}.nav-links.open{display:flex!important}.nav-links a{display:block;padding:13px 2px!important;border-bottom:1px solid #edf1f5!important;color:#24364b!important}.menu-toggle{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}.hero h1,.page-hero h1,.inner-hero h1{font-size:clamp(1.8rem,7vw,2.6rem)}.section-title{font-size:clamp(1.55rem,5.5vw,2rem)}.container{width:min(100% - 32px,1180px)}.footer-grid{grid-template-columns:1fr!important;gap:18px!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style>
+<style id="velox-homepage-header-footer-match">
+:root{--primary:#0B2348!important;--primary-dark:#071A36!important;--secondary:#C51F32!important;--secondary-dark:#A7192D!important}
+.top-bar{background:#0B2348!important;color:#fff!important}.top-bar a{color:#fff!important}.top-bar .marquee-strip{display:none!important}
+.main-nav{position:sticky!important;top:0;z-index:1200;background:rgba(255,255,255,.98)!important;border-bottom:1px solid #e5eaf0!important;box-shadow:0 5px 22px rgba(16,39,68,.055)!important}
+.main-nav>.container{min-height:78px;display:flex;align-items:center;gap:24px}
+.main-nav .logo img{width:190px;max-height:58px;object-fit:contain}
+.main-nav .nav-links{gap:clamp(12px,1.6vw,24px)}
+.main-nav .nav-links a{color:#30445c;font-size:.88rem;font-weight:650;text-decoration:none}
+.main-nav .nav-links a:hover{color:#C51F32}
+.main-nav .nav-actions button,.main-nav .btn-track,.main-nav .btn-ship{border-radius:6px;font-weight:700}
+.main-nav .btn-track{background:#0B2348!important;color:#fff!important}
+.main-nav .btn-ship{background:#C51F32!important;border-color:#C51F32!important;color:#fff!important}
+footer{background:#0B2348!important;color:#d7e0eb!important;padding:54px 0 22px!important}
+footer .footer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px}
+footer .footer-col h4{color:#fff!important;font-size:.9rem;font-weight:800;letter-spacing:.04em;margin:0 0 18px}
+footer .footer-col ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:11px}
+footer .footer-col ul a{color:#cbd5e1!important;font-size:.86rem;text-decoration:none}
+footer .footer-col ul a:hover{color:#fff!important}
+footer .footer-col ul a i{display:none!important}
+footer .footer-contact{display:flex;flex-wrap:wrap;gap:10px 24px;padding:18px 0 24px;margin-top:28px;border-top:1px solid rgba(255,255,255,.14);color:#cbd5e1;font-size:.82rem}
+footer .footer-contact a{color:#e2e8f0!important;text-decoration:underline;text-underline-offset:3px}
+footer .footer-bottom{display:flex;justify-content:space-between;gap:16px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);color:#cbd5e1;font-size:.78rem}
+footer .footer-bottom a{color:#cbd5e1!important;margin-left:16px}
+@media(max-width:900px){.main-nav>.container{min-height:68px;gap:10px}.main-nav .logo img{width:clamp(148px,39vw,176px);max-height:52px}}
+@media(max-width:768px){.main-nav>.container{flex-wrap:nowrap}.main-nav .nav-links{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;width:min(88vw,360px)!important;height:100dvh!important;overflow-y:auto!important;z-index:2000!important;background:#fff!important;padding:18px 22px 26px!important;box-shadow:-18px 0 50px rgba(4,15,30,.22)!important;display:none;flex-direction:column!important;align-items:stretch!important}.main-nav .nav-links.open{display:flex!important}.main-nav .nav-links a{display:block;padding:13px 2px!important;border-bottom:1px solid #edf1f5!important;color:#24364b!important}.main-nav .menu-toggle{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}footer .footer-grid{grid-template-columns:1fr!important;gap:10px!important}footer .footer-col{border-bottom:1px solid rgba(255,255,255,.14);padding:0 0 10px}footer .footer-col h4{display:flex;align-items:center;justify-content:space-between;cursor:pointer;margin:0;padding:12px 24px 12px 0}footer .footer-col h4:after{content:'+';color:#C51F32;font-size:1.1rem;font-weight:500}footer .footer-col.expanded h4:after{content:'−'}footer .footer-col ul{display:none;padding:0 0 8px}footer .footer-col.expanded ul{display:flex}footer .footer-contact{flex-direction:column;gap:7px}footer .footer-bottom{flex-direction:column;text-align:center}footer .footer-bottom .legal{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}footer .footer-bottom a{margin:0 6px}}
+</style>
+<style id="velox-unified-shell">
+:root{--primary:#0B2348!important;--primary-dark:#071A36!important;--secondary:#C51F32!important;--secondary-dark:#A7192D!important}
+.top-bar{display:block;background:#0B2348!important;color:#e7edf5!important;border-bottom:1px solid rgba(255,255,255,.12)!important;padding:7px 0!important;font-size:12px!important}.top-bar .container{max-width:1280px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:nowrap}.top-bar-left,.top-bar-right{display:flex;align-items:center;gap:20px;flex-wrap:nowrap}.top-bar a{color:#e7edf5!important;text-decoration:none!important;white-space:nowrap}.top-bar-left a i{color:#e45a68!important;margin-right:6px}.top-bar .lang-select{background:#102b4d!important;color:#fff!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:4px!important;padding:5px 8px!important;font-size:11px!important}.top-bar .top-cta{background:#C51F32!important;color:#fff!important;padding:7px 12px!important;border-radius:4px!important;font-weight:750!important}
+.main-nav{position:sticky!important;top:0!important;z-index:1200!important;background:#fff!important;border-bottom:1px solid #e5eaf0!important;box-shadow:0 5px 22px rgba(16,39,68,.07)!important;padding:0!important}.main-nav>.container{min-height:78px!important;max-width:1280px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:22px!important}.main-nav .logo{display:flex!important;align-items:center!important;flex:0 0 auto!important;transform:none!important}.main-nav .logo img{width:190px!important;max-height:58px!important;object-fit:contain!important}.main-nav .nav-links{display:flex;align-items:center;justify-content:center;gap:clamp(12px,1.35vw,21px)!important;flex:1 1 auto;flex-wrap:nowrap!important}.main-nav .nav-links>a{color:#30445c!important;font-size:12px!important;font-weight:700!important;letter-spacing:.35px!important;text-transform:uppercase!important;white-space:nowrap;padding:8px 0!important;border:0!important}.main-nav .nav-links>a:hover,.main-nav .nav-links>a[aria-current=page]{color:#C51F32!important}.main-nav .nav-links>a[aria-current=page]:after{content:"";display:block;height:2px;background:#C51F32;margin-top:6px}.main-nav .nav-actions{display:flex!important;align-items:center!important;gap:9px!important;flex:0 0 auto!important}.main-nav .nav-actions .btn-track,.main-nav .nav-actions .btn-ship{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;padding:11px 14px!important;border:0!important;border-radius:5px!important;font-size:11px!important;font-weight:800!important;text-transform:uppercase!important;text-decoration:none!important;white-space:nowrap!important}.main-nav .nav-actions .btn-track{background:#0B2348!important;color:#fff!important}.main-nav .nav-actions .btn-ship{background:#C51F32!important;color:#fff!important}.main-nav .menu-toggle,.mobile-drawer-top,.mobile-only-nav-link,.mobile-nav-divider,.mobile-drawer-contact{display:none!important}.velox-menu-backdrop{display:none}
+footer{background:#0B2348!important;color:#d7e0eb!important;padding:54px 0 22px!important;border-top:0!important;margin-top:auto!important}footer>.container{max-width:1280px!important}footer .footer-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:38px!important}footer .footer-col h4{color:#fff!important;font-size:.9rem!important;font-weight:800!important;letter-spacing:.04em!important;margin:0 0 18px!important}footer .footer-col ul{list-style:none!important;padding:0!important;margin:0!important;display:flex!important;flex-direction:column!important;gap:11px!important}footer .footer-col ul li{margin:0!important;padding:0!important}footer .footer-col ul a{color:#cbd5e1!important;font-size:.86rem!important;text-decoration:none!important}footer .footer-contact{display:flex!important;flex-wrap:wrap!important;gap:10px 24px!important;padding:18px 0 24px!important;margin-top:28px!important;border-top:1px solid rgba(255,255,255,.14)!important;color:#cbd5e1!important;font-size:.82rem!important}footer .footer-contact a{color:#e2e8f0!important;text-decoration:underline!important}footer .footer-bottom{display:flex!important;justify-content:space-between!important;gap:16px!important;padding-top:18px!important;border-top:1px solid rgba(255,255,255,.14)!important;color:#cbd5e1!important;font-size:.78rem!important}footer .footer-bottom a{color:#cbd5e1!important;margin-left:16px}
+@media(max-width:1100px){.main-nav>.container{gap:12px!important}.main-nav .logo img{width:166px!important}.main-nav .nav-links{gap:10px!important}.main-nav .nav-links>a{font-size:10px!important}.main-nav .nav-actions .btn-track,.main-nav .nav-actions .btn-ship{padding:10px!important;font-size:10px!important}}
+@media(max-width:820px){.top-bar{display:none!important}.main-nav>.container{min-height:70px!important;gap:10px!important}.main-nav .logo img{width:clamp(148px,42vw,180px)!important;max-height:54px!important}.main-nav .nav-links{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;width:min(88vw,380px)!important;height:100dvh!important;max-height:100dvh!important;overflow-y:auto!important;z-index:2002!important;background:#fff!important;padding:18px 24px 28px!important;box-shadow:-18px 0 50px rgba(4,15,30,.2)!important;display:none!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important}.main-nav .nav-links.open{display:flex!important}.main-nav .nav-links>a{display:block!important;padding:13px 2px!important;border-bottom:1px solid #edf1f5!important;color:#24364b!important;font-size:13px!important}.main-nav .nav-links>a[aria-current=page]:after{display:none!important}.main-nav .mobile-drawer-top{display:flex!important;align-items:center!important;gap:10px!important;margin-bottom:18px!important;padding-bottom:16px!important;border-bottom:1px solid #e7edf3!important}.mobile-drawer-brand{display:block!important;margin-right:auto!important;font-weight:850!important;color:#0B2348!important;font-size:16px!important}.mobile-drawer-quote{display:inline-flex!important;background:#C51F32!important;color:#fff!important;padding:9px 11px!important;border-radius:4px!important;font-size:10px!important;font-weight:800!important}.mobile-drawer-close{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:36px!important;height:36px!important;border:0!important;background:#f1f4f8!important;color:#102744!important;font-size:25px!important}.main-nav .mobile-nav-divider{display:block!important;height:1px!important;background:#e7edf3!important;margin:12px 0!important}.main-nav .mobile-only-nav-link{display:block!important}.main-nav .mobile-drawer-contact{display:flex!important;flex-direction:column!important;gap:12px!important;margin-top:18px!important;padding-top:18px!important;border-top:1px solid #e7edf3!important;font-size:12px!important}.main-nav .mobile-drawer-contact a{color:#334155!important;border:0!important;padding:0!important}.main-nav .drawer-language-select{display:block!important;width:100%!important;padding:10px!important;border:1px solid #d8e0e9!important;border-radius:5px!important;background:#fff!important;color:#24364b!important}.main-nav .menu-toggle{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:42px!important;height:42px!important;border:1px solid #dce3eb!important;border-radius:5px!important;background:#fff!important;color:#0B2348!important;font-size:19px!important}.main-nav .nav-actions .btn-track{display:none!important}.main-nav .nav-actions .btn-ship{padding:10px 12px!important;font-size:10px!important}.velox-menu-backdrop{display:block;position:fixed;inset:0;background:rgba(5,17,32,.48);z-index:1100;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}body.menu-open .velox-menu-backdrop{opacity:1;visibility:visible}body.menu-open{overflow:hidden}footer{padding:34px 0 20px!important}footer .footer-grid{grid-template-columns:1fr!important;gap:8px!important}footer .footer-col h4{margin:0!important;padding:12px 0!important;border-bottom:1px solid rgba(255,255,255,.14)!important}footer .footer-contact{flex-direction:column!important;gap:8px!important}footer .footer-bottom{flex-direction:column!important;text-align:center!important}footer .footer-bottom .legal{display:flex!important;justify-content:center!important;flex-wrap:wrap!important;gap:8px!important}footer .footer-bottom a{margin:0 6px!important}}
+@media(prefers-reduced-motion:reduce){.main-nav *,.velox-menu-backdrop{transition:none!important}}</style>
+<style id="velox-footer-menu-final">
+/* One footer system across every Velox page */
+footer{background:#0B2348!important;color:#d7e0eb!important;padding:54px 0 22px!important;border-top:0!important;margin-top:auto!important}
+footer>.container{width:min(100% - 48px,1280px)!important;max-width:1280px!important;margin-inline:auto!important}
+footer .footer-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:42px!important;align-items:start!important;margin:0 0 34px!important}
+footer .footer-col{min-width:0!important;border:0!important;padding:0!important}
+footer .footer-col h4{display:block!important;position:relative!important;color:#fff!important;font-size:.78rem!important;font-weight:800!important;letter-spacing:.08em!important;text-transform:uppercase!important;margin:0 0 17px!important;padding:0 0 11px!important;border:0!important;cursor:default!important}
+footer .footer-col h4:after{content:""!important;position:absolute!important;left:0!important;bottom:0!important;width:28px!important;height:2px!important;background:#C51F32!important;border:0!important}
+footer .footer-col h4:before{content:none!important}
+footer .footer-col ul{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:8px!important;list-style:none!important;padding:0!important;margin:0!important}
+footer .footer-col ul li{display:block!important;width:100%!important;margin:0!important;padding:0!important}
+footer .footer-col ul a{display:block!important;width:fit-content!important;color:#cbd5e1!important;font-size:.86rem!important;line-height:1.65!important;text-decoration:none!important;transition:color .18s ease!important}
+footer .footer-col ul a:hover{color:#fff!important}
+footer .footer-contact{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:10px 24px!important;padding:20px 0 22px!important;margin:0!important;border-top:1px solid rgba(255,255,255,.15)!important;color:#cbd5e1!important;font-size:.82rem!important}
+footer .footer-contact strong{color:#fff!important;font-size:.9rem!important}
+footer .footer-contact a{color:#e2e8f0!important;text-decoration:none!important}
+footer .footer-contact a:hover{text-decoration:underline!important}
+footer .footer-bottom{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:16px!important;padding-top:17px!important;border-top:1px solid rgba(255,255,255,.15)!important;color:#aebdce!important;font-size:.76rem!important}
+footer .footer-bottom .copyright{color:#aebdce!important;font-size:.76rem!important}
+footer .footer-bottom .legal{display:flex!important;gap:18px!important;flex-wrap:wrap!important}
+footer .footer-bottom a{color:#cbd5e1!important;margin:0!important;text-decoration:none!important}
+@media(max-width:820px){
+footer{padding:34px 0 20px!important}
+footer>.container{width:min(100% - 36px,1280px)!important}
+footer .footer-grid{grid-template-columns:1fr!important;gap:0!important;margin-bottom:22px!important}
+footer .footer-col{border-bottom:1px solid rgba(255,255,255,.15)!important;padding:0 0 2px!important}
+footer .footer-col h4{display:flex!important;align-items:center!important;justify-content:space-between!important;margin:0!important;padding:15px 2px!important;cursor:pointer!important;width:100%!important;min-height:48px!important;text-align:left!important;line-height:1.35!important}
+footer .footer-col h4:after{display:none!important}
+footer .footer-col h4:before{content:"+"!important;display:block!important;color:#e45a68!important;font-size:1.2rem!important;font-weight:500!important;line-height:1!important;margin-left:auto!important}
+footer .footer-col.expanded h4:before{content:"−"!important}
+footer .footer-col ul{display:none!important;padding:0 2px 14px!important;gap:8px!important}
+footer .footer-col.expanded ul{display:flex!important}
+footer .footer-contact{flex-direction:column!important;align-items:flex-start!important;gap:8px!important;padding:17px 0!important}
+footer .footer-bottom{flex-direction:column!important;align-items:center!important;text-align:center!important;gap:12px!important}
+footer .footer-bottom .legal{justify-content:center!important;gap:14px!important}
+}
+@media(prefers-reduced-motion:reduce){footer *{transition:none!important}}
 </style>
 </head>
 <body>
 
     <!-- TOP BAR -->
-    <div class="top-bar">
-        <div class="container">
-            <div class="top-bar-left">
-                <a href="tel:+442079460123"><i class="fas fa-phone-alt"></i> +1 (559) 508 3927</a>
-                <a href="mailto:support@velloxlogistics.com"><i class="fas fa-envelope"></i> support@velloxlogistics.com</a>
-                <a href="#"><i class="fas fa-map-pin"></i> Locations</a>
-                <a href="tracking.html"><i class="fas fa-truck"></i> Track & Trace</a>
-                <a href="customs.html"><i class="fas fa-file-contract"></i> Customs Help</a>
-            </div>
-            <div class="top-bar-right">
-                <a href="informed-delivery.html" class="informed-delivery"><i class="fas fa-envelope-open-text"></i> Informed Delivery</a>
-                <a href="register.html" class="register">Register</a>
-                <a href="signin.html" class="sign-in">Sign In</a>
-                <select class="lang-select" id="langSelect">
-                    <option value="en">🇬🇧 EN</option>
-                    <option value="fr">🇫🇷 FR</option>
-                    <option value="de">🇩🇪 DE</option>
-                    <option value="es">🇪🇸 ES</option>
-                    <option value="zh">🇨🇳 中文</option>
-                </select>
-                <a href="quick-quote.html" class="top-cta"><i class="fas fa-bolt"></i> Quick Quote</a>
-                <a href="support.html" class="top-phone"><i class="fas fa-headset"></i> 24/7 Support</a>
-            </div>
-        </div>
-    </div>
-
-    <!-- MAIN NAV -->
-    <header class="main-nav">
-        <div class="container">
-            <div class="logo" onclick="window.location.href='index.html'"><img src="./Vellox-Logistics-Logo.png" alt="Vellox Logistics"></div>
-            <nav class="nav-links" id="navLinks">
-                <a href="index.html">Home</a>
-                <a href="tracking.html">Tracking</a>
-                <a href="services.html">Services</a>
-                <a href="freight.html">Freight</a>
-                <a href="customs.html">Customs</a>
-                <a href="logistics.html">Logistics</a>
-                <a href="about.html">About</a>
-                <a href="contact.html">Contact</a>
-            </nav>
-            <div class="nav-actions">
-                <button class="btn-track" onclick="window.location.href='tracking.html'"><i class="fas fa-search"></i> Track</button>
-                <button class="btn-ship" onclick="window.location.href='ship.html'"><i class="fas fa-shipping-fast"></i> Ship</button>
-                <button class="menu-toggle" onclick="toggleMobileNav()" aria-label="Toggle menu">
-                    <i class="fas fa-bars"></i>
-                </button>
-            </div>
-        </div>
-    </header>
+    <header class="main-nav"><div class="container"><a class="logo" href="index.html" aria-label="Velox Logistics home"><img src="./Velox-Logistics-Logo.svg" alt="Velox Logistics"></a><nav class="nav-links" id="navLinks" aria-label="Main navigation"><div class="mobile-drawer-top"><a class="mobile-drawer-brand" href="index.html">Velox Logistics</a><a href="quick-quote.html" class="mobile-drawer-quote">Quick Quote</a><button class="mobile-drawer-close" type="button" onclick="veloxToggleMenu(false)" aria-label="Close menu">×</button></div><a href="index.html">Home</a><a href="services.html">Services</a><a href="freight.html">Freight</a><a href="customs.html">Customs</a><a href="logistics.html">Logistics</a><a href="about.html">About</a><a href="support.html">Contact</a><div class="mobile-nav-divider"></div><a class="mobile-only-nav-link" href="locations.html">Locations</a><a class="mobile-only-nav-link" href="tracking.html">Track &amp; Trace</a><a class="mobile-only-nav-link" href="customs.html">Customs Help</a><div class="mobile-drawer-contact"><a href="tel:+12025550186">+1 (202) 555-0186</a><a href="mailto:support@veloxlogist.com">support@veloxlogist.com</a><select class="drawer-language-select" id="mobileLangSelect"><option value="en">EN — English</option><option value="de">DE — Deutsch</option><option value="fr">FR — Français</option><option value="ru">RU — Русский</option><option value="zh">中文 — Chinese</option></select></div></nav><div class="nav-actions"><a class="btn-track" href="tracking.html"><i class="fas fa-search"></i> Track</a><a class="btn-ship" href="ship.html"><i class="fas fa-bolt"></i> Ship Now</a><button class="menu-toggle" type="button" onclick="veloxToggleMenu()" aria-label="Open menu" aria-expanded="false"><i class="fas fa-bars"></i></button></div></div></header><div class="velox-menu-backdrop" onclick="veloxToggleMenu(false)"></div><script>
+function veloxToggleMenu(force){
+ const nav=document.getElementById("navLinks");
+ const button=document.querySelector(".menu-toggle");
+ if(!nav)return;
+ const open=typeof force==="boolean"?force:!nav.classList.contains("open");
+ nav.classList.toggle("open",open);
+ document.body.classList.toggle("menu-open",open);
+ if(button){button.setAttribute("aria-expanded",String(open));button.setAttribute("aria-label",open?"Close menu":"Open menu");const icon=button.querySelector("i");if(icon)icon.className=open?"fas fa-times":"fas fa-bars";}
+}
+document.addEventListener("click",function(event){
+ const footerHeading=event.target.closest("footer .footer-col h4");
+ if(footerHeading){
+  if(window.matchMedia("(max-width: 820px)").matches){
+   const column=footerHeading.closest(".footer-col");
+   const expanded=column.classList.toggle("expanded");
+   footerHeading.setAttribute("aria-expanded",String(expanded));
+  }
+  return;
+ }
+ if(event.target.closest("#navLinks a")){veloxToggleMenu(false);}
+});
+document.addEventListener("keydown",function(event){
+ if(event.key==="Escape"){veloxToggleMenu(false);}
+ const heading=event.target.closest&&event.target.closest("footer .footer-col h4");
+ if(heading&&(event.key==="Enter"||event.key===" ")){
+  event.preventDefault();
+  if(window.matchMedia("(max-width: 820px)").matches){heading.click();}
+ }
+});
+document.addEventListener("DOMContentLoaded",function(){
+ document.querySelectorAll("footer .footer-col h4").forEach(function(heading){
+  const interactive=window.matchMedia("(max-width: 820px)").matches;
+  if(interactive){heading.setAttribute("role","button");heading.setAttribute("tabindex","0");}
+  else{heading.removeAttribute("role");heading.removeAttribute("tabindex");}
+  heading.setAttribute("aria-expanded",String(heading.parentElement.classList.contains("expanded")));
+ });
+ document.querySelectorAll("#navLinks a").forEach(function(link){link.addEventListener("click",function(){veloxToggleMenu(false);});});
+});
+</script>
 
     <!-- PAGE HEADER -->
     <section class="page-header">
@@ -844,9 +923,9 @@
                         </div>
                         <div class="form-group"><label>Service Level</label>
                             <select id="serviceLevel">
-                                <option value="express">Express (1-2 days)</option>
-                                <option value="priority">Priority (2-3 days)</option>
-                                <option value="economy">Economy (5-7 days)</option>
+                                <option value="express">Express</option>
+                                <option value="priority">Priority</option>
+                                <option value="economy">Economy</option>
                             </select>
                         </div>
                         <button type="button" class="btn btn-primary" id="calculateBtn">Calculate Quote <i class="fas fa-arrow-right"></i></button>
@@ -855,133 +934,103 @@
                     <!-- Quote Result Display -->
                     <div id="quoteResult" class="quote-result">
                         <h4>Estimated Shipping Cost</h4>
-                        <div class="price" id="estimatedPrice">$0.00</div>
+                        <label for="quoteCurrency" style="display:block;font-size:12px;font-weight:700;margin:10px 0 5px">Display currency</label><select id="quoteCurrency" style="padding:8px 10px;border:1px solid #dce3eb;border-radius:7px;margin-bottom:8px"><option value="USD">USD ($)</option><option value="EUR">EUR (€)</option><option value="GBP">GBP (£)</option><option value="JPY">JPY (¥)</option></select><div class="price" id="estimatedPrice">$0.00</div>
                         <div class="delivery-time" id="estimatedDelivery">Delivery time: --</div>
                         <p class="text-sm">*Rates are estimates. Actual prices may vary based on fuel surcharges and customs fees.</p>
-                        <button class="btn btn-secondary btn-sm" onclick="window.location.href='contact.html'">Request Exact Quote</button>
+                        <form id="quickQuoteRequestForm" style="margin-top:22px" novalidate>
+ <div class="form-row"><div class="form-group"><label for="qqName">Your Name</label><input id="qqName" name="name" type="text" required></div><div class="form-group"><label for="qqEmail">Email Address</label><input id="qqEmail" name="email" type="email" required></div></div>
+ <div class="form-group"><label for="qqPhone">Phone (Optional)</label><input id="qqPhone" name="phone" type="tel"></div>
+ <div class="form-group"><label for="qqMessage">Additional Details (Optional)</label><textarea id="qqMessage" name="message" rows="2" placeholder="Tell us anything else about this shipment."></textarea></div>
+ <div style="position:absolute;left:-10000px" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div><input type="hidden" name="formStartedAt">
+ <button type="submit" class="btn btn-secondary btn-sm">Send Exact Quote Request</button><div class="velox-form-status" style="margin-top:12px" aria-live="polite"></div>
+</form>
                     </div>
                 </div>
 
                 <!-- Info Sidebar -->
                 <div class="quote-info animate-fade-up">
                     <h3>Why use our quote tool?</h3>
-                    <p>Get real-time estimates based on current rates from major carriers. No hidden fees.</p>
+                    <p>Compare an indicative estimate against international express courier benchmarks. Final rates are confirmed by the Velox team after reviewing shipment details.</p>
                     <ul class="info-list">
                         <li><i class="fas fa-check-circle"></i> Compare service levels</li>
                         <li><i class="fas fa-check-circle"></i> Volume discounts available</li>
                         <li><i class="fas fa-check-circle"></i> Customs & duties estimated</li>
-                        <li><i class="fas fa-check-circle"></i> Fuel surcharges included</li>
+                        <li><i class="fas fa-check-circle"></i> Service availability confirmed with your formal quote</li>
                     </ul>
-                    <div class="sample-rates">
-                        <h4>Sample rates (London → New York, 2kg)</h4>
-                        <table>
-                            <tr><td>Express (1-2 days)</td><td><strong>$48.50</strong></td></tr>
-                            <tr><td>Priority (2-3 days)</td><td><strong>$32.90</strong></td></tr>
-                            <tr><td>Economy (5-7 days)</td><td><strong>$24.75</strong></td></tr>
-                        </table>
-                    </div>
+<p class="text-sm" style="margin-top:16px;color:#64748b">Estimates exclude duties, taxes and non-routine customs, remote-area, fuel or special-handling charges unless confirmed in your formal quote.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- FOOTER -->
-    <footer>
+    <!-- VELOX STANDARD FOOTER — matched to homepage -->
+<footer>
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-col">
-                    <h4><i class="fas fa-box" style="color:var(--secondary);"></i> Vellox Logistics</h4>
-                    <p>Global express and freight solutions built on reliability, speed, and a commitment to sustainable supply chains. Connecting businesses worldwide since 2005.</p>
-                    <div class="footer-social">
-                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-                    </div>
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="tracking.html">Track a Shipment</a></li>
+                        <li><a href="ship.html">Book a Shipment</a></li>
+                        
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="freight.html">Freight</a></li>
+                        <li><a href="customs.html">Customs</a></li>
+                        <li><a href="logistics.html">Logistics</a></li>
+                    </ul>
                 </div>
-                <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="tracking.html"><i class="fas fa-search"></i> Track a Shipment</a></li><li><a href="ship.html"><i class="fas fa-shipping-fast"></i> Ship Now</a></li><li><a href="about.html"><i class="fas fa-info-circle"></i> About Us</a></li><li><a href="services.html"><i class="fas fa-cogs"></i> Services</a></li><li><a href="freight.html"><i class="fas fa-ship"></i> Freight</a></li><li><a href="customs.html"><i class="fas fa-file-contract"></i> Customs</a></li><li><a href="logistics.html"><i class="fas fa-truck-moving"></i> Logistics</a></li></ul></div>
-                <div class="footer-col"><h4>Customer Service</h4><ul><li><a href="contact.html"><i class="fas fa-headset"></i> Contact Us</a></li><li><a href="#"><i class="fas fa-question-circle"></i> Help Center</a></li><li><a href="#"><i class="fas fa-undo"></i> Claims & Returns</a></li><li><a href="#"><i class="fas fa-undo"></i> Initiate Return</a></li><li><a href="#"><i class="fas fa-file-invoice"></i> Get Label</a></li><li><a href="#"><i class="fas fa-comments"></i> Feedback</a></li><li><a href="#"><i class="fas fa-ticket-alt"></i> Submit a Ticket</a></li><li><a href="informed-delivery.html"><i class="fas fa-envelope-open-text"></i> Informed Delivery</a></li></ul></div>
-                <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html"><i class="fas fa-building"></i> About Vellox</a></li><li><a href="#"><i class="fas fa-bullhorn"></i> Newsroom</a></li><li><a href="#"><i class="fas fa-users"></i> Careers</a></li><li><a href="#"><i class="fas fa-shield-alt"></i> Privacy Policy</a></li><li><a href="#"><i class="fas fa-file-contract"></i> Terms of Use</a></li></ul></div>
+                <div class="footer-col">
+                    <h4>Customer Service</h4>
+                    <ul>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="help-center.html">Help Center</a></li>
+                        <li><a href="claims.html">Claims &amp; Returns</a></li>
+                        <li><a href="get-label.html">Packaging &amp; Supplies</a></li>
+                        <li><a href="customer-service.html#feedback-card">Feedback</a></li>
+                        <li><a href="support.html">Submit a Ticket</a></li>
+                        <li><a href="informed-delivery.html">Delivery Alerts</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html">About Velox</a></li>
+                        <li><a href="newsroom.html">Newsroom</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                        <li><a href="privacy-policy.html" aria-label="Privacy Policy">Privacy Policy</a></li>
+                        <li><a href="terms.html" aria-label="Terms of Use">Terms of Use</a></li>
+                    </ul>
+                </div>
             </div>
-            <div class="footer-bottom"><div class="copyright"><i class="fas fa-copyright"></i> 2026 Vellox Logistics — All rights reserved.</div><div class="legal"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a><a href="#">Accessibility</a></div></div>
+            <div class="footer-contact"><strong>Velox Logistics</strong><span>6300 Etzel Ave, Saint Louis, MO 63133, USA</span><a href="tel:+12025550186">+1 (202) 555-0186</a><a href="mailto:support@veloxlogist.com">support@veloxlogist.com</a></div>
+            <div class="footer-bottom"><div class="copyright"><i class="fas fa-copyright"></i> 2026 Velox Logistics — All rights reserved.</div><div class="legal"><a href="privacy-policy.html">Privacy</a><a href="terms.html">Terms</a><a href="privacy-policy.html#cookies">Cookies</a><a href="accessibility.html">Accessibility</a></div></div>
         </div>
     </footer>
 
     <script>
         // Mobile nav toggle
-        function toggleMobileNav() {
-            const links = document.getElementById('navLinks');
-            links.classList.toggle('open');
-            const icon = document.querySelector('.menu-toggle i');
-            icon.className = links.classList.contains('open') ? 'fas fa-times' : 'fas fa-bars';
-        }
+        function toggleMobileNav(){veloxToggleMenu();}
 
         // Quote calculator logic
-        function calculateQuote() {
-            const fromCountry = document.getElementById('fromCountry').value.trim();
-            const toCountry = document.getElementById('toCountry').value.trim();
-            let weight = parseFloat(document.getElementById('weight').value);
-            const packageType = document.getElementById('packageType').value;
-            const serviceLevel = document.getElementById('serviceLevel').value;
-
-            if (isNaN(weight) || weight <= 0) weight = 0.5;
-            
-            // Simple rate calculation (demo)
-            let baseRate = 0;
-            let multiplier = 1;
-            
-            // Zone factor (simplified)
-            const zones = {
-                'united kingdom': 1,
-                'united states': 1.5,
-                'canada': 1.4,
-                'germany': 1.1,
-                'france': 1.1,
-                'australia': 1.8,
-                'china': 1.6,
-                'japan': 1.5,
-                'brazil': 1.7
-            };
-            
-            const fromZone = zones[fromCountry.toLowerCase()] || 1;
-            const toZone = zones[toCountry.toLowerCase()] || 1;
-            const zoneFactor = (fromZone + toZone) / 2;
-            
-            // Package type multiplier
-            const typeMultiplier = { document: 0.8, parcel: 1, pallet: 2.5 };
-            const typeFactor = typeMultiplier[packageType] || 1;
-            
-            // Service multiplier
-            const serviceMultiplier = { express: 1.8, priority: 1.2, economy: 0.8 };
-            const serviceFactor = serviceMultiplier[serviceLevel] || 1;
-            
-            // Base price per kg
-            let pricePerKg = 12.50;
-            let total = pricePerKg * weight * zoneFactor * typeFactor * serviceFactor;
-            
-            // Minimum charge
-            if (total < 15) total = 15;
-            
-            // Format
-            const currency = 'USD';
-            const formatted = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(total);
-            
-            // Delivery time estimate
-            let deliveryText = '';
-            if (serviceLevel === 'express') deliveryText = 'Delivery in 1-2 business days';
-            else if (serviceLevel === 'priority') deliveryText = 'Delivery in 2-4 business days';
-            else deliveryText = 'Delivery in 5-8 business days';
-            
-            // Show result
-            const resultDiv = document.getElementById('quoteResult');
-            document.getElementById('estimatedPrice').innerText = formatted;
-            document.getElementById('estimatedDelivery').innerHTML = `${deliveryText}`;
-            resultDiv.classList.add('show');
+        const fxFallback={USD:1,EUR:0.92,GBP:0.79,JPY:150};
+        async function calculateQuote() {
+            const from=(document.getElementById('fromCountry').value||'').trim().toLowerCase(),to=(document.getElementById('toCountry').value||'').trim().toLowerCase();
+            const weight=Math.max(0.5,parseFloat(document.getElementById('weight').value)||0.5),packageType=document.getElementById('packageType').value,serviceLevel=document.getElementById('serviceLevel').value,currency=document.getElementById('quoteCurrency')?.value||'USD';
+            const groups={americas:['united states','usa','canada','mexico'],europe:['united kingdom','uk','germany','france','italy','spain','netherlands'],asia:['china','japan','singapore','hong kong','india','south korea'],africa:['nigeria','ghana','south africa','kenya'],oceania:['australia','new zealand'],southamerica:['brazil','argentina','chile','colombia']};
+            const group=c=>Object.keys(groups).find(k=>groups[k].includes(c))||'other',g1=group(from),g2=group(to);
+            const routeFactor=g1===g2?1:((g1==='other'||g2==='other')?1.34:1.2),africaFactor=(g1==='africa'||g2==='africa')?1.12:1;
+            const serviceFactor={express:1.25,priority:1.08,economy:0.92}[serviceLevel]||1,packageFactor={document:0.9,parcel:1,pallet:2.2}[packageType]||1;
+            const usdBenchmark=125.90+Math.max(0,weight-0.5)*25,estimateUSD=usdBenchmark*routeFactor*africaFactor*serviceFactor*packageFactor;
+            let rate=fxFallback[currency];if(currency!=='USD'){try{const fx=await fetch('https://api.frankfurter.app/latest?from=USD&to='+currency);if(fx.ok){const data=await fx.json();rate=data.rates?.[currency]||rate;}}catch(e){}}
+            const formatted=new Intl.NumberFormat('en-US',{style:'currency',currency,maximumFractionDigits:currency==='JPY'?0:2}).format(estimateUSD*rate);
+            document.getElementById('estimatedPrice').innerText=formatted;
+            document.getElementById('estimatedDelivery').innerText='Indicative transit range: '+({express:'1–3 business days',priority:'2–5 business days',economy:'5–10 business days'}[serviceLevel]||'subject to confirmation');
+            document.getElementById('quoteResult').classList.add('show');
         }
-        
         // Attach event listener
         document.getElementById('calculateBtn').addEventListener('click', calculateQuote);
+        document.getElementById('quoteCurrency')?.addEventListener('change', calculateQuote);
         
         // Also calculate on Enter key
         const formInputs = document.querySelectorAll('#quoteForm input, #quoteForm select');
@@ -1008,5 +1057,15 @@
             calculateQuote();
         });
     </script>
+<script>
+window.sendVeloxEnquiry=async function(payload,statusNode,button){
+ if(button){button.disabled=true;button.dataset.originalText=button.textContent;button.textContent="Sending…";}
+ if(statusNode)statusNode.textContent="Sending your quote request…";
+ try{const r=await fetch("https://msuoujruonzugtojukkq.supabase.co/functions/v1/customer-enquiry",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const d=await r.json().catch(()=>({}));if(!r.ok||!d.ok)throw new Error(d.error||"Unable to send your request.");if(statusNode){statusNode.textContent=d.message||"Your quote request has been sent to Velox Support.";statusNode.style.color="#176b3a";}return true;}
+ catch(e){if(statusNode){statusNode.textContent=e.message||"Unable to send. Email support@veloxlogist.com.";statusNode.style.color="#b42318";}return false;}
+ finally{if(button){button.disabled=false;button.textContent=button.dataset.originalText||"Submit";}}
+};
+document.addEventListener("DOMContentLoaded",()=>{const f=document.getElementById("quickQuoteRequestForm");if(!f)return;f.elements.formStartedAt.value=Date.now();f.addEventListener("submit",async e=>{e.preventDefault();if(!f.reportValidity())return;const val=id=>document.getElementById(id)?.value||"";const payload={type:"quote",name:f.querySelector('[name="name"]').value,email:f.querySelector('[name="email"]').value,phone:f.querySelector('[name="phone"]').value,message:f.querySelector('[name="message"]').value,website:f.elements.website.value,formStartedAt:Number(f.elements.formStartedAt.value),details:{fromCountry:val("fromCountry"),fromCity:val("fromCity"),toCountry:val("toCountry"),toCity:val("toCity"),weightKg:val("weight"),packageType:val("packageType"),serviceLevel:val("serviceLevel"),estimatedPrice:val("estimatedPrice"),estimatedDelivery:val("estimatedDelivery")}};const ok=await window.sendVeloxEnquiry(payload,f.querySelector(".velox-form-status"),f.querySelector('button[type="submit"]'));if(ok){f.reset();f.elements.formStartedAt.value=Date.now();}});});
+</script><script src="support-widget.js" defer></script>
 </body>
 </html>

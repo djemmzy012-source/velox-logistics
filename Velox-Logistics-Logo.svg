@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 190" role="img" aria-labelledby="title desc">
+<title id="title">VELOX LOGISTICS</title>
+<desc id="desc">A bold geometric forward-moving V symbol and the VELOX LOGISTICS wordmark.</desc>
+<defs><linearGradient id="mark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#173B70"/><stop offset="1" stop-color="#071A36"/></linearGradient></defs>
+<g transform="translate(12 14)">
+<path d="M12 16h62l48 111 48-111h62l-83 160h-54Z" fill="url(#mark)"/>
+<path d="M104 110 230 16h-76L24 111l27 42Z" fill="#C51F32"/>
+<path d="M174 176 239 126l-21-39-83 89Z" fill="#C51F32"/>
+</g>
+<g transform="translate(285 0)">
+<text x="0" y="112" font-family="Arial, Helvetica, sans-serif" font-size="116" font-weight="900" letter-spacing="-5" fill="#0B2348">VELOX</text>
+<text x="5" y="166" font-family="Arial, Helvetica, sans-serif" font-size="39" font-weight="800" letter-spacing="13" fill="#C51F32">LOGISTICS</text>
+</g>
+</svg>

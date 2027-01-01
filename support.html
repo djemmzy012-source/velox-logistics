@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Customer Support | Vellox Logistics</title>
+    <title>Velox Logistics Customer Support</title>
+    <meta name="description" content="Find customer support information for shipment tracking, service enquiries and logistics assistance from Velox Logistics." />
+    <link rel="canonical" href="https://veloxlogist.com/support.html" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <style>
@@ -11,10 +13,10 @@
                SAME ROOT & RESET AS INDEX
         ============================================================ */
         :root {
-            --primary: #D40000;
-            --primary-dark: #B00000;
-            --secondary: #FFCC00;
-            --secondary-dark: #E6B800;
+            --primary: #1268C4;
+            --primary-dark: #0B4F9C;
+            --secondary: #F28C28;
+            --secondary-dark: #D97706;
             --dark: #0A0A1A;
             --dark-light: #1A1A2E;
             --gray-50: #FAFAFA;
@@ -66,7 +68,7 @@
 
         .container { max-width: var(--container); margin: 0 auto; padding: 0 24px; width: 100%; }
         .section-padding { padding: 80px 0; }
-        .section-label { display: inline-block; background: rgba(212, 0, 0, 0.08); color: var(--primary); padding: 6px 18px; border-radius: var(--radius-full); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 16px; }
+        .section-label { display: inline-block; background: rgba(18, 104, 196, 0.08); color: var(--primary); padding: 6px 18px; border-radius: var(--radius-full); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 16px; }
         .section-title { font-size: 2.8rem; font-weight: 800; line-height: 1.15; margin-bottom: 12px; color: var(--dark); letter-spacing: -0.5px; }
         .section-title .highlight { color: var(--primary); position: relative; }
         .section-title .highlight::after { content: ''; position: absolute; bottom: 2px; left: 0; width: 100%; height: 4px; background: var(--secondary); border-radius: 2px; }
@@ -75,9 +77,9 @@
         .text-center .section-subtitle { margin: 0 auto; }
 
         .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 28px; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; border: none; cursor: pointer; transition: var(--transition); font-family: inherit; }
-        .btn-primary { background: var(--primary); color: var(--white); box-shadow: 0 4px 16px rgba(212, 0, 0, 0.20); }
-        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212, 0, 0, 0.30); }
-        .btn-secondary { background: var(--secondary); color: var(--dark); box-shadow: 0 4px 16px rgba(255, 204, 0, 0.20); }
+        .btn-primary { background: var(--primary); color: var(--white); box-shadow: 0 4px 16px rgba(18, 104, 196, 0.20); }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(18, 104, 196, 0.30); }
+        .btn-secondary { background: var(--secondary); color: var(--dark); box-shadow: 0 4px 16px rgba(242, 140, 40, 0.20); }
         .btn-secondary:hover { background: var(--secondary-dark); transform: translateY(-2px); }
 
         /* ============================================================
@@ -89,7 +91,7 @@
         }
         .top-bar::before {
             content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 204, 0, 0.04), transparent);
+            background: linear-gradient(90deg, transparent, rgba(242, 140, 40, 0.04), transparent);
             animation: shimmer 6s linear infinite; background-size: 200% 100%;
         }
         .top-bar .container {
@@ -116,17 +118,7 @@
         .top-bar-right .top-cta:hover { background: var(--white); transform: scale(1.04); }
         .top-bar-right .top-phone { display: flex; align-items: center; gap: 4px; color: var(--secondary); font-weight: 700; font-size: 0.75rem; }
 
-        .top-bar .marquee-strip {
-            background: rgba(255, 204, 0, 0.04); padding: 3px 0; overflow: hidden;
-            border-top: 1px solid rgba(255, 255, 255, 0.03); margin-top: 4px;
-        }
-        .top-bar .marquee-strip .marquee-content {
-            display: flex; gap: 40px; animation: marquee 30s linear infinite;
-            white-space: nowrap; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 1px;
-            color: rgba(255, 255, 255, 0.35);
-        }
-        .top-bar .marquee-strip .marquee-content span { display: inline-flex; align-items: center; gap: 6px; }
-        .top-bar .marquee-strip .marquee-content span i { color: var(--secondary); }
+        
 
         /* ============================================================
                MAIN NAV (same as before)
@@ -144,9 +136,9 @@
         .nav-links a::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: var(--primary); transition: var(--transition); }
         .nav-links a:hover::after { width: 100%; }
         .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-        .nav-actions .btn-track { background: var(--primary); color: var(--white); padding: 8px 18px; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; border: none; cursor: pointer; transition: var(--transition); font-family: inherit; box-shadow: 0 4px 12px rgba(212, 0, 0, 0.20); }
+        .nav-actions .btn-track { background: var(--primary); color: var(--white); padding: 8px 18px; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; border: none; cursor: pointer; transition: var(--transition); font-family: inherit; box-shadow: 0 4px 12px rgba(18, 104, 196, 0.20); }
         .nav-actions .btn-track:hover { background: var(--primary-dark); transform: translateY(-2px); }
-        .nav-actions .btn-ship { background: var(--primary); color: var(--white); padding: 8px 18px; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; border: none; cursor: pointer; transition: var(--transition); font-family: inherit; box-shadow: 0 4px 12px rgba(212, 0, 0, 0.25); }
+        .nav-actions .btn-ship { background: var(--primary); color: var(--white); padding: 8px 18px; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; border: none; cursor: pointer; transition: var(--transition); font-family: inherit; box-shadow: 0 4px 12px rgba(18, 104, 196, 0.25); }
         .nav-actions .btn-ship:hover { background: var(--primary-dark); transform: translateY(-2px); }
         .menu-toggle { display: none; font-size: 1.4rem; cursor: pointer; color: var(--dark); background: none; border: none; padding: 4px; transition: var(--transition); }
         .menu-toggle:hover { color: var(--primary); }
@@ -209,7 +201,7 @@
             font-size: 0.92rem; font-family: inherit; transition: var(--transition); background: var(--white); color: var(--dark);
         }
         .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
-            outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(212, 0, 0, 0.04);
+            outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(18, 104, 196, 0.04);
         }
         .form-group textarea { resize: vertical; min-height: 120px; }
 
@@ -390,79 +382,73 @@
     .logo img { width: 155px; max-height: 48px; }
 }
 </style>
+
+<style id="velox-footer-menu-final">
+/* One footer system across every Velox page */
+footer{background:#0B2348!important;color:#d7e0eb!important;padding:54px 0 22px!important;border-top:0!important;margin-top:auto!important}
+footer>.container{width:min(100% - 48px,1280px)!important;max-width:1280px!important;margin-inline:auto!important}
+footer .footer-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:42px!important;align-items:start!important;margin:0 0 34px!important}
+footer .footer-col{min-width:0!important;border:0!important;padding:0!important}
+footer .footer-col h4{display:block!important;position:relative!important;color:#fff!important;font-size:.78rem!important;font-weight:800!important;letter-spacing:.08em!important;text-transform:uppercase!important;margin:0 0 17px!important;padding:0 0 11px!important;border:0!important;cursor:default!important}
+footer .footer-col h4:after{content:""!important;position:absolute!important;left:0!important;bottom:0!important;width:28px!important;height:2px!important;background:#C51F32!important;border:0!important}
+footer .footer-col h4:before{content:none!important}
+footer .footer-col ul{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:8px!important;list-style:none!important;padding:0!important;margin:0!important}
+footer .footer-col ul li{display:block!important;width:100%!important;margin:0!important;padding:0!important}
+footer .footer-col ul a{display:block!important;width:fit-content!important;color:#cbd5e1!important;font-size:.86rem!important;line-height:1.65!important;text-decoration:none!important;transition:color .18s ease!important}
+footer .footer-col ul a:hover{color:#fff!important}
+footer .footer-contact{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:10px 24px!important;padding:20px 0 22px!important;margin:0!important;border-top:1px solid rgba(255,255,255,.15)!important;color:#cbd5e1!important;font-size:.82rem!important}
+footer .footer-contact strong{color:#fff!important;font-size:.9rem!important}
+footer .footer-contact a{color:#e2e8f0!important;text-decoration:none!important}
+footer .footer-contact a:hover{text-decoration:underline!important}
+footer .footer-bottom{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:16px!important;padding-top:17px!important;border-top:1px solid rgba(255,255,255,.15)!important;color:#aebdce!important;font-size:.76rem!important}
+footer .footer-bottom .copyright{color:#aebdce!important;font-size:.76rem!important}
+footer .footer-bottom .legal{display:flex!important;gap:18px!important;flex-wrap:wrap!important}
+footer .footer-bottom a{color:#cbd5e1!important;margin:0!important;text-decoration:none!important}
+@media(max-width:820px){
+footer{padding:34px 0 20px!important}
+footer>.container{width:min(100% - 36px,1280px)!important}
+footer .footer-grid{grid-template-columns:1fr!important;gap:0!important;margin-bottom:22px!important}
+footer .footer-col{border-bottom:1px solid rgba(255,255,255,.15)!important;padding:0 0 2px!important}
+footer .footer-col h4{display:flex!important;align-items:center!important;justify-content:space-between!important;margin:0!important;padding:15px 2px!important;cursor:pointer!important;width:100%!important;min-height:48px!important;text-align:left!important;line-height:1.35!important}
+footer .footer-col h4:after{display:none!important}
+footer .footer-col h4:before{content:"+"!important;display:block!important;color:#e45a68!important;font-size:1.2rem!important;font-weight:500!important;line-height:1!important;margin-left:auto!important}
+footer .footer-col.expanded h4:before{content:"−"!important}
+footer .footer-col ul{display:none!important;padding:0 2px 14px!important;gap:8px!important}
+footer .footer-col.expanded ul{display:flex!important}
+footer .footer-contact{flex-direction:column!important;align-items:flex-start!important;gap:8px!important;padding:17px 0!important}
+footer .footer-bottom{flex-direction:column!important;align-items:center!important;text-align:center!important;gap:12px!important}
+footer .footer-bottom .legal{justify-content:center!important;gap:14px!important}
+}
+@media(prefers-reduced-motion:reduce){footer *{transition:none!important}}
+</style>
+
+<style id="velox-sticky-header-fix">
+/* Keep the primary navigation pinned at the top while the page scrolls. */
+html { scroll-padding-top: 88px; }
+body { overflow: visible !important; }
+.main-nav { position: -webkit-sticky !important; position: sticky !important; top: 0 !important; z-index: 1200 !important; align-self: stretch !important; }
+@media (max-width: 768px) { .main-nav { top: 0 !important; } }
+</style>
+<style id="velox-page-header-match">
+:root{--primary:#0B2348!important;--primary-dark:#071A36!important;--secondary:#C51F32!important;--secondary-dark:#A7192D!important}
+.top-bar{display:none!important;background:#0B2348!important;color:#e7edf5!important;border-bottom:1px solid rgba(255,255,255,.12)!important;padding:7px 0!important;font-size:12px!important}.top-bar .container{max-width:1280px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:nowrap}.top-bar-left,.top-bar-right{display:flex;align-items:center;gap:20px;flex-wrap:nowrap}.top-bar a{color:#e7edf5!important;text-decoration:none!important;white-space:nowrap}.top-bar-left a i{color:#e45a68!important;margin-right:6px}.top-bar .lang-select{background:#102b4d!important;color:#fff!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:4px!important;padding:5px 8px!important;font-size:11px!important}.top-bar .top-cta{background:#C51F32!important;color:#fff!important;padding:7px 12px!important;border-radius:4px!important;font-weight:750!important}
+.main-nav{position:sticky!important;top:0!important;z-index:1200!important;background:#fff!important;border-bottom:1px solid #e5eaf0!important;box-shadow:0 5px 22px rgba(16,39,68,.07)!important;padding:0!important}.main-nav>.container{min-height:78px!important;max-width:1280px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:22px!important}.main-nav .logo{display:flex!important;align-items:center!important;flex:0 0 auto!important;transform:none!important}.main-nav .logo img{width:190px!important;max-height:58px!important;object-fit:contain!important}.main-nav .nav-links{display:flex;align-items:center;justify-content:center;gap:clamp(12px,1.35vw,21px)!important;flex:1 1 auto;flex-wrap:nowrap!important}.main-nav .nav-links>a{color:#30445c!important;font-size:12px!important;font-weight:700!important;letter-spacing:.35px!important;text-transform:uppercase!important;white-space:nowrap;padding:8px 0!important;border:0!important}.main-nav .nav-links>a:hover,.main-nav .nav-links>a[aria-current=page]{color:#C51F32!important}.main-nav .nav-links>a[aria-current=page]:after{content:"";display:block;height:2px;background:#C51F32;margin-top:6px}.main-nav .nav-actions{display:flex!important;align-items:center!important;gap:9px!important;flex:0 0 auto!important}.main-nav .nav-actions .btn-track,.main-nav .nav-actions .btn-ship{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;padding:11px 14px!important;border:0!important;border-radius:5px!important;font-size:11px!important;font-weight:800!important;text-transform:uppercase!important;text-decoration:none!important;white-space:nowrap!important}.main-nav .nav-actions .btn-track{background:#0B2348!important;color:#fff!important}.main-nav .nav-actions .btn-ship{background:#C51F32!important;color:#fff!important}.main-nav .menu-toggle,.mobile-drawer-top,.mobile-only-nav-link,.mobile-nav-divider,.mobile-drawer-contact{display:none!important}.velox-menu-backdrop{display:none}
+footer{background:#0B2348!important;color:#d7e0eb!important;padding:54px 0 22px!important;border-top:0!important;margin-top:auto!important}footer>.container{max-width:1280px!important}footer .footer-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:38px!important}footer .footer-col h4{color:#fff!important;font-size:.9rem!important;font-weight:800!important;letter-spacing:.04em!important;margin:0 0 18px!important}footer .footer-col ul{list-style:none!important;padding:0!important;margin:0!important;display:flex!important;flex-direction:column!important;gap:11px!important}footer .footer-col ul li{margin:0!important;padding:0!important}footer .footer-col ul a{color:#cbd5e1!important;font-size:.86rem!important;text-decoration:none!important}footer .footer-contact{display:flex!important;flex-wrap:wrap!important;gap:10px 24px!important;padding:18px 0 24px!important;margin-top:28px!important;border-top:1px solid rgba(255,255,255,.14)!important;color:#cbd5e1!important;font-size:.82rem!important}footer .footer-contact a{color:#e2e8f0!important;text-decoration:underline!important}footer .footer-bottom{display:flex!important;justify-content:space-between!important;gap:16px!important;padding-top:18px!important;border-top:1px solid rgba(255,255,255,.14)!important;color:#cbd5e1!important;font-size:.78rem!important}footer .footer-bottom a{color:#cbd5e1!important;margin-left:16px}
+@media(max-width:1100px){.main-nav>.container{gap:12px!important}.main-nav .logo img{width:166px!important}.main-nav .nav-links{gap:10px!important}.main-nav .nav-links>a{font-size:10px!important}.main-nav .nav-actions .btn-track,.main-nav .nav-actions .btn-ship{padding:10px!important;font-size:10px!important}}
+@media(max-width:820px){.top-bar{display:none!important}.main-nav>.container{min-height:70px!important;gap:10px!important}.main-nav .logo img{width:clamp(148px,42vw,180px)!important;max-height:54px!important}.main-nav .nav-links{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;width:min(88vw,380px)!important;height:100dvh!important;max-height:100dvh!important;overflow-y:auto!important;z-index:2002!important;background:#fff!important;padding:18px 24px 28px!important;box-shadow:-18px 0 50px rgba(4,15,30,.2)!important;display:none!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important}.main-nav .nav-links.open{display:flex!important}.main-nav .nav-links>a{display:block!important;padding:13px 2px!important;border-bottom:1px solid #edf1f5!important;color:#24364b!important;font-size:13px!important}.main-nav .nav-links>a[aria-current=page]:after{display:none!important}.main-nav .mobile-drawer-top{display:flex!important;align-items:center!important;gap:10px!important;margin-bottom:18px!important;padding-bottom:16px!important;border-bottom:1px solid #e7edf3!important}.mobile-drawer-brand{display:block!important;margin-right:auto!important;font-weight:850!important;color:#0B2348!important;font-size:16px!important}.mobile-drawer-quote{display:inline-flex!important;background:#C51F32!important;color:#fff!important;padding:9px 11px!important;border-radius:4px!important;font-size:10px!important;font-weight:800!important}.mobile-drawer-close{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:36px!important;height:36px!important;border:0!important;background:#f1f4f8!important;color:#102744!important;font-size:25px!important}.main-nav .mobile-nav-divider{display:block!important;height:1px!important;background:#e7edf3!important;margin:12px 0!important}.main-nav .mobile-only-nav-link{display:block!important}.main-nav .mobile-drawer-contact{display:flex!important;flex-direction:column!important;gap:12px!important;margin-top:18px!important;padding-top:18px!important;border-top:1px solid #e7edf3!important;font-size:12px!important}.main-nav .mobile-drawer-contact a{color:#334155!important;border:0!important;padding:0!important}.main-nav .drawer-language-select{display:block!important;width:100%!important;padding:10px!important;border:1px solid #d8e0e9!important;border-radius:5px!important;background:#fff!important;color:#24364b!important}.main-nav .menu-toggle{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:42px!important;height:42px!important;border:1px solid #dce3eb!important;border-radius:5px!important;background:#fff!important;color:#0B2348!important;font-size:19px!important}.main-nav .nav-actions .btn-track{display:none!important}.main-nav .nav-actions .btn-ship{padding:10px 12px!important;font-size:10px!important}.velox-menu-backdrop{display:block;position:fixed;inset:0;background:rgba(5,17,32,.48);z-index:1100;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}body.menu-open .velox-menu-backdrop{opacity:1;visibility:visible}body.menu-open{overflow:hidden}footer{padding:34px 0 20px!important}footer .footer-grid{grid-template-columns:1fr!important;gap:8px!important}footer .footer-col h4{margin:0!important;padding:12px 0!important;border-bottom:1px solid rgba(255,255,255,.14)!important}footer .footer-contact{flex-direction:column!important;gap:8px!important}footer .footer-bottom{flex-direction:column!important;text-align:center!important}footer .footer-bottom .legal{display:flex!important;justify-content:center!important;flex-wrap:wrap!important;gap:8px!important}footer .footer-bottom a{margin:0 6px!important}}
+@media(prefers-reduced-motion:reduce){.main-nav *,.velox-menu-backdrop{transition:none!important}}
+/* Claims and Support begin directly with the logo; never show a contact strip above it. */
+.top-bar,.top-bar::before{display:none!important;content:none!important}
+</style>
 </head>
 <body>
-
-    <!-- TOP BAR -->
-    <div class="top-bar">
-        <div class="container">
-            <div class="top-bar-left">
-                <a href="tel:+15595083927"><i class="fas fa-phone-alt"></i> +15595083927</a>
-                <a href="mailto:support@velloxlogistics.com"><i class="fas fa-envelope"></i> support@velloxlogistics.com</a>
-                <a href="#"><i class="fas fa-map-pin"></i> Locations</a>
-                <a href="tracking.html"><i class="fas fa-truck"></i> Track & Trace</a>
-                <a href="customs.html"><i class="fas fa-file-contract"></i> Customs Help</a>
-            </div>
-            <div class="top-bar-right">
-                <a href="informed-delivery.html" class="informed-delivery"><i class="fas fa-envelope-open-text"></i> Informed Delivery</a>
-                <select class="lang-select" id="langSelect">
-                    <option value="en">🇬🇧 EN</option>
-                    <option value="fr">🇫🇷 FR</option>
-                    <option value="de">🇩🇪 DE</option>
-                    <option value="es">🇪🇸 ES</option>
-                    <option value="zh">🇨🇳 中文</option>
-                </select>
-                <a href="quick-quote.html" class="top-cta"><i class="fas fa-bolt"></i> Quick Quote</a>
-                <a href="support.html" class="top-phone"><i class="fas fa-headset"></i> 24/7 Support</a>
-            </div>
-        </div>
-        <div class="marquee-strip">
-            <div class="container">
-                <div class="marquee-content">
-                    <span><i class="fas fa-check-circle"></i> 10M+ Shipments Delivered</span>
-                    <span><i class="fas fa-check-circle"></i> 220+ Countries Served</span>
-                    <span><i class="fas fa-check-circle"></i> 99.7% On-Time Delivery</span>
-                    <span><i class="fas fa-check-circle"></i> 24/7 Customer Support</span>
-                    <span><i class="fas fa-check-circle"></i> Global Freight & Logistics</span>
-                    <span><i class="fas fa-check-circle"></i> Customs Clearance Experts</span>
-                    <span><i class="fas fa-check-circle"></i> Real-Time Tracking</span>
-                    <span><i class="fas fa-check-circle"></i> Sustainable Supply Chains</span>
-                    <span><i class="fas fa-check-circle"></i> 18+ Years of Excellence</span>
-                    <span><i class="fas fa-check-circle"></i> 50K+ Business Clients</span>
-                    <span><i class="fas fa-check-circle"></i> Click-N-Ship® Available</span>
-                    <span><i class="fas fa-check-circle"></i> Free Package Pickup</span>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- MAIN NAV -->
-    <header class="main-nav">
-        <div class="container">
-            <div class="logo" onclick="window.location.href='index.html'"><img src="./Vellox-Logistics-Logo.png" alt="Vellox Logistics"></div>
-            <nav class="nav-links" id="navLinks">
-                <a href="index.html">Home</a>
-                <a href="tracking.html">Tracking</a>
-                <a href="services.html">Services</a>
-                <a href="freight.html">Freight</a>
-                <a href="customs.html">Customs</a>
-                <a href="logistics.html">Logistics</a>
-                <a href="about.html">About</a>
-                <a href="contact.html">Contact</a>
-            </nav>
-            <div class="nav-actions">
-                <button class="btn-track" onclick="window.location.href='tracking.html'"><i class="fas fa-search"></i> Track</button>
-                <button class="btn-ship" onclick="window.location.href='ship.html'"><i class="fas fa-shipping-fast"></i> Ship</button>
-                <button class="menu-toggle" onclick="toggleMobileNav()" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
-            </div>
-        </div>
-    </header>
+<header class="main-nav"><div class="container"><a class="logo" href="index.html" aria-label="Velox Logistics home"><img src="./Velox-Logistics-Logo.svg" alt="Velox Logistics"></a><nav class="nav-links" id="navLinks" aria-label="Main navigation"><div class="mobile-drawer-top"><a class="mobile-drawer-brand" href="index.html">Velox Logistics</a><a href="ship.html" class="mobile-drawer-quote">Ship Now</a><button class="mobile-drawer-close" type="button" onclick="veloxToggleMenu(false)" aria-label="Close menu">×</button></div><a href="index.html" aria-current="page">Home</a><a href="services.html">Services</a><a href="freight.html">Freight</a><a href="customs.html">Customs</a><a href="logistics.html">Logistics</a><a href="about.html">About</a><a href="support.html">Contact</a><div class="mobile-nav-divider"></div><a class="mobile-only-nav-link" href="locations.html">Locations</a><div class="mobile-drawer-contact"><a href="tel:+12025550186">+1 (202) 555-0186</a><a href="mailto:support@veloxlogist.com">support@veloxlogist.com</a><select class="drawer-language-select" id="mobileLangSelect"><option value="en">EN — English</option><option value="de">DE — Deutsch</option><option value="fr">FR — Français</option><option value="ru">RU — Русский</option><option value="zh">中文 — Chinese</option></select></div></nav><div class="nav-actions"><a class="btn-track" href="tracking.html"><i class="fas fa-search"></i> Track</a><a class="btn-ship" href="ship.html"><i class="fas fa-bolt"></i> Ship Now</a><button class="menu-toggle" type="button" onclick="veloxToggleMenu()" aria-label="Open menu" aria-expanded="false"><i class="fas fa-bars"></i></button></div></div></header>
 
     <!-- PAGE HERO -->
     <section class="page-hero">
         <div class="container">
             <h1>Customer Support</h1>
-            <p>We're here to help – 24/7. Get answers, submit a ticket, or talk to a real person.</p>
+            <p>For shipment questions, documentation guidance, and account enquiries, contact our support team.</p>
         </div>
     </section>
 
@@ -471,32 +457,32 @@
         <div class="container text-center">
             <span class="section-label"><i class="fas fa-headset"></i> How Can We Help?</span>
             <h2 class="section-title">Support <span class="highlight">Channels</span></h2>
-            <p class="section-subtitle">Choose the fastest way to reach us – we respond to all inquiries within one business day.</p>
+            <p class="section-subtitle">Choose the contact method that works best for your enquiry.</p>
 
             <div class="options-grid">
                 <div class="option-card">
                     <i class="fas fa-envelope"></i>
                     <h3>Email Support</h3>
-                    <p>Send us an email and we'll reply within 24 hours.</p>
-                    <a href="mailto:support@velloxlogistics.com"><i class="fas fa-arrow-right"></i> support@velloxlogistics.com</a>
+                    <p>Send us an email. Response times depend on the nature of your enquiry.</p>
+                    <a href="mailto:support@veloxlogist.com"><i class="fas fa-arrow-right"></i> support@veloxlogist.com</a>
                 </div>
                 <div class="option-card">
                     <i class="fas fa-phone-alt"></i>
                     <h3>Phone Support</h3>
                     <p>Call us for urgent matters.</p>
-                    <a href="tel:+15595083927"><i class="fas fa-arrow-right"></i> +1 (559) 508-3927</a>
+                    <a href="tel:+12025550186"><i class="fas fa-arrow-right"></i> +1 (202) 555-0186</a>
                 </div>
                 <div class="option-card" id="liveChatCard">
                     <i class="fas fa-comments"></i>
-                    <h3>Live Chat</h3>
-                    <p>Chat with our team in real time (Mon–Fri, 8–6 GMT).</p>
-                    <a href="#" id="startChatLink"><i class="fas fa-arrow-right"></i> Start Chat</a>
+                    <h3>Live Support Chat</h3>
+                    <p>Start a secure conversation with our customer support team.</p>
+                    <a href="#" onclick="document.getElementById('velox-support-launcher')?.click();return false;" id="startChatLink"><i class="fas fa-arrow-right"></i> Start a Chat</a>
                 </div>
                 <div class="option-card">
                     <i class="fas fa-ticket-alt"></i>
                     <h3>Submit a Ticket</h3>
-                    <p>Open a support ticket and track its progress.</p>
-                    <a href="#ticket-form"><i class="fas fa-arrow-right"></i> Open a Ticket</a>
+                    <p>Submit a ticket and follow replies through your secure conversation link.</p>
+                    <a href="#ticket-form"><i class="fas fa-arrow-right"></i> Submit a Ticket</a>
                 </div>
             </div>
         </div>
@@ -516,23 +502,23 @@
                 </div>
                 <div class="faq-item">
                     <h4>What are your shipping rates?</h4>
-                    <p>Rates depend on package size, weight, and destination. Get a free quote on our <a href="contact.html" style="color:var(--primary);">Contact page</a>.</p>
+                    <p>Rates depend on package size, weight, and destination. Use the <a href="quick-quote.html" style="color:var(--primary);">quote calculator</a> for an indicative estimate, then contact our team for a confirmed rate.</p>
                 </div>
                 <div class="faq-item">
                     <h4>How do I file a claim for a lost parcel?</h4>
-                    <p>Submit a ticket below or email <a href="mailto:claims@velloxlogistics.com" style="color:var(--primary);">claims@velloxlogistics.com</a> with your tracking number and details.</p>
+                    <p>Email <a href="mailto:support@veloxlogist.com" style="color:var(--primary);">support@veloxlogist.com</a> with your tracking number and details. Submit a support ticket using the form below.</p>
                 </div>
                 <div class="faq-item">
                     <h4>Do you offer international shipping?</h4>
-                    <p>Yes – we serve over 220 countries. Visit our <a href="freight.html" style="color:var(--primary);">Freight page</a> for more.</p>
+                    <p>Service availability depends on the origin, destination, and cargo. Visit our <a href="freight.html" style="color:var(--primary);">Freight page</a> for more.</p>
                 </div>
                 <div class="faq-item">
                     <h4>How do I update my address?</h4>
-                    <p>Log into your account dashboard (if enabled) or contact our support team for assistance.</p>
+                    <p>Customer account access is not active yet. Contact support for assistance.</p>
                 </div>
                 <div class="faq-item">
                     <h4>What payment methods do you accept?</h4>
-                    <p>We accept all major credit cards, PayPal, and bank transfers for business accounts.</p>
+                    <p>Payment options are confirmed during an authorized booking. Do not send card details through this website or by email.</p>
                 </div>
             </div>
         </div>
@@ -547,7 +533,7 @@
 
             <!-- Ticket Form (visible initially) -->
             <div id="ticketFormContainer" class="ticket-form">
-                <form id="ticketForm" onsubmit="handleTicketSubmit(event)">
+                <div role="note" style="margin:0 0 16px;padding:12px 14px;border-left:4px solid #d71920;background:#fff5f5;color:#394b60;border-radius:5px;font-size:13px;">Submit this form to create a secure support ticket.</div><form id="ticketForm" onsubmit="handleTicketSubmit(event)">
                     <div class="form-group">
                         <label>Full Name</label>
                         <input type="text" placeholder="John Doe" required id="ticketName" />
@@ -558,7 +544,7 @@
                     </div>
                     <div class="form-group">
                         <label>Subject</label>
-                        <select>
+                        <select id="ticketSubject">
                             <option>General Inquiry</option>
                             <option>Tracking Issue</option>
                             <option>Claims & Returns</option>
@@ -568,11 +554,11 @@
                     </div>
                     <div class="form-group">
                         <label>Order / Tracking Number (if applicable)</label>
-                        <input type="text" placeholder="e.g., VX123456" />
+                        <input type="text" placeholder="e.g., VX123456" id="ticketTracking" />
                     </div>
                     <div class="form-group">
                         <label>Message</label>
-                        <textarea placeholder="Describe your issue..." rows="5"></textarea>
+                        <textarea placeholder="Describe your issue..." rows="5" id="ticketMessage" required></textarea>
                     </div>
                     <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Submit Ticket</button>
                 </form>
@@ -581,8 +567,8 @@
             <!-- Success Message (hidden initially) -->
             <div id="successMessage" class="success-message">
                 <div class="green-check"><i class="fas fa-check-circle"></i></div>
-                <h3>Ticket Submitted Successfully!</h3>
-                <p>Your support ticket has been received. Our team will review your request and get back to you within 24 hours.</p>
+                <h3>Support Ticket Received</h3>
+                <p>Your support request has been received. Check your email for your secure conversation link.</p>
                 <button class="btn btn-primary" onclick="location.reload()">Submit Another Ticket</button>
             </div>
         </div>
@@ -593,61 +579,42 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-col">
-                    <h4><i class="fas fa-box" style="color:var(--secondary);"></i> Vellox Logistics</h4>
-                    <p>Global express and freight solutions built on reliability, speed, and a commitment to sustainable supply chains. Connecting businesses worldwide since 2005.</p>
-                    <div class="footer-social">
-                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-                    </div>
-                </div>
-                <div class="footer-col">
                     <h4>Quick Links</h4>
                     <ul>
-                        <li><a href="tracking.html"><i class="fas fa-search"></i> Track a Shipment</a></li>
-                        <li><a href="ship.html"><i class="fas fa-shipping-fast"></i> Ship Now</a></li>
-                        <li><a href="about.html"><i class="fas fa-info-circle"></i> About Us</a></li>
-                        <li><a href="services.html"><i class="fas fa-cogs"></i> Services</a></li>
-                        <li><a href="freight.html"><i class="fas fa-ship"></i> Freight</a></li>
-                        <li><a href="customs.html"><i class="fas fa-file-contract"></i> Customs</a></li>
-                        <li><a href="logistics.html"><i class="fas fa-truck-moving"></i> Logistics</a></li>
+                        <li><a href="tracking.html">Track a Shipment</a></li>
+                        <li><a href="ship.html">Book a Shipment</a></li>
+                        
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="freight.html">Freight</a></li>
+                        <li><a href="customs.html">Customs</a></li>
+                        <li><a href="logistics.html">Logistics</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
                     <h4>Customer Service</h4>
                     <ul>
-                        <li><a href="contact.html"><i class="fas fa-headset"></i> Contact Us</a></li>
-                        <li><a href="support.html"><i class="fas fa-question-circle"></i> Help Center</a></li>
-                        <li><a href="#"><i class="fas fa-undo"></i> Claims & Returns</a></li>
-                        <li><a href="#"><i class="fas fa-undo"></i> Initiate Return</a></li>
-                        <li><a href="#"><i class="fas fa-file-invoice"></i> Get Label</a></li>
-                        <li><a href="#"><i class="fas fa-comments"></i> Feedback</a></li>
-                        <li><a href="support.html"><i class="fas fa-ticket-alt"></i> Submit a Ticket</a></li>
-                        <li><a href="informed-delivery.html"><i class="fas fa-envelope-open-text"></i> Informed Delivery</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="help-center.html">Help Center</a></li>
+                        <li><a href="claims.html">Claims &amp; Returns</a></li>
+                        <li><a href="get-label.html">Packaging &amp; Supplies</a></li>
+                        <li><a href="customer-service.html#feedback-card">Feedback</a></li>
+                        <li><a href="support.html">Submit a Ticket</a></li>
+                        <li><a href="informed-delivery.html">Delivery Alerts</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
                     <h4>Company</h4>
                     <ul>
-                        <li><a href="about.html"><i class="fas fa-building"></i> About Vellox</a></li>
-                        <li><a href="#"><i class="fas fa-bullhorn"></i> Newsroom</a></li>
-                        <li><a href="#"><i class="fas fa-users"></i> Careers</a></li>
-                        <li><a href="#"><i class="fas fa-shield-alt"></i> Privacy Policy</a></li>
-                        <li><a href="#"><i class="fas fa-file-contract"></i> Terms of Use</a></li>
+                        <li><a href="about.html">About Velox</a></li>
+                        <li><a href="newsroom.html">Newsroom</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                        <li><a href="privacy-policy.html" aria-label="Privacy Policy">Privacy Policy</a></li>
+                        <li><a href="terms.html" aria-label="Terms of Use">Terms of Use</a></li>
                     </ul>
                 </div>
             </div>
-            <div class="footer-bottom">
-                <div class="copyright"><i class="fas fa-copyright"></i> 2026 Vellox Logistics — All rights reserved.</div>
-                <div class="legal">
-                    <a href="#">Privacy</a>
-                    <a href="#">Terms</a>
-                    <a href="#">Cookies</a>
-                    <a href="#">Accessibility</a>
-                </div>
-            </div>
+            <div class="footer-contact"><strong>Velox Logistics</strong><span>6300 Etzel Ave, Saint Louis, MO 63133, USA</span><a href="tel:+12025550186">+1 (202) 555-0186</a><a href="mailto:support@veloxlogist.com">support@veloxlogist.com</a></div>
+            <div class="footer-bottom"><div class="copyright"><i class="fas fa-copyright"></i> 2026 Velox Logistics — All rights reserved.</div><div class="legal"><a href="privacy-policy.html">Privacy</a><a href="terms.html">Terms</a><a href="privacy-policy.html#cookies">Cookies</a><a href="accessibility.html">Accessibility</a></div></div>
         </div>
     </footer>
 
@@ -682,12 +649,7 @@
         }
 
         // Ticket form submission – hide form, show success
-        function handleTicketSubmit(event) {
-            event.preventDefault();
-            document.getElementById('ticketFormContainer').style.display = 'none';
-            document.getElementById('successMessage').style.display = 'block';
-            window.scrollTo({ top: document.getElementById('successMessage').offsetTop - 100, behavior: 'smooth' });
-        }
+        async function handleTicketSubmit(event) { event.preventDefault(); const f=event.target,b=f.querySelector('button[type=submit]'); if(!f.reportValidity())return; b.disabled=true; try { const r=await fetch('https://msuoujruonzugtojukkq.supabase.co/functions/v1/customer-enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'create_ticket',name:document.getElementById('ticketName').value,email:document.getElementById('ticketEmail').value,subject:document.getElementById('ticketSubject').value,message:document.getElementById('ticketMessage').value+'\nTracking reference: '+(document.getElementById('ticketTracking').value||'Not provided')})}); const d=await r.json(); if(!r.ok||!d.ok)throw new Error(d.error||'Unable to submit ticket.'); document.getElementById('ticketFormContainer').style.display='none'; document.getElementById('successMessage').style.display='block'; document.querySelector('#successMessage p').textContent='Your ticket '+d.ticketNumber+' has been created. Check your email for your secure conversation link.'; } catch(e) { alert(e.message); } finally { b.disabled=false; } }
 
         // Live chat widget
         const chatWidget = document.getElementById('chatWidget');
@@ -697,10 +659,7 @@
         const chatMessages = document.getElementById('chatMessages');
         const chatMessageInput = document.getElementById('chatMessageInput');
 
-        startChatLink.addEventListener('click', function(e) {
-            e.preventDefault();
-            chatWidget.style.display = 'block';
-        });
+        startChatLink.addEventListener('click', function(e) { e.preventDefault(); window.location.href = 'mailto:support@veloxlogist.com'; });
 
         function closeChat() {
             chatWidget.style.display = 'none';
@@ -711,23 +670,7 @@
             chatMessageInput.value = '';
         }
 
-        function sendChatMessage() {
-            const message = chatMessageInput.value.trim();
-            if (message === '') return;
-
-            // Display user message
-            const msgDiv = document.createElement('div');
-            msgDiv.className = 'chat-message user';
-            msgDiv.textContent = message;
-            chatMessages.appendChild(msgDiv);
-
-            // Clear input
-            chatMessageInput.value = '';
-
-            // Hide input, show waiting message
-            chatInputArea.style.display = 'none';
-            waitingMessage.style.display = 'block';
-        }
+        function sendChatMessage() { document.getElementById('velox-support-launcher')?.click(); }
 
         // Allow pressing Enter in chat input
         chatMessageInput.addEventListener('keypress', function(e) {
@@ -736,5 +679,69 @@
             }
         });
     </script>
+
+<script id="velox-footer-toggle">
+(function(){
+ function initFooterToggles(){
+  document.querySelectorAll("footer .footer-col h4").forEach(function(heading){
+   if(!heading.nextElementSibling||heading.nextElementSibling.tagName!=="UL")return;
+   if(window.matchMedia("(max-width:820px)").matches){heading.setAttribute("role","button");heading.setAttribute("tabindex","0");}
+   heading.setAttribute("aria-expanded",String(heading.parentElement.classList.contains("expanded")));
+  });
+ }
+ document.addEventListener("click",function(event){
+  var heading=event.target.closest&&event.target.closest("footer .footer-col h4");
+  if(!heading||!heading.nextElementSibling||heading.nextElementSibling.tagName!=="UL"||!window.matchMedia("(max-width:820px)").matches)return;
+  var column=heading.closest(".footer-col"),expanded=column.classList.toggle("expanded");
+  heading.setAttribute("aria-expanded",String(expanded));
+ });
+ document.addEventListener("keydown",function(event){
+  var heading=event.target.closest&&event.target.closest("footer .footer-col h4");
+  if(heading&&(event.key==="Enter"||event.key===" ")){event.preventDefault();heading.click();}
+ });
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initFooterToggles);else initFooterToggles();
+})();
+</script>
+<script>
+function veloxToggleMenu(force){
+ const nav=document.getElementById("navLinks");
+ const button=document.querySelector(".menu-toggle");
+ if(!nav)return;
+ const open=typeof force==="boolean"?force:!nav.classList.contains("open");
+ nav.classList.toggle("open",open);
+ document.body.classList.toggle("menu-open",open);
+ if(button){button.setAttribute("aria-expanded",String(open));button.setAttribute("aria-label",open?"Close menu":"Open menu");const icon=button.querySelector("i");if(icon)icon.className=open?"fas fa-times":"fas fa-bars";}
+}
+document.addEventListener("click",function(event){
+ const footerHeading=event.target.closest("footer .footer-col h4");
+ if(footerHeading){
+  if(window.matchMedia("(max-width: 820px)").matches){
+   const column=footerHeading.closest(".footer-col");
+   const expanded=column.classList.toggle("expanded");
+   footerHeading.setAttribute("aria-expanded",String(expanded));
+  }
+  return;
+ }
+ if(event.target.closest("#navLinks a")){veloxToggleMenu(false);}
+});
+document.addEventListener("keydown",function(event){
+ if(event.key==="Escape"){veloxToggleMenu(false);}
+ const heading=event.target.closest&&event.target.closest("footer .footer-col h4");
+ if(heading&&(event.key==="Enter"||event.key===" ")){
+  event.preventDefault();
+  if(window.matchMedia("(max-width: 820px)").matches){heading.click();}
+ }
+});
+document.addEventListener("DOMContentLoaded",function(){
+ document.querySelectorAll("footer .footer-col h4").forEach(function(heading){
+  const interactive=window.matchMedia("(max-width: 820px)").matches;
+  if(interactive){heading.setAttribute("role","button");heading.setAttribute("tabindex","0");}
+  else{heading.removeAttribute("role");heading.removeAttribute("tabindex");}
+  heading.setAttribute("aria-expanded",String(heading.parentElement.classList.contains("expanded")));
+ });
+ document.querySelectorAll("#navLinks a").forEach(function(link){link.addEventListener("click",function(){veloxToggleMenu(false);});});
+});
+</script>
+<script src="support-widget.js" defer></script>
 </body>
 </html>

@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ship Now | Vellox Logistics</title>
+    <title>Shipment Information & Shipping Enquiries | Velox Logistics</title>
+    <meta name="description" content="Review shipment details and contact Velox Logistics about shipping requirements. This page does not book shipments or take payment." />
+    <link rel="canonical" href="https://veloxlogist.com/ship.html" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -12,10 +14,10 @@
                ROOT & RESET
         ============================================================ */
         :root {
-            --primary: #D40000;
-            --primary-dark: #B00000;
-            --secondary: #FFCC00;
-            --secondary-dark: #E6B800;
+            --primary: #1268C4;
+            --primary-dark: #0B4F9C;
+            --secondary: #F28C28;
+            --secondary-dark: #D97706;
             --dark: #0A0A1A;
             --dark-light: #1A1A2E;
             --gray-50: #FAFAFA;
@@ -69,7 +71,7 @@
 
         .container { max-width: var(--container); margin: 0 auto; padding: 0 24px; width: 100%; }
         .section-padding { padding: 80px 0; }
-        .section-label { display: inline-block; background: rgba(212, 0, 0, 0.08); color: var(--primary); padding: 6px 18px; border-radius: var(--radius-full); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 16px; }
+        .section-label { display: inline-block; background: rgba(18, 104, 196, 0.08); color: var(--primary); padding: 6px 18px; border-radius: var(--radius-full); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 16px; }
         .section-title { font-size: 2.8rem; font-weight: 800; line-height: 1.15; margin-bottom: 12px; color: var(--dark); letter-spacing: -0.5px; }
         .section-title .highlight { color: var(--primary); position: relative; }
         .section-title .highlight::after { content: ''; position: absolute; bottom: 2px; left: 0; width: 100%; height: 4px; background: var(--secondary); border-radius: 2px; }
@@ -78,9 +80,9 @@
         .text-center .section-subtitle { margin: 0 auto; }
 
         .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 28px; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; border: none; cursor: pointer; transition: var(--transition); font-family: inherit; }
-        .btn-primary { background: var(--primary); color: var(--white); box-shadow: 0 4px 16px rgba(212, 0, 0, 0.20); }
-        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212, 0, 0, 0.30); }
-        .btn-secondary { background: var(--secondary); color: var(--dark); box-shadow: 0 4px 16px rgba(255, 204, 0, 0.20); }
+        .btn-primary { background: var(--primary); color: var(--white); box-shadow: 0 4px 16px rgba(18, 104, 196, 0.20); }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(18, 104, 196, 0.30); }
+        .btn-secondary { background: var(--secondary); color: var(--dark); box-shadow: 0 4px 16px rgba(242, 140, 40, 0.20); }
         .btn-secondary:hover { background: var(--secondary-dark); transform: translateY(-2px); }
         .btn-outline { background: transparent; color: var(--dark); border: 2px solid var(--gray-300); }
         .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
@@ -133,7 +135,7 @@
             content: '';
             position: absolute;
             top: 0; left: -100%; width: 100%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 204, 0, 0.04), transparent);
+            background: linear-gradient(90deg, transparent, rgba(242, 140, 40, 0.04), transparent);
             animation: shimmer 6s linear infinite;
             background-size: 200% 100%;
         }
@@ -176,7 +178,7 @@
         .top-bar-right .top-cta:hover { background: var(--white); transform: scale(1.04); }
         .top-bar-right .top-phone { display: flex; align-items: center; gap: 4px; color: var(--secondary); font-weight: 700; font-size: 0.75rem; }
 
-        .top-bar .marquee-strip { background: rgba(255, 204, 0, 0.04); padding: 3px 0; overflow: hidden; border-top: 1px solid rgba(255, 255, 255, 0.03); margin-top: 4px; }
+        .top-bar .marquee-strip { background: rgba(242, 140, 40, 0.04); padding: 3px 0; overflow: hidden; border-top: 1px solid rgba(255, 255, 255, 0.03); margin-top: 4px; }
         .top-bar .marquee-strip .marquee-content { display: flex; gap: 40px; animation: marquee 30s linear infinite; white-space: nowrap; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 1px; color: rgba(255, 255, 255, 0.35); }
         .top-bar .marquee-strip .marquee-content span { display: inline-flex; align-items: center; gap: 6px; }
         .top-bar .marquee-strip .marquee-content span i { color: var(--secondary); }
@@ -198,7 +200,7 @@
         .nav-links a::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: var(--primary); transition: var(--transition); }
         .nav-links a:hover::after { width: 100%; }
         .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-        .nav-actions .btn-track { background: var(--primary); color: var(--white); padding: 8px 18px; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; border: none; cursor: pointer; transition: var(--transition); font-family: inherit; box-shadow: 0 4px 12px rgba(212, 0, 0, 0.20); }
+        .nav-actions .btn-track { background: var(--primary); color: var(--white); padding: 8px 18px; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; border: none; cursor: pointer; transition: var(--transition); font-family: inherit; box-shadow: 0 4px 12px rgba(18, 104, 196, 0.20); }
         .nav-actions .btn-track:hover { background: var(--primary-dark); transform: translateY(-2px); }
         .nav-actions .btn-ship { background: var(--secondary); color: var(--dark); padding: 8px 18px; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; border: none; cursor: pointer; transition: var(--transition); font-family: inherit; }
         .nav-actions .btn-ship:hover { background: var(--secondary-dark); transform: translateY(-2px); }
@@ -247,7 +249,7 @@
             font-size: 0.95rem; font-family: inherit; transition: var(--transition); background: var(--white); color: var(--dark);
         }
         .ship-form .form-group input:focus, .ship-form .form-group select:focus, .ship-form .form-group textarea:focus {
-            outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(212, 0, 0, 0.04);
+            outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(18, 104, 196, 0.04);
         }
         .ship-form .form-group textarea { resize: vertical; min-height: 80px; }
         .ship-form .form-section-title { font-size: 1.2rem; font-weight: 800; color: var(--dark); margin: 32px 0 16px; padding-bottom: 8px; border-bottom: 2px solid var(--gray-200); display: flex; align-items: center; gap: 8px; }
@@ -342,12 +344,76 @@
             .invoice-preview .invoice-total .total-box .amount { font-size: 1.6rem; }
         }
     </style>
-<style id="vellox-logo-override">
+<style id="velox-logo-override">
 .logo { display: flex; align-items: center; flex-shrink: 0; }
 .logo img { display: block; width: 190px; height: auto; max-height: 58px; object-fit: contain; }
 @media (max-width: 480px) {
     .logo img { width: 155px; max-height: 48px; }
 }
+</style>
+<style id="velox-homepage-header-footer-match">
+:root{--primary:#0B2348!important;--primary-dark:#071A36!important;--secondary:#C51F32!important;--secondary-dark:#A7192D!important}
+.top-bar{background:#0B2348!important;color:#fff!important}.top-bar a{color:#fff!important}.top-bar .marquee-strip{display:none!important}
+.main-nav{position:sticky!important;top:0;z-index:1200;background:rgba(255,255,255,.98)!important;border-bottom:1px solid #e5eaf0!important;box-shadow:0 5px 22px rgba(16,39,68,.055)!important}
+.main-nav>.container{min-height:78px;display:flex;align-items:center;gap:24px}
+.main-nav .logo img{width:190px;max-height:58px;object-fit:contain}
+.main-nav .nav-links{gap:clamp(12px,1.6vw,24px)}
+.main-nav .nav-links a{color:#30445c;font-size:.88rem;font-weight:650;text-decoration:none}
+.main-nav .nav-links a:hover{color:#C51F32}
+.main-nav .nav-actions button,.main-nav .btn-track,.main-nav .btn-ship{border-radius:6px;font-weight:700}
+.main-nav .btn-track{background:#0B2348!important;color:#fff!important}
+.main-nav .btn-ship{background:#C51F32!important;border-color:#C51F32!important;color:#fff!important}
+footer{background:#0B2348!important;color:#d7e0eb!important;padding:54px 0 22px!important}
+footer .footer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px}
+footer .footer-col h4{color:#fff!important;font-size:.9rem;font-weight:800;letter-spacing:.04em;margin:0 0 18px}
+footer .footer-col ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:11px}
+footer .footer-col ul a{color:#cbd5e1!important;font-size:.86rem;text-decoration:none}
+footer .footer-col ul a:hover{color:#fff!important}
+footer .footer-col ul a i{display:none!important}
+footer .footer-contact{display:flex;flex-wrap:wrap;gap:10px 24px;padding:18px 0 24px;margin-top:28px;border-top:1px solid rgba(255,255,255,.14);color:#cbd5e1;font-size:.82rem}
+footer .footer-contact a{color:#e2e8f0!important;text-decoration:underline;text-underline-offset:3px}
+footer .footer-bottom{display:flex;justify-content:space-between;gap:16px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);color:#cbd5e1;font-size:.78rem}
+footer .footer-bottom a{color:#cbd5e1!important;margin-left:16px}
+@media(max-width:900px){.main-nav>.container{min-height:68px;gap:10px}.main-nav .logo img{width:clamp(148px,39vw,176px);max-height:52px}}
+@media(max-width:768px){.main-nav>.container{flex-wrap:nowrap}.main-nav .nav-links{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;width:min(88vw,360px)!important;height:100dvh!important;overflow-y:auto!important;z-index:2000!important;background:#fff!important;padding:18px 22px 26px!important;box-shadow:-18px 0 50px rgba(4,15,30,.22)!important;display:none;flex-direction:column!important;align-items:stretch!important}.main-nav .nav-links.open{display:flex!important}.main-nav .nav-links a{display:block;padding:13px 2px!important;border-bottom:1px solid #edf1f5!important;color:#24364b!important}.main-nav .menu-toggle{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}footer .footer-grid{grid-template-columns:1fr!important;gap:10px!important}footer .footer-col{border-bottom:1px solid rgba(255,255,255,.14);padding:0 0 10px}footer .footer-col h4{display:flex;align-items:center;justify-content:space-between;cursor:pointer;margin:0;padding:12px 24px 12px 0}footer .footer-col h4:after{content:'+';color:#C51F32;font-size:1.1rem;font-weight:500}footer .footer-col.expanded h4:after{content:'−'}footer .footer-col ul{display:none;padding:0 0 8px}footer .footer-col.expanded ul{display:flex}footer .footer-contact{flex-direction:column;gap:7px}footer .footer-bottom{flex-direction:column;text-align:center}footer .footer-bottom .legal{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}footer .footer-bottom a{margin:0 6px}}
+</style>
+<style id="velox-footer-menu-final">
+/* One footer system across every Velox page */
+footer{background:#0B2348!important;color:#d7e0eb!important;padding:54px 0 22px!important;border-top:0!important;margin-top:auto!important}
+footer>.container{width:min(100% - 48px,1280px)!important;max-width:1280px!important;margin-inline:auto!important}
+footer .footer-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:42px!important;align-items:start!important;margin:0 0 34px!important}
+footer .footer-col{min-width:0!important;border:0!important;padding:0!important}
+footer .footer-col h4{display:block!important;position:relative!important;color:#fff!important;font-size:.78rem!important;font-weight:800!important;letter-spacing:.08em!important;text-transform:uppercase!important;margin:0 0 17px!important;padding:0 0 11px!important;border:0!important;cursor:default!important}
+footer .footer-col h4:after{content:""!important;position:absolute!important;left:0!important;bottom:0!important;width:28px!important;height:2px!important;background:#C51F32!important;border:0!important}
+footer .footer-col h4:before{content:none!important}
+footer .footer-col ul{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:8px!important;list-style:none!important;padding:0!important;margin:0!important}
+footer .footer-col ul li{display:block!important;width:100%!important;margin:0!important;padding:0!important}
+footer .footer-col ul a{display:block!important;width:fit-content!important;color:#cbd5e1!important;font-size:.86rem!important;line-height:1.65!important;text-decoration:none!important;transition:color .18s ease!important}
+footer .footer-col ul a:hover{color:#fff!important}
+footer .footer-contact{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:10px 24px!important;padding:20px 0 22px!important;margin:0!important;border-top:1px solid rgba(255,255,255,.15)!important;color:#cbd5e1!important;font-size:.82rem!important}
+footer .footer-contact strong{color:#fff!important;font-size:.9rem!important}
+footer .footer-contact a{color:#e2e8f0!important;text-decoration:none!important}
+footer .footer-contact a:hover{text-decoration:underline!important}
+footer .footer-bottom{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:16px!important;padding-top:17px!important;border-top:1px solid rgba(255,255,255,.15)!important;color:#aebdce!important;font-size:.76rem!important}
+footer .footer-bottom .copyright{color:#aebdce!important;font-size:.76rem!important}
+footer .footer-bottom .legal{display:flex!important;gap:18px!important;flex-wrap:wrap!important}
+footer .footer-bottom a{color:#cbd5e1!important;margin:0!important;text-decoration:none!important}
+@media(max-width:820px){
+footer{padding:34px 0 20px!important}
+footer>.container{width:min(100% - 36px,1280px)!important}
+footer .footer-grid{grid-template-columns:1fr!important;gap:0!important;margin-bottom:22px!important}
+footer .footer-col{border-bottom:1px solid rgba(255,255,255,.15)!important;padding:0 0 2px!important}
+footer .footer-col h4{display:flex!important;align-items:center!important;justify-content:space-between!important;margin:0!important;padding:15px 2px!important;cursor:pointer!important;width:100%!important;min-height:48px!important;text-align:left!important;line-height:1.35!important}
+footer .footer-col h4:after{display:none!important}
+footer .footer-col h4:before{content:"+"!important;display:block!important;color:#e45a68!important;font-size:1.2rem!important;font-weight:500!important;line-height:1!important;margin-left:auto!important}
+footer .footer-col.expanded h4:before{content:"−"!important}
+footer .footer-col ul{display:none!important;padding:0 2px 14px!important;gap:8px!important}
+footer .footer-col.expanded ul{display:flex!important}
+footer .footer-contact{flex-direction:column!important;align-items:flex-start!important;gap:8px!important;padding:17px 0!important}
+footer .footer-bottom{flex-direction:column!important;align-items:center!important;text-align:center!important;gap:12px!important}
+footer .footer-bottom .legal{justify-content:center!important;gap:14px!important}
+}
+@media(prefers-reduced-motion:reduce){footer *{transition:none!important}}
 </style>
 </head>
 <body>
@@ -355,71 +421,46 @@
     <!-- ============================================================
     TOP BAR (with data-i18n for all text)
     ============================================================ -->
-    <div class="top-bar">
-        <div class="container">
-            <div class="top-bar-left">
-                <a href="tel:+1 (559) 508-3927"><i class="fas fa-phone-alt"></i> +1 (559) 508-3927</a>
-                <a href="mailto:support@velloxlogistics.com"><i class="fas fa-envelope"></i> support@velloxlogistics.com</a>
-                <a href="#"><i class="fas fa-map-pin"></i> <span data-i18n="locations">Locations</span></a>
-                <a href="tracking.html"><i class="fas fa-truck"></i> <span data-i18n="track_trace">Track & Trace</span></a>
-                <a href="customs.html"><i class="fas fa-file-contract"></i> <span data-i18n="customs_help">Customs Help</span></a>
-            </div>
-            <div class="top-bar-right">
-                <a href="informed-delivery.html" class="informed-delivery"><i class="fas fa-envelope-open-text"></i> <span data-i18n="informed_delivery">Informed Delivery</span></a>
-                <select class="lang-select" id="langSelect">
-                    <option value="en">🇬🇧 EN</option>
-                    <option value="fr">🇫🇷 FR</option>
-                    <option value="de">🇩🇪 DE</option>
-                    <option value="es">🇪🇸 ES</option>
-                    <option value="zh">🇨🇳 中文</option>
-                </select>
-                <a href="quick-quote.html" class="top-cta"><i class="fas fa-bolt"></i> <span data-i18n="quick_quote">Quick Quote</span></a>
-                <a href="support.html" class="top-phone"><i class="fas fa-headset"></i> <span data-i18n="support_24_7">24/7 Support</span></a>
-            </div>
-        </div>
-        <div class="marquee-strip">
-            <div class="container">
-                <div class="marquee-content">
-                    <span><i class="fas fa-check-circle"></i> <span data-i18n="marquee_1">10M+ Shipments Delivered</span></span>
-                    <span><i class="fas fa-check-circle"></i> <span data-i18n="marquee_2">220+ Countries Served</span></span>
-                    <span><i class="fas fa-check-circle"></i> <span data-i18n="marquee_3">99.7% On-Time Delivery</span></span>
-                    <span><i class="fas fa-check-circle"></i> <span data-i18n="marquee_4">24/7 Customer Support</span></span>
-                    <span><i class="fas fa-check-circle"></i> <span data-i18n="marquee_5">Global Freight & Logistics</span></span>
-                    <span><i class="fas fa-check-circle"></i> <span data-i18n="marquee_6">Customs Clearance Experts</span></span>
-                    <span><i class="fas fa-check-circle"></i> <span data-i18n="marquee_7">Real-Time Tracking</span></span>
-                    <span><i class="fas fa-check-circle"></i> <span data-i18n="marquee_8">Sustainable Supply Chains</span></span>
-                    <span><i class="fas fa-check-circle"></i> <span data-i18n="marquee_9">18+ Years of Excellence</span></span>
-                    <span><i class="fas fa-check-circle"></i> <span data-i18n="marquee_10">50K+ Business Clients</span></span>
-                    <span><i class="fas fa-check-circle"></i> <span data-i18n="marquee_11">Click-N-Ship® Available</span></span>
-                    <span><i class="fas fa-check-circle"></i> <span data-i18n="marquee_12">Free Package Pickup</span></span>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ============================================================
-    MAIN NAV (with data-i18n)
-    ============================================================ -->
-    <header class="main-nav">
-        <div class="container">
-            <div class="logo" onclick="window.location.href='index.html'"><img src="./Vellox-Logistics-Logo.png" alt="Vellox Logistics"></div>
-            <nav class="nav-links" id="navLinks">
-                <a href="index.html" data-i18n="home">Home</a>
-                <a href="tracking.html" data-i18n="tracking">Tracking</a>
-                <a href="services.html" data-i18n="services">Services</a>
-                <a href="freight.html" data-i18n="freight">Freight</a>
-                <a href="customs.html" data-i18n="customs">Customs</a>
-                <a href="logistics.html" data-i18n="logistics">Logistics</a>
-                <a href="about.html" data-i18n="about">About</a>
-                <a href="contact.html" data-i18n="contact">Contact</a>
-            </nav>
-            <div class="nav-actions">
-                <button class="btn-track" onclick="window.location.href='tracking.html'"><i class="fas fa-search"></i> <span data-i18n="track">Track</span></button>
-                <button class="btn-ship" onclick="window.location.href='ship.html'" style="background:var(--primary); color:var(--white); box-shadow:0 4px 12px rgba(212,0,0,0.25);"><i class="fas fa-shipping-fast"></i> <span data-i18n="ship">Ship</span></button>
-                <button class="menu-toggle" onclick="toggleMobileNav()" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
-            </div>
-        </div>
-    </header>
+    <header class="main-nav"><div class="container"><a class="logo" href="index.html" aria-label="Velox Logistics home"><img src="./Velox-Logistics-Logo.svg" alt="Velox Logistics"></a><nav class="nav-links" id="navLinks" aria-label="Main navigation"><div class="mobile-drawer-top"><a class="mobile-drawer-brand" href="index.html">Velox Logistics</a><a href="quick-quote.html" class="mobile-drawer-quote">Ship Now</a><button class="mobile-drawer-close" type="button" onclick="veloxToggleMenu(false)" aria-label="Close menu">×</button></div><a href="index.html">Home</a><a href="services.html">Services</a><a href="freight.html">Freight</a><a href="customs.html">Customs</a><a href="logistics.html">Logistics</a><a href="about.html">About</a><a href="support.html">Contact</a><div class="mobile-nav-divider"></div><a class="mobile-only-nav-link" href="locations.html">Locations</a><a class="mobile-only-nav-link" href="tracking.html">Track &amp; Trace</a><a class="mobile-only-nav-link" href="customs.html">Customs Help</a><div class="mobile-drawer-contact"><a href="tel:+12025550186">+1 (202) 555-0186</a><a href="mailto:support@veloxlogist.com">support@veloxlogist.com</a><select class="drawer-language-select" id="mobileLangSelect"><option value="en">EN — English</option><option value="de">DE — Deutsch</option><option value="fr">FR — Français</option><option value="ru">RU — Русский</option><option value="zh">中文 — Chinese</option></select></div></nav><div class="nav-actions"><a class="btn-track" href="tracking.html"><i class="fas fa-search"></i> Track</a><a class="btn-ship" href="ship.html"><i class="fas fa-bolt"></i> Ship Now</a><button class="menu-toggle" type="button" onclick="veloxToggleMenu()" aria-label="Open menu" aria-expanded="false"><i class="fas fa-bars"></i></button></div></div></header><div class="velox-menu-backdrop" onclick="veloxToggleMenu(false)"></div><script>
+function veloxToggleMenu(force){
+ const nav=document.getElementById("navLinks");
+ const button=document.querySelector(".menu-toggle");
+ if(!nav)return;
+ const open=typeof force==="boolean"?force:!nav.classList.contains("open");
+ nav.classList.toggle("open",open);
+ document.body.classList.toggle("menu-open",open);
+ if(button){button.setAttribute("aria-expanded",String(open));button.setAttribute("aria-label",open?"Close menu":"Open menu");const icon=button.querySelector("i");if(icon)icon.className=open?"fas fa-times":"fas fa-bars";}
+}
+document.addEventListener("click",function(event){
+ const footerHeading=event.target.closest("footer .footer-col h4");
+ if(footerHeading){
+  if(window.matchMedia("(max-width: 820px)").matches){
+   const column=footerHeading.closest(".footer-col");
+   const expanded=column.classList.toggle("expanded");
+   footerHeading.setAttribute("aria-expanded",String(expanded));
+  }
+  return;
+ }
+ if(event.target.closest("#navLinks a")){veloxToggleMenu(false);}
+});
+document.addEventListener("keydown",function(event){
+ if(event.key==="Escape"){veloxToggleMenu(false);}
+ const heading=event.target.closest&&event.target.closest("footer .footer-col h4");
+ if(heading&&(event.key==="Enter"||event.key===" ")){
+  event.preventDefault();
+  if(window.matchMedia("(max-width: 820px)").matches){heading.click();}
+ }
+});
+document.addEventListener("DOMContentLoaded",function(){
+ document.querySelectorAll("footer .footer-col h4").forEach(function(heading){
+  const interactive=window.matchMedia("(max-width: 820px)").matches;
+  if(interactive){heading.setAttribute("role","button");heading.setAttribute("tabindex","0");}
+  else{heading.removeAttribute("role");heading.removeAttribute("tabindex");}
+  heading.setAttribute("aria-expanded",String(heading.parentElement.classList.contains("expanded")));
+ });
+ document.querySelectorAll("#navLinks a").forEach(function(link){link.addEventListener("click",function(){veloxToggleMenu(false);});});
+});
+</script>
 
     <!-- ============================================================
     SHIP HERO (fully translatable)
@@ -431,7 +472,7 @@
                 <i class="fas fa-shipping-fast"></i> <span data-i18n="ship_now_badge">SHIP NOW</span>
             </div>
             <h1 class="animate-fade-up"><span data-i18n="ship_hero_title_1">Create Your</span> <span class="highlight" data-i18n="ship_hero_title_2">Shipment</span></h1>
-            <p class="animate-fade-up animate-delay-1" data-i18n="ship_hero_desc">Fill in the details below to generate a shipping label, estimate costs, and book your shipment with Vellox Logistics.</p>
+            <p class="animate-fade-up animate-delay-1" data-i18n="ship_hero_desc">Enter shipment details for reference only. This page does not submit a booking or issue a shipping label.</p>
             <div class="hero-actions animate-fade-up animate-delay-2">
                 <a href="#ship-form" class="btn btn-primary"><i class="fas fa-arrow-down"></i> <span data-i18n="start_shipping">START SHIPPING</span></a>
                 <a href="tracking.html" class="btn btn-secondary"><i class="fas fa-search-location"></i> <span data-i18n="track_package">TRACK PACKAGE</span></a>
@@ -448,10 +489,10 @@
                 <div class="form-header">
                     <span class="section-label"><i class="fas fa-pen"></i> <span data-i18n="book_shipment">BOOK A SHIPMENT</span></span>
                     <h2><span data-i18n="fill_details">Fill in the</span> <span class="highlight" data-i18n="details">Details</span></h2>
-                    <p data-i18n="ship_form_desc">Complete the form below to calculate shipping costs, generate a label, and book your shipment.</p>
+                    <p>Enter your sender, receiver and package details below.</p>
                 </div>
 
-                <form class="ship-form" id="shipForm" onsubmit="event.preventDefault(); submitShipment();">
+                <div id="shipmentStatusNotice" role="status" aria-live="polite" style="display:none;margin:16px 0;padding:12px 0;"></div><form class="ship-form" id="shipForm">
                     <!-- Sender Information -->
                     <div class="form-section-title"><i class="fas fa-user"></i> <span data-i18n="sender_info">Sender Information</span></div>
                     <div class="form-row">
@@ -564,38 +605,22 @@
                         </div>
                     </div>
 
-                    <!-- Payment Method -->
-                    <div class="form-section-title"><i class="fas fa-credit-card"></i> <span data-i18n="payment_method">Payment Method</span></div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="paymentMethod"><span data-i18n="select_payment">Select Payment Method</span></label>
-                            <select id="paymentMethod">
-                                <option value="credit" data-i18n="credit_card">Credit Card</option>
-                                <option value="debit" data-i18n="debit_card">Debit Card</option>
-                                <option value="paypal" data-i18n="paypal">PayPal</option>
-                                <option value="wire" data-i18n="bank_transfer">Bank Transfer</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="cardNumber"><span data-i18n="card_number">Card Number (if applicable)</span></label>
-                            <input type="text" id="cardNumber" placeholder="**** **** **** ****" />
-                        </div>
-                    </div>
-
                     <!-- Form Actions -->
                     <div class="form-actions">
                         <button type="reset" class="btn btn-outline"><i class="fas fa-undo"></i> <span data-i18n="reset">Reset</span></button>
-                        <button type="submit" class="btn btn-primary"><i class="fas fa-file-invoice"></i> <span data-i18n="generate_invoice_submit">Generate Invoice & Submit</span></button>
+                        <button type="button" id="submitShipmentRequest" class="btn btn-primary" onclick="window.submitShipment()"><i class="fas fa-paper-plane"></i> Submit Shipment Request</button>
                     </div>
+                <div style="position:absolute;left:-10000px" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div><input type="hidden" name="formStartedAt">
                 </form>
 
                 <!-- Invoice Preview -->
                 <div class="invoice-preview" id="invoicePreview">
                     <div class="invoice-header">
-                        <div class="invoice-title">Vellox<span>Logistics</span></div>
-                        <div class="invoice-number">INVOICE #INV-2026-0001</div>
+                        <div class="invoice-title"><img src="Velox-Logistics-Logo.svg" alt="Velox Logistics logo" style="width:190px;max-height:58px;object-fit:contain;vertical-align:middle"> <span>SHIPMENT COST ESTIMATE</span></div>
+                        <div class="invoice-number">ESTIMATE ONLY — NOT AN INVOICE OR BOOKING</div>
                     </div>
                     <div class="invoice-body">
+                    <p style="margin:0 0 22px;padding:12px 14px;border-left:4px solid #C8102E;background:#F5F7FA;color:#405064;font-size:13px;font-weight:600;">ESTIMATE ONLY — This document is for planning purposes. It is not a booking confirmation, tax invoice or payment request.</p>
                         <div class="invoice-details">
                             <div class="detail-block">
                                 <h5 data-i18n="sender">Sender</h5>
@@ -649,8 +674,8 @@
                             </div>
                         </div>
                         <div class="invoice-actions">
-                            <button class="btn btn-secondary" onclick="printInvoice()"><i class="fas fa-print"></i> <span data-i18n="print_invoice">Print Invoice</span></button>
-                            <button class="btn btn-primary" onclick="downloadInvoice()"><i class="fas fa-download"></i> <span data-i18n="download_pdf">Download PDF</span></button>
+                            <button class="btn btn-secondary" onclick="printInvoice()"><i class="fas fa-print"></i> <span>Print Estimate</span></button>
+                            <button class="btn btn-primary" onclick="downloadInvoice()"><i class="fas fa-download"></i> <span>Download Estimate PDF</span></button>
                         </div>
                     </div>
                 </div>
@@ -661,67 +686,47 @@
     <!-- ============================================================
     FOOTER (with data-i18n)
     ============================================================ -->
-    <footer>
+    <!-- VELOX STANDARD FOOTER — matched to homepage -->
+<footer>
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-col">
-                    <h4><i class="fas fa-box" style="color:var(--secondary);"></i> Vellox Logistics</h4>
-                    <p data-i18n="footer_desc">Global express and freight solutions built on reliability, speed, and a commitment to sustainable supply chains. Connecting businesses worldwide since 2005.</p>
-                    <div class="footer-social">
-                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-                    </div>
-                </div>
-
-                <div class="footer-col">
-                    <h4 data-i18n="footer_quick">Quick Links</h4>
+                    <h4>Quick Links</h4>
                     <ul>
-                        <li><a href="tracking.html"><i class="fas fa-search"></i> <span data-i18n="nav_track">Track a Shipment</span></a></li>
-                        <li><a href="ship.html"><i class="fas fa-shipping-fast"></i> <span data-i18n="nav_ship_now">Ship Now</span></a></li>
-                        <li><a href="about.html"><i class="fas fa-info-circle"></i> <span data-i18n="nav_about">About Us</span></a></li>
-                        <li><a href="services.html"><i class="fas fa-cogs"></i> <span data-i18n="nav_services">Services</span></a></li>
-                        <li><a href="freight.html"><i class="fas fa-ship"></i> <span data-i18n="nav_freight">Freight</span></a></li>
-                        <li><a href="customs.html"><i class="fas fa-file-contract"></i> <span data-i18n="nav_customs">Customs</span></a></li>
-                        <li><a href="logistics.html"><i class="fas fa-truck-moving"></i> <span data-i18n="nav_logistics">Logistics</span></a></li>
+                        <li><a href="tracking.html">Track a Shipment</a></li>
+                        <li><a href="ship.html">Book a Shipment</a></li>
+                        
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="freight.html">Freight</a></li>
+                        <li><a href="customs.html">Customs</a></li>
+                        <li><a href="logistics.html">Logistics</a></li>
                     </ul>
                 </div>
-
                 <div class="footer-col">
-                    <h4 data-i18n="footer_support">Customer Service</h4>
+                    <h4>Customer Service</h4>
                     <ul>
-                        <li><a href="contact.html"><i class="fas fa-headset"></i> <span data-i18n="contact">Contact Us</span></a></li>
-                        <li><a href="support.html"><i class="fas fa-question-circle"></i> <span data-i18n="help_center">Help Center</span></a></li>
-                        <li><a href="#"><i class="fas fa-undo"></i> <span data-i18n="claims">Claims & Returns</span></a></li>
-                        <li><a href="#"><i class="fas fa-comments"></i> <span data-i18n="feedback">Feedback</span></a></li>
-                        <li><a href="#"><i class="fas fa-ticket-alt"></i> <span data-i18n="ticket">Submit a Ticket</span></a></li>
-                        <li><a href="informed-delivery.html"><i class="fas fa-envelope-open-text"></i> <span data-i18n="informed_delivery">Informed Delivery</span></a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="help-center.html">Help Center</a></li>
+                        <li><a href="claims.html">Claims &amp; Returns</a></li>
+                        <li><a href="get-label.html">Packaging &amp; Supplies</a></li>
+                        <li><a href="customer-service.html#feedback-card">Feedback</a></li>
+                        <li><a href="support.html">Submit a Ticket</a></li>
+                        <li><a href="informed-delivery.html">Delivery Alerts</a></li>
                     </ul>
                 </div>
-
                 <div class="footer-col">
-                    <h4 data-i18n="footer_company">Company</h4>
+                    <h4>Company</h4>
                     <ul>
-                        <li><a href="about.html"><i class="fas fa-building"></i> <span data-i18n="about_us">About Vellox</span></a></li>
-                        <li><a href="#"><i class="fas fa-bullhorn"></i> <span data-i18n="newsroom">Newsroom</span></a></li>
-                        <li><a href="#"><i class="fas fa-users"></i> <span data-i18n="careers">Careers</span></a></li>
-                        <li><a href="#"><i class="fas fa-shield-alt"></i> <span data-i18n="privacy">Privacy Policy</span></a></li>
-                        <li><a href="#"><i class="fas fa-file-contract"></i> <span data-i18n="terms">Terms of Use</span></a></li>
+                        <li><a href="about.html">About Velox</a></li>
+                        <li><a href="newsroom.html">Newsroom</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                        <li><a href="privacy-policy.html" aria-label="Privacy Policy">Privacy Policy</a></li>
+                        <li><a href="terms.html" aria-label="Terms of Use">Terms of Use</a></li>
                     </ul>
                 </div>
             </div>
-
-            <div class="footer-bottom">
-                <div class="copyright"><i class="fas fa-copyright"></i> 2026 Vellox Logistics — <span data-i18n="copyright">All rights reserved.</span></div>
-                <div class="legal">
-                    <a href="#" data-i18n="privacy">Privacy</a>
-                    <a href="#" data-i18n="terms">Terms</a>
-                    <a href="#" data-i18n="cookies">Cookies</a>
-                    <a href="#" data-i18n="accessibility">Accessibility</a>
-                </div>
-            </div>
+            <div class="footer-contact"><strong>Velox Logistics</strong><span>6300 Etzel Ave, Saint Louis, MO 63133, USA</span><a href="tel:+12025550186">+1 (202) 555-0186</a><a href="mailto:support@veloxlogist.com">support@veloxlogist.com</a></div>
+            <div class="footer-bottom"><div class="copyright"><i class="fas fa-copyright"></i> 2026 Velox Logistics — All rights reserved.</div><div class="legal"><a href="privacy-policy.html">Privacy</a><a href="terms.html">Terms</a><a href="privacy-policy.html#cookies">Cookies</a><a href="accessibility.html">Accessibility</a></div></div>
         </div>
     </footer>
 
@@ -732,52 +737,29 @@
         // ============================================================
         // MOBILE NAV
         // ============================================================
-        function toggleMobileNav() {
-            const links = document.getElementById('navLinks');
-            links.classList.toggle('open');
-            const icon = document.querySelector('.menu-toggle i');
-            icon.className = links.classList.contains('open') ? 'fas fa-times' : 'fas fa-bars';
-        }
+        function toggleMobileNav(){veloxToggleMenu();}
 
         // ============================================================
         // SUBMIT SHIPMENT (save pending request & generate invoice)
         // ============================================================
-        function submitShipment() {
-            const request = {
-                id: Date.now(),
-                senderName: document.getElementById('senderName').value,
-                senderCompany: document.getElementById('senderCompany').value || 'N/A',
-                senderAddress: document.getElementById('senderAddress').value,
-                senderCity: document.getElementById('senderCity').value,
-                senderEmail: document.getElementById('senderEmail').value,
-                senderPhone: document.getElementById('senderPhone').value,
-                receiverName: document.getElementById('receiverName').value,
-                receiverCompany: document.getElementById('receiverCompany').value || 'N/A',
-                receiverAddress: document.getElementById('receiverAddress').value,
-                receiverCity: document.getElementById('receiverCity').value,
-                receiverEmail: document.getElementById('receiverEmail').value,
-                receiverPhone: document.getElementById('receiverPhone').value,
-                weight: document.getElementById('packageWeight').value,
-                dimensions: document.getElementById('packageDimensions').value,
-                contents: document.getElementById('packageContents').value,
-                value: document.getElementById('packageValue').value,
-                service: document.getElementById('shippingService').value,
-                speed: document.getElementById('shippingSpeed').value,
-                paymentMethod: document.getElementById('paymentMethod').value,
-                cardNumber: document.getElementById('cardNumber').value || 'N/A',
-                status: 'pending',
-                timestamp: new Date().toLocaleString()
-            };
-
-            let pending = JSON.parse(localStorage.getItem('velox_pending_shipments') || '[]');
-            pending.push(request);
-            localStorage.setItem('velox_pending_shipments', JSON.stringify(pending));
-
-            generateInvoice(request);
-            alert('✅ Your shipment request has been submitted! An admin will review and assign a tracking number shortly.');
-        }
-
-        // ============================================================
+        async function submitShipment() {
+ const form=document.getElementById("shipForm");
+ if(!form || !form.reportValidity()) return;
+ const status=document.getElementById("shipmentStatusNotice");
+ const details={};
+ const fields=["senderCompany","senderAddress","senderCity","receiverName","receiverCompany","receiverAddress","receiverCity","receiverEmail","receiverPhone","packageWeight","packageDimensions","packageContents","packageValue","shippingService","shippingSpeed"];
+ for(const id of fields){const el=document.getElementById(id);if(el)details[id]=el.value;}
+ const payload={type:"shipment",name:document.getElementById("senderName")?.value||"",email:document.getElementById("senderEmail")?.value||"",phone:document.getElementById("senderPhone")?.value||"",message:"New shipment request submitted through the Velox Logistics website. This request is pending review and is not a confirmed booking.",details,website:form.querySelector('[name="website"]')?.value||"",formStartedAt:Number(form.querySelector('[name="formStartedAt"]')?.value||0)};
+ const button=form.querySelector('button[type="submit"]');
+ const ok=await window.sendVeloxEnquiry(payload,status,button);
+ if(ok){
+   if(status){status.textContent="Thank you. Your shipment request has been received. You will receive an email from Velox Logistics within a few minutes.";status.style.color="#176b3a";}
+   form.reset();
+   const started=form.querySelector('[name="formStartedAt"]');
+   if(started)started.value=Date.now();
+ }
+}
+// ============================================================
         // INVOICE GENERATION
         // ============================================================
         function generateInvoice(requestData) {
@@ -843,12 +825,12 @@
             const invoice = document.getElementById('invoicePreview');
             const printWindow = window.open('', '_blank');
             printWindow.document.write(`
-                <html><head><title>Invoice</title>
+                <html><head><title>Velox Logistics - Shipment Cost Estimate</title>
                 <style>
                     body { font-family: 'Inter', sans-serif; padding: 40px; }
                     .invoice-header { display: flex; justify-content: space-between; margin-bottom: 30px; }
-                    .invoice-title { font-size: 24px; font-weight: 900; color: #D40000; }
-                    .invoice-title span { color: #1a1a2e; background: #FFCC00; padding: 0 8px; border-radius: 4px; }
+                    .invoice-title { font-size: 24px; font-weight: 900; color: #1268C4; }
+                    .invoice-title span { color: #1a1a2e; background: #F28C28; padding: 0 8px; border-radius: 4px; }
                     .invoice-number { font-size: 14px; color: #757575; }
                     .invoice-details { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 20px; }
                     .detail-block h5 { font-size: 11px; text-transform: uppercase; color: #BDBDBD; }
@@ -860,19 +842,51 @@
                     .invoice-total { display: flex; justify-content: flex-end; padding-top: 16px; border-top: 2px solid #eee; }
                     .total-box { text-align: right; }
                     .total-box .label { font-size: 11px; text-transform: uppercase; color: #BDBDBD; }
-                    .total-box .amount { font-size: 28px; font-weight: 900; color: #D40000; }
+                    .total-box .amount { font-size: 28px; font-weight: 900; color: #1268C4; }
                     .invoice-actions { display: none; }
                 </style>
-                <style id="vellox-logo-override">
+                <style id="velox-logo-override">
 .logo { display: flex; align-items: center; flex-shrink: 0; }
 .logo img { display: block; width: 190px; height: auto; max-height: 58px; object-fit: contain; }
 @media (max-width: 480px) {
     .logo img { width: 155px; max-height: 48px; }
 }
+
+/* Velox unified corporate design system — page-level refinement */
+:root{--velox-navy:#102744;--velox-red:#c51f32;--velox-ink:#172b43;--velox-muted:#64748b;--velox-line:#e3e9f0;--velox-soft:#f4f7fa}
+html{scroll-behavior:smooth}body{color:var(--velox-ink);background:#fff;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.main-nav{position:sticky;top:0;z-index:1200;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-bottom:1px solid #e5eaf0;box-shadow:0 5px 22px rgba(16,39,68,.055)}
+.main-nav .container{min-height:78px;display:flex;align-items:center;gap:24px}.main-nav .logo img{width:190px;max-height:58px;object-fit:contain}.nav-links{gap:clamp(12px,1.6vw,24px)}.nav-links a{color:#30445c;font-size:.88rem;font-weight:650;text-decoration:none;transition:color .2s}.nav-links a:hover,.nav-links a[aria-current=page]{color:var(--velox-red)}
+.nav-actions button,.btn,.btn-track,.btn-ship{border-radius:6px;font-weight:700;letter-spacing:.01em;transition:transform .18s,box-shadow .18s,background .18s}.btn-primary,.btn-ship{background:var(--velox-red);border-color:var(--velox-red);color:#fff}.btn-primary:hover,.btn-ship:hover{background:#a9182a;box-shadow:0 8px 20px rgba(197,31,50,.2);transform:translateY(-1px)}.btn-track{background:var(--velox-navy);color:#fff}.btn-track:hover{background:#183b64}
+section{scroll-margin-top:96px}.section-title{color:var(--velox-navy);font-weight:800;letter-spacing:-.025em;line-height:1.15}.section-subtitle,.section-description{color:var(--velox-muted);line-height:1.75}.hero,.page-hero,.inner-hero{position:relative;overflow:hidden}.hero h1,.page-hero h1,.inner-hero h1{letter-spacing:-.035em;font-weight:850;line-height:1.08}.hero p,.page-hero p,.inner-hero p{line-height:1.75}
+.card,.service-card,.service-item,.freight-card,.logistics-card,.feature-card,.info-card,.content-card{border:1px solid var(--velox-line);border-radius:12px;box-shadow:0 10px 30px rgba(16,39,68,.055);transition:transform .2s,box-shadow .2s}.card:hover,.service-card:hover,.service-item:hover,.freight-card:hover,.logistics-card:hover,.feature-card:hover,.info-card:hover,.content-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(16,39,68,.1)}
+input,select,textarea{border-radius:6px!important;border-color:#d5dee8!important}input:focus,select:focus,textarea:focus{outline:0!important;border-color:#4775a5!important;box-shadow:0 0 0 3px rgba(71,117,165,.13)!important}
+footer,.site-footer{background:#0d2038!important;color:#d7e0eb!important}footer a,.site-footer a{color:#cbd7e5!important}footer a:hover,.site-footer a:hover{color:#fff!important}footer h4,.site-footer h4{color:#fff!important;font-weight:800;letter-spacing:.02em}footer .footer-bottom,.site-footer .footer-bottom{border-top:1px solid rgba(255,255,255,.14)}
+@media(max-width:900px){.main-nav .container{min-height:68px;gap:10px}.main-nav .logo img{width:clamp(148px,39vw,176px);max-height:52px}.nav-links{gap:0}}
+@media(max-width:768px){.main-nav .container{flex-wrap:nowrap}.nav-links{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;width:min(92vw,390px)!important;height:100dvh!important;max-height:100dvh;overflow-y:auto!important;z-index:2000!important;background:#fff!important;padding:18px 22px 26px!important;box-shadow:-18px 0 50px rgba(4,15,30,.22)!important;display:none;flex-direction:column!important;align-items:stretch!important}.nav-links.open{display:flex!important}.nav-links a{display:block;padding:13px 2px!important;border-bottom:1px solid #edf1f5!important;color:#24364b!important}.menu-toggle{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}.hero h1,.page-hero h1,.inner-hero h1{font-size:clamp(1.8rem,7vw,2.6rem)}.section-title{font-size:clamp(1.55rem,5.5vw,2rem)}.container{width:min(100% - 32px,1180px)}.footer-grid{grid-template-columns:1fr!important;gap:18px!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 </style>
+<style id="velox-unified-shell">
+:root{--primary:#0B2348!important;--primary-dark:#071A36!important;--secondary:#C51F32!important;--secondary-dark:#A7192D!important}
+.top-bar{display:block;background:#0B2348!important;color:#e7edf5!important;border-bottom:1px solid rgba(255,255,255,.12)!important;padding:7px 0!important;font-size:12px!important}.top-bar .container{max-width:1280px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:nowrap}.top-bar-left,.top-bar-right{display:flex;align-items:center;gap:20px;flex-wrap:nowrap}.top-bar a{color:#e7edf5!important;text-decoration:none!important;white-space:nowrap}.top-bar-left a i{color:#e45a68!important;margin-right:6px}.top-bar .lang-select{background:#102b4d!important;color:#fff!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:4px!important;padding:5px 8px!important;font-size:11px!important}.top-bar .top-cta{background:#C51F32!important;color:#fff!important;padding:7px 12px!important;border-radius:4px!important;font-weight:750!important}
+.main-nav{position:sticky!important;top:0!important;z-index:1200!important;background:#fff!important;border-bottom:1px solid #e5eaf0!important;box-shadow:0 5px 22px rgba(16,39,68,.07)!important;padding:0!important}.main-nav>.container{min-height:78px!important;max-width:1280px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:22px!important}.main-nav .logo{display:flex!important;align-items:center!important;flex:0 0 auto!important;transform:none!important}.main-nav .logo img{width:190px!important;max-height:58px!important;object-fit:contain!important}.main-nav .nav-links{display:flex;align-items:center;justify-content:center;gap:clamp(12px,1.35vw,21px)!important;flex:1 1 auto;flex-wrap:nowrap!important}.main-nav .nav-links>a{color:#30445c!important;font-size:12px!important;font-weight:700!important;letter-spacing:.35px!important;text-transform:uppercase!important;white-space:nowrap;padding:8px 0!important;border:0!important}.main-nav .nav-links>a:hover,.main-nav .nav-links>a[aria-current=page]{color:#C51F32!important}.main-nav .nav-links>a[aria-current=page]:after{content:"";display:block;height:2px;background:#C51F32;margin-top:6px}.main-nav .nav-actions{display:flex!important;align-items:center!important;gap:9px!important;flex:0 0 auto!important}.main-nav .nav-actions .btn-track,.main-nav .nav-actions .btn-ship{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;padding:11px 14px!important;border:0!important;border-radius:5px!important;font-size:11px!important;font-weight:800!important;text-transform:uppercase!important;text-decoration:none!important;white-space:nowrap!important}.main-nav .nav-actions .btn-track{background:#0B2348!important;color:#fff!important}.main-nav .nav-actions .btn-ship{background:#C51F32!important;color:#fff!important}.main-nav .menu-toggle,.mobile-drawer-top,.mobile-only-nav-link,.mobile-nav-divider,.mobile-drawer-contact{display:none!important}.velox-menu-backdrop{display:none}
+footer{background:#0B2348!important;color:#d7e0eb!important;padding:54px 0 22px!important;border-top:0!important;margin-top:auto!important}footer>.container{max-width:1280px!important}footer .footer-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:38px!important}footer .footer-col h4{color:#fff!important;font-size:.9rem!important;font-weight:800!important;letter-spacing:.04em!important;margin:0 0 18px!important}footer .footer-col ul{list-style:none!important;padding:0!important;margin:0!important;display:flex!important;flex-direction:column!important;gap:11px!important}footer .footer-col ul li{margin:0!important;padding:0!important}footer .footer-col ul a{color:#cbd5e1!important;font-size:.86rem!important;text-decoration:none!important}footer .footer-contact{display:flex!important;flex-wrap:wrap!important;gap:10px 24px!important;padding:18px 0 24px!important;margin-top:28px!important;border-top:1px solid rgba(255,255,255,.14)!important;color:#cbd5e1!important;font-size:.82rem!important}footer .footer-contact a{color:#e2e8f0!important;text-decoration:underline!important}footer .footer-bottom{display:flex!important;justify-content:space-between!important;gap:16px!important;padding-top:18px!important;border-top:1px solid rgba(255,255,255,.14)!important;color:#cbd5e1!important;font-size:.78rem!important}footer .footer-bottom a{color:#cbd5e1!important;margin-left:16px}
+@media(max-width:1100px){.main-nav>.container{gap:12px!important}.main-nav .logo img{width:166px!important}.main-nav .nav-links{gap:10px!important}.main-nav .nav-links>a{font-size:10px!important}.main-nav .nav-actions .btn-track,.main-nav .nav-actions .btn-ship{padding:10px!important;font-size:10px!important}}
+@media(max-width:820px){.top-bar{display:none!important}.main-nav>.container{min-height:70px!important;gap:10px!important}.main-nav .logo img{width:clamp(148px,42vw,180px)!important;max-height:54px!important}.main-nav .nav-links{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;width:min(88vw,380px)!important;height:100dvh!important;max-height:100dvh!important;overflow-y:auto!important;z-index:2002!important;background:#fff!important;padding:18px 24px 28px!important;box-shadow:-18px 0 50px rgba(4,15,30,.2)!important;display:none!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important}.main-nav .nav-links.open{display:flex!important}.main-nav .nav-links>a{display:block!important;padding:13px 2px!important;border-bottom:1px solid #edf1f5!important;color:#24364b!important;font-size:13px!important}.main-nav .nav-links>a[aria-current=page]:after{display:none!important}.main-nav .mobile-drawer-top{display:flex!important;align-items:center!important;gap:10px!important;margin-bottom:18px!important;padding-bottom:16px!important;border-bottom:1px solid #e7edf3!important}.mobile-drawer-brand{display:block!important;margin-right:auto!important;font-weight:850!important;color:#0B2348!important;font-size:16px!important}.mobile-drawer-quote{display:inline-flex!important;background:#C51F32!important;color:#fff!important;padding:9px 11px!important;border-radius:4px!important;font-size:10px!important;font-weight:800!important}.mobile-drawer-close{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:36px!important;height:36px!important;border:0!important;background:#f1f4f8!important;color:#102744!important;font-size:25px!important}.main-nav .mobile-nav-divider{display:block!important;height:1px!important;background:#e7edf3!important;margin:12px 0!important}.main-nav .mobile-only-nav-link{display:block!important}.main-nav .mobile-drawer-contact{display:flex!important;flex-direction:column!important;gap:12px!important;margin-top:18px!important;padding-top:18px!important;border-top:1px solid #e7edf3!important;font-size:12px!important}.main-nav .mobile-drawer-contact a{color:#334155!important;border:0!important;padding:0!important}.main-nav .drawer-language-select{display:block!important;width:100%!important;padding:10px!important;border:1px solid #d8e0e9!important;border-radius:5px!important;background:#fff!important;color:#24364b!important}.main-nav .menu-toggle{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:42px!important;height:42px!important;border:1px solid #dce3eb!important;border-radius:5px!important;background:#fff!important;color:#0B2348!important;font-size:19px!important}.main-nav .nav-actions .btn-track{display:none!important}.main-nav .nav-actions .btn-ship{padding:10px 12px!important;font-size:10px!important}.velox-menu-backdrop{display:block;position:fixed;inset:0;background:rgba(5,17,32,.48);z-index:1100;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}body.menu-open .velox-menu-backdrop{opacity:1;visibility:visible}body.menu-open{overflow:hidden}footer{padding:34px 0 20px!important}footer .footer-grid{grid-template-columns:1fr!important;gap:8px!important}footer .footer-col h4{margin:0!important;padding:12px 0!important;border-bottom:1px solid rgba(255,255,255,.14)!important}footer .footer-contact{flex-direction:column!important;gap:8px!important}footer .footer-bottom{flex-direction:column!important;text-align:center!important}footer .footer-bottom .legal{display:flex!important;justify-content:center!important;flex-wrap:wrap!important;gap:8px!important}footer .footer-bottom a{margin:0 6px!important}}
+@media(prefers-reduced-motion:reduce){.main-nav *,.velox-menu-backdrop{transition:none!important}}</style>
 </head><body>
-                ${invoice.innerHTML}
-                </body></html>
+                ${invoice.innerHTML.replace('src="Velox-Logistics-Logo.svg"', 'src="' + new URL("Velox-Logistics-Logo.svg", window.location.href).href + '"')}
+                <script>
+window.sendVeloxEnquiry=async function(payload,statusNode,submitButton){
+ if(submitButton){submitButton.disabled=true;submitButton.dataset.originalText=submitButton.textContent;submitButton.textContent="Sending…";}
+ if(statusNode){statusNode.setAttribute("role","status");statusNode.setAttribute("aria-live","polite");statusNode.textContent="Sending your request securely…";}
+ try{const r=await fetch("https://msuoujruonzugtojukkq.supabase.co/functions/v1/customer-enquiry",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const d=await r.json().catch(()=>({}));if(!r.ok||!d.ok)throw new Error(d.error||"We couldn't send your request.");if(statusNode){statusNode.textContent=d.message||"Your request has been sent to Velox Support.";statusNode.style.color="#176b3a";}return true;}
+ catch(e){if(statusNode){statusNode.textContent=e.message||"Unable to send. Email support@veloxlogist.com.";statusNode.style.color="#b42318";}return false;}
+ finally{if(submitButton){submitButton.disabled=false;submitButton.textContent=submitButton.dataset.originalText||"Submit";}}
+};
+document.addEventListener("DOMContentLoaded",()=>{const f=document.getElementById("shipForm");if(f&&f.elements.formStartedAt)f.elements.formStartedAt.value=Date.now();});
+<\/script><script src="support-widget.js" defer><\/script>
+</body></html>
             `);
             printWindow.document.close();
             printWindow.focus();
@@ -882,25 +896,57 @@
         // ============================================================
         // DOWNLOAD INVOICE AS PDF
         // ============================================================
-        function downloadInvoice() {
-            const { jsPDF } = window.jspdf;
-            const doc = new jsPDF();
-            doc.setFont("helvetica");
-            doc.setFontSize(20);
-            doc.text("Vellox Logistics", 20, 20);
-            doc.setFontSize(12);
-            doc.text(document.querySelector('.invoice-number').textContent, 20, 30);
-            doc.text("Sender:", 20, 45);
-            doc.text(document.getElementById('invoiceSenderName').textContent, 20, 52);
-            doc.text(document.getElementById('invoiceSenderAddress').textContent, 20, 59);
-            doc.text(document.getElementById('invoiceSenderCity').textContent, 20, 66);
-            doc.text("Receiver:", 20, 80);
-            doc.text(document.getElementById('invoiceReceiverName').textContent, 20, 87);
-            doc.text(document.getElementById('invoiceReceiverAddress').textContent, 20, 94);
-            doc.text(document.getElementById('invoiceReceiverCity').textContent, 20, 101);
-            doc.text("Contents: " + document.getElementById('invoicePackageContents').textContent, 20, 115);
-            doc.text("Total: " + document.getElementById('invoiceTotal').textContent, 20, 122);
-            doc.save("invoice.pdf");
+        async function downloadInvoice() {
+            try {
+                if (!window.jspdf || !window.jspdf.jsPDF) throw new Error("PDF library is unavailable.");
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF();
+                const logoResponse = await fetch("Velox-Logistics-Logo.svg");
+                if (!logoResponse.ok) throw new Error("The official Velox logo could not be loaded.");
+                const logoSvg = await logoResponse.text();
+                const logoBlob = new Blob([logoSvg], { type: "image/svg+xml;charset=utf-8" });
+                const logoUrl = URL.createObjectURL(logoBlob);
+                try {
+                    const logoImage = new Image();
+                    await new Promise((resolve, reject) => {
+                        logoImage.onload = resolve;
+                        logoImage.onerror = () => reject(new Error("The official Velox logo could not be rendered."));
+                        logoImage.src = logoUrl;
+                    });
+                    const canvas = document.createElement("canvas");
+                    canvas.width = logoImage.naturalWidth || 600;
+                    canvas.height = logoImage.naturalHeight || 180;
+                    const context = canvas.getContext("2d");
+                    if (!context) throw new Error("Logo rendering is unavailable.");
+                    context.drawImage(logoImage, 0, 0, canvas.width, canvas.height);
+                    doc.addImage(canvas.toDataURL("image/png"), "PNG", 20, 12, 62, 19);
+                } finally {
+                    URL.revokeObjectURL(logoUrl);
+                }
+                doc.setFont("helvetica", "bold");
+                doc.setFontSize(12);
+                doc.text("SHIPMENT COST ESTIMATE", 20, 39);
+                doc.setFont("helvetica", "normal");
+                doc.setFontSize(10);
+                doc.text(document.querySelector('.invoice-number').textContent, 20, 47);
+                doc.setFontSize(8);
+                doc.text("ESTIMATE ONLY - NOT AN INVOICE OR BOOKING", 20, 55);
+                doc.setFontSize(10);
+                doc.text("Sender:", 20, 67);
+                doc.text(document.getElementById('invoiceSenderName').textContent, 20, 74);
+                doc.text(document.getElementById('invoiceSenderAddress').textContent, 20, 81);
+                doc.text(document.getElementById('invoiceSenderCity').textContent, 20, 88);
+                doc.text("Receiver:", 20, 102);
+                doc.text(document.getElementById('invoiceReceiverName').textContent, 20, 109);
+                doc.text(document.getElementById('invoiceReceiverAddress').textContent, 20, 116);
+                doc.text(document.getElementById('invoiceReceiverCity').textContent, 20, 123);
+                doc.text("Contents: " + document.getElementById('invoicePackageContents').textContent, 20, 137);
+                doc.text("Estimated Total: " + document.getElementById('invoiceTotal').textContent, 20, 144);
+                doc.save("Velox-Logistics-Shipment-Estimate.pdf");
+            } catch (error) {
+                console.error("Shipment estimate PDF generation failed:", error);
+                showToast("The shipment estimate PDF could not be created. Please try printing the estimate instead.", "danger");
+            }
         }
 
         // ============================================================
@@ -910,24 +956,24 @@
             en: {
                 home: "Home", tracking: "Tracking", services: "Services", freight: "Freight", customs: "Customs", logistics: "Logistics", about: "About", contact: "Contact",
                 track: "Track", ship: "Ship",
-                badge: "Global Logistics Partner Since 2005",
-                hero_title_1: "Ship with", hero_title_2: "Vellox Ground Advantage",
+                badge: "Global Logistics Partner",
+                hero_title_1: "Ship with", hero_title_2: "Velox Ground Advantage",
                 hero_desc: "Reliable shipping solutions for a connected world. 2–5 day delivery with tracking included. No hidden fees.",
                 stat_shipments: "Shipments Delivered", stat_countries: "Countries Served", stat_ontime: "On-Time Delivery", stat_support: "Customer Support",
                 for_all: "For All Shippers", biz_only: "Business Only",
-                srv_express_title: "Document & Parcel Shipping", srv_express_desc: "Vellox Express is a global leader in international express shipping — fast, reliable, and fully trackable. Same-day and next-day options available.",
-                explore_express: "Explore Vellox Express",
-                srv_cargo_title: "Cargo & Freight Shipping", srv_cargo_desc: "Discover full-service logistics from Vellox Global Forwarding — air, ocean, road, and rail freight for businesses of all sizes.",
+                srv_express_title: "Document & Parcel Shipping", srv_express_desc: "Velox Express is a global leader in international express shipping — fast, reliable, and fully trackable. Same-day and next-day options available.",
+                explore_express: "Explore Velox Express",
+                srv_cargo_title: "Cargo & Freight Shipping", srv_cargo_desc: "Discover full-service logistics from Velox Global Forwarding — air, ocean, road, and rail freight for businesses of all sizes.",
                 explore_freight: "Explore Freight Services",
                 services_label: "What We Offer", services_title: "Services", services_title_highlight: "Available",
                 services_sub: "End-to-end logistics solutions tailored to your business needs — from small parcels to global freight.",
-                sol_1_title: "Vellox for Business", sol_1_desc: "Frequent shippers enjoy volume discounts, dedicated account managers, and streamlined billing. Open an account today.",
+                sol_1_title: "Velox for Business", sol_1_desc: "Frequent shippers enjoy volume discounts, dedicated account managers, and streamlined billing. Open an account today.",
                 learn_more: "Learn More",
-                sol_2_title: "Customer Service", sol_2_desc: "Access our customer portal, live chat, and 24/7 support team for real-time assistance with your shipments.",
+                sol_2_title: "Customer Service", sol_2_desc: "Contact our team for assistance with your shipments.",
                 customer_portal: "Customer Portal",
-                sol_3_title: "Sustainability", sol_3_desc: "Sustainable business begins with low-carbon supply chains. Explore our GoGreen Plus program for carbon-neutral shipping.",
-                gogreen: "GoGreen Plus",
-                fleet_label: "Our Fleet", fleet_title: "Modern Fleet,", fleet_title_highlight: "Global Reach",
+                sol_3_title: "Sustainability", sol_3_desc: "Sustainable business begins with low-carbon supply chains. Explore our Velox EcoRoute program for lower-carbon shipping options.",
+                gogreen: "Velox EcoRoute",
+                fleet_label: "Our Fleet", fleet_title: "Modern Fleet", fleet_title_highlight: "Global Reach",
                 fleet_sub: "Our fleet of branded trucks delivers your shipments across borders with speed, safety, and reliability.",
                 truck_1_title: "Heavy Duty Fleet", truck_1_desc: "Bulk cargo and heavy machinery transport across continents.",
                 truck_2_title: "Express Delivery", truck_2_desc: "Time-critical shipments delivered with speed and precision.",
@@ -938,43 +984,43 @@
                 freight_ocean: "Ocean Freight", freight_ocean_desc: "Cost-effective ocean freight solutions for large volumes. FCL, LCL, and breakbulk services worldwide.",
                 freight_road: "Road Freight", freight_road_desc: "Overland freight services across Europe, North America, and Asia. FTL and LTL options available.",
                 freight_rail: "Rail Freight", freight_rail_desc: "Sustainable rail freight solutions for heavy cargo. Landbridge routes connecting continents efficiently.",
-                customs_label: "Customs Clearance", customs_title: "Seamless", customs_title_highlight: "Cross-Border",
+                customs_label: "Customs Clearance", customs_title: "Seamless Customs Clearance", customs_title_highlight: "Clearance",
                 customs_desc_1: "Our customs brokerage team navigates complex international trade regulations to ensure your shipments clear customs quickly and efficiently.",
                 customs_desc_2: "We handle all documentation, duty calculations, and compliance requirements for businesses of all sizes.",
                 customs_feat_1: "Customs documentation & compliance", customs_feat_2: "Duty & tax calculation", customs_feat_3: "Free trade agreement consulting", customs_feat_4: "HS code lookup",
                 customs_cta: "Get Customs Help",
-                logistics_label: "Logistics Solutions", logistics_title: "Integrated", logistics_title_highlight: "Logistics",
+                logistics_label: "Logistics Solutions", logistics_title: "Integrated Supply Chain", logistics_title_highlight: "Chain",
                 logistics_sub: "Streamline your supply chain with our comprehensive logistics services.",
                 logistics_warehouse: "Warehousing", logistics_warehouse_desc: "Strategic storage solutions with inventory management, picking, packing, and distribution services.",
                 logistics_inventory: "Inventory Management", logistics_inventory_desc: "Real-time inventory tracking, demand forecasting, and automated replenishment for optimal stock levels.",
                 logistics_lastmile: "Last-Mile Delivery", logistics_lastmile_desc: "Efficient last-mile delivery solutions with real-time tracking and proof of delivery for customer satisfaction.",
                 logistics_analytics: "Supply Chain Analytics", logistics_analytics_desc: "Data-driven insights and analytics to optimize your supply chain, reduce costs, and improve performance.",
-                tariff_label: "Stay Informed", tariff_title: "Navigating Latest Tariff Developments", tariff_desc: "Global trade is becoming increasingly complex. At Vellox, we are committed to helping you navigate changes in customs, duties, and trade regulations with confidence.",
+                tariff_label: "Stay Informed", tariff_title: "Navigating Latest Tariff Developments", tariff_desc: "Global trade is becoming increasingly complex. At Velox, we are committed to helping you navigate changes in customs, duties, and trade regulations with confidence.",
                 tariff_cta: "Get Expert Advice",
                 testimonials_label: "Client Stories", testimonials_title: "Trusted by Businesses", testimonials_title_highlight: "Worldwide",
-                testimonials_sub: "Hear from our customers across the globe who rely on Vellox for their logistics needs.",
-                testimonial_1: "Vellox Logistics has transformed our supply chain. Their real-time tracking and reliable delivery have saved us countless hours and reduced costs by 25%.",
+                testimonials_sub: "Hear from our customers across the globe who rely on Velox for their logistics needs.",
+                testimonial_1: "Velox Logistics has transformed our supply chain. Their real-time tracking and reliable delivery have saved us countless hours and reduced costs by 25%.",
                 testimonial_1_title: "Supply Chain Director, TechGlobal",
-                testimonial_2: "The cargo shipping options from Vellox are outstanding. They handled our heavy machinery shipments with care and professionalism.",
+                testimonial_2: "The cargo shipping options from Velox are outstanding. They handled our heavy machinery shipments with care and professionalism.",
                 testimonial_2_title: "Operations Manager, Apex Industries",
                 testimonial_3: "Their customer service is second to none. Every shipment is tracked, and I always know exactly where my parcels are.",
                 testimonial_3_title: "E-commerce Founder, ModaVibe",
                 quick_tools: "Quick Tools", send: "Send", receive: "Receive", shop: "Shop", business: "Business", international: "International", help: "Help",
                 tracking_label: "Real-Time Tracking", tracking_title: "Track Your", tracking_title_highlight: "Shipment",
-                tracking_desc: "Enter your Vellox tracking number to see real-time updates and delivery status.",
-                footer_desc: "Global express and freight solutions built on reliability, speed, and a commitment to sustainable supply chains. Connecting businesses worldwide since 2005.",
+                tracking_desc: "Enter your Velox tracking number to see real-time updates and delivery status.",
+                footer_desc: "Global express and freight solutions built on reliability, speed, and a commitment to sustainable supply chains. Supporting businesses with international logistics solutions.",
                 footer_quick: "Quick Links", footer_support: "Customer Service", footer_company: "Company",
                 nav_track: "Track a Shipment", nav_quote: "Get a Quote", nav_about: "About Us", nav_services: "Services", nav_freight: "Freight", nav_customs: "Customs", nav_logistics: "Logistics",
-                contact: "Contact Us", help_center: "Help Center", claims: "Claims & Returns", feedback: "Feedback", ticket: "Submit a Ticket", informed_delivery: "Informed Delivery",
-                about_us: "About Vellox", newsroom: "Newsroom", careers: "Careers", privacy: "Privacy Policy", terms: "Terms of Use", copyright: "All rights reserved.", cookies: "Cookies", accessibility: "Accessibility",
+                contact: "Contact Us", help_center: "Help Center", claims: "Claims & Returns", feedback: "Feedback", ticket: "Submit a Ticket", informed_delivery: "Delivery Alerts",
+                about_us: "About Velox", newsroom: "Newsroom", careers: "Careers", privacy: "Privacy Policy", terms: "Terms of Use", copyright: "All rights reserved.", cookies: "Cookies", accessibility: "Accessibility",
                 // Ship page specific keys
-                locations: "Locations", track_trace: "Track & Trace", customs_help: "Customs Help", quick_quote: "Quick Quote", support_24_7: "24/7 Support",
-                marquee_1: "10M+ Shipments Delivered", marquee_2: "220+ Countries Served", marquee_3: "99.7% On-Time Delivery", marquee_4: "24/7 Customer Support",
+                locations: "Locations", track_trace: "Track & Trace", customs_help: "Customs Help", quick_quote: "Quick Quote", support_24_7: "Customer Support",
+                marquee_1: "7M+ Shipments Delivered", marquee_2: "50+ Countries Served", marquee_3: "99.7% On-Time Delivery", marquee_4: "Shipment Assistance",
                 marquee_5: "Global Freight & Logistics", marquee_6: "Customs Clearance Experts", marquee_7: "Real-Time Tracking", marquee_8: "Sustainable Supply Chains",
-                marquee_9: "18+ Years of Excellence", marquee_10: "50K+ Business Clients", marquee_11: "Click-N-Ship® Available", marquee_12: "Free Package Pickup",
+                marquee_9: "18+ Years of Excellence", marquee_10: "50K+ Business Clients", marquee_11: "Book a Shipment Available", marquee_12: "Free Package Pickup",
                 ship_now_badge: "SHIP NOW",
                 ship_hero_title_1: "Create Your", ship_hero_title_2: "Shipment",
-                ship_hero_desc: "Fill in the details below to generate a shipping label, estimate costs, and book your shipment with Vellox Logistics.",
+                ship_hero_desc: "Fill in the details below to generate a shipping label, estimate costs, and book your shipment with Velox Logistics.",
                 start_shipping: "START SHIPPING", track_package: "TRACK PACKAGE",
                 book_shipment: "BOOK A SHIPMENT", fill_details: "Fill in the", details: "Details",
                 ship_form_desc: "Complete the form below to calculate shipping costs, generate a label, and book your shipment.",
@@ -996,23 +1042,23 @@
                 home: "Accueil", tracking: "Suivi", services: "Services", freight: "Fret", customs: "Douanes", logistics: "Logistique", about: "À propos", contact: "Contact",
                 track: "Suivre", ship: "Expédier",
                 badge: "Partenaire logistique mondial depuis 2005",
-                hero_title_1: "Expédiez avec", hero_title_2: "Vellox Ground Advantage",
+                hero_title_1: "Expédiez avec", hero_title_2: "Velox Ground Advantage",
                 hero_desc: "Solutions d'expédition fiables pour un monde connecté. Livraison en 2 à 5 jours avec suivi inclus. Pas de frais cachés.",
                 stat_shipments: "Envois livrés", stat_countries: "Pays desservis", stat_ontime: "Livraison à temps", stat_support: "Support client",
                 for_all: "Pour tous", biz_only: "Professionnels",
-                srv_express_title: "Envois de documents et colis", srv_express_desc: "Vellox Express est un leader mondial de l'expédition express internationale — rapide, fiable et traçable. Options le jour même et le lendemain.",
-                explore_express: "Découvrir Vellox Express",
-                srv_cargo_title: "Transport de fret et cargo", srv_cargo_desc: "Découvrez des services logistiques complets de Vellox Global Forwarding — fret aérien, maritime, routier et ferroviaire pour les entreprises de toutes tailles.",
+                srv_express_title: "Envois de documents et colis", srv_express_desc: "Velox Express est un leader mondial de l'expédition express internationale — rapide, fiable et traçable. Options le jour même et le lendemain.",
+                explore_express: "Découvrir Velox Express",
+                srv_cargo_title: "Transport de fret et cargo", srv_cargo_desc: "Découvrez des services logistiques complets de Velox Global Forwarding — fret aérien, maritime, routier et ferroviaire pour les entreprises de toutes tailles.",
                 explore_freight: "Explorer les services de fret",
                 services_label: "Ce que nous offrons", services_title: "Services", services_title_highlight: "Disponibles",
                 services_sub: "Solutions logistiques de bout en bout adaptées à vos besoins — des petits colis au fret mondial.",
-                sol_1_title: "Vellox pour les entreprises", sol_1_desc: "Les expéditeurs fréquents bénéficient de remises sur volume, de gestionnaires de compte dédiés et d'une facturation simplifiée. Ouvrez un compte dès aujourd'hui.",
+                sol_1_title: "Velox pour les entreprises", sol_1_desc: "Les expéditeurs fréquents bénéficient de remises sur volume, de gestionnaires de compte dédiés et d'une facturation simplifiée. Ouvrez un compte dès aujourd'hui.",
                 learn_more: "En savoir plus",
                 sol_2_title: "Service client", sol_2_desc: "Accédez à notre portail client, chat en direct et équipe d'assistance 24h/24 pour une aide en temps réel sur vos envois.",
                 customer_portal: "Portail client",
-                sol_3_title: "Durabilité", sol_3_desc: "Une entreprise durable commence par des chaînes d'approvisionnement bas carbone. Explorez notre programme GoGreen Plus.",
-                gogreen: "GoGreen Plus",
-                fleet_label: "Notre flotte", fleet_title: "Flotte moderne,", fleet_title_highlight: "Portée mondiale",
+                sol_3_title: "Durabilité", sol_3_desc: "Une entreprise durable commence par des chaînes d'approvisionnement bas carbone. Explorez notre programme Velox EcoRoute.",
+                gogreen: "Velox EcoRoute",
+                fleet_label: "Notre flotte", fleet_title: "Flotte moderne", fleet_title_highlight: "Portée mondiale",
                 fleet_sub: "Notre flotte de camions de marque livre vos envois au-delà des frontières avec rapidité, sécurité et fiabilité.",
                 truck_1_title: "Flotte lourde", truck_1_desc: "Transport de vrac et de machinerie lourde à travers les continents.",
                 truck_2_title: "Livraison express", truck_2_desc: "Envois urgents livrés avec rapidité et précision.",
@@ -1037,28 +1083,28 @@
                 tariff_label: "Restez informé", tariff_title: "Naviguer dans les derniers développements tarifaires", tariff_desc: "Le commerce mondial devient de plus en plus complexe. Nous vous aidons à naviguer dans les changements de droits de douane et de réglementations.",
                 tariff_cta: "Obtenez des conseils d'experts",
                 testimonials_label: "Témoignages clients", testimonials_title: "La confiance des entreprises", testimonials_title_highlight: "Monde entier",
-                testimonials_sub: "Écoutez nos clients à travers le monde qui comptent sur Vellox pour leurs besoins logistiques.",
-                testimonial_1: "Vellox Logistics a transformé notre chaîne d'approvisionnement. Leur suivi en temps réel et leur livraison fiable nous ont fait gagner d'innombrables heures et réduit les coûts de 25%.",
+                testimonials_sub: "Écoutez nos clients à travers le monde qui comptent sur Velox pour leurs besoins logistiques.",
+                testimonial_1: "Velox Logistics a transformé notre chaîne d'approvisionnement. Leur suivi en temps réel et leur livraison fiable nous ont fait gagner d'innombrables heures et réduit les coûts de 25%.",
                 testimonial_1_title: "Directeur Supply Chain, TechGlobal",
-                testimonial_2: "Les options de fret de Vellox sont exceptionnelles. Ils ont transporté nos machines lourdes avec soin et professionnalisme.",
+                testimonial_2: "Les options de fret de Velox sont exceptionnelles. Ils ont transporté nos machines lourdes avec soin et professionnalisme.",
                 testimonial_2_title: "Responsable des opérations, Apex Industries",
                 testimonial_3: "Leur service client est incomparable. Chaque envoi est suivi et je sais toujours où sont mes colis.",
                 testimonial_3_title: "Fondateur e-commerce, ModaVibe",
                 quick_tools: "Outils rapides", send: "Envoyer", receive: "Recevoir", shop: "Acheter", business: "Entreprise", international: "International", help: "Aide",
                 tracking_label: "Suivi en temps réel", tracking_title: "Suivez votre", tracking_title_highlight: "Envoi",
-                tracking_desc: "Entrez votre numéro de suivi Vellox pour voir les mises à jour en temps réel.",
+                tracking_desc: "Entrez votre numéro de suivi Velox pour voir les mises à jour en temps réel.",
                 footer_desc: "Solutions express et fret mondiales fondées sur la fiabilité, la rapidité et un engagement envers des chaînes d'approvisionnement durables. Connecter les entreprises du monde entier depuis 2005.",
                 footer_quick: "Liens rapides", footer_support: "Service client", footer_company: "Entreprise",
                 nav_track: "Suivre un envoi", nav_quote: "Obtenir un devis", nav_about: "À propos", nav_services: "Services", nav_freight: "Fret", nav_customs: "Douanes", nav_logistics: "Logistique",
                 contact: "Nous contacter", help_center: "Centre d'aide", claims: "Réclamations", feedback: "Commentaires", ticket: "Soumettre un ticket", informed_delivery: "Livraison informée",
-                about_us: "À propos de Vellox", newsroom: "Salle de presse", careers: "Carrières", privacy: "Confidentialité", terms: "Conditions", copyright: "Tous droits réservés.", cookies: "Cookies", accessibility: "Accessibilité",
-                locations: "Emplacements", track_trace: "Suivi", customs_help: "Aide douanière", quick_quote: "Devis rapide", support_24_7: "Assistance 24/7",
-                marquee_1: "10M+ d'envois livrés", marquee_2: "220+ pays desservis", marquee_3: "99,7% de livraison à temps", marquee_4: "Support client 24/7",
+                about_us: "À propos de Velox", newsroom: "Salle de presse", careers: "Carrières", privacy: "Confidentialité", terms: "Conditions", copyright: "Tous droits réservés.", cookies: "Cookies", accessibility: "Accessibilité",
+                locations: "Emplacements", track_trace: "Suivi", customs_help: "Aide douanière", quick_quote: "Devis rapide", support_24_7: "Assistance clientèle",
+                marquee_1: "7M+ d'envois livrés", marquee_2: "50+ pays desservis", marquee_3: "99,7% de livraison à temps", marquee_4: "Assistance expédition",
                 marquee_5: "Fret et logistique mondiaux", marquee_6: "Experts en dédouanement", marquee_7: "Suivi en temps réel", marquee_8: "Chaînes d'approvisionnement durables",
-                marquee_9: "18+ années d'excellence", marquee_10: "50K+ clients professionnels", marquee_11: "Click-N-Ship® disponible", marquee_12: "Collecte gratuite des colis",
+                marquee_9: "18+ années d'excellence", marquee_10: "50K+ clients professionnels", marquee_11: "Book a Shipment disponible", marquee_12: "Collecte gratuite des colis",
                 ship_now_badge: "EXPÉDIER MAINTENANT",
                 ship_hero_title_1: "Créez votre", ship_hero_title_2: "Envoi",
-                ship_hero_desc: "Remplissez les détails ci-dessous pour générer une étiquette d'expédition, estimer les coûts et réserver votre envoi avec Vellox Logistics.",
+                ship_hero_desc: "Remplissez les détails ci-dessous pour générer une étiquette d'expédition, estimer les coûts et réserver votre envoi avec Velox Logistics.",
                 start_shipping: "COMMENCER L'EXPÉDITION", track_package: "SUIVRE LE COLIS",
                 book_shipment: "RÉSERVER UN ENVOI", fill_details: "Remplissez les", details: "Détails",
                 ship_form_desc: "Complétez le formulaire pour calculer les frais d'expédition, générer une étiquette et réserver votre envoi.",
@@ -1080,22 +1126,22 @@
                 home: "Startseite", tracking: "Sendungsverfolgung", services: "Dienstleistungen", freight: "Fracht", customs: "Zoll", logistics: "Logistik", about: "Über uns", contact: "Kontakt",
                 track: "Verfolgen", ship: "Versenden",
                 badge: "Globaler Logistikpartner seit 2005",
-                hero_title_1: "Versenden mit", hero_title_2: "Vellox Ground Advantage",
+                hero_title_1: "Versenden mit", hero_title_2: "Velox Ground Advantage",
                 hero_desc: "Zuverlässige Versandlösungen für eine vernetzte Welt. Lieferung in 2–5 Tagen mit Sendungsverfolgung. Keine versteckten Gebühren.",
                 stat_shipments: "Sendungen zugestellt", stat_countries: "Länder bedient", stat_ontime: "Pünktliche Lieferung", stat_support: "Kundenservice",
                 for_all: "Für alle", biz_only: "Geschäftskunden",
-                srv_express_title: "Dokumenten- und Paketversand", srv_express_desc: "Vellox Express ist ein weltweit führender Anbieter von internationalem Expressversand – schnell, zuverlässig und vollständig verfolgbar. Optionen für taggleiche und nächste Lieferung verfügbar.",
-                explore_express: "Vellox Express entdecken",
-                srv_cargo_title: "Fracht- und Cargoversand", srv_cargo_desc: "Entdecken Sie umfassende Logistikdienstleistungen von Vellox Global Forwarding – Luft-, See-, Straßen- und Schienenfracht für Unternehmen jeder Größe.",
+                srv_express_title: "Dokumenten- und Paketversand", srv_express_desc: "Velox Express ist ein weltweit führender Anbieter von internationalem Expressversand – schnell, zuverlässig und vollständig verfolgbar. Optionen für taggleiche und nächste Lieferung verfügbar.",
+                explore_express: "Velox Express entdecken",
+                srv_cargo_title: "Fracht- und Cargoversand", srv_cargo_desc: "Entdecken Sie umfassende Logistikdienstleistungen von Velox Global Forwarding – Luft-, See-, Straßen- und Schienenfracht für Unternehmen jeder Größe.",
                 explore_freight: "Frachtdienste erkunden",
                 services_label: "Was wir bieten", services_title: "Dienstleistungen", services_title_highlight: "Verfügbar",
                 services_sub: "Komplette Logistiklösungen, die auf Ihre Geschäftsanforderungen zugeschnitten sind – von kleinen Paketen bis zur globalen Fracht.",
-                sol_1_title: "Vellox für Unternehmen", sol_1_desc: "Häufige Versender genießen Mengenrabatte, engagierte Kundenbetreuer und optimierte Abrechnung. Eröffnen Sie noch heute ein Konto.",
+                sol_1_title: "Velox für Unternehmen", sol_1_desc: "Häufige Versender genießen Mengenrabatte, engagierte Kundenbetreuer und optimierte Abrechnung. Eröffnen Sie noch heute ein Konto.",
                 learn_more: "Mehr erfahren",
-                sol_2_title: "Kundenservice", sol_2_desc: "Greifen Sie auf unser Kundenportal, Live-Chat und 24/7-Supportteam zu, um Echtzeit-Unterstützung für Ihre Sendungen zu erhalten.",
+                sol_2_title: "Kundenservice", sol_2_desc: "Greifen Sie auf unser Kundenportal, Live-Chat und Kundensupport-Team zu, um Echtzeit-Unterstützung für Ihre Sendungen zu erhalten.",
                 customer_portal: "Kundenportal",
-                sol_3_title: "Nachhaltigkeit", sol_3_desc: "Nachhaltiges Wirtschaften beginnt mit kohlenstoffarmen Lieferketten. Entdecken Sie unser GoGreen Plus-Programm für klimaneutralen Versand.",
-                gogreen: "GoGreen Plus",
+                sol_3_title: "Nachhaltigkeit", sol_3_desc: "Nachhaltiges Wirtschaften beginnt mit kohlenstoffarmen Lieferketten. Entdecken Sie unser Velox EcoRoute-Programm für klimaneutralen Versand.",
+                gogreen: "Velox EcoRoute",
                 fleet_label: "Unsere Flotte", fleet_title: "Moderne Flotte,", fleet_title_highlight: "Globale Reichweite",
                 fleet_sub: "Unsere Flotte von Marken-Lkw liefert Ihre Sendungen grenzüberschreitend mit Geschwindigkeit, Sicherheit und Zuverlässigkeit.",
                 truck_1_title: "Schwerlastflotte", truck_1_desc: "Transport von Schüttgut und Schwermaschinen über Kontinente hinweg.",
@@ -1121,28 +1167,28 @@
                 tariff_label: "Bleiben Sie informiert", tariff_title: "Navigieren durch neueste Zollentwicklungen", tariff_desc: "Der Welthandel wird zunehmend komplexer. Wir helfen Ihnen, Änderungen bei Zöllen, Abgaben und Handelsvorschriften sicher zu navigieren.",
                 tariff_cta: "Expertenrat einholen",
                 testimonials_label: "Kundenstimmen", testimonials_title: "Vertraut von Unternehmen", testimonials_title_highlight: "Weltweit",
-                testimonials_sub: "Hören Sie von unseren Kunden weltweit, die sich auf Vellox für ihre Logistikbedürfnisse verlassen.",
-                testimonial_1: "Vellox Logistics hat unsere Lieferkette transformiert. Ihre Echtzeitverfolgung und zuverlässige Lieferung haben uns unzählige Stunden gespart und die Kosten um 25% gesenkt.",
+                testimonials_sub: "Hören Sie von unseren Kunden weltweit, die sich auf Velox für ihre Logistikbedürfnisse verlassen.",
+                testimonial_1: "Velox Logistics hat unsere Lieferkette transformiert. Ihre Echtzeitverfolgung und zuverlässige Lieferung haben uns unzählige Stunden gespart und die Kosten um 25% gesenkt.",
                 testimonial_1_title: "Supply Chain Director, TechGlobal",
-                testimonial_2: "Die Frachtoptionen von Vellox sind hervorragend. Sie haben unsere Schwermaschinen mit Sorgfalt und Professionalität transportiert.",
+                testimonial_2: "Die Frachtoptionen von Velox sind hervorragend. Sie haben unsere Schwermaschinen mit Sorgfalt und Professionalität transportiert.",
                 testimonial_2_title: "Betriebsleiter, Apex Industries",
                 testimonial_3: "Ihr Kundenservice sucht seinesgleichen. Jede Sendung wird verfolgt und ich weiß immer, wo meine Pakete sind.",
                 testimonial_3_title: "E-Commerce-Gründer, ModaVibe",
                 quick_tools: "Schnellzugriff", send: "Senden", receive: "Empfangen", shop: "Einkaufen", business: "Geschäft", international: "International", help: "Hilfe",
                 tracking_label: "Echtzeit-Tracking", tracking_title: "Verfolgen Sie Ihre", tracking_title_highlight: "Sendung",
-                tracking_desc: "Geben Sie Ihre Vellox-Sendungsnummer ein, um Echtzeit-Updates und den Lieferstatus zu sehen.",
+                tracking_desc: "Geben Sie Ihre Velox-Sendungsnummer ein, um Echtzeit-Updates und den Lieferstatus zu sehen.",
                 footer_desc: "Globale Express- und Frachtlösungen, basierend auf Zuverlässigkeit, Geschwindigkeit und dem Engagement für nachhaltige Lieferketten. Verbinden Unternehmen weltweit seit 2005.",
                 footer_quick: "Schnelllinks", footer_support: "Kundendienst", footer_company: "Unternehmen",
                 nav_track: "Sendung verfolgen", nav_quote: "Angebot einholen", nav_about: "Über uns", nav_services: "Dienstleistungen", nav_freight: "Fracht", nav_customs: "Zoll", nav_logistics: "Logistik",
                 contact: "Kontakt", help_center: "Hilfezentrum", claims: "Ansprüche", feedback: "Feedback", ticket: "Ticket einreichen", informed_delivery: "Informierte Zustellung",
-                about_us: "Über Vellox", newsroom: "Nachrichten", careers: "Karriere", privacy: "Datenschutz", terms: "Nutzungsbedingungen", copyright: "Alle Rechte vorbehalten.", cookies: "Cookies", accessibility: "Barrierefreiheit",
-                locations: "Standorte", track_trace: "Sendungsverfolgung", customs_help: "Zollhilfe", quick_quote: "Schnellangebot", support_24_7: "24/7 Support",
-                marquee_1: "10M+ Sendungen zugestellt", marquee_2: "220+ Länder bedient", marquee_3: "99,7% pünktliche Lieferung", marquee_4: "24/7 Kundensupport",
+                about_us: "Über Velox", newsroom: "Nachrichten", careers: "Karriere", privacy: "Datenschutz", terms: "Nutzungsbedingungen", copyright: "Alle Rechte vorbehalten.", cookies: "Cookies", accessibility: "Barrierefreiheit",
+                locations: "Standorte", track_trace: "Sendungsverfolgung", customs_help: "Zollhilfe", quick_quote: "Schnellangebot", support_24_7: "Customer Support",
+                marquee_1: "7M+ Sendungen zugestellt", marquee_2: "50+ Länder bedient", marquee_3: "99,7% pünktliche Lieferung", marquee_4: "Sendungsservice",
                 marquee_5: "Globale Fracht & Logistik", marquee_6: "Zollexperten", marquee_7: "Echtzeit-Tracking", marquee_8: "Nachhaltige Lieferketten",
-                marquee_9: "18+ Jahre Exzellenz", marquee_10: "50K+ Geschäftskunden", marquee_11: "Click-N-Ship® verfügbar", marquee_12: "Kostenlose Paketabholung",
+                marquee_9: "18+ Jahre Exzellenz", marquee_10: "50K+ Geschäftskunden", marquee_11: "Book a Shipment verfügbar", marquee_12: "Kostenlose Paketabholung",
                 ship_now_badge: "JETZT VERSENDEN",
                 ship_hero_title_1: "Erstellen Sie Ihre", ship_hero_title_2: "Sendung",
-                ship_hero_desc: "Füllen Sie die Details aus, um ein Versandetikett zu generieren, Kosten zu schätzen und Ihre Sendung mit Vellox Logistics zu buchen.",
+                ship_hero_desc: "Füllen Sie die Details aus, um ein Versandetikett zu generieren, Kosten zu schätzen und Ihre Sendung mit Velox Logistics zu buchen.",
                 start_shipping: "VERSAND STARTEN", track_package: "PAKET VERFOLGEN",
                 book_shipment: "SENDUNG BUCHEN", fill_details: "Füllen Sie die", details: "Details",
                 ship_form_desc: "Füllen Sie das Formular aus, um Versandkosten zu berechnen, ein Etikett zu generieren und Ihre Sendung zu buchen.",
@@ -1164,22 +1210,22 @@
                 home: "Inicio", tracking: "Rastreo", services: "Servicios", freight: "Carga", customs: "Aduanas", logistics: "Logística", about: "Acerca de", contact: "Contacto",
                 track: "Rastrear", ship: "Enviar",
                 badge: "Socio logístico global desde 2005",
-                hero_title_1: "Envíe con", hero_title_2: "Vellox Ground Advantage",
+                hero_title_1: "Envíe con", hero_title_2: "Velox Ground Advantage",
                 hero_desc: "Soluciones de envío confiables para un mundo conectado. Entrega de 2 a 5 días con rastreo incluido. Sin tarifas ocultas.",
                 stat_shipments: "Envíos entregados", stat_countries: "Países atendidos", stat_ontime: "Entrega a tiempo", stat_support: "Atención al cliente",
                 for_all: "Para todos", biz_only: "Solo empresas",
-                srv_express_title: "Envío de documentos y paquetes", srv_express_desc: "Vellox Express es líder mundial en envíos exprés internacionales: rápidos, fiables y totalmente rastreables. Opciones de entrega el mismo día y al día siguiente.",
-                explore_express: "Explorar Vellox Express",
-                srv_cargo_title: "Envío de carga y flete", srv_cargo_desc: "Descubra servicios logísticos completos de Vellox Global Forwarding: carga aérea, marítima, terrestre y ferroviaria para empresas de todos los tamaños.",
+                srv_express_title: "Envío de documentos y paquetes", srv_express_desc: "Velox Express es líder mundial en envíos exprés internacionales: rápidos, fiables y totalmente rastreables. Opciones de entrega el mismo día y al día siguiente.",
+                explore_express: "Explorar Velox Express",
+                srv_cargo_title: "Envío de carga y flete", srv_cargo_desc: "Descubra servicios logísticos completos de Velox Global Forwarding: carga aérea, marítima, terrestre y ferroviaria para empresas de todos los tamaños.",
                 explore_freight: "Explorar servicios de carga",
                 services_label: "Lo que ofrecemos", services_title: "Servicios", services_title_highlight: "Disponibles",
                 services_sub: "Soluciones logísticas de extremo a extremo adaptadas a las necesidades de su negocio, desde paquetes pequeños hasta carga global.",
-                sol_1_title: "Vellox para empresas", sol_1_desc: "Los remitentes frecuentes disfrutan de descuentos por volumen, gestores de cuenta dedicados y facturación simplificada. Abra una cuenta hoy.",
+                sol_1_title: "Velox para empresas", sol_1_desc: "Los remitentes frecuentes disfrutan de descuentos por volumen, gestores de cuenta dedicados y facturación simplificada. Abra una cuenta hoy.",
                 learn_more: "Más información",
-                sol_2_title: "Servicio al cliente", sol_2_desc: "Acceda a nuestro portal de clientes, chat en vivo y equipo de soporte 24/7 para asistencia en tiempo real con sus envíos.",
+                sol_2_title: "Servicio al cliente", sol_2_desc: "Acceda a nuestro portal de clientes, chat en vivo y equipo de atención al cliente para asistencia en tiempo real con sus envíos.",
                 customer_portal: "Portal del cliente",
-                sol_3_title: "Sostenibilidad", sol_3_desc: "Un negocio sostenible comienza con cadenas de suministro bajas en carbono. Explore nuestro programa GoGreen Plus.",
-                gogreen: "GoGreen Plus",
+                sol_3_title: "Sostenibilidad", sol_3_desc: "Un negocio sostenible comienza con cadenas de suministro bajas en carbono. Explore nuestro programa Velox EcoRoute.",
+                gogreen: "Velox EcoRoute",
                 fleet_label: "Nuestra flota", fleet_title: "Flota moderna,", fleet_title_highlight: "Alcance global",
                 fleet_sub: "Nuestra flota de camiones de marca entrega sus envíos a través de fronteras con rapidez, seguridad y confiabilidad.",
                 truck_1_title: "Flota pesada", truck_1_desc: "Transporte de carga a granel y maquinaria pesada a través de continentes.",
@@ -1202,31 +1248,31 @@
                 logistics_inventory: "Gestión de inventario", logistics_inventory_desc: "Seguimiento de inventario en tiempo real, previsión de demanda y reabastecimiento automatizado.",
                 logistics_lastmile: "Entrega de última milla", logistics_lastmile_desc: "Soluciones de entrega eficientes con rastreo en tiempo real y comprobante de entrega.",
                 logistics_analytics: "Análisis de la cadena de suministro", logistics_analytics_desc: "Información basada en datos para optimizar su cadena de suministro, reducir costos y mejorar el rendimiento.",
-                tariff_label: "Manténgase informado", tariff_title: "Navegando por los últimos desarrollos arancelarios", tariff_desc: "El comercio global es cada vez más complejo. En Vellox, estamos comprometidos a ayudarle a navegar los cambios en aduanas, aranceles y regulaciones comerciales con confianza.",
+                tariff_label: "Manténgase informado", tariff_title: "Navegando por los últimos desarrollos arancelarios", tariff_desc: "El comercio global es cada vez más complejo. En Velox, estamos comprometidos a ayudarle a navegar los cambios en aduanas, aranceles y regulaciones comerciales con confianza.",
                 tariff_cta: "Obtenga asesoramiento experto",
                 testimonials_label: "Historias de clientes", testimonials_title: "Confiado por empresas", testimonials_title_highlight: "En todo el mundo",
-                testimonials_sub: "Escuche a nuestros clientes de todo el mundo que confían en Vellox para sus necesidades logísticas.",
-                testimonial_1: "Vellox Logistics ha transformado nuestra cadena de suministro. Su rastreo en tiempo real y entrega confiable nos han ahorrado innumerables horas y reducido los costos en un 25%.",
+                testimonials_sub: "Escuche a nuestros clientes de todo el mundo que confían en Velox para sus necesidades logísticas.",
+                testimonial_1: "Velox Logistics ha transformado nuestra cadena de suministro. Su rastreo en tiempo real y entrega confiable nos han ahorrado innumerables horas y reducido los costos en un 25%.",
                 testimonial_1_title: "Director de Cadena de Suministro, TechGlobal",
-                testimonial_2: "Las opciones de carga de Vellox son excepcionales. Manejaron nuestros envíos de maquinaria pesada con cuidado y profesionalismo.",
+                testimonial_2: "Las opciones de carga de Velox son excepcionales. Manejaron nuestros envíos de maquinaria pesada con cuidado y profesionalismo.",
                 testimonial_2_title: "Gerente de Operaciones, Apex Industries",
                 testimonial_3: "Su servicio al cliente es insuperable. Cada envío es rastreado y siempre sé exactamente dónde están mis paquetes.",
                 testimonial_3_title: "Fundador de comercio electrónico, ModaVibe",
                 quick_tools: "Herramientas rápidas", send: "Enviar", receive: "Recibir", shop: "Comprar", business: "Negocios", international: "Internacional", help: "Ayuda",
                 tracking_label: "Rastreo en tiempo real", tracking_title: "Rastree su", tracking_title_highlight: "Envío",
-                tracking_desc: "Ingrese su número de rastreo de Vellox para ver actualizaciones en tiempo real y el estado de entrega.",
+                tracking_desc: "Ingrese su número de rastreo de Velox para ver actualizaciones en tiempo real y el estado de entrega.",
                 footer_desc: "Soluciones globales de envío exprés y carga basadas en confiabilidad, velocidad y un compromiso con cadenas de suministro sostenibles. Conectando empresas en todo el mundo desde 2005.",
                 footer_quick: "Enlaces rápidos", footer_support: "Servicio al cliente", footer_company: "Empresa",
                 nav_track: "Rastrear un envío", nav_quote: "Obtener cotización", nav_about: "Acerca de", nav_services: "Servicios", nav_freight: "Carga", nav_customs: "Aduanas", nav_logistics: "Logística",
                 contact: "Contáctenos", help_center: "Centro de ayuda", claims: "Reclamos y devoluciones", feedback: "Comentarios", ticket: "Enviar un ticket", informed_delivery: "Entrega informada",
-                about_us: "Acerca de Vellox", newsroom: "Sala de prensa", careers: "Carreras", privacy: "Política de privacidad", terms: "Términos de uso", copyright: "Todos los derechos reservados.", cookies: "Cookies", accessibility: "Accesibilidad",
-                locations: "Ubicaciones", track_trace: "Rastrear", customs_help: "Ayuda aduanal", quick_quote: "Cotización rápida", support_24_7: "Soporte 24/7",
-                marquee_1: "10M+ envíos entregados", marquee_2: "220+ países atendidos", marquee_3: "99.7% entregas a tiempo", marquee_4: "Soporte 24/7",
+                about_us: "Acerca de Velox", newsroom: "Sala de prensa", careers: "Carreras", privacy: "Política de privacidad", terms: "Términos de uso", copyright: "Todos los derechos reservados.", cookies: "Cookies", accessibility: "Accesibilidad",
+                locations: "Ubicaciones", track_trace: "Rastrear", customs_help: "Ayuda aduanal", quick_quote: "Cotización rápida", support_24_7: "Asistencia de envíos",
+                marquee_1: "7M+ envíos entregados", marquee_2: "50+ países atendidos", marquee_3: "99.7% entregas a tiempo", marquee_4: "Asistencia de envíos",
                 marquee_5: "Carga y logística global", marquee_6: "Expertos en aduanas", marquee_7: "Rastreo en tiempo real", marquee_8: "Cadenas de suministro sostenibles",
-                marquee_9: "18+ años de excelencia", marquee_10: "50K+ clientes empresariales", marquee_11: "Click-N-Ship® disponible", marquee_12: "Recogida gratuita de paquetes",
+                marquee_9: "18+ años de excelencia", marquee_10: "50K+ clientes empresariales", marquee_11: "Book a Shipment disponible", marquee_12: "Recogida gratuita de paquetes",
                 ship_now_badge: "ENVIAR AHORA",
                 ship_hero_title_1: "Cree su", ship_hero_title_2: "Envío",
-                ship_hero_desc: "Complete los detalles a continuación para generar una etiqueta de envío, estimar costos y reservar su envío con Vellox Logistics.",
+                ship_hero_desc: "Complete los detalles a continuación para generar una etiqueta de envío, estimar costos y reservar su envío con Velox Logistics.",
                 start_shipping: "COMENZAR ENVÍO", track_package: "RASTREAR PAQUETE",
                 book_shipment: "RESERVAR ENVÍO", fill_details: "Complete los", details: "Detalles",
                 ship_form_desc: "Complete el formulario para calcular los costos de envío, generar una etiqueta y reservar su envío.",
@@ -1248,23 +1294,23 @@
                 home: "首页", tracking: "追踪", services: "服务", freight: "货运", customs: "海关", logistics: "物流", about: "关于我们", contact: "联系我们",
                 track: "追踪", ship: "发货",
                 badge: "自2005年以来全球物流合作伙伴",
-                hero_title_1: "使用", hero_title_2: "Vellox Ground Advantage",
+                hero_title_1: "使用", hero_title_2: "Velox Ground Advantage",
                 hero_desc: "面向连接世界的可靠运输解决方案。2-5天送达，含追踪。无隐藏费用。",
                 stat_shipments: "已送达货物", stat_countries: "服务国家", stat_ontime: "准时交付", stat_support: "客户支持",
                 for_all: "所有人适用", biz_only: "仅企业",
-                srv_express_title: "文件和包裹运输", srv_express_desc: "Vellox Express是国际快递领域的全球领导者——快速、可靠且完全可追踪。提供当天和次日达选项。",
-                explore_express: "探索Vellox Express",
-                srv_cargo_title: "货物和货运运输", srv_cargo_desc: "发现Vellox全球货运的全方位物流服务——为各种规模的企业提供空运、海运、公路和铁路货运。",
+                srv_express_title: "文件和包裹运输", srv_express_desc: "Velox Express是国际快递领域的全球领导者——快速、可靠且完全可追踪。提供当天和次日达选项。",
+                explore_express: "探索Velox Express",
+                srv_cargo_title: "货物和货运运输", srv_cargo_desc: "发现Velox全球货运的全方位物流服务——为各种规模的企业提供空运、海运、公路和铁路货运。",
                 explore_freight: "探索货运服务",
                 services_label: "我们提供的", services_title: "服务", services_title_highlight: "可用",
                 services_sub: "根据您的业务需求定制端到端物流解决方案——从小包裹到全球货运。",
-                sol_1_title: "Vellox企业版", sol_1_desc: "频繁发件人可享受批量折扣、专属客户经理和简化计费。立即开设账户。",
+                sol_1_title: "Velox企业版", sol_1_desc: "频繁发件人可享受批量折扣、专属客户经理和简化计费。立即开设账户。",
                 learn_more: "了解更多",
-                sol_2_title: "客户服务", sol_2_desc: "访问我们的客户门户、在线聊天和24/7支持团队，获得实时帮助。",
+                sol_2_title: "客户服务", sol_2_desc: "访问我们的客户门户、在线聊天和客户支持团队，获得实时帮助。",
                 customer_portal: "客户门户",
-                sol_3_title: "可持续发展", sol_3_desc: "可持续发展始于低碳供应链。探索我们的GoGreen Plus计划，实现碳中和运输。",
-                gogreen: "GoGreen Plus",
-                fleet_label: "我们的车队", fleet_title: "现代车队，", fleet_title_highlight: "全球覆盖",
+                sol_3_title: "可持续发展", sol_3_desc: "可持续发展始于低碳供应链。探索我们的Velox EcoRoute计划，实现碳中和运输。",
+                gogreen: "Velox EcoRoute",
+                fleet_label: "我们的车队", fleet_title: "现代车队", fleet_title_highlight: "全球覆盖",
                 fleet_sub: "我们品牌卡车车队以快速、安全和可靠的方式将您的货物运送到世界各地。",
                 truck_1_title: "重型车队", truck_1_desc: "跨大陆运输散装货物和重型机械。",
                 truck_2_title: "快递", truck_2_desc: "快速精准地交付时效性货物。",
@@ -1286,31 +1332,31 @@
                 logistics_inventory: "库存管理", logistics_inventory_desc: "实时库存跟踪、需求预测和自动补货，保持最佳库存水平。",
                 logistics_lastmile: "最后一公里配送", logistics_lastmile_desc: "高效的最后一公里配送解决方案，实时追踪和交付证明。",
                 logistics_analytics: "供应链分析", logistics_analytics_desc: "数据驱动的洞察和分析，优化供应链、降低成本并提高绩效。",
-                tariff_label: "保持了解", tariff_title: "应对最新关税动态", tariff_desc: "全球贸易日益复杂。在Vellox，我们致力于帮助您自信地应对海关、关税和贸易法规的变化。",
+                tariff_label: "保持了解", tariff_title: "应对最新关税动态", tariff_desc: "全球贸易日益复杂。在Velox，我们致力于帮助您自信地应对海关、关税和贸易法规的变化。",
                 tariff_cta: "获取专家建议",
                 testimonials_label: "客户故事", testimonials_title: "受企业信赖", testimonials_title_highlight: "全球",
-                testimonials_sub: "听取全球客户对Vellox物流需求的信赖。",
-                testimonial_1: "Vellox Logistics改变了我们的供应链。他们的实时追踪和可靠交付为我们节省了无数小时，并将成本降低了25%。",
+                testimonials_sub: "听取全球客户对Velox物流需求的信赖。",
+                testimonial_1: "Velox Logistics改变了我们的供应链。他们的实时追踪和可靠交付为我们节省了无数小时，并将成本降低了25%。",
                 testimonial_1_title: "供应链总监，TechGlobal",
-                testimonial_2: "Vellox的货运选项非常出色。他们以细心和专业的态度处理了我们的重型机械运输。",
+                testimonial_2: "Velox的货运选项非常出色。他们以细心和专业的态度处理了我们的重型机械运输。",
                 testimonial_2_title: "运营经理，Apex Industries",
                 testimonial_3: "他们的客户服务无与伦比。每个货物都被追踪，我随时知道包裹的确切位置。",
                 testimonial_3_title: "电商创始人，ModaVibe",
                 quick_tools: "快速工具", send: "发送", receive: "接收", shop: "购物", business: "商业", international: "国际", help: "帮助",
                 tracking_label: "实时追踪", tracking_title: "追踪您的", tracking_title_highlight: "货物",
-                tracking_desc: "输入您的Vellox追踪号码以查看实时更新和交付状态。",
+                tracking_desc: "输入您的Velox追踪号码以查看实时更新和交付状态。",
                 footer_desc: "基于可靠性、速度和对可持续供应链承诺的全球快递和货运解决方案。自2005年以来连接全球企业。",
                 footer_quick: "快速链接", footer_support: "客户服务", footer_company: "公司",
                 nav_track: "追踪货物", nav_quote: "获取报价", nav_about: "关于我们", nav_services: "服务", nav_freight: "货运", nav_customs: "清关", nav_logistics: "物流",
                 contact: "联系我们", help_center: "帮助中心", claims: "索赔与退货", feedback: "反馈", ticket: "提交工单", informed_delivery: "知情配送",
-                about_us: "关于Vellox", newsroom: "新闻室", careers: "职业", privacy: "隐私政策", terms: "使用条款", copyright: "保留所有权利。", cookies: "Cookies", accessibility: "无障碍",
-                locations: "地点", track_trace: "追踪", customs_help: "海关帮助", quick_quote: "快速报价", support_24_7: "24/7 支持",
-                marquee_1: "1000万+ 货物已送达", marquee_2: "220+ 服务国家", marquee_3: "99.7% 准时交付", marquee_4: "24/7 客户支持",
+                about_us: "关于Velox", newsroom: "新闻室", careers: "职业", privacy: "隐私政策", terms: "使用条款", copyright: "保留所有权利。", cookies: "Cookies", accessibility: "无障碍",
+                locations: "地点", track_trace: "追踪", customs_help: "海关帮助", quick_quote: "快速报价", support_24_7: "客户支持",
+                marquee_1: "700万+ 货物已送达", marquee_2: "50+ 服务国家", marquee_3: "99.7% 准时交付", marquee_4: "货运协助",
                 marquee_5: "全球货运与物流", marquee_6: "清关专家", marquee_7: "实时追踪", marquee_8: "可持续供应链",
-                marquee_9: "18+ 年卓越经验", marquee_10: "5万+ 企业客户", marquee_11: "Click-N-Ship® 可用", marquee_12: "免费包裹取件",
+                marquee_9: "18+ 年卓越经验", marquee_10: "5万+ 企业客户", marquee_11: "Book a Shipment 可用", marquee_12: "免费包裹取件",
                 ship_now_badge: "立即发货",
                 ship_hero_title_1: "创建您的", ship_hero_title_2: "货物",
-                ship_hero_desc: "填写以下详细信息以生成运输标签、估算成本并通过Vellox Logistics预订您的货物。",
+                ship_hero_desc: "填写以下详细信息以生成运输标签、估算成本并通过Velox Logistics预订您的货物。",
                 start_shipping: "开始发货", track_package: "追踪包裹",
                 book_shipment: "预订货物", fill_details: "填写", details: "详细信息",
                 ship_form_desc: "填写表格以计算运输成本、生成标签并预订您的货物。",
@@ -1345,7 +1391,91 @@
         // INIT
         // ============================================================
         changeLanguage();
-        console.log('Vellox Ship — Ready with full translator');
+        console.log('Velox Ship — Ready with full translator');
     </script>
+
+<script id="velox-shipment-enquiry-submit">
+window.sendVeloxEnquiry = async function(payload, statusNode, submitButton) {
+  if (statusNode) {
+    statusNode.style.display = "block";
+    statusNode.setAttribute("role", "status");
+    statusNode.setAttribute("aria-live", "polite");
+    statusNode.textContent = "Sending your shipment request…";
+    statusNode.style.color = "#334155";
+  }
+  if (submitButton) {
+    submitButton.disabled = true;
+    submitButton.dataset.originalText = submitButton.textContent;
+    submitButton.textContent = "Sending…";
+  }
+  try {
+    const response = await fetch("https://msuoujruonzugtojukkq.supabase.co/functions/v1/customer-enquiry", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.ok) throw new Error(result.error || "We couldn't send your request. Please try again.");
+    if (statusNode) {
+      statusNode.textContent = "Thank you. Your shipment request has been received. You will receive an email from Velox Logistics within a few minutes.";
+      statusNode.style.color = "#176b3a";
+    }
+    return true;
+  } catch (error) {
+    if (statusNode) {
+      statusNode.textContent = error.message || "Unable to send your request. Please contact support@veloxlogist.com.";
+      statusNode.style.color = "#b42318";
+    }
+    return false;
+  } finally {
+    if (submitButton) {
+      submitButton.disabled = false;
+      submitButton.textContent = submitButton.dataset.originalText || "Submit Shipment Request";
+    }
+  }
+};
+
+window.submitShipment = async function() {
+  const form = document.getElementById("shipForm");
+  const status = document.getElementById("shipmentStatusNotice");
+  const button = document.getElementById("submitShipmentRequest");
+  if (!form) {
+    if (status) { status.style.display = "block"; status.textContent = "The shipment form could not be loaded. Please refresh the page."; }
+    return;
+  }
+  if (!form.reportValidity()) return;
+
+  const details = {};
+  const fields = ["senderCompany","senderAddress","senderCity","receiverName","receiverCompany","receiverAddress","receiverCity","receiverEmail","receiverPhone","packageWeight","packageDimensions","packageContents","packageValue","shippingService","shippingSpeed"];
+  for (const id of fields) {
+    const field = document.getElementById(id);
+    if (field) details[id] = field.value;
+  }
+
+  const payload = {
+    type: "shipment",
+    name: document.getElementById("senderName")?.value || "",
+    email: document.getElementById("senderEmail")?.value || "",
+    phone: document.getElementById("senderPhone")?.value || "",
+    message: "New shipment request submitted through the Velox Logistics website. This request is pending review and is not a confirmed booking.",
+    details,
+    website: form.querySelector('[name="website"]')?.value || "",
+    formStartedAt: Number(form.querySelector('[name="formStartedAt"]')?.value || 0)
+  };
+
+  const sent = await window.sendVeloxEnquiry(payload, status, button);
+  if (sent) {
+    form.reset();
+    const started = form.querySelector('[name="formStartedAt"]');
+    if (started) started.value = Date.now();
+  }
+};
+
+document.addEventListener("DOMContentLoaded", function() {
+  const form = document.getElementById("shipForm");
+  const started = form?.querySelector('[name="formStartedAt"]');
+  if (started) started.value = Date.now();
+});
+</script>
 </body>
 </html>

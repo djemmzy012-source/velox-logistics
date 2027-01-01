@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Track Your Shipment Online | Vellox Logistics</title>
-    <meta name="description" content="Use Vellox Logistics shipment tracking to check your delivery progress and access shipment information online." />
-    <link rel="canonical" href="https://velloxlogistics.com/tracking.html" />
+    <title>Track Your Shipment Online | Velox Logistics</title>
+    <meta name="description" content="Use Velox Logistics shipment tracking to check your delivery progress and access shipment information online." />
+    <link rel="canonical" href="https://veloxlogist.com/tracking.html" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <!-- Leaflet CSS for the map -->
@@ -15,10 +15,10 @@
                ROOT & RESET  Same as Index
             ============================================================ */
         :root {
-            --primary: #D40000;
-            --primary-dark: #B00000;
-            --secondary: #FFCC00;
-            --secondary-dark: #E6B800;
+            --primary: #C8102E;
+            --primary-dark: #A50E26;
+            --secondary: #C8102E;
+            --secondary-dark: #A50E26;
             --dark: #0A0A1A;
             --dark-light: #1A1A2E;
             --gray-50: #FAFAFA;
@@ -97,7 +97,7 @@
 
         .section-label {
             display: inline-block;
-            background: rgba(212, 0, 0, 0.08);
+            background: rgba(200,16,46, 0.08);
             color: var(--primary);
             padding: 6px 18px;
             border-radius: var(--radius-full);
@@ -166,18 +166,18 @@
         .btn-primary {
             background: var(--primary);
             color: var(--white);
-            box-shadow: 0 4px 16px rgba(212, 0, 0, 0.20);
+            box-shadow: 0 4px 16px rgba(200,16,46, 0.20);
         }
         .btn-primary:hover {
             background: var(--primary-dark);
             transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(212, 0, 0, 0.30);
+            box-shadow: 0 8px 24px rgba(200,16,46, 0.30);
         }
 
         .btn-secondary {
             background: var(--secondary);
             color: var(--dark);
-            box-shadow: 0 4px 16px rgba(255, 204, 0, 0.20);
+            box-shadow: 0 4px 16px rgba(200,16,46, 0.20);
         }
         .btn-secondary:hover {
             background: var(--secondary-dark);
@@ -297,7 +297,7 @@
             left: -100%;
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 204, 0, 0.04), transparent);
+            background: linear-gradient(90deg, transparent, rgba(200,16,46, 0.04), transparent);
             animation: shimmer 6s linear infinite;
             background-size: 200% 100%;
         }
@@ -480,7 +480,7 @@
             cursor: pointer;
             transition: var(--transition);
             font-family: inherit;
-            box-shadow: 0 4px 12px rgba(212, 0, 0, 0.20);
+            box-shadow: 0 4px 12px rgba(200,16,46, 0.20);
         }
         .nav-actions .btn-track:hover {
             background: var(--primary-dark);
@@ -538,7 +538,7 @@
             right: -20%;
             width: 600px;
             height: 600px;
-            background: radial-gradient(circle, rgba(255, 204, 0, 0.04) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(200,16,46, 0.04) 0%, transparent 70%);
             border-radius: 50%;
         }
 
@@ -619,7 +619,7 @@
         }
         .tracking-hero .track-widget input:focus {
             outline: 2px solid var(--secondary);
-            box-shadow: 0 0 0 6px rgba(255, 204, 0, 0.08);
+            box-shadow: 0 0 0 6px rgba(200,16,46, 0.08);
         }
 
         .tracking-hero .track-widget .btn-track {
@@ -635,12 +635,12 @@
             transition: var(--transition);
             font-family: inherit;
             white-space: nowrap;
-            box-shadow: 0 4px 16px rgba(212, 0, 0, 0.30);
+            box-shadow: 0 4px 16px rgba(200,16,46, 0.30);
         }
         .tracking-hero .track-widget .btn-track:hover {
             background: var(--primary-dark);
             transform: scale(1.02);
-            box-shadow: 0 8px 28px rgba(212, 0, 0, 0.40);
+            box-shadow: 0 8px 28px rgba(200,16,46, 0.40);
         }
 
         .tracking-hero .track-widget .btn-track:disabled {
@@ -801,7 +801,7 @@
             bottom: 4px;
             height: auto;
             background: var(--primary);
-            box-shadow: 0 0 8px rgba(212, 0, 0, 0.22);
+            box-shadow: 0 0 8px rgba(200,16,46, 0.22);
             transform: scaleY(var(--timeline-progress));
             transform-origin: top;
             transition: transform 900ms ease;
@@ -834,13 +834,13 @@
         .timeline-item.is-complete::before {
             background: var(--secondary);
             border-color: var(--primary);
-            box-shadow: 0 0 0 4px rgba(212, 0, 0, 0.08);
+            box-shadow: 0 0 0 4px rgba(200,16,46, 0.08);
         }
 
         .timeline-item.is-current::before {
             background: var(--primary);
             border-color: var(--secondary);
-            box-shadow: 0 0 0 5px rgba(212, 0, 0, 0.14);
+            box-shadow: 0 0 0 5px rgba(200,16,46, 0.14);
             animation: timelinePulse 1.8s ease-in-out infinite;
         }
 
@@ -893,11 +893,11 @@
         @keyframes timelinePulse {
             0%, 100% {
                 opacity: 1;
-                box-shadow: 0 0 0 4px rgba(212, 0, 0, 0.16);
+                box-shadow: 0 0 0 4px rgba(200,16,46, 0.16);
             }
             50% {
                 opacity: 0.45;
-                box-shadow: 0 0 0 8px rgba(212, 0, 0, 0.04);
+                box-shadow: 0 0 0 8px rgba(200,16,46, 0.04);
             }
         }
 
@@ -1242,7 +1242,7 @@
     
 
 /* ============================================================
-   VELLOX CLEAN TRACKING RESULTS - DESIGN UPDATE
+   VELOX CLEAN TRACKING RESULTS - DESIGN UPDATE
    ============================================================ */
 
 .tracking-result-section {
@@ -1296,7 +1296,7 @@
     align-items: center;
     gap: 8px;
     background: #fff1f1;
-    color: #b00000;
+    color: #A50E26;
     border: 1px solid #f4cccc;
     padding: 9px 15px;
     border-radius: 5px;
@@ -1451,7 +1451,7 @@
     .logo img { width: 155px; max-height: 48px; }
 }
 
-/* VELLOX TRACKING DATABASE LOADING ANIMATION */
+/* VELOX TRACKING DATABASE LOADING ANIMATION */
 .loading-spinner {
     display: none;
     width: 100%;
@@ -1471,7 +1471,7 @@
     width: 40px;
     height: 40px;
     border: 4px solid #f3f3f3;
-    border-top: 4px solid #D40000;
+    border-top: 4px solid #C8102E;
     border-radius: 50%;
     animation: veloxDatabaseSpin 1s linear infinite;
     margin: 0 auto;
@@ -1500,7 +1500,7 @@
 }
 
 
-/* VELLOX CLEAN SHIPMENT HISTORY OVERRIDE */
+/* VELOX CLEAN SHIPMENT HISTORY OVERRIDE */
 .tracking-result-section .result-card,
 .tracking-result-section .result-card:before,
 .tracking-result-section .result-card:after {
@@ -1546,7 +1546,7 @@
 /* End clean shipment history override */
 
 
-/* VELLOX OPTION 3 FINAL CSS */
+/* VELOX OPTION 3 FINAL CSS */
 
 /* Borderless shipment result */
 .tracking-result-section {
@@ -1600,7 +1600,7 @@
 
 .tracking-result-section .result-card .header .number i,
 .tracking-result-section .result-card .body h4 i {
-    color: #D40000 !important;
+    color: #C8102E !important;
 }
 
 .tracking-result-section .result-card .header .status-badge {
@@ -1648,7 +1648,7 @@
 }
 
 .tracking-result-section .result-card .details-grid .item label i {
-    color: #D40000 !important;
+    color: #C8102E !important;
 }
 
 .tracking-result-section .result-card .details-grid .item .value {
@@ -1697,7 +1697,7 @@
 
 .tracking-result-section .timeline-item .status i,
 .tracking-result-section .timeline-item .location i {
-    color: #D40000 !important;
+    color: #C8102E !important;
 }
 
 .tracking-result-section .timeline-item .location {
@@ -1736,63 +1736,451 @@
     }
 }
 
-/* End VELLOX OPTION 3 FINAL CSS */
+/* End VELOX OPTION 3 FINAL CSS */
+
+/* Velox unified corporate design system — page-level refinement */
+:root{--velox-navy:#102744;--velox-red:#c51f32;--velox-ink:#172b43;--velox-muted:#64748b;--velox-line:#e3e9f0;--velox-soft:#f4f7fa}
+html{scroll-behavior:smooth}body{color:var(--velox-ink);background:#fff;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.main-nav{position:sticky;top:0;z-index:1200;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-bottom:1px solid #e5eaf0;box-shadow:0 5px 22px rgba(16,39,68,.055)}
+.main-nav .container{min-height:78px;display:flex;align-items:center;gap:24px}.main-nav .logo img{width:190px;max-height:58px;object-fit:contain}.nav-links{gap:clamp(12px,1.6vw,24px)}.nav-links a{color:#30445c;font-size:.88rem;font-weight:650;text-decoration:none;transition:color .2s}.nav-links a:hover,.nav-links a[aria-current=page]{color:var(--velox-red)}
+.nav-actions button,.btn,.btn-track,.btn-ship{border-radius:6px;font-weight:700;letter-spacing:.01em;transition:transform .18s,box-shadow .18s,background .18s}.btn-primary,.btn-ship{background:var(--velox-red);border-color:var(--velox-red);color:#fff}.btn-primary:hover,.btn-ship:hover{background:#a9182a;box-shadow:0 8px 20px rgba(197,31,50,.2);transform:translateY(-1px)}.btn-track{background:var(--velox-navy);color:#fff}.btn-track:hover{background:#183b64}
+section{scroll-margin-top:96px}.section-title{color:var(--velox-navy);font-weight:800;letter-spacing:-.025em;line-height:1.15}.section-subtitle,.section-description{color:var(--velox-muted);line-height:1.75}.hero,.page-hero,.inner-hero{position:relative;overflow:hidden}.hero h1,.page-hero h1,.inner-hero h1{letter-spacing:-.035em;font-weight:850;line-height:1.08}.hero p,.page-hero p,.inner-hero p{line-height:1.75}
+.card,.service-card,.service-item,.freight-card,.logistics-card,.feature-card,.info-card,.content-card{border:1px solid var(--velox-line);border-radius:12px;box-shadow:0 10px 30px rgba(16,39,68,.055);transition:transform .2s,box-shadow .2s}.card:hover,.service-card:hover,.service-item:hover,.freight-card:hover,.logistics-card:hover,.feature-card:hover,.info-card:hover,.content-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(16,39,68,.1)}
+input,select,textarea{border-radius:6px!important;border-color:#d5dee8!important}input:focus,select:focus,textarea:focus{outline:0!important;border-color:#4775a5!important;box-shadow:0 0 0 3px rgba(71,117,165,.13)!important}
+footer,.site-footer{background:#0d2038!important;color:#d7e0eb!important}footer a,.site-footer a{color:#cbd7e5!important}footer a:hover,.site-footer a:hover{color:#fff!important}footer h4,.site-footer h4{color:#fff!important;font-weight:800;letter-spacing:.02em}footer .footer-bottom,.site-footer .footer-bottom{border-top:1px solid rgba(255,255,255,.14)}
+@media(max-width:900px){.main-nav .container{min-height:68px;gap:10px}.main-nav .logo img{width:clamp(148px,39vw,176px);max-height:52px}.nav-links{gap:0}}
+@media(max-width:768px){.main-nav .container{flex-wrap:nowrap}.nav-links{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;width:min(92vw,390px)!important;height:100dvh!important;max-height:100dvh;overflow-y:auto!important;z-index:2000!important;background:#fff!important;padding:18px 22px 26px!important;box-shadow:-18px 0 50px rgba(4,15,30,.22)!important;display:none;flex-direction:column!important;align-items:stretch!important}.nav-links.open{display:flex!important}.nav-links a{display:block;padding:13px 2px!important;border-bottom:1px solid #edf1f5!important;color:#24364b!important}.menu-toggle{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}.hero h1,.page-hero h1,.inner-hero h1{font-size:clamp(1.8rem,7vw,2.6rem)}.section-title{font-size:clamp(1.55rem,5.5vw,2rem)}.container{width:min(100% - 32px,1180px)}.footer-grid{grid-template-columns:1fr!important;gap:18px!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 </style>
+<style id="velox-homepage-header-footer-match">
+:root{--primary:#0B2348!important;--primary-dark:#071A36!important;--secondary:#C51F32!important;--secondary-dark:#A7192D!important}
+.top-bar{background:#0B2348!important;color:#fff!important}.top-bar a{color:#fff!important}.top-bar .marquee-strip{display:none!important}
+.main-nav{position:sticky!important;top:0;z-index:1200;background:rgba(255,255,255,.98)!important;border-bottom:1px solid #e5eaf0!important;box-shadow:0 5px 22px rgba(16,39,68,.055)!important}
+.main-nav>.container{min-height:78px;display:flex;align-items:center;gap:24px}
+.main-nav .logo img{width:190px;max-height:58px;object-fit:contain}
+.main-nav .nav-links{gap:clamp(12px,1.6vw,24px)}
+.main-nav .nav-links a{color:#30445c;font-size:.88rem;font-weight:650;text-decoration:none}
+.main-nav .nav-links a:hover{color:#C51F32}
+.main-nav .nav-actions button,.main-nav .btn-track,.main-nav .btn-ship{border-radius:6px;font-weight:700}
+.main-nav .btn-track{background:#0B2348!important;color:#fff!important}
+.main-nav .btn-ship{background:#C51F32!important;border-color:#C51F32!important;color:#fff!important}
+footer{background:#0B2348!important;color:#d7e0eb!important;padding:54px 0 22px!important}
+footer .footer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px}
+footer .footer-col h4{color:#fff!important;font-size:.9rem;font-weight:800;letter-spacing:.04em;margin:0 0 18px}
+footer .footer-col ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:11px}
+footer .footer-col ul a{color:#cbd5e1!important;font-size:.86rem;text-decoration:none}
+footer .footer-col ul a:hover{color:#fff!important}
+footer .footer-col ul a i{display:none!important}
+footer .footer-contact{display:flex;flex-wrap:wrap;gap:10px 24px;padding:18px 0 24px;margin-top:28px;border-top:1px solid rgba(255,255,255,.14);color:#cbd5e1;font-size:.82rem}
+footer .footer-contact a{color:#e2e8f0!important;text-decoration:underline;text-underline-offset:3px}
+footer .footer-bottom{display:flex;justify-content:space-between;gap:16px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);color:#cbd5e1;font-size:.78rem}
+footer .footer-bottom a{color:#cbd5e1!important;margin-left:16px}
+@media(max-width:900px){.main-nav>.container{min-height:68px;gap:10px}.main-nav .logo img{width:clamp(148px,39vw,176px);max-height:52px}}
+@media(max-width:768px){.main-nav>.container{flex-wrap:nowrap}.main-nav .nav-links{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;width:min(88vw,360px)!important;height:100dvh!important;overflow-y:auto!important;z-index:2000!important;background:#fff!important;padding:18px 22px 26px!important;box-shadow:-18px 0 50px rgba(4,15,30,.22)!important;display:none;flex-direction:column!important;align-items:stretch!important}.main-nav .nav-links.open{display:flex!important}.main-nav .nav-links a{display:block;padding:13px 2px!important;border-bottom:1px solid #edf1f5!important;color:#24364b!important}.main-nav .menu-toggle{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}footer .footer-grid{grid-template-columns:1fr!important;gap:10px!important}footer .footer-col{border-bottom:1px solid rgba(255,255,255,.14);padding:0 0 10px}footer .footer-col h4{display:flex;align-items:center;justify-content:space-between;cursor:pointer;margin:0;padding:12px 24px 12px 0}footer .footer-col h4:after{content:'+';color:#C51F32;font-size:1.1rem;font-weight:500}footer .footer-col.expanded h4:after{content:'−'}footer .footer-col ul{display:none;padding:0 0 8px}footer .footer-col.expanded ul{display:flex}footer .footer-contact{flex-direction:column;gap:7px}footer .footer-bottom{flex-direction:column;text-align:center}footer .footer-bottom .legal{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}footer .footer-bottom a{margin:0 6px}}
+</style>
+<style id="velox-unified-shell">
+:root{--primary:#0B2348!important;--primary-dark:#071A36!important;--secondary:#C51F32!important;--secondary-dark:#A7192D!important}
+.top-bar{display:block;background:#0B2348!important;color:#e7edf5!important;border-bottom:1px solid rgba(255,255,255,.12)!important;padding:7px 0!important;font-size:12px!important}.top-bar .container{max-width:1280px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:nowrap}.top-bar-left,.top-bar-right{display:flex;align-items:center;gap:20px;flex-wrap:nowrap}.top-bar a{color:#e7edf5!important;text-decoration:none!important;white-space:nowrap}.top-bar-left a i{color:#e45a68!important;margin-right:6px}.top-bar .lang-select{background:#102b4d!important;color:#fff!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:4px!important;padding:5px 8px!important;font-size:11px!important}.top-bar .top-cta{background:#C51F32!important;color:#fff!important;padding:7px 12px!important;border-radius:4px!important;font-weight:750!important}
+.main-nav{position:sticky!important;top:0!important;z-index:1200!important;background:#fff!important;border-bottom:1px solid #e5eaf0!important;box-shadow:0 5px 22px rgba(16,39,68,.07)!important;padding:0!important}.main-nav>.container{min-height:78px!important;max-width:1280px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:22px!important}.main-nav .logo{display:flex!important;align-items:center!important;flex:0 0 auto!important;transform:none!important}.main-nav .logo img{width:190px!important;max-height:58px!important;object-fit:contain!important}.main-nav .nav-links{display:flex;align-items:center;justify-content:center;gap:clamp(12px,1.35vw,21px)!important;flex:1 1 auto;flex-wrap:nowrap!important}.main-nav .nav-links>a{color:#30445c!important;font-size:12px!important;font-weight:700!important;letter-spacing:.35px!important;text-transform:uppercase!important;white-space:nowrap;padding:8px 0!important;border:0!important}.main-nav .nav-links>a:hover,.main-nav .nav-links>a[aria-current=page]{color:#C51F32!important}.main-nav .nav-links>a[aria-current=page]:after{content:"";display:block;height:2px;background:#C51F32;margin-top:6px}.main-nav .nav-actions{display:flex!important;align-items:center!important;gap:9px!important;flex:0 0 auto!important}.main-nav .nav-actions .btn-track,.main-nav .nav-actions .btn-ship{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;padding:11px 14px!important;border:0!important;border-radius:5px!important;font-size:11px!important;font-weight:800!important;text-transform:uppercase!important;text-decoration:none!important;white-space:nowrap!important}.main-nav .nav-actions .btn-track{background:#0B2348!important;color:#fff!important}.main-nav .nav-actions .btn-ship{background:#C51F32!important;color:#fff!important}.main-nav .menu-toggle,.mobile-drawer-top,.mobile-only-nav-link,.mobile-nav-divider,.mobile-drawer-contact{display:none!important}.velox-menu-backdrop{display:none}
+footer{background:#0B2348!important;color:#d7e0eb!important;padding:54px 0 22px!important;border-top:0!important;margin-top:auto!important}footer>.container{max-width:1280px!important}footer .footer-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:38px!important}footer .footer-col h4{color:#fff!important;font-size:.9rem!important;font-weight:800!important;letter-spacing:.04em!important;margin:0 0 18px!important}footer .footer-col ul{list-style:none!important;padding:0!important;margin:0!important;display:flex!important;flex-direction:column!important;gap:11px!important}footer .footer-col ul li{margin:0!important;padding:0!important}footer .footer-col ul a{color:#cbd5e1!important;font-size:.86rem!important;text-decoration:none!important}footer .footer-contact{display:flex!important;flex-wrap:wrap!important;gap:10px 24px!important;padding:18px 0 24px!important;margin-top:28px!important;border-top:1px solid rgba(255,255,255,.14)!important;color:#cbd5e1!important;font-size:.82rem!important}footer .footer-contact a{color:#e2e8f0!important;text-decoration:underline!important}footer .footer-bottom{display:flex!important;justify-content:space-between!important;gap:16px!important;padding-top:18px!important;border-top:1px solid rgba(255,255,255,.14)!important;color:#cbd5e1!important;font-size:.78rem!important}footer .footer-bottom a{color:#cbd5e1!important;margin-left:16px}
+@media(max-width:1100px){.main-nav>.container{gap:12px!important}.main-nav .logo img{width:166px!important}.main-nav .nav-links{gap:10px!important}.main-nav .nav-links>a{font-size:10px!important}.main-nav .nav-actions .btn-track,.main-nav .nav-actions .btn-ship{padding:10px!important;font-size:10px!important}}
+@media(max-width:820px){.top-bar{display:none!important}.main-nav>.container{min-height:70px!important;gap:10px!important}.main-nav .logo img{width:clamp(148px,42vw,180px)!important;max-height:54px!important}.main-nav .nav-links{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;width:min(88vw,380px)!important;height:100dvh!important;max-height:100dvh!important;overflow-y:auto!important;z-index:2002!important;background:#fff!important;padding:18px 24px 28px!important;box-shadow:-18px 0 50px rgba(4,15,30,.2)!important;display:none!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important}.main-nav .nav-links.open{display:flex!important}.main-nav .nav-links>a{display:block!important;padding:13px 2px!important;border-bottom:1px solid #edf1f5!important;color:#24364b!important;font-size:13px!important}.main-nav .nav-links>a[aria-current=page]:after{display:none!important}.main-nav .mobile-drawer-top{display:flex!important;align-items:center!important;gap:10px!important;margin-bottom:18px!important;padding-bottom:16px!important;border-bottom:1px solid #e7edf3!important}.mobile-drawer-brand{display:block!important;margin-right:auto!important;font-weight:850!important;color:#0B2348!important;font-size:16px!important}.mobile-drawer-quote{display:inline-flex!important;background:#C51F32!important;color:#fff!important;padding:9px 11px!important;border-radius:4px!important;font-size:10px!important;font-weight:800!important}.mobile-drawer-close{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:36px!important;height:36px!important;border:0!important;background:#f1f4f8!important;color:#102744!important;font-size:25px!important}.main-nav .mobile-nav-divider{display:block!important;height:1px!important;background:#e7edf3!important;margin:12px 0!important}.main-nav .mobile-only-nav-link{display:block!important}.main-nav .mobile-drawer-contact{display:flex!important;flex-direction:column!important;gap:12px!important;margin-top:18px!important;padding-top:18px!important;border-top:1px solid #e7edf3!important;font-size:12px!important}.main-nav .mobile-drawer-contact a{color:#334155!important;border:0!important;padding:0!important}.main-nav .drawer-language-select{display:block!important;width:100%!important;padding:10px!important;border:1px solid #d8e0e9!important;border-radius:5px!important;background:#fff!important;color:#24364b!important}.main-nav .menu-toggle{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:42px!important;height:42px!important;border:1px solid #dce3eb!important;border-radius:5px!important;background:#fff!important;color:#0B2348!important;font-size:19px!important}.main-nav .nav-actions .btn-track{display:none!important}.main-nav .nav-actions .btn-ship{padding:10px 12px!important;font-size:10px!important}.velox-menu-backdrop{display:block;position:fixed;inset:0;background:rgba(5,17,32,.48);z-index:1100;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}body.menu-open .velox-menu-backdrop{opacity:1;visibility:visible}body.menu-open{overflow:hidden}footer{padding:34px 0 20px!important}footer .footer-grid{grid-template-columns:1fr!important;gap:8px!important}footer .footer-col h4{margin:0!important;padding:12px 0!important;border-bottom:1px solid rgba(255,255,255,.14)!important}footer .footer-contact{flex-direction:column!important;gap:8px!important}footer .footer-bottom{flex-direction:column!important;text-align:center!important}footer .footer-bottom .legal{display:flex!important;justify-content:center!important;flex-wrap:wrap!important;gap:8px!important}footer .footer-bottom a{margin:0 6px!important}}
+@media(prefers-reduced-motion:reduce){.main-nav *,.velox-menu-backdrop{transition:none!important}}</style>
+<style id="velox-footer-menu-final">
+/* One footer system across every Velox page */
+footer{background:#0B2348!important;color:#d7e0eb!important;padding:54px 0 22px!important;border-top:0!important;margin-top:auto!important}
+footer>.container{width:min(100% - 48px,1280px)!important;max-width:1280px!important;margin-inline:auto!important}
+footer .footer-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:42px!important;align-items:start!important;margin:0 0 34px!important}
+footer .footer-col{min-width:0!important;border:0!important;padding:0!important}
+footer .footer-col h4{display:block!important;position:relative!important;color:#fff!important;font-size:.78rem!important;font-weight:800!important;letter-spacing:.08em!important;text-transform:uppercase!important;margin:0 0 17px!important;padding:0 0 11px!important;border:0!important;cursor:default!important}
+footer .footer-col h4:after{content:""!important;position:absolute!important;left:0!important;bottom:0!important;width:28px!important;height:2px!important;background:#C51F32!important;border:0!important}
+footer .footer-col h4:before{content:none!important}
+footer .footer-col ul{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:8px!important;list-style:none!important;padding:0!important;margin:0!important}
+footer .footer-col ul li{display:block!important;width:100%!important;margin:0!important;padding:0!important}
+footer .footer-col ul a{display:block!important;width:fit-content!important;color:#cbd5e1!important;font-size:.86rem!important;line-height:1.65!important;text-decoration:none!important;transition:color .18s ease!important}
+footer .footer-col ul a:hover{color:#fff!important}
+footer .footer-contact{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:10px 24px!important;padding:20px 0 22px!important;margin:0!important;border-top:1px solid rgba(255,255,255,.15)!important;color:#cbd5e1!important;font-size:.82rem!important}
+footer .footer-contact strong{color:#fff!important;font-size:.9rem!important}
+footer .footer-contact a{color:#e2e8f0!important;text-decoration:none!important}
+footer .footer-contact a:hover{text-decoration:underline!important}
+footer .footer-bottom{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:16px!important;padding-top:17px!important;border-top:1px solid rgba(255,255,255,.15)!important;color:#aebdce!important;font-size:.76rem!important}
+footer .footer-bottom .copyright{color:#aebdce!important;font-size:.76rem!important}
+footer .footer-bottom .legal{display:flex!important;gap:18px!important;flex-wrap:wrap!important}
+footer .footer-bottom a{color:#cbd5e1!important;margin:0!important;text-decoration:none!important}
+@media(max-width:820px){
+footer{padding:34px 0 20px!important}
+footer>.container{width:min(100% - 36px,1280px)!important}
+footer .footer-grid{grid-template-columns:1fr!important;gap:0!important;margin-bottom:22px!important}
+footer .footer-col{border-bottom:1px solid rgba(255,255,255,.15)!important;padding:0 0 2px!important}
+footer .footer-col h4{display:flex!important;align-items:center!important;justify-content:space-between!important;margin:0!important;padding:15px 2px!important;cursor:pointer!important;width:100%!important;min-height:48px!important;text-align:left!important;line-height:1.35!important}
+footer .footer-col h4:after{display:none!important}
+footer .footer-col h4:before{content:"+"!important;display:block!important;color:#e45a68!important;font-size:1.2rem!important;font-weight:500!important;line-height:1!important;margin-left:auto!important}
+footer .footer-col.expanded h4:before{content:"−"!important}
+footer .footer-col ul{display:none!important;padding:0 2px 14px!important;gap:8px!important}
+footer .footer-col.expanded ul{display:flex!important}
+footer .footer-contact{flex-direction:column!important;align-items:flex-start!important;gap:8px!important;padding:17px 0!important}
+footer .footer-bottom{flex-direction:column!important;align-items:center!important;text-align:center!important;gap:12px!important}
+footer .footer-bottom .legal{justify-content:center!important;gap:14px!important}
+}
+@media(prefers-reduced-motion:reduce){footer *{transition:none!important}}
+
+        /* VELOX TRACKING EXPERIENCE — corporate visual refinement */
+        :root {
+            --primary: #C8102E; --primary-dark: #A50E26;
+            --secondary: #C8102E; --secondary-dark: #A50E26;
+            --dark: #101B2D; --dark-light: #18263B;
+            --gray-50: #F6F8FB; --gray-100: #EEF1F5; --gray-200: #E1E6ED;
+            --gray-400: #9AA5B4; --gray-600: #5D6878;
+            --shadow-lg: 0 18px 48px rgba(16,27,45,.10);
+        }
+        .tracking-hero {
+            padding: clamp(58px,7vw,88px) 20px clamp(54px,6vw,72px);
+            background: radial-gradient(ellipse at 82% 12%,rgba(200,16,46,.22),transparent 34%),linear-gradient(125deg,#101B2D 0%,#18263B 58%,#101B2D 100%);
+        }
+        .tracking-hero::before { background: radial-gradient(circle,rgba(200,16,46,.13) 0%,transparent 70%); }
+        .tracking-hero .badge { border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:#fff; }
+        .tracking-hero .badge i,.tracking-hero h1 .highlight { color:#F04455; }
+        .tracking-hero h1 { font-size:clamp(2.35rem,5vw,3.65rem);letter-spacing:-1.5px; }
+        .tracking-hero p { font-size:clamp(1rem,1.6vw,1.12rem);max-width:620px; }
+        .tracking-hero .track-widget {
+            max-width:720px;padding:8px;gap:8px;border-radius:14px;
+            background:#fff;border:1px solid rgba(255,255,255,.2);
+            box-shadow:0 22px 60px rgba(0,0,0,.28);
+        }
+        .tracking-hero .track-widget input { min-width:0;min-height:58px;padding:16px 20px;background:#fff;color:#101B2D; }
+        .tracking-hero .track-widget input:focus { outline:2px solid rgba(200,16,46,.25);box-shadow:0 0 0 4px rgba(200,16,46,.08); }
+        .tracking-hero .track-widget .btn-track {
+            min-width:142px;min-height:58px;border-radius:9px;background:#C8102E;
+            box-shadow:0 8px 18px rgba(200,16,46,.20);
+        }
+        .tracking-hero .track-widget .btn-track:hover { background:#A50E26; }
+        .tracking-result-section { padding:clamp(32px,5vw,60px) 0;background:#F6F8FB; }
+        .tracking-result-section .result-card {
+            max-width:1040px;margin:0 auto;border:1px solid #E1E6ED;border-radius:16px;
+            box-shadow:0 18px 48px rgba(16,27,45,.09);
+        }
+        .tracking-result-section .result-card .header {
+            padding:26px clamp(20px,4vw,36px);background:#101B2D;border-bottom:3px solid #C8102E;
+        }
+        .tracking-result-section .result-card .header .number { font-size:clamp(1.05rem,2.5vw,1.4rem);overflow-wrap:anywhere; }
+        .tracking-result-section .result-card .header .number i { color:#F04455; }
+        .tracking-result-section .result-card .header .status-badge {
+            background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2);padding:8px 14px;
+        }
+        .tracking-result-section .result-card .body { padding:clamp(20px,4vw,36px); }
+        .tracking-result-section .result-card .details-grid {
+            grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding:clamp(18px,3vw,26px);
+            border:1px solid #E7EBF0;background:#F8FAFC;
+        }
+        .tracking-result-section .result-card .details-grid .item label { color:#687487;font-size:.68rem;letter-spacing:.7px; }
+        .tracking-result-section .result-card .details-grid .item .value { color:#101B2D;font-size:.98rem;font-weight:700;overflow-wrap:anywhere; }
+        .tracking-result-section .result-card h4 { font-size:1.12rem;padding-bottom:14px;border-bottom:1px solid #E7EBF0; }
+        .tracking-timeline::after { background:#C8102E;box-shadow:0 0 8px rgba(200,16,46,.18); }
+        .timeline-item.is-complete::before { background:#C8102E;border-color:#C8102E;box-shadow:0 0 0 4px rgba(200,16,46,.08); }
+        .timeline-item.is-current::before { background:#fff;border-color:#C8102E;box-shadow:0 0 0 5px rgba(200,16,46,.12); }
+        .timeline-item .status { color:#101B2D;font-weight:750; }
+        .timeline-item .date { color:#687487;font-size:.8rem; }
+        .map-container { border-radius:12px;border-color:#E1E6ED;box-shadow:0 8px 24px rgba(16,27,45,.07); }
+        #trackingMap { height:clamp(260px,42vw,390px); }
+        .map-overlay { background:#F8FAFC;color:#536174; }
+        .map-overlay .status .dot { background:#C8102E; }
+        .tracking-faq { padding:clamp(52px,7vw,80px) 0;background:#fff; }
+        .tracking-faq .section-label { background:rgba(200,16,46,.08);color:#C8102E; }
+        .faq-item { border-radius:10px; }
+        .faq-item:hover { border-color:rgba(200,16,46,.45); }
+        .faq-question i { color:#C8102E; }
+        @media(max-width:640px) {
+            .tracking-hero { padding:54px 16px 46px; }
+            .tracking-hero .track-widget { display:flex;flex-direction:column;padding:8px;border-radius:12px; }
+            .tracking-hero .track-widget input,.tracking-hero .track-widget .btn-track { width:100%;min-height:54px; }
+            .tracking-hero .track-widget .btn-track { min-width:0; }
+            .tracking-result-section { padding:28px 0; }
+            .tracking-result-section .container { padding:0 14px; }
+            .tracking-result-section .result-card .header { align-items:flex-start;flex-direction:column;gap:12px;padding:22px 18px; }
+            .tracking-result-section .result-card .body { padding:18px; }
+            .tracking-result-section .result-card .details-grid { grid-template-columns:minmax(0,1fr);gap:16px;padding:18px; }
+            .tracking-timeline { padding-left:32px; }
+            .timeline-item { padding-left:18px; }
+            .map-overlay { align-items:flex-start;flex-direction:column; }
+        }
+        @media(prefers-reduced-motion:reduce) {
+            .tracking-hero *,.tracking-result-section *,.tracking-faq * {
+                animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;
+            }
+        }
+
+    
+        /* Final brand overrides for legacy important declarations */
+        .tracking-result-section .result-card .header .status-badge {
+            background: rgba(255,255,255,.12) !important;
+            color: #fff !important;
+            border: 1px solid rgba(255,255,255,.2) !important;
+            border-radius: 999px !important;
+        }
+        .tracking-result-section .result-card .header .number i,
+        .tracking-result-section .result-card .body h4 i,
+        .tracking-result-section .result-card .details-grid .item label i,
+        .tracking-result-section .timeline-item .status i,
+        .tracking-result-section .timeline-item .location i { color:#C8102E !important; }
+        .tracking-result-section .result-card .details-grid .item label { color:#687487 !important; }
+        .tracking-result-section .result-card .details-grid .item .value { color:#101B2D !important; }
+        .tracking-result-section .timeline-item.is-complete::before { background:#C8102E !important;border-color:#C8102E !important; }
+        .tracking-result-section .timeline-item.is-current::before { background:#fff !important;border-color:#C8102E !important; }
+        .loading-spinner .spinner { border-top-color:#C8102E !important; }
+
+    
+/* Clean, mobile-first shipment tracking results */
+.tracking-hero{
+  background:#fff!important;color:#102744!important;
+  padding:clamp(42px,6vw,68px) 18px!important;
+  border-bottom:1px solid #edf1f5;
+}
+.tracking-hero:before{display:none!important}
+.tracking-hero .badge{
+  background:#f5f7fa!important;border:1px solid #e5eaf0!important;
+  color:#53657a!important;backdrop-filter:none!important;
+}
+.tracking-hero .badge i{color:#c51f32!important}
+.tracking-hero h1{color:#0b2348!important;font-size:clamp(2rem,4.5vw,3.1rem)!important}
+.tracking-hero h1 .highlight{color:#c51f32!important}
+.tracking-hero p{color:#64748b!important;opacity:1!important}
+.tracking-hero .track-widget{
+  background:#fff!important;border:1px solid #e1e7ef!important;
+  box-shadow:0 12px 32px rgba(16,39,68,.08)!important;border-radius:12px!important;
+}
+.tracking-hero .track-widget input{background:#fff!important;color:#172b43!important}
+.tracking-hero .track-widget .btn-track{background:#c51f32!important;color:#fff!important;border-radius:8px!important}
+.tracking-result-section{background:#fff!important;padding:clamp(28px,5vw,54px) 0!important}
+.tracking-result-section>.container{max-width:1040px!important}
+.tracking-result-section .result-card{
+  max-width:100%!important;background:#fff!important;border:1px solid #e3e9f0!important;
+  border-radius:16px!important;overflow:hidden!important;
+  box-shadow:0 12px 34px rgba(16,39,68,.07)!important;
+}
+.tracking-result-section .result-card .header{
+  background:#fff!important;color:#102744!important;border:0!important;
+  border-bottom:1px solid #e8edf3!important;padding:25px clamp(18px,3vw,30px)!important;
+  align-items:center!important;
+}
+.tracking-result-section .result-card .header .number{
+  color:#102744!important;font-size:clamp(1.08rem,2.6vw,1.45rem)!important;
+  font-weight:800!important;gap:12px!important;
+}
+.tracking-result-section .result-card .header .number i{color:#c51f32!important;font-size:1.2em}
+.tracking-result-section .result-card .header .status-badge{
+  background:#fff5e8!important;color:#a94712!important;
+  border:1px solid #f1d7b8!important;border-radius:999px!important;
+  padding:9px 14px!important;font-size:.72rem!important;font-weight:800!important;
+}
+.tracking-result-section .result-card .body{padding:clamp(18px,3vw,30px)!important}
+.tracking-result-section .result-card .details-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:14px!important;padding:0!important;margin:0 0 30px!important;
+  background:transparent!important;border:0!important;
+}
+.tracking-result-section .result-card .details-grid .item{
+  min-height:105px!important;padding:17px 18px!important;
+  background:#f7f9fc!important;border:1px solid #e8edf3!important;
+  border-radius:12px!important;
+}
+.tracking-result-section .result-card .details-grid .item label{
+  color:#718096!important;font-size:.68rem!important;
+  letter-spacing:.65px!important;margin-bottom:8px!important;
+}
+.tracking-result-section .result-card .details-grid .item label i{
+  display:block!important;font-size:1rem!important;color:#c51f32!important;
+  margin:0 0 9px!important;
+}
+.tracking-result-section .result-card .details-grid .item .value{
+  color:#102744!important;font-size:.96rem!important;font-weight:750!important;
+}
+.tracking-result-section .result-card .body h4{
+  color:#102744!important;font-size:1.08rem!important;
+  margin:0 0 22px!important;padding:0 0 14px!important;
+  border-bottom:1px solid #e8edf3!important;
+}
+.tracking-timeline{max-width:780px!important;padding-left:38px!important;margin-top:4px!important}
+.tracking-timeline:before{background:#e6ebf1!important}
+.tracking-timeline:after{background:#c51f32!important}
+.timeline-item{padding:0 0 30px 22px!important}
+.timeline-item:before{
+  width:16px!important;height:16px!important;left:-34px!important;top:5px!important;
+  background:#c51f32!important;border:3px solid #c51f32!important;
+  box-shadow:0 0 0 4px rgba(197,31,50,.09)!important;
+}
+.timeline-item.is-pending:before{background:#fff!important;border-color:#cbd5e1!important;box-shadow:none!important}
+.timeline-item.is-current:before{background:#c51f32!important;border-color:#c51f32!important;box-shadow:0 0 0 5px rgba(197,31,50,.14)!important}
+.timeline-item .date{color:#8491a3!important;font-size:.76rem!important;margin-bottom:5px!important}
+.timeline-item .status{color:#102744!important;font-size:.98rem!important;font-weight:780!important;line-height:1.5!important}
+.timeline-item .status i,.timeline-item .location i{color:#c51f32!important}
+.timeline-item .location{color:#64748b!important;margin-top:5px!important;font-size:.84rem!important}
+.timeline-item .notes{color:#718096!important;font-style:normal!important;font-size:.83rem!important;margin-top:5px!important;line-height:1.6!important}
+.timeline-item.is-current{background:#fff9f9!important;border:1px solid #f5dadd!important;border-radius:12px!important;padding:14px 14px 18px 22px!important;margin:0 0 18px!important}
+.timeline-item.is-current:before{left:-34px!important;top:19px!important}
+.tracking-faq{background:#f8fafc!important;border-top:1px solid #e8edf3!important;padding:clamp(48px,6vw,76px) 0!important}
+.tracking-faq .section-title{color:#102744!important}
+.tracking-faq .section-title .highlight:after{background:#c51f32!important;height:3px!important}
+.faq-grid{margin-top:32px!important}
+.faq-item{border:1px solid #e5eaf0!important;border-radius:12px!important;box-shadow:0 5px 18px rgba(16,39,68,.035)!important}
+.faq-question{padding:18px 20px!important;color:#102744!important}
+.faq-answer{color:#64748b!important}
+@media(max-width:640px){
+ .tracking-hero{padding:40px 16px 38px!important}
+ .tracking-result-section>.container{padding:0 14px!important}
+ .tracking-result-section .result-card .header{align-items:flex-start!important;flex-direction:column!important;gap:12px!important;padding:20px 18px!important}
+ .tracking-result-section .result-card .body{padding:18px!important}
+ .tracking-result-section .result-card .details-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .tracking-result-section .result-card .details-grid .item{min-height:104px!important;padding:13px 12px!important}
+ .tracking-result-section .result-card .details-grid .item .value{font-size:.86rem!important}
+ .tracking-timeline{padding-left:31px!important}
+ .timeline-item{padding-left:18px!important}
+ .timeline-item.is-current{padding:13px 10px 16px 18px!important}
+}
+@media(max-width:360px){
+ .tracking-result-section .result-card .details-grid{grid-template-columns:1fr!important}
+}
+
+        /* Clear, responsive customer-facing shipment history. */
+        .tracking-result-section { padding: 42px 0 64px; background: #f7f8fa; }
+        .tracking-result-section .result-card { max-width: 980px; margin: 0 auto; border: 1px solid #e7eaf0; border-radius: 18px; box-shadow: 0 12px 34px rgba(10,20,40,.07); }
+        .tracking-result-section .result-card .header { background: #fff; color: #111827; border-bottom: 1px solid #edf0f4; padding: 24px 30px; }
+        .tracking-result-section .result-card .header .number { font-size: 1.18rem; color: #111827; overflow-wrap: anywhere; }
+        .tracking-result-section .result-card .header .number i { color: #C8102E; }
+        .tracking-result-section .result-card .header .status-badge { background: #fff1f2; color: #a50e26; border: 1px solid #fecdd3; padding: 7px 14px; border-radius: 999px; }
+        .tracking-result-section .result-card .body { padding: 28px 30px 32px; }
+        .tracking-result-section .result-card .details-grid { background: #fff; border: 1px solid #edf0f4; border-radius: 14px; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px 24px; padding: 20px; }
+        .tracking-result-section .result-card .details-grid .item label { color: #7b8494; font-size: .68rem; letter-spacing: .7px; }
+        .tracking-result-section .result-card .details-grid .item .value { color: #172033; font-size: .96rem; overflow-wrap: anywhere; }
+        .tracking-result-section .result-card .body h4 { font-size: 1.12rem; margin: 8px 0 18px !important; }
+        .tracking-timeline { margin: 0; padding: 4px 0 4px 38px; }
+        .timeline-item { padding: 0 0 28px 20px; }
+        .timeline-item .date { color: #7b8494; font-size: .78rem; font-weight: 600; margin-bottom: 5px; }
+        .timeline-item .status { font-size: .98rem; color: #172033; line-height: 1.45; }
+        .timeline-item .location { margin-top: 5px; color: #596579; font-size: .84rem; }
+        .timeline-item .notes { margin-top: 5px; color: #687386; font-style: normal; font-size: .84rem; line-height: 1.55; }
+        .timeline-item.is-current .status, .timeline-item.is-current .status i { color: #C8102E; }
+        .tracking-history-empty { display: flex; align-items: flex-start; gap: 14px; padding: 20px; border: 1px solid #edf0f4; border-radius: 14px; background: #fafbfc; color: #263247; }
+        .tracking-history-empty > i { color: #C8102E; font-size: 1.15rem; margin-top: 3px; }
+        .tracking-history-empty strong { display: block; margin-bottom: 4px; }
+        .tracking-history-empty p { color: #687386; font-size: .88rem; line-height: 1.55; margin: 0; }
+        @media (max-width: 640px) { .tracking-result-section { padding: 28px 0 44px; } .tracking-result-section .result-card .header { padding: 20px; align-items: flex-start; flex-direction: column; gap: 12px; } .tracking-result-section .result-card .header .number { font-size: 1rem; } .tracking-result-section .result-card .body { padding: 20px; } .tracking-result-section .result-card .details-grid { padding: 16px; gap: 16px 12px; } .tracking-timeline { padding-left: 30px; } .timeline-item { padding-left: 16px; } }
+
+        /* VELOX CUSTOMER TRACKING — open editorial layout */
+        .tracking-result-section { background:#f7f9fc !important; padding:clamp(32px,5vw,58px) 0 !important; }
+        .tracking-result-section > .container { max-width:1120px !important; }
+        .tracking-result-section .result-card {
+            max-width:none !important; width:100% !important; margin:0 !important;
+            background:transparent !important; border:0 !important; border-radius:0 !important;
+            box-shadow:none !important; overflow:visible !important;
+        }
+        .tracking-result-section .result-card > .header {
+            background:transparent !important; border:0 !important;
+            border-bottom:1px solid #dfe6ee !important; border-radius:0 !important;
+            box-shadow:none !important; padding:0 0 22px !important; margin:0 0 24px !important;
+            display:flex !important; flex-direction:row !important; align-items:center !important;
+            justify-content:space-between !important; gap:14px !important;
+        }
+        .tracking-result-section .result-card .header .number { color:#102744 !important; font-size:clamp(1.05rem,2.5vw,1.4rem) !important; }
+        .tracking-result-section .result-card .header .number i { color:#C51F32 !important; }
+        .tracking-result-section .result-card .header .status-badge {
+            background:#fff4e8 !important; color:#995018 !important; border:1px solid #efd5b6 !important;
+            border-radius:999px !important; padding:8px 13px !important; white-space:normal !important;
+        }
+        .tracking-result-section .result-card > .body { padding:0 !important; background:transparent !important; }
+        .tracking-result-section .shipment-route {
+            display:grid; grid-template-columns:minmax(0,1fr) minmax(90px,.55fr) minmax(0,1fr);
+            align-items:center; gap:18px; padding:26px clamp(18px,3vw,34px);
+            margin:0 0 24px; background:#fff; border:1px solid #e3e9f0;
+            border-radius:12px; box-shadow:0 8px 24px rgba(16,39,68,.045);
+        }
+        .tracking-result-section .route-point { min-width:0; display:flex; flex-direction:column; gap:7px; }
+        .tracking-result-section .route-kicker { color:#8491a3; font-size:.68rem; font-weight:800; letter-spacing:.1em; }
+        .tracking-result-section .route-point strong { color:#102744; font-size:clamp(1rem,2.3vw,1.35rem); font-weight:800; overflow-wrap:anywhere; }
+        .tracking-result-section .route-destination { text-align:right; }
+        .tracking-result-section .route-connector { display:flex; align-items:center; justify-content:center; gap:8px; color:#C51F32; }
+        .tracking-result-section .route-connector span { height:2px; flex:1; background:#d7dee8; }
+        .tracking-result-section .route-connector i { font-size:1rem; transform:rotate(0deg); }
+        .tracking-result-section .result-card .details-grid {
+            display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+            gap:0 28px !important; padding:0 0 25px !important; margin:0 0 28px !important;
+            background:transparent !important; border:0 !important; border-bottom:1px solid #dfe6ee !important;
+            border-radius:0 !important; box-shadow:none !important;
+        }
+        .tracking-result-section .result-card .details-grid .item {
+            min-height:0 !important; padding:12px 0 !important; background:transparent !important;
+            border:0 !important; border-radius:0 !important; box-shadow:none !important;
+        }
+        .tracking-result-section .result-card .details-grid .item label { color:#77869a !important; font-size:.68rem !important; font-weight:800 !important; letter-spacing:.08em !important; }
+        .tracking-result-section .result-card .details-grid .item label i { display:inline !important; margin:0 6px 0 0 !important; color:#C51F32 !important; }
+        .tracking-result-section .result-card .details-grid .item .value { color:#102744 !important; font-size:.98rem !important; font-weight:750 !important; }
+        .tracking-result-section .result-card .body h4 { color:#102744 !important; border:0 !important; padding:0 0 14px !important; margin:0 0 20px !important; border-bottom:1px solid #dfe6ee !important; }
+        .tracking-result-section .tracking-timeline { max-width:850px !important; }
+        .tracking-result-section .timeline-item.is-current { background:#fff !important; border:1px solid #f0d9dd !important; border-radius:10px !important; }
+        .tracking-result-section .tracking-history-empty { background:#fff !important; }
+        @media(max-width:640px) {
+            .tracking-result-section > .container { padding-left:18px !important; padding-right:18px !important; }
+            .tracking-result-section .result-card > .header { align-items:flex-start !important; flex-direction:column !important; }
+            .tracking-result-section .shipment-route { grid-template-columns:minmax(0,1fr); gap:12px; padding:20px; }
+            .tracking-result-section .route-destination { text-align:left; }
+            .tracking-result-section .route-connector { justify-content:flex-start; max-width:160px; padding-left:2px; }
+            .tracking-result-section .result-card .details-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:8px 18px !important; }
+        }
+        @media(max-width:380px) {
+            .tracking-result-section .result-card .details-grid { grid-template-columns:1fr !important; }
+        }
+
+    </style>
 </head>
 <body>
 
     <!-- TOP BAR -->
-    <div class="top-bar">
-        <div class="container">
-            <div class="top-bar-left">
-                <a href="tel:+15595083927"><i class="fas fa-phone-alt"></i> +1 (559) 508-3927</a>
-                <a href="mailto:support@velloxlogistics.com"><i class="fas fa-envelope"></i> support@velloxlogistics.com</a>
-                <a href="index.html"><i class="fas fa-map-pin"></i> Locations</a>
-                <a href="tracking.html"><i class="fas fa-truck"></i> Track & Trace</a>
-                <a href="index.html#contact"><i class="fas fa-file-contract"></i> Customs Help</a>
-            </div>
-            <div class="top-bar-right">
-                <select class="lang-select" id="langSelect">
-    <option value="en">EN — English</option>
-    <option value="de">DE — Deutsch</option>
-    <option value="fr">FR — Français</option>
-    <option value="ru">RU — Русский</option>
-    <option value="zh">中文 — Chinese</option>
-</select>
-                <a href="index.html#contact" class="top-cta"><i class="fas fa-bolt"></i> Quick Quote</a>
-                <a href="index.html#contact" class="top-phone"><i class="fas fa-headset"></i> 24/7 Support</a>
-            </div>
-        </div>
-    </div>
-
-    <!-- MAIN NAV -->
-    <header class="main-nav">
-        <div class="container">
-            <div class="logo" onclick="window.location.href='index.html'"><img src="./Vellox-Logistics-Logo.png" alt="Vellox Logistics"></div>
-            <nav class="nav-links" id="navLinks">
-                <a href="index.html">Home</a>
-                <a href="tracking.html">Tracking</a>
-                <a href="index.html#services">Services</a>
-                <a href="index.html#freight">Freight</a>
-                <a href="index.html#contact">Customs</a>
-                <a href="index.html#logistics">Logistics</a>
-                <a href="index.html#about">About</a>
-                <a href="index.html#contact">Contact</a>
-            </nav>
-            <div class="nav-actions">
-                <button class="btn-track" type="button" onclick="window.location.href='tracking.html'"><i class="fas fa-search"></i> Track</button>
-                <button class="btn-ship" type="button" onclick="window.location.href='index.html#contact'"><i class="fas fa-shipping-fast"></i> Ship</button>
-                <button class="menu-toggle" type="button" onclick="toggleMobileNav()" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
-            </div>
-        </div>
-    </header>
+    <div class="top-bar"><div class="container"><div class="top-bar-left"><a href="tel:+12025550186"><i class="fas fa-phone-alt"></i> +1 (202) 555-0186</a><a href="mailto:support@veloxlogist.com"><i class="fas fa-envelope"></i> support@veloxlogist.com</a></div><div class="top-bar-right"><select class="lang-select" id="langSelect" aria-label="Choose language"><option value="en">EN — English</option><option value="de">DE — Deutsch</option><option value="fr">FR — Français</option><option value="ru">RU — Русский</option><option value="zh">中文 — Chinese</option></select><a href="quick-quote.html" class="top-cta"><i class="fas fa-bolt"></i> Ship Now</a><a href="support.html" class="top-phone"><i class="fas fa-headset"></i> Support</a></div></div></div><header class="main-nav"><div class="container"><a class="logo" href="index.html" aria-label="Velox Logistics home"><img src="./Velox-Logistics-Logo.svg" alt="Velox Logistics"></a><nav class="nav-links" id="navLinks" aria-label="Main navigation"><div class="mobile-drawer-top"><a class="mobile-drawer-brand" href="index.html">Velox Logistics</a><a href="quick-quote.html" class="mobile-drawer-quote">Ship Now</a><button class="mobile-drawer-close" type="button" onclick="veloxToggleMenu(false)" aria-label="Close menu">×</button></div><a href="index.html">Home</a><a href="services.html">Services</a><a href="freight.html">Freight</a><a href="customs.html">Customs</a><a href="logistics.html">Logistics</a><a href="about.html">About</a><a href="support.html">Contact</a><div class="mobile-nav-divider"></div><a class="mobile-only-nav-link" href="locations.html">Locations</a><a class="mobile-only-nav-link" href="tracking.html">Track &amp; Trace</a><a class="mobile-only-nav-link" href="customs.html">Customs Help</a><div class="mobile-drawer-contact"><a href="tel:+12025550186">+1 (202) 555-0186</a><a href="mailto:support@veloxlogist.com">support@veloxlogist.com</a><select class="drawer-language-select" id="mobileLangSelect"><option value="en">EN — English</option><option value="de">DE — Deutsch</option><option value="fr">FR — Français</option><option value="ru">RU — Русский</option><option value="zh">中文 — Chinese</option></select></div></nav><div class="nav-actions"><a class="btn-track" href="tracking.html"><i class="fas fa-search"></i> Track</a><a class="btn-ship" href="ship.html"><i class="fas fa-bolt"></i> Ship Now</a><button class="menu-toggle" type="button" onclick="veloxToggleMenu()" aria-label="Open menu" aria-expanded="false"><i class="fas fa-bars"></i></button></div></div></header><div class="velox-menu-backdrop" onclick="veloxToggleMenu(false)"></div><script>
+function veloxToggleMenu(force){
+ const nav=document.getElementById("navLinks");
+ const button=document.querySelector(".menu-toggle");
+ if(!nav)return;
+ const open=typeof force==="boolean"?force:!nav.classList.contains("open");
+ nav.classList.toggle("open",open);
+ document.body.classList.toggle("menu-open",open);
+ if(button){button.setAttribute("aria-expanded",String(open));button.setAttribute("aria-label",open?"Close menu":"Open menu");const icon=button.querySelector("i");if(icon)icon.className=open?"fas fa-times":"fas fa-bars";}
+}
+document.addEventListener("click",function(event){
+ const footerHeading=event.target.closest("footer .footer-col h4");
+ if(footerHeading){
+  if(window.matchMedia("(max-width: 820px)").matches){
+   const column=footerHeading.closest(".footer-col");
+   const expanded=column.classList.toggle("expanded");
+   footerHeading.setAttribute("aria-expanded",String(expanded));
+  }
+  return;
+ }
+ if(event.target.closest("#navLinks a")){veloxToggleMenu(false);}
+});
+document.addEventListener("keydown",function(event){
+ if(event.key==="Escape"){veloxToggleMenu(false);}
+ const heading=event.target.closest&&event.target.closest("footer .footer-col h4");
+ if(heading&&(event.key==="Enter"||event.key===" ")){
+  event.preventDefault();
+  if(window.matchMedia("(max-width: 820px)").matches){heading.click();}
+ }
+});
+document.addEventListener("DOMContentLoaded",function(){
+ document.querySelectorAll("footer .footer-col h4").forEach(function(heading){
+  const interactive=window.matchMedia("(max-width: 820px)").matches;
+  if(interactive){heading.setAttribute("role","button");heading.setAttribute("tabindex","0");}
+  else{heading.removeAttribute("role");heading.removeAttribute("tabindex");}
+  heading.setAttribute("aria-expanded",String(heading.parentElement.classList.contains("expanded")));
+ });
+ document.querySelectorAll("#navLinks a").forEach(function(link){link.addEventListener("click",function(){veloxToggleMenu(false);});});
+});
+</script>
 
     <!-- TRACKING HERO -->
     <section class="tracking-hero">
         <div class="container">
-            <div class="badge"><i class="fas fa-satellite-dish"></i> <span data-i18n="tracking_hero_badge">REAL-TIME TRACKING</span></div>
+            <div class="badge"><i class="fas fa-satellite-dish"></i> <span data-i18n="tracking_hero_badge">SHIPMENT TRACKING</span></div>
             <h1><span data-i18n="tracking_hero_title_1">Track Your</span> <span class="highlight" data-i18n="tracking_hero_title_2">Shipment</span></h1>
-            <p data-i18n="tracking_hero_desc">Enter your Vellox tracking number to see real-time updates, delivery status, and live map tracking.</p>
+            <p data-i18n="tracking_hero_desc">Enter your Velox tracking number to view the latest shipment status and recorded tracking updates.</p>
 
             <div class="track-widget">
                 <input type="text" id="trackInput" placeholder="Enter tracking number (e.g. VX123456)" />
@@ -1803,10 +2191,10 @@
         </div>
     </section>
 
-    <!-- VELLOX DATABASE LOADING ANIMATION -->
+    <!-- VELOX DATABASE LOADING ANIMATION -->
 <div id="loadingSpinner" class="loading-spinner" role="status" aria-live="polite">
     <div class="spinner"></div>
-    <p data-i18n="loading_text">Searching database...</p>
+    <p data-i18n="loading_text">Searching shipment records...</p>
 </div>
 <!-- TRACKING RESULT SECTION -->
     <section class="tracking-result-section" id="trackingResultSection" style="display: none;">
@@ -1824,7 +2212,7 @@
                 <span class="highlight" data-i18n="tracking_faq_title_2">Asked</span>
                 <span data-i18n="tracking_faq_title_3">Questions</span>
             </h2>
-            <p class="section-subtitle" data-i18n="tracking_faq_sub">Find answers to the most common questions about tracking your shipments with Vellox.</p>
+            <p class="section-subtitle" data-i18n="tracking_faq_sub">Find answers to the most common questions about tracking your shipments with Velox.</p>
 
             <div class="faq-grid">
                 <div class="faq-item">
@@ -1833,7 +2221,7 @@
                         <i class="fas fa-chevron-down"></i>
                     </div>
                     <div class="faq-answer" data-i18n="tracking_faq_1_a">
-                        Simply enter your tracking number in the search box above and click Track. You'll see real-time updates including the current location, status, and estimated delivery date.
+                        Simply enter your tracking number in the search box above and click Track. You'll see the latest tracking updates recorded for your shipment, including available dates, locations and status information.
                     </div>
                 </div>
                 <div class="faq-item">
@@ -1842,7 +2230,7 @@
                         <i class="fas fa-chevron-down"></i>
                     </div>
                     <div class="faq-answer" data-i18n="tracking_faq_2_a">
-                        Vellox tracking numbers typically start with 'VX' followed by 6 digits (e.g., VX123456). You'll find it on your shipping confirmation email or receipt.
+                        Your tracking number is provided with your shipment confirmation or receipt. Enter it exactly as shown, including any letters and numbers.
                     </div>
                 </div>
                 <div class="faq-item">
@@ -1860,94 +2248,63 @@
                         <i class="fas fa-chevron-down"></i>
                     </div>
                     <div class="faq-answer" data-i18n="tracking_faq_4_a">
-                        Yes, you can track up to 10 shipments simultaneously by entering multiple tracking numbers separated by commas in the search box.
+                        Search each shipment separately using its individual tracking number.
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- STATS BANNER -->
-    <section class="tracking-stats">
-        <div class="container">
-            <span class="section-label" style="background:rgba(255,204,0,0.12); color:var(--secondary);" data-i18n="tracking_stats_label">OUR TRACKING PERFORMANCE</span>
-            <h2 class="section-title" style="color:white;">
-                <span data-i18n="tracking_stats_title_1">Built for</span>
-                <span style="color:var(--secondary);" data-i18n="tracking_stats_title_2">Transparency</span>
-            </h2>
-            <div class="stats-grid">
-                <div class="stat-item">
-                    <span class="number">99.8%</span>
-                    <span class="label" data-i18n="tracking_stat_1">Tracking Accuracy</span>
-                </div>
-                <div class="stat-item">
-                    <span class="number">24/7</span>
-                    <span class="label" data-i18n="tracking_stat_2">Live Updates</span>
-                </div>
-                <div class="stat-item">
-                    <span class="number">220+</span>
-                    <span class="label" data-i18n="tracking_stat_3">Countries Covered</span>
-                </div>
-                <div class="stat-item">
-                    <span class="number">10M+</span>
-                    <span class="label" data-i18n="tracking_stat_4">Shipments Tracked</span>
-                </div>
-            </div>
+    <!-- TRACKING INFORMATION -->
+    <section class="tracking-stats" style="background:#f8fafc;color:#102744;padding:34px 20px;border-top:1px solid #e8edf3;">
+        <div class="container" style="max-width:920px;text-align:center;">
+            <h2 style="color:#102744;font-size:1.25rem;font-weight:800;margin-bottom:8px;">Shipment information, clearly presented</h2>
+            <p style="color:#64748b;max-width:700px;margin:0 auto;line-height:1.7;">Tracking details are displayed as shipment updates are recorded in our system. The availability and timing of updates depend on the information received for each shipment.</p>
         </div>
     </section>
 
     <!-- FOOTER -->
-    <footer>
+    <!-- VELOX STANDARD FOOTER — matched to homepage -->
+<footer>
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-col">
-                    <h4><i class="fas fa-box" style="color:var(--secondary);"></i> Vellox Logistics</h4>
-                    <p data-i18n="footer_desc">Global express and freight solutions built on reliability, speed, and a commitment to sustainable supply chains. Connecting businesses worldwide since 2005.</p>
-                    <div class="footer-social">
-                        <a href="#"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-youtube"></i></a>
-                    </div>
-                </div>
-                <div class="footer-col">
-                    <h4 data-i18n="footer_quick">Quick Links</h4>
+                    <h4>Quick Links</h4>
                     <ul>
-                        <li><a href="tracking.html"><i class="fas fa-search"></i> <span data-i18n="nav_track">Track a Shipment</span></a></li>
-                        <li><a href="index.html#contact"><i class="fas fa-shipping-fast"></i> <span data-i18n="nav_quote">Get a Quote</span></a></li>
-                        <li><a href="index.html#about"><i class="fas fa-info-circle"></i> <span data-i18n="nav_about">About Us</span></a></li>
-                        <li><a href="index.html#services"><i class="fas fa-cogs"></i> <span data-i18n="nav_services">Services</span></a></li>
+                        <li><a href="tracking.html">Track a Shipment</a></li>
+                        <li><a href="ship.html">Book a Shipment</a></li>
+                        
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="freight.html">Freight</a></li>
+                        <li><a href="customs.html">Customs</a></li>
+                        <li><a href="logistics.html">Logistics</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
-                    <h4 data-i18n="footer_support">Customer Service</h4>
+                    <h4>Customer Service</h4>
                     <ul>
-                        <li><a href="index.html#contact"><i class="fas fa-headset"></i> <span data-i18n="contact">Contact Us</span></a></li>
-                        <li><a href="#"><i class="fas fa-question-circle"></i> <span data-i18n="help_center">Help Center</span></a></li>
-                        <li><a href="#"><i class="fas fa-undo"></i> <span data-i18n="claims">Claims & Returns</span></a></li>
-                        <li><a href="#"><i class="fas fa-ticket-alt"></i> <span data-i18n="ticket">Submit a Ticket</span></a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="help-center.html">Help Center</a></li>
+                        <li><a href="claims.html">Claims &amp; Returns</a></li>
+                        <li><a href="get-label.html">Packaging &amp; Supplies</a></li>
+                        <li><a href="customer-service.html#feedback-card">Feedback</a></li>
+                        <li><a href="support.html">Submit a Ticket</a></li>
+                        <li><a href="informed-delivery.html">Delivery Alerts</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
-                    <h4 data-i18n="footer_company">Company</h4>
+                    <h4>Company</h4>
                     <ul>
-                        <li><a href="index.html#about"><i class="fas fa-building"></i> <span data-i18n="about_us">About Vellox</span></a></li>
-                        <li><a href="#"><i class="fas fa-bullhorn"></i> <span data-i18n="newsroom">Newsroom</span></a></li>
-                        <li><a href="#"><i class="fas fa-users"></i> <span data-i18n="careers">Careers</span></a></li>
-                        <li><a href="#"><i class="fas fa-shield-alt"></i> <span data-i18n="privacy">Privacy Policy</span></a></li>
+                        <li><a href="about.html">About Velox</a></li>
+                        <li><a href="newsroom.html">Newsroom</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                        <li><a href="privacy-policy.html" aria-label="Privacy Policy">Privacy Policy</a></li>
+                        <li><a href="terms.html" aria-label="Terms of Use">Terms of Use</a></li>
                     </ul>
                 </div>
             </div>
-            <div class="footer-bottom">
-                <div class="copyright"><i class="fas fa-copyright"></i> 2026 Vellox Logistics  <span data-i18n="copyright">All rights reserved.</span></div>
-                <div class="legal">
-                    <a href="#" data-i18n="privacy">Privacy</a>
-                    <a href="#" data-i18n="terms">Terms</a>
-                    <a href="#" data-i18n="cookies">Cookies</a>
-                    <a href="#" data-i18n="accessibility">Accessibility</a>
-                </div>
-            </div>
+            <div class="footer-contact"><strong>Velox Logistics</strong><span>6300 Etzel Ave, Saint Louis, MO 63133, USA</span><a href="tel:+12025550186">+1 (202) 555-0186</a><a href="mailto:support@veloxlogist.com">support@veloxlogist.com</a></div>
+            <div class="footer-bottom"><div class="copyright"><i class="fas fa-copyright"></i> 2026 Velox Logistics — All rights reserved.</div><div class="legal"><a href="privacy-policy.html">Privacy</a><a href="terms.html">Terms</a><a href="privacy-policy.html#cookies">Cookies</a><a href="accessibility.html">Accessibility</a></div></div>
         </div>
     </footer>
 
@@ -1956,41 +2313,36 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
-        const VELLOX_SUPABASE_URL = "https://msuoujruonzugtojukkq.supabase.co";
-        const VELLOX_SUPABASE_KEY = "sb_publishable_j9OUqblgfdmKN2PKYt1aUw_CUDauQJm";
-        const veloxSupabase = window.supabase.createClient(
-            VELLOX_SUPABASE_URL,
-            VELLOX_SUPABASE_KEY
+        const VELOX_SUPABASE_URL = "https://msuoujruonzugtojukkq.supabase.co";
+        const VELOX_SUPABASE_KEY = "sb_publishable_j9OUqblgfdmKN2PKYt1aUw_CUDauQJm";
+        window.veloxSupabase = window.supabase.createClient(
+            VELOX_SUPABASE_URL,
+            VELOX_SUPABASE_KEY
         );
-        function toggleMobileNav() {
-            const links = document.getElementById('navLinks');
-            links.classList.toggle('open');
-            const icon = document.querySelector('.menu-toggle i');
-            icon.className = links.classList.contains('open') ? 'fas fa-times' : 'fas fa-bars';
-        }
+        function toggleMobileNav(){veloxToggleMenu();}
 
         // ============================================================
         // TRANSLATIONS
         // ============================================================
         const translations = {
     en: {
-        tracking_hero_badge: "REAL-TIME TRACKING",
+        tracking_hero_badge: "SHIPMENT TRACKING",
         tracking_hero_title_1: "Track Your",
         tracking_hero_title_2: "Shipment",
-        tracking_hero_desc: "Enter your Vellox tracking number to see real-time updates, delivery status, and live map tracking.",
+        tracking_hero_desc: "Enter your Velox tracking number to view the latest shipment status and recorded tracking updates.",
         tracking_faq_label: "FAQs",
         tracking_faq_title_1: "Frequently",
         tracking_faq_title_2: "Asked",
         tracking_faq_title_3: "Questions",
-        tracking_faq_sub: "Find answers to the most common questions about tracking your shipments with Vellox.",
+        tracking_faq_sub: "Find answers to the most common questions about tracking your shipments with Velox.",
         tracking_faq_1_q: "How do I track my package?",
-        tracking_faq_1_a: "Simply enter your tracking number in the search box above and click Track. You'll see real-time updates including the current location, status, and estimated delivery date.",
+        tracking_faq_1_a: "Enter your tracking number above and select Track. The page will show the latest shipment updates recorded in our system, including available dates, locations and status information.",
         tracking_faq_2_q: "What does a tracking number look like?",
-        tracking_faq_2_a: "Vellox tracking numbers typically start with 'VX' followed by 6 digits (e.g., VX123456). You'll find it on your shipping confirmation email or receipt.",
+        tracking_faq_2_a: "Your tracking number is provided with your shipment confirmation or receipt. Enter it exactly as shown, including any letters and numbers.",
         tracking_faq_3_q: "Why is my tracking number not working?",
         tracking_faq_3_a: "If your tracking number isn't recognized, it may not have been scanned into our system yet. Please wait 24-48 hours after shipping and try again. If the issue persists, contact our support team.",
         tracking_faq_4_q: "Can I track multiple shipments at once?",
-        tracking_faq_4_a: "Yes, you can track up to 10 shipments simultaneously by entering multiple tracking numbers separated by commas in the search box.",
+        tracking_faq_4_a: "Search each shipment separately using its individual tracking number.",
         tracking_stats_label: "OUR TRACKING PERFORMANCE",
         tracking_stats_title_1: "Built for",
         tracking_stats_title_2: "Transparency",
@@ -1998,7 +2350,7 @@
         tracking_stat_2: "Live Updates",
         tracking_stat_3: "Countries Covered",
         tracking_stat_4: "Shipments Tracked",
-        footer_desc: "Global express and freight solutions built on reliability, speed, and a commitment to sustainable supply chains. Connecting businesses worldwide since 2005.",
+        footer_desc: "Global express and freight solutions built on reliability, speed, and a commitment to sustainable supply chains. Supporting businesses with international logistics solutions.",
         footer_quick: "Quick Links",
         footer_support: "Customer Service",
         footer_company: "Company",
@@ -2010,7 +2362,7 @@
         help_center: "Help Center",
         claims: "Claims & Returns",
         ticket: "Submit a Ticket",
-        about_us: "About Vellox",
+        about_us: "About Velox",
         newsroom: "Newsroom",
         careers: "Careers",
         privacy: "Privacy Policy",
@@ -2023,20 +2375,20 @@
         tracking_hero_badge: "SENDUNGSVERFOLGUNG IN ECHTZEIT",
         tracking_hero_title_1: "Verfolgen Sie Ihre",
         tracking_hero_title_2: "Sendung",
-        tracking_hero_desc: "Geben Sie Ihre Vellox-Sendungsnummer ein, um Echtzeit-Updates, den Lieferstatus und die Live-Kartenverfolgung zu sehen.",
+        tracking_hero_desc: "Geben Sie Ihre Velox-Sendungsnummer ein, um Echtzeit-Updates, den Lieferstatus und die Live-Kartenverfolgung zu sehen.",
         tracking_faq_label: "HÄUFIGE FRAGEN",
         tracking_faq_title_1: "Häufig",
         tracking_faq_title_2: "Gestellte",
         tracking_faq_title_3: "Fragen",
-        tracking_faq_sub: "Hier finden Sie Antworten auf häufige Fragen zur Sendungsverfolgung mit Vellox.",
+        tracking_faq_sub: "Hier finden Sie Antworten auf häufige Fragen zur Sendungsverfolgung mit Velox.",
         tracking_faq_1_q: "Wie kann ich mein Paket verfolgen?",
-        tracking_faq_1_a: "Geben Sie einfach Ihre Sendungsnummer in das Suchfeld oben ein und klicken Sie auf Verfolgen. Sie sehen Echtzeit-Updates zum aktuellen Standort, Status und voraussichtlichen Lieferdatum.",
+        tracking_faq_1_a: "Enter your tracking number above and select Track. The page will show the latest shipment updates recorded in our system, including available dates, locations and status information.",
         tracking_faq_2_q: "Wie sieht eine Sendungsnummer aus?",
-        tracking_faq_2_a: "Vellox-Sendungsnummern beginnen normalerweise mit 'VX', gefolgt von 6 Ziffern (z. B. VX123456). Sie finden die Nummer in Ihrer Versandbestätigung oder auf Ihrem Beleg.",
+        tracking_faq_2_a: "Your tracking number is provided with your shipment confirmation or receipt. Enter it exactly as shown, including any letters and numbers.",
         tracking_faq_3_q: "Warum funktioniert meine Sendungsnummer nicht?",
         tracking_faq_3_a: "Wenn Ihre Sendungsnummer nicht erkannt wird, wurde sie möglicherweise noch nicht in unserem System erfasst. Bitte warten Sie nach dem Versand 24 bis 48 Stunden und versuchen Sie es erneut. Wenn das Problem weiterhin besteht, wenden Sie sich an unseren Kundenservice.",
         tracking_faq_4_q: "Kann ich mehrere Sendungen gleichzeitig verfolgen?",
-        tracking_faq_4_a: "Ja, Sie können bis zu 10 Sendungen gleichzeitig verfolgen, indem Sie mehrere durch Kommas getrennte Sendungsnummern in das Suchfeld eingeben.",
+        tracking_faq_4_a: "Search each shipment separately using its individual tracking number.",
         tracking_stats_label: "UNSERE LEISTUNG BEI DER SENDUNGSVERFOLGUNG",
         tracking_stats_title_1: "Entwickelt für",
         tracking_stats_title_2: "Transparenz",
@@ -2056,7 +2408,7 @@
         help_center: "Hilfezentrum",
         claims: "Reklamationen und Rücksendungen",
         ticket: "Anfrage einreichen",
-        about_us: "Über Vellox",
+        about_us: "Über Velox",
         newsroom: "Pressebereich",
         careers: "Karriere",
         privacy: "Datenschutzerklärung",
@@ -2069,20 +2421,20 @@
         tracking_hero_badge: "SUIVI EN TEMPS RÉEL",
         tracking_hero_title_1: "Suivez votre",
         tracking_hero_title_2: "Expédition",
-        tracking_hero_desc: "Saisissez votre numéro de suivi Vellox pour consulter les mises à jour en temps réel, le statut de livraison et le suivi sur carte.",
+        tracking_hero_desc: "Saisissez votre numéro de suivi Velox pour consulter les mises à jour en temps réel, le statut de livraison et le suivi sur carte.",
         tracking_faq_label: "FAQ",
         tracking_faq_title_1: "Questions",
         tracking_faq_title_2: "Fréquemment",
         tracking_faq_title_3: "Posées",
-        tracking_faq_sub: "Trouvez les réponses aux questions les plus fréquentes sur le suivi de vos expéditions avec Vellox.",
+        tracking_faq_sub: "Trouvez les réponses aux questions les plus fréquentes sur le suivi de vos expéditions avec Velox.",
         tracking_faq_1_q: "Comment suivre mon colis ?",
-        tracking_faq_1_a: "Saisissez simplement votre numéro de suivi dans le champ de recherche ci-dessus et cliquez sur Suivre. Vous verrez les mises à jour en temps réel, notamment la position actuelle, le statut et la date de livraison estimée.",
+        tracking_faq_1_a: "Enter your tracking number above and select Track. The page will show the latest shipment updates recorded in our system, including available dates, locations and status information.",
         tracking_faq_2_q: "À quoi ressemble un numéro de suivi ?",
-        tracking_faq_2_a: "Les numéros de suivi Vellox commencent généralement par « VX », suivi de 6 chiffres (par exemple : VX123456). Vous trouverez ce numéro dans votre e-mail de confirmation d'expédition ou sur votre reçu.",
+        tracking_faq_2_a: "Your tracking number is provided with your shipment confirmation or receipt. Enter it exactly as shown, including any letters and numbers.",
         tracking_faq_3_q: "Pourquoi mon numéro de suivi ne fonctionne-t-il pas ?",
         tracking_faq_3_a: "Si votre numéro de suivi n'est pas reconnu, il n'a peut-être pas encore été enregistré dans notre système. Veuillez attendre 24 à 48 heures après l'expédition, puis réessayer. Si le problème persiste, contactez notre service client.",
         tracking_faq_4_q: "Puis-je suivre plusieurs expéditions à la fois ?",
-        tracking_faq_4_a: "Oui, vous pouvez suivre jusqu'à 10 expéditions simultanément en saisissant plusieurs numéros de suivi séparés par des virgules dans le champ de recherche.",
+        tracking_faq_4_a: "Search each shipment separately using its individual tracking number.",
         tracking_stats_label: "NOS PERFORMANCES DE SUIVI",
         tracking_stats_title_1: "Conçu pour",
         tracking_stats_title_2: "la transparence",
@@ -2102,7 +2454,7 @@
         help_center: "Centre d'aide",
         claims: "Réclamations et retours",
         ticket: "Soumettre une demande",
-        about_us: "À propos de Vellox",
+        about_us: "À propos de Velox",
         newsroom: "Actualités",
         careers: "Carrières",
         privacy: "Politique de confidentialité",
@@ -2115,20 +2467,20 @@
         tracking_hero_badge: "ОТСЛЕЖИВАНИЕ В РЕАЛЬНОМ ВРЕМЕНИ",
         tracking_hero_title_1: "Отследите свою",
         tracking_hero_title_2: "Посылку",
-        tracking_hero_desc: "Введите номер отслеживания Vellox, чтобы увидеть обновления в реальном времени, статус доставки и местоположение на карте.",
+        tracking_hero_desc: "Введите номер отслеживания Velox, чтобы увидеть обновления в реальном времени, статус доставки и местоположение на карте.",
         tracking_faq_label: "ЧАСТЫЕ ВОПРОСЫ",
         tracking_faq_title_1: "Часто",
         tracking_faq_title_2: "Задаваемые",
         tracking_faq_title_3: "Вопросы",
-        tracking_faq_sub: "Найдите ответы на самые распространённые вопросы об отслеживании отправлений Vellox.",
+        tracking_faq_sub: "Найдите ответы на самые распространённые вопросы об отслеживании отправлений Velox.",
         tracking_faq_1_q: "Как отследить мою посылку?",
-        tracking_faq_1_a: "Введите номер отслеживания в поле поиска выше и нажмите «Отследить». Вы увидите обновления в реальном времени, включая текущее местоположение, статус и предполагаемую дату доставки.",
+        tracking_faq_1_a: "Enter your tracking number above and select Track. The page will show the latest shipment updates recorded in our system, including available dates, locations and status information.",
         tracking_faq_2_q: "Как выглядит номер отслеживания?",
-        tracking_faq_2_a: "Номера отслеживания Vellox обычно начинаются с «VX», за которым следуют 6 цифр (например, VX123456). Номер указан в письме с подтверждением отправки или в квитанции.",
+        tracking_faq_2_a: "Your tracking number is provided with your shipment confirmation or receipt. Enter it exactly as shown, including any letters and numbers.",
         tracking_faq_3_q: "Почему мой номер отслеживания не работает?",
         tracking_faq_3_a: "Если номер не распознаётся, возможно, отправление ещё не было зарегистрировано в нашей системе. Подождите 24–48 часов после отправки и попробуйте снова. Если проблема сохраняется, свяжитесь со службой поддержки.",
         tracking_faq_4_q: "Можно ли отслеживать несколько отправлений одновременно?",
-        tracking_faq_4_a: "Да, вы можете одновременно отслеживать до 10 отправлений, введя несколько номеров через запятую в поле поиска.",
+        tracking_faq_4_a: "Search each shipment separately using its individual tracking number.",
         tracking_stats_label: "ПОКАЗАТЕЛИ НАШЕГО ОТСЛЕЖИВАНИЯ",
         tracking_stats_title_1: "Создано для",
         tracking_stats_title_2: "Прозрачности",
@@ -2148,7 +2500,7 @@
         help_center: "Центр помощи",
         claims: "Претензии и возвраты",
         ticket: "Отправить запрос",
-        about_us: "О компании Vellox",
+        about_us: "О компании Velox",
         newsroom: "Новости",
         careers: "Карьера",
         privacy: "Политика конфиденциальности",
@@ -2161,20 +2513,20 @@
         tracking_hero_badge: "实时物流追踪",
         tracking_hero_title_1: "追踪您的",
         tracking_hero_title_2: "货件",
-        tracking_hero_desc: "输入您的 Vellox 运单号，即可查看实时更新、配送状态和地图追踪信息。",
+        tracking_hero_desc: "输入您的 Velox 运单号，即可查看实时更新、配送状态和地图追踪信息。",
         tracking_faq_label: "常见问题",
         tracking_faq_title_1: "常见",
         tracking_faq_title_2: "问题",
         tracking_faq_title_3: "解答",
-        tracking_faq_sub: "了解有关使用 Vellox 追踪货件的常见问题及解答。",
+        tracking_faq_sub: "了解有关使用 Velox 追踪货件的常见问题及解答。",
         tracking_faq_1_q: "如何追踪我的包裹？",
-        tracking_faq_1_a: "只需在上方搜索框中输入您的运单号，然后点击“追踪”。您将看到实时更新，包括当前位置、运输状态和预计送达日期。",
+        tracking_faq_1_a: "Enter your tracking number above and select Track. The page will show the latest shipment updates recorded in our system, including available dates, locations and status information.",
         tracking_faq_2_q: "运单号是什么样的？",
-        tracking_faq_2_a: "Vellox 运单号通常以“VX”开头，后面跟着 6 位数字（例如：VX123456）。您可以在发货确认邮件或收据上找到运单号。",
+        tracking_faq_2_a: "Your tracking number is provided with your shipment confirmation or receipt. Enter it exactly as shown, including any letters and numbers.",
         tracking_faq_3_q: "为什么我的运单号无法使用？",
         tracking_faq_3_a: "如果系统无法识别您的运单号，可能是货件尚未录入我们的系统。请在发货后等待 24 至 48 小时再试。如果问题仍然存在，请联系我们的客服团队。",
         tracking_faq_4_q: "我可以同时追踪多个货件吗？",
-        tracking_faq_4_a: "可以，您最多可以同时追踪 10 个货件，只需在搜索框中输入多个运单号，并用逗号分隔即可。",
+        tracking_faq_4_a: "Search each shipment separately using its individual tracking number.",
         tracking_stats_label: "我们的追踪服务表现",
         tracking_stats_title_1: "为",
         tracking_stats_title_2: "透明度而打造",
@@ -2194,7 +2546,7 @@
         help_center: "帮助中心",
         claims: "索赔与退货",
         ticket: "提交工单",
-        about_us: "关于 Vellox",
+        about_us: "关于 Velox",
         newsroom: "新闻中心",
         careers: "职业机会",
         privacy: "隐私政策",
@@ -2250,7 +2602,9 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
 
         function formatShipmentEvent(eventText) {
             const text = String(eventText || '').trim();
-            const match = text.match(/status_changed_from_[a-z_]+_to_([a-z_]+)/i);
+            const safeText = text.replace(/\$\{\s*escapeHTML\([^)]*\)?\s*\}?/g, '').trim();
+            if (!safeText || /^\$\{.*resultText.*\}$/i.test(text)) return 'Shipment update recorded';
+            const match = safeText.match(/status_changed_from_[a-z_]+_to_([a-z_]+)/i);
 
             if (match) {
                 const labels = {
@@ -2265,7 +2619,7 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
                 return labels[match[1].toLowerCase()] || 'Shipment Updated';
             }
 
-            return text.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+            return safeText.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
         }
         function convertLocationHistoryToUpdates(locationHistory) {
             if (!Array.isArray(locationHistory) || locationHistory.length === 0) return [];
@@ -2285,53 +2639,36 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
             });
         }
 
-        const FALLBACK_SHIPMENTS = [{
-            trackingNumber: "VX123456",
-            customerName: "John Smith",
-            fromCountry: "United Kingdom",
-            toCountry: "United States",
-            fromLat: 51.5074,
-            fromLng: -0.1278,
-            toLat: 40.7128,
-            toLng: -74.0060,
-            weight: "5.5",
-            serviceType: "Express",
-            status: "in_transit",
-            updates: [
-                { timestamp: new Date(Date.now() - 172800000).toISOString(), status: "pending", location: "London, UK", notes: "Shipment created" },
-                { timestamp: new Date(Date.now() - 86400000).toISOString(), status: "processing", location: "Heathrow Airport", notes: "Processed at facility" },
-                { timestamp: new Date().toISOString(), status: "in_transit", location: "In Transit", notes: "En route to destination" }
-            ]
-        }, {
-            trackingNumber: "VX789012",
-            customerName: "Sarah Johnson",
-            fromCountry: "United States",
-            toCountry: "United Kingdom",
-            fromLat: 37.7749,
-            fromLng: -122.4194,
-            toLat: 51.5074,
-            toLng: -0.1278,
-            weight: "12.0",
-            serviceType: "Priority",
-            status: "delivered",
-            updates: [
-                { timestamp: new Date(Date.now() - 259200000).toISOString(), status: "pending", location: "San Francisco, CA", notes: "Shipment created" },
-                { timestamp: new Date(Date.now() - 172800000).toISOString(), status: "in_transit", location: "International Hub", notes: "In transit" },
-                { timestamp: new Date(Date.now() - 86400000).toISOString(), status: "out_for_delivery", location: "London, UK", notes: "Out for delivery" },
-                { timestamp: new Date(Date.now() - 43200000).toISOString(), status: "delivered", location: "London, UK", notes: "Delivered successfully" }
-            ]
-        }];
+        function getCountryCoordinates(country) {
+            const key = String(country || '').trim().toLowerCase().replace(/\s+/g, ' ');
+            const countryCoordinates = {
+                'united states': [39.8283, -98.5795], 'usa': [39.8283, -98.5795],
+                'united states of america': [39.8283, -98.5795], 'philippines': [12.8797, 121.7740],
+                'united kingdom': [55.3781, -3.4360], 'uk': [55.3781, -3.4360],
+                'canada': [56.1304, -106.3468], 'china': [35.8617, 104.1954],
+                'germany': [51.1657, 10.4515], 'brazil': [-14.2350, -51.9253],
+                'mexico': [23.6345, -102.5528], 'japan': [36.2048, 138.2529],
+                'australia': [-25.2744, 133.7751], 'india': [20.5937, 78.9629],
+                'singapore': [1.3521, 103.8198], 'france': [46.2276, 2.2137],
+                'italy': [41.8719, 12.5674], 'spain': [40.4637, -3.7492],
+                'netherlands': [52.1326, 5.2913], 'south korea': [35.9078, 127.7669],
+                'south africa': [-30.5595, 22.9375], 'new zealand': [-40.9006, 174.8860],
+                'united arab emirates': [23.4241, 53.8478], 'uae': [23.4241, 53.8478]
+            };
+            return countryCoordinates[key] || null;
+        }
 
         function convertTrackingResponse(data) {
+            const origin = getCountryCoordinates(data.fromCountry);
+            const destination = getCountryCoordinates(data.toCountry);
             return {
                 trackingNumber: data.trackingNumber,
-                customerName: data.customer || 'Unknown',
                 fromCountry: data.fromCountry || 'Unknown',
                 toCountry: data.toCountry || 'Unknown',
-                fromLat: null,
-                fromLng: null,
-                toLat: null,
-                toLng: null,
+                fromLat: origin ? origin[0] : null,
+                fromLng: origin ? origin[1] : null,
+                toLat: destination ? destination[0] : null,
+                toLng: destination ? destination[1] : null,
                 weight: data.weight || '0',
                 serviceType: data.service || 'Standard',
                 status: data.status || 'pending',
@@ -2339,7 +2676,7 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
             };
         }
         async function getShipments(trackingNumber) {
-            const { data, error } = await veloxSupabase.rpc(
+            const { data, error } = await window.veloxSupabase.rpc(
                 'track_shipment',
                 { p_tracking_number: trackingNumber }
             );
@@ -2363,7 +2700,7 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
             }
 
             const btn = document.querySelector('.track-widget .btn-track');
-            const originalText = btn?.innerHTML;
+            const originalText = btn?.innerHTML;
             const loadingSpinner = document.getElementById('loadingSpinner');
             const resultSection = document.getElementById('trackingResultSection');
 
@@ -2419,8 +2756,7 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
                     }, 100);
                 }
             } catch (err) {
-                console.error('Vellox tracking request failed:', err);
-
+                console.error('Velox tracking request failed:', err);
                 const section = document.getElementById('trackingResultSection');
                 const container = document.getElementById('trackingResult');
 
@@ -2438,7 +2774,7 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
                                     <p style="color:var(--gray-600); line-height:1.7; margin:0;">
                                         We couldn't retrieve your shipment details right now.
                                         Please try your tracking number again shortly.
-                                        If the problem continues, contact Vellox customer support for assistance.
+                                        If the problem continues, contact Velox customer support for assistance.
                                     </p>
                                 </div>
                             </div>
@@ -2447,7 +2783,7 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
 
                     section.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
-            } finally {
+            } finally {
                 if (loadingSpinner) loadingSpinner.classList.remove('active');
                 if (btn && !prefetchedResult) {
                     btn.innerHTML = originalText;
@@ -2542,55 +2878,9 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
                 };
             });
 
-            let currentStageIndex = orderStatus === 'customs_hold'
-                ? stageOrder.indexOf('in_transit')
-                : stageOrder.indexOf(orderStatus);
-
-            if (currentStageIndex < 0) {
-                const lastStatus = rows.length
-                    ? rows[rows.length - 1].status
-                    : 'pending';
-
-                currentStageIndex = lastStatus === 'customs_hold'
-                    ? stageOrder.indexOf('in_transit')
-                    : stageOrder.indexOf(lastStatus);
-            }
-
-            if (currentStageIndex < 0) currentStageIndex = 0;
-
-            if (!rows.some(row => row.status === orderStatus)) {
-                rows.push({
-                    status: orderStatus,
-                    timestamp: null,
-                    location: '',
-                    notes: ''
-                });
-            }
-
-            const currentEventIndex = rows.reduce((found, row, index) =>
-                row.status === orderStatus ? index : found, -1
-            );
-
-            const activeIndex = currentEventIndex >= 0
-                ? currentEventIndex
-                : rows.length - 1;
-
-            stageOrder.forEach((stage, index) => {
-                if (
-                    index > currentStageIndex &&
-                    !rows.some(row => row.status === stage)
-                ) {
-                    rows.push({
-                        status: stage,
-                        timestamp: null,
-                        location: '',
-                        notes: 'Awaiting shipment update',
-                        isFuture: true
-                    });
-                }
-            });
-
+            // Show recorded shipment events only; do not invent future milestones.
             const delivered = orderStatus === 'delivered';
+            const activeIndex = rows.length - 1;
             const progress = delivered
                 ? 1
                 : rows.length > 1
@@ -2649,13 +2939,27 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
                         <div class="map-overlay">
                             <div class="status">
                                 <span class="dot"></span>
-                                <span>Live Tracking  ${order.fromCountry} 	→ ${order.toCountry}</span>
+                                <span>Route Overview&nbsp; ${order.fromCountry} &rarr; ${order.toCountry}</span>
                             </div>
-                            <span>Last updated: ${escapeHTML(formatShipmentTime(new Date()))}</span>
+                            <span>Route details are based on the shipment information available</span>
                         </div>
                     </div>
                 `;
             }
+
+            const routeHTML = `
+                <div class="shipment-route" aria-label="Shipment route">
+                    <div class="route-point">
+                        <span class="route-kicker">ORIGIN</span>
+                        <strong>${escapeHTML(order.fromCountry || 'Awaiting confirmation')}</strong>
+                    </div>
+                    <div class="route-connector" aria-hidden="true"><span></span><i class="fas fa-plane"></i><span></span></div>
+                    <div class="route-point route-destination">
+                        <span class="route-kicker">DESTINATION</span>
+                        <strong>${escapeHTML(order.toCountry || 'Awaiting confirmation')}</strong>
+                    </div>
+                </div>
+            `;
 
             const html = `
                 <div class="result-card">
@@ -2672,25 +2976,16 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
                     </div>
 
                     <div class="body">
+                        ${routeHTML}
                         <div class="details-grid">
 
                             <div class="item">
-                                <label><i class="fas fa-user"></i> Customer</label>
-                                <div class="value">${escapeHTML(order.customerName || 'Not provided')}</div>
-                            </div>
-
-                            <div class="item">
-                                <label><i class="fas fa-route"></i> Shipping Route</label>
-                                <div class="value">${escapeHTML(order.fromCountry || 'Awaiting confirmation')} &rarr; ${escapeHTML(order.toCountry || 'Awaiting confirmation')}</div>
-                            </div>
-
-                            <div class="item">
-                                <label><i class="fas fa-tag"></i> Service</label>
+                                <label><i class="fas fa-shipping-fast"></i> Shipping Service</label>
                                 <div class="value">${escapeHTML(order.serviceType || 'Standard')}</div>
                             </div>
 
                             <div class="item">
-                                <label><i class="fas fa-weight"></i> Weight</label>
+                                <label><i class="fas fa-weight-hanging"></i> Shipment Weight</label>
                                 <div class="value">${escapeHTML(order.weight ?? '—')} kg</div>
                             </div>
 
@@ -2703,7 +2998,7 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
                             Shipment Progress
                         </h4>
 
-                        <div class="tracking-timeline" style="--timeline-progress: ${timelineProgress};">${timelineHTML}</div>
+                        ${rows.length ? `<div class="tracking-timeline" style="--timeline-progress: ${timelineProgress};">${timelineHTML}</div>` : `<div class="tracking-history-empty"><i class="fas fa-clock"></i><div><strong>No tracking history recorded yet</strong><p>The current shipment status is shown above. New tracking events will appear here when they are recorded.</p></div></div>`}
                     </div>
                 </div>
             `;
@@ -2756,34 +3051,14 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
             ];
 
             polyline = L.polyline(latlngs, {
-                color: '#D40000',
+                color: '#C8102E',
                 weight: 4,
                 opacity: 0.7,
                 dashArray: '10, 10',
                 lineCap: 'round'
             }).addTo(mapInstance);
 
-            let offset = 0;
-            const animateLine = () => {
-                offset = (offset + 1) % 20;
-                polyline.setStyle({ dashOffset: -offset });
-                if (mapInstance) {
-                    requestAnimationFrame(animateLine);
-                }
-            };
-            animateLine();
 
-            const progress = Math.random() * 0.8 + 0.1;
-            const midLat = order.fromLat + (order.toLat - order.fromLat) * progress;
-            const midLng = order.fromLng + (order.toLng - order.fromLng) * progress;
-
-            L.marker([midLat, midLng], {
-                icon: L.divIcon({
-                    className: 'moving-marker',
-                    html: '<div style="background:#D40000;width:16px;height:16px;border-radius:50%;border:3px solid #FFCC00;box-shadow:0 0 20px rgba(212,0,0,0.5);"></div>',
-                    iconSize: [16, 16]
-                })
-            }).addTo(mapInstance);
 
             const bounds = L.latLngBounds([
                 [order.fromLat, order.fromLng],
@@ -2846,8 +3121,9 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
             if (e.key === 'Enter') runTracking();
         });
 
-        console.log('Vellox Tracking page ready  auto-search supported');
+        console.log('Velox Tracking page ready  auto-search supported');
     </script>
+<script src="support-widget.js" defer></script>
 </body>
 </html>
 

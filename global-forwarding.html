@@ -1,62 +1,96 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Global Forwarding | Vellox Logistics</title>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-    <style>
-        :root { --dhl-yellow: #FFCC00; --dhl-red: #D40000; --dhl-dark: #2c2c2c; }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Roboto', sans-serif; background: white; color: #333; min-height: 100vh; }
-        a { text-decoration: none; color: inherit; }
-        .top-bar { background: var(--dhl-yellow); padding: 8px 5%; display: flex; justify-content: flex-end; font-size: 0.8rem; font-weight: 700; }
-        .top-bar a { margin-left: 20px; }
-        .main-nav { background: white; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid var(--dhl-yellow); }
-        .logo { font-size: 2.2rem; font-weight: 900; color: var(--dhl-red); }
-        .logo span { color: var(--dhl-dark); background: var(--dhl-yellow); padding: 0 8px; }
-        .nav-links { display: flex; gap: 30px; }
-        .nav-links a { font-weight: 700; text-transform: uppercase; }
-        .hero { background: var(--dhl-dark); color: white; padding: 60px 5%; text-align: center; }
-        .content { max-width: 1000px; margin: 60px auto; padding: 0 20px; }
-        .content h2 { color: var(--dhl-red); margin-bottom: 20px; }
-        .content p { line-height: 1.8; margin-bottom: 20px; color: #555; }
-        footer { background: var(--dhl-dark); color: #aaa; padding: 40px 5%; text-align: center; margin-top: 60px; }
-        footer a { color: var(--dhl-yellow); }
-    </style>
-<style id="vellox-logo-override">
-.logo { display: flex; align-items: center; flex-shrink: 0; }
-.logo img { display: block; width: 190px; height: auto; max-height: 58px; object-fit: contain; }
-@media (max-width: 480px) {
-    .logo img { width: 155px; max-height: 48px; }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Global Freight Forwarding | Velox Logistics</title>
+  <meta name="description" content="Explore global freight forwarding enquiries, air and ocean freight options, and supply-chain coordination with Velox Logistics.">
+  <link rel="canonical" href="https://veloxlogist.com/global-forwarding.html">
+  <link rel="icon" href="Velox-Logistics-Logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#0B1F3A;--navy-2:#142D4E;--red:#C8102E;--ink:#182433;--muted:#607080;--line:#E3E8EF;--surface:#F5F7FA;--white:#fff}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:var(--white);line-height:1.65}
+    a{color:inherit;text-decoration:none}
+    .skip-link{position:absolute;left:-9999px;top:8px;background:#fff;padding:10px 14px;z-index:20}
+    .skip-link:focus{left:12px}
+    .topbar{background:var(--navy);color:#dbe4ef;font-size:.82rem}
+    .topbar-inner,.nav-inner,.container{width:min(1160px,calc(100% - 40px));margin:0 auto}
+    .topbar-inner{display:flex;justify-content:flex-end;gap:24px;padding:9px 0;flex-wrap:wrap}
+    .topbar a:hover,.nav-links a:hover{color:var(--red)}
+    header{background:#fff;border-bottom:1px solid var(--line)}
+    .nav-inner{min-height:86px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+    .logo img{display:block;width:205px;max-height:62px;object-fit:contain}
+    .nav-links{display:flex;align-items:center;gap:26px;font-size:.9rem;font-weight:700;color:var(--navy)}
+    .nav-cta,.button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 19px;border-radius:5px;background:var(--red);color:#fff;font-weight:700;border:1px solid var(--red);transition:background .2s ease}
+    .nav-cta:hover,.button:hover{background:#a90d26}
+    .hero{background:linear-gradient(120deg,var(--navy),var(--navy-2));color:#fff;padding:76px 0 82px}
+    .eyebrow{display:inline-block;color:#ffd9df;text-transform:uppercase;letter-spacing:.12em;font-size:.76rem;font-weight:800;margin-bottom:14px}
+    h1{font-size:clamp(2.2rem,5vw,3.7rem);line-height:1.1;letter-spacing:-.04em;margin:0 0 18px;max-width:800px}
+    .hero p{max-width:720px;color:#e2eaf3;font-size:1.08rem;margin:0 0 28px}
+    .hero .button{background:var(--red);border-color:var(--red)}
+    main{padding:66px 0}
+    .intro{max-width:760px;margin-bottom:34px}
+    .intro h2{font-size:1.9rem;color:var(--navy);line-height:1.2;margin:0 0 12px}
+    .intro p{color:var(--muted);margin:0}
+    .service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+    .service{border:1px solid var(--line);border-radius:10px;padding:26px;background:#fff}
+    .service .number{display:inline-flex;width:38px;height:38px;border-radius:8px;align-items:center;justify-content:center;background:#fff0f2;color:var(--red);font-weight:800;margin-bottom:18px}
+    .service h3{color:var(--navy);margin:0 0 9px;font-size:1.12rem}
+    .service p{color:var(--muted);margin:0;font-size:.94rem}
+    .notice{margin-top:28px;padding:18px 20px;border-left:4px solid var(--red);background:var(--surface);color:var(--muted);font-size:.92rem}
+    .contact-band{background:var(--surface);padding:38px 0}
+    .contact-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .contact-inner h2{margin:0 0 5px;color:var(--navy);font-size:1.45rem}
+    .contact-inner p{margin:0;color:var(--muted)}
+    footer{background:var(--navy);color:#d6dfeb;padding:30px 0}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:.85rem}
+    .footer-links{display:flex;gap:18px;flex-wrap:wrap}
+    .footer-links a:hover{color:#fff}
+    @media(max-width:760px){.nav-inner{padding:16px 0;align-items:flex-start;flex-direction:column;gap:14px}.nav-links{width:100%;gap:15px;flex-wrap:wrap;font-size:.82rem}.logo img{width:180px}.hero{padding:58px 0}.service-grid{grid-template-columns:1fr}.contact-inner{align-items:flex-start;flex-direction:column}.topbar-inner{justify-content:flex-start;gap:14px}}
+  </style>
 </head>
 <body>
-    <div class="top-bar"><a href="index.html">Home</a><a href="tracking.html">Track</a><a href="quote.html">Get Quote</a></div>
-    <nav class="main-nav">
-        <div class="logo" onclick="window.location.href='index.html'"><img src="./Vellox-Logistics-Logo.png" alt="Vellox Logistics"></div>
-        <div class="nav-links">
-            <a href="index.html">Home</a>
-            <a href="tracking.html">Track</a>
-            <a href="quote.html">Get Quote</a>
-        </div>
-    </nav>
-    <section class="hero">
-        <h1>Vellox Global Forwarding</h1>
-        <p>Comprehensive logistics solutions for complex supply chains</p>
-    </section>
-    <div class="content">
-        <h2>Air & Ocean Freight</h2>
-        <p>Reliable international freight forwarding with real-time tracking and customs expertise.</p>
-        <h2>Contract Logistics</h2>
-        <p>End-to-end warehousing, distribution, and value-added services tailored to your business.</p>
-        <h2>Supply Chain Solutions</h2>
-        <p>Strategic consulting and technology-driven optimization for global supply chains.</p>
-        <p style="margin-top:30px;"><a href="quote.html" style="background:var(--dhl-red); color:white; padding:12px 30px; border-radius:4px; font-weight:700;">Get a Forwarding Quote →</a></p>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="topbar"><div class="topbar-inner"><a href="tel:+12025550186">+1 (202) 555-0186</a><a href="mailto:support@veloxlogist.com">support@veloxlogist.com</a></div></div>
+  <header>
+    <div class="nav-inner">
+      <a class="logo" href="index.html" aria-label="Velox Logistics home"><img src="Velox-Logistics-Logo.svg" alt="Velox Logistics"></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a><a href="services.html">Services</a><a href="freight.html">Freight</a><a href="customs.html">Customs</a><a href="tracking.html">Track</a><a href="contact.html">Contact</a>
+        <a class="nav-cta" href="quick-quote.html">Request a Quote</a>
+      </nav>
     </div>
-    <footer>
-        <p>&copy; 2024 Vellox Logistics - all rights reserved | <a href="index.html">Back to Home</a></p>
-    </footer>
+  </header>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Velox Logistics · Global Forwarding</span>
+      <h1>Freight solutions for complex supply chains.</h1>
+      <p>Explore freight options and discuss your shipping requirements with the Velox Logistics team. Service availability is confirmed individually based on route, cargo type and handling requirements.</p>
+      <a class="button" href="quick-quote.html">Request a Freight Quote</a>
+    </div>
+  </section>
+  <main id="main">
+    <div class="container">
+      <div class="intro">
+        <h2>Global freight forwarding</h2>
+        <p>From international freight enquiries to supply-chain coordination, our team can help review your requirements and explain the available options for your shipment.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service"><span class="number">01</span><h3>Air &amp; Ocean Freight</h3><p>Discuss air and ocean freight options for international cargo. Routing, schedules and capacity are confirmed for each enquiry.</p></article>
+        <article class="service"><span class="number">02</span><h3>Contract Logistics</h3><p>Enquire about warehousing and distribution requirements. Availability is confirmed by location and service scope.</p></article>
+        <article class="service"><span class="number">03</span><h3>Supply Chain Solutions</h3><p>Share your supply-chain requirements with our team so proposed services can be reviewed and confirmed individually.</p></article>
+      </div>
+      <div class="notice">Submitting a quote enquiry does not itself book a shipment or confirm capacity. Our team will review the details and confirm the available service and next steps.</div>
+    </div>
+  </main>
+  <section class="contact-band"><div class="container contact-inner"><div><h2>Discuss your freight requirements</h2><p>Contact our team or send a quote enquiry to get started.</p></div><a class="button" href="contact.html">Contact Velox Support</a></div></section>
+  <footer><div class="container footer-inner"><span>&copy; <span id="year">2026</span> Velox Logistics. All rights reserved.</span><div class="footer-links"><a href="privacy-policy.html">Privacy</a><a href="terms.html">Terms</a><a href="accessibility.html">Accessibility</a><a href="index.html">Home</a></div></div></footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script src="support-widget.js" defer></script>
 </body>
 </html>

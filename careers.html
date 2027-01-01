@@ -3,11 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Careers | Vellox Logistics</title>
+    <title>Careers at Velox Logistics</title>
+    <meta name="description" content="Explore career information and employment enquiries at Velox Logistics. Contact our team for current opportunities." />
+    <link rel="canonical" href="https://veloxlogist.com/careers.html" />
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/svg+xml" href="image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23FFCC00%22/><text x=%2250%22 y=%2270%22 font-size=%2260%22 text-anchor=%22middle%22 fill=%22%23D40000%22 font-weight=%22bold%22>V</text></svg>">
+    <link rel="icon" type="image/svg+xml" href="./Velox-Logistics-Logo.svg">
     <style>
-        :root { --dhl-yellow: #FFCC00; --dhl-red: #D40000; --dhl-dark: #2c2c2c; --dhl-gray: #f2f2f2; }
+        :root { --dhl-yellow: #F28C28; --dhl-red: #1268C4; --dhl-dark: #2c2c2c; --dhl-gray: #f2f2f2; }
         * { box-sizing: border-box; margin: 0; padding: 0; outline: none; }
         body { font-family: 'Roboto', sans-serif; background: var(--white); color: #333; min-height: 100vh; display: flex; flex-direction: column; }
         a { text-decoration: none; color: inherit; cursor: pointer; }
@@ -52,11 +54,22 @@
         .copyright { text-align: center; border-top: 1px solid #444; padding-top: 20px; font-size: 0.8rem; }
         @media (max-width: 768px) { .nav-links, .btn-start { display: none; } .menu-toggle { display: block; } .job-listing { flex-direction: column; align-items: flex-start; gap: 15px; } .apply-btn { width: 100%; text-align: center; } }
     </style>
-<style id="vellox-logo-override">
+<style id="velox-logo-override">
 .logo { display: flex; align-items: center; flex-shrink: 0; }
 .logo img { display: block; width: 190px; height: auto; max-height: 58px; object-fit: contain; }
 @media (max-width: 480px) {
     .logo img { width: 155px; max-height: 48px; }
+}
+</style>
+<style id="velox-footer-accordion-shared">
+@media(max-width:820px){
+ footer .footer-grid{display:grid!important;grid-template-columns:1fr!important;gap:0!important}
+ footer .footer-col{min-width:0!important;border-bottom:1px solid rgba(255,255,255,.16)!important;padding:0 0 2px!important}
+ footer .footer-col h4[data-velox-accordion="true"]{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;width:100%!important;min-height:48px!important;margin:0!important;padding:14px 2px!important;text-align:left!important;cursor:pointer!important}
+ footer .footer-col h4[data-velox-accordion="true"]::after{content:"+"!important;position:static!important;display:block!important;flex:0 0 auto!important;width:auto!important;height:auto!important;margin:0 2px 0 auto!important;padding:0!important;background:none!important;border:0!important;color:#e45a68!important;font-size:1.2rem!important;font-weight:500!important;line-height:1!important;transform:none!important}
+ footer .footer-col.expanded h4[data-velox-accordion="true"]::after{content:"−"!important}
+ footer .footer-col h4[data-velox-accordion="true"]+ul{display:none!important;margin:0!important;padding:0 2px 14px!important}
+ footer .footer-col.expanded h4[data-velox-accordion="true"]+ul{display:flex!important;flex-direction:column!important;gap:8px!important}
 }
 </style>
 </head>
@@ -68,17 +81,17 @@
             <select class="country-select" onchange="changeLanguage()">
                 <option value="en">🇬 EN</option><option value="ru">🇷 RU</option><option value="ch">🇨 CN</option><option value="de">🇩 DE</option><option value="fr">🇫 FR</option>
             </select>
-            <a href="#" data-i18n="support">Support</a>
+            <a href="support.html" data-i18n="support">Support</a>
         </div>
     </div>
 
     <!-- Navigation -->
     <nav class="main-nav">
-        <div class="logo" onclick="window.location.href='index.html'"><img src="./Vellox-Logistics-Logo.png" alt="Vellox Logistics"></div>
+        <div class="logo" onclick="window.location.href='index.html'"><img src="./Velox-Logistics-Logo.svg" alt="Velox Logistics"></div>
         <div class="nav-links">
             <a href="index.html" data-i18n="nav_home">Home</a>
             <a href="tracking.html" data-i18n="nav_track">Track</a>
-            <a href="quote.html" class="btn-start" data-i18n="btn_start">Start Shipping</a>
+            <a href="quick-quote.html" class="btn-start" data-i18n="btn_start">Start Shipping</a>
         </div>
         <button class="menu-toggle" onclick="toggleMobileMenu()">☰</button>
     </nav>
@@ -86,11 +99,11 @@
     <!-- Mobile Menu -->
     <div class="mobile-menu-overlay" id="menuOverlay" onclick="toggleMobileMenu()"></div>
     <div class="mobile-menu" id="mobileMenu">
-        <div class="mobile-header"><h3 data-i18n="mobile_title">Vellox Logistics</h3><button class="close-btn" onclick="toggleMobileMenu()">✕</button></div>
+        <div class="mobile-header"><h3 data-i18n="mobile_title">Velox Logistics</h3><button class="close-btn" onclick="toggleMobileMenu()">✕</button></div>
         <div class="mobile-links">
             <a href="index.html" data-i18n="nav_home">Home</a>
             <a href="tracking.html" data-i18n="nav_track">Track</a>
-            <a href="quote.html" data-i18n="btn_start">Start Shipping</a>
+            <a href="quick-quote.html" data-i18n="btn_start">Start Shipping</a>
         </div>
         <div class="mobile-lang">
             <select id="mobileLanguageSelector" onchange="changeLanguageMobile()">
@@ -102,47 +115,18 @@
     <!-- Hero -->
     <section class="hero">
         <h1 data-i18n="careers_title">Join Our Team</h1>
-        <p data-i18n="careers_sub">Build your career with the world's leading logistics company.</p>
+        <p >Build your career with Velox Logistics.</p>
     </section>
 
-    <!-- Job Listings -->
-    <div class="jobs-container">
-        <h2 style="margin-bottom:30px; color:var(--dhl-red);" data-i18n="open_positions">Open Positions</h2>
-        
-        <!-- Job 1 -->
-        <div class="job-listing">
-            <div class="job-info">
-                <h3 data-i18n="job_1_title">Senior Logistics Manager</h3>
-                <p data-i18n="job_1_loc">New York, USA • Full-time</p>
-            </div>
-            <button class="apply-btn" onclick="openModal('Senior Logistics Manager', 'New York, USA')" data-i18n="apply_now">Apply Now</button>
-        </div>
+    <!-- Current opportunities -->
+<section class="jobs-container"><h2 style="margin-bottom:18px;color:var(--dhl-red);" data-i18n="open_positions">Current Opportunities</h2><div class="job-listing"><div class="job-info"><h3>There are no verified vacancies published yet.</h3><p>New positions will be listed here after they are approved and confirmed.</p></div></div><p style="margin-top:18px;">For general employment enquiries, email <a href="mailto:support@veloxlogist.com?subject=Careers%20enquiry">support@veloxlogist.com</a>. Please attach your CV to your email. The online application form is not connected yet.</p></section>
 
-        <!-- Job 2 -->
-        <div class="job-listing">
-            <div class="job-info">
-                <h3 data-i18n="job_2_title">Warehouse Associate</h3>
-                <p data-i18n="job_2_loc">London, UK • Full-time</p>
-            </div>
-            <button class="apply-btn" onclick="openModal('Warehouse Associate', 'London, UK')" data-i18n="apply_now">Apply Now</button>
-        </div>
-
-        <!-- Job 3 -->
-        <div class="job-listing">
-            <div class="job-info">
-                <h3 data-i18n="job_3_title">Customer Service Representative</h3>
-                <p data-i18n="job_3_loc">Dubai, UAE • Part-time</p>
-            </div>
-            <button class="apply-btn" onclick="openModal('Customer Service Representative', 'Dubai, UAE')" data-i18n="apply_now">Apply Now</button>
-        </div>
-    </div>
-
-    <!-- Application Modal -->
+<!-- Application Modal -->
     <div class="modal-overlay" id="jobModal">
         <div class="modal-box">
             <button class="modal-close" onclick="closeModal()">&times;</button>
             <h3 id="modalJobTitle" data-i18n="modal_title">Apply for Position</h3>
-            <form id="applicationForm" onsubmit="submitApplication(event)">
+            <div role="note" style="margin:16px 0;padding:14px 16px;border-left:4px solid #d71920;background:#fff5f5;color:#24364b;border-radius:6px;">Online applications are not connected yet. Submitting this form will not send your CV to Velox. Please email support@veloxlogist.com and attach your CV if you wish to enquire.</div><form id="applicationForm" onsubmit="submitApplication(event)">
                 <div class="form-group">
                     <label data-i18n="lbl_name">Full Name</label>
                     <input type="text" name="name" required placeholder="John Doe">
@@ -186,7 +170,7 @@
                 </ul>
             </div>
         </div>
-        <div class="copyright" data-i18n="copyright">&copy; 2024 Vellox Logistics - all rights reserved</div>
+        <div class="copyright" data-i18n="copyright">&copy; 2026 Velox Logistics - all rights reserved</div>
     </footer>
 
     <script>
@@ -232,34 +216,11 @@
         modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
 
         // Form Submission
-        function submitApplication(e) {
-            e.preventDefault();
-            const formData = new FormData(form);
-            const jobName = currentJobTitle;
-            const newLead = {
-                date: new Date().toISOString(),
-                job: jobName,
-                name: formData.get('name'),
-                email: formData.get('email'),
-                phone: formData.get('phone'),
-                message: formData.get('message')
-            };
-            let leads = JSON.parse(localStorage.getItem('velox_leads')) || [];
-            leads.push(newLead);
-            localStorage.setItem('velox_leads', JSON.stringify(leads));
-            form.style.display = 'none';
-            successMsg.style.display = 'block';
-            setTimeout(() => {
-                closeModal();
-                alert(translations[document.querySelector('.country-select').value]?.alert_sent || "Thank you! Your application has been sent to our HR team.");
-            }, 2000);
-        }
-
-        // Complete Translations Object
+        function submitApplication(e) { e.preventDefault(); alert("Online job applications are not connected yet. Your information has not been submitted. Please email support@veloxlogist.com and attach your CV if you wish to enquire about opportunities."); } // Complete Translations Object
         const translations = {
             en: {
                 back_home:"Back to Home", support:"Support", nav_home:"Home", nav_track:"Track", btn_start:"Start Shipping",
-                mobile_title:"Vellox Logistics", careers_title:"Join Our Team", careers_sub:"Build your career with the world's leading logistics company.",
+                mobile_title:"Velox Logistics", careers_title:"Join Our Team", careers_sub:"Build your career with Velox Logistics.",
                 open_positions:"Open Positions",
                 job_1_title:"Senior Logistics Manager", job_1_loc:"New York, USA • Full-time",
                 job_2_title:"Warehouse Associate", job_2_loc:"London, UK • Full-time",
@@ -268,11 +229,11 @@
                 lbl_name:"Full Name", lbl_email:"Email Address", lbl_phone:"Phone Number", lbl_resume:"Resume / CV (PDF)", lbl_cover:"Cover Letter",
                 btn_submit:"Send Application", success_msg:"✅ Application Received! We will contact you shortly.", alert_sent:"Thank you! Your application has been sent to our HR team.",
                 footer_quick:"Quick Links", footer_support:"Support", find_point:"Find a Service Point", help_center:"Help Center",
-                copyright:"&copy; 2024 Vellox Logistics - all rights reserved"
+                copyright:"&copy; 2026 Velox Logistics - all rights reserved"
             },
             ru: {
                 back_home:"Назад на главную", support:"Поддержка", nav_home:"Главная", nav_track:"Отслеживание", btn_start:"Начать отправку",
-                mobile_title:"Vellox Logistics", careers_title:"Присоединяйтесь к нашей команде", careers_sub:"Постройте свою карьеру с ведущей логистической компанией мира.",
+                mobile_title:"Velox Logistics", careers_title:"Присоединяйтесь к нашей команде", careers_sub:"Постройте свою карьеру с ведущей логистической компанией мира.",
                 open_positions:"Вакансии",
                 job_1_title:"Старший менеджер по логистике", job_1_loc:"Нью-Йорк, США • Полная занятость",
                 job_2_title:"Складской работник", job_2_loc:"Лондон, Великобритания • Полная занятость",
@@ -281,11 +242,11 @@
                 lbl_name:"ФИО", lbl_email:"Адрес электронной почты", lbl_phone:"Телефон", lbl_resume:"Резюме / CV (PDF)", lbl_cover:"Сопроводительное письмо",
                 btn_submit:"Отправить заявку", success_msg:"✅ Заявка получена! Мы свяжемся с вами в ближайшее время.", alert_sent:"Спасибо! Ваша заявка отправлена в наш отдел кадров.",
                 footer_quick:"Быстрые ссылки", footer_support:"Поддержка", find_point:"Найти пункт выдачи", help_center:"Помощь",
-                copyright:"&copy; 2024 Vellox Logistics - все права защищены"
+                copyright:"&copy; 2026 Velox Logistics - все права защищены"
             },
             ch: {
                 back_home:"返回首页", support:"支持", nav_home:"主页", nav_track:"追踪", btn_start:"开始发货",
-                mobile_title:"Vellox Logistics", careers_title:"加入我们的团队", careers_sub:"与世界领先的物流公司一起建立你的职业生涯。",
+                mobile_title:"Velox Logistics", careers_title:"加入我们的团队", careers_sub:"与世界领先的物流公司一起建立你的职业生涯。",
                 open_positions:"开放职位",
                 job_1_title:"高级物流经理", job_1_loc:"纽约，美国 • 全职",
                 job_2_title:"仓库助理", job_2_loc:"伦敦，英国 • 全职",
@@ -294,11 +255,11 @@
                 lbl_name:"全名", lbl_email:"电子邮件地址", lbl_phone:"电话号码", lbl_resume:"简历/CV (PDF)", lbl_cover:"求职信",
                 btn_submit:"发送申请", success_msg:"✅ 申请已收到！我们将尽快与您联系。", alert_sent:"谢谢！您的申请已发送至我们的人力资源团队。",
                 footer_quick:"快速链接", footer_support:"支持", find_point:"查找地点", help_center:"帮助中心",
-                copyright:"&copy; 2024 Vellox Logistics - 保留所有权利"
+                copyright:"&copy; 2026 Velox Logistics - 保留所有权利"
             },
             de: {
                 back_home:"Zurück zur Startseite", support:"Support", nav_home:"Startseite", nav_track:"Verfolgung", btn_start:"Versand starten",
-                mobile_title:"Vellox Logistics", careers_title:"Werden Sie Teil unseres Teams", careers_sub:"Bauen Sie Ihre Karriere mit dem weltweit führenden Logistikunternehmen auf.",
+                mobile_title:"Velox Logistics", careers_title:"Werden Sie Teil unseres Teams", careers_sub:"Bauen Sie Ihre Karriere mit dem weltweit führenden Logistikunternehmen auf.",
                 open_positions:"Offene Stellen",
                 job_1_title:"Senior Logistikmanager", job_1_loc:"New York, USA • Vollzeit",
                 job_2_title:"Lagermitarbeiter", job_2_loc:"London, Großbritannien • Vollzeit",
@@ -307,11 +268,11 @@
                 lbl_name:"Vollständiger Name", lbl_email:"E-Mail-Adresse", lbl_phone:"Telefonnummer", lbl_resume:"Lebenslauf / CV (PDF)", lbl_cover:"Anschreiben",
                 btn_submit:"Bewerbung senden", success_msg:"✅ Bewerbung erhalten! Wir werden Sie in Kürze kontaktieren.", alert_sent:"Vielen Dank! Ihre Bewerbung wurde an unser HR-Team gesendet.",
                 footer_quick:"Schnellzugriff", footer_support:"Support", find_point:"Servicepunkt finden", help_center:"Hilfezentrum",
-                copyright:"&copy; 2024 Vellox Logistics - Alle Rechte vorbehalten"
+                copyright:"&copy; 2026 Velox Logistics - Alle Rechte vorbehalten"
             },
             fr: {
                 back_home:"Retour à l'accueil", support:"Support", nav_home:"Accueil", nav_track:"Suivi", btn_start:"Commencer l'expédition",
-                mobile_title:"Vellox Logistics", careers_title:"Rejoignez notre équipe", careers_sub:"Construisez votre carrière avec la société de logistique leader mondiale.",
+                mobile_title:"Velox Logistics", careers_title:"Rejoignez notre équipe", careers_sub:"Construisez votre carrière avec la société de logistique leader mondiale.",
                 open_positions:"Postes ouverts",
                 job_1_title:"Manager Senior en Logistique", job_1_loc:"New York, USA • Temps plein",
                 job_2_title:"Associé d'entrepôt", job_2_loc:"Londres, Royaume-Uni • Temps plein",
@@ -320,9 +281,34 @@
                 lbl_name:"Nom complet", lbl_email:"Adresse e-mail", lbl_phone:"Numéro de téléphone", lbl_resume:"CV / Résumé (PDF)", lbl_cover:"Lettre de motivation",
                 btn_submit:"Envoyer la candidature", success_msg:"✅ Candidature reçue ! Nous vous contacterons sous peu.", alert_sent:"Merci ! Votre candidature a été envoyée à notre équipe RH.",
                 footer_quick:"Liens Rapides", footer_support:"Support", find_point:"Trouver un point de service", help_center:"Centre d'Aide",
-                copyright:"&copy; 2024 Vellox Logistics - Tous droits réservés"
+                copyright:"&copy; 2026 Velox Logistics - Tous droits réservés"
             }
         };
     </script>
+<script id="velox-footer-accordion-shared-script">
+(function(){
+ function setup(){
+  document.querySelectorAll("footer .footer-col h4").forEach(function(h){
+   if(h.nextElementSibling&&h.nextElementSibling.tagName==="UL"){
+    h.setAttribute("data-velox-accordion","true");
+    if(window.matchMedia("(max-width: 820px)").matches){h.setAttribute("role","button");h.setAttribute("tabindex","0");}
+    h.setAttribute("aria-expanded",String(h.parentElement.classList.contains("expanded")));
+   }
+  });
+ }
+ document.addEventListener("click",function(e){
+  var h=e.target.closest&&e.target.closest('footer .footer-col h4[data-velox-accordion="true"]');
+  if(!h||!window.matchMedia("(max-width: 820px)").matches)return;
+  var col=h.closest(".footer-col"),open=col.classList.toggle("expanded");
+  h.setAttribute("aria-expanded",String(open));
+ });
+ document.addEventListener("keydown",function(e){
+  var h=e.target.closest&&e.target.closest('footer .footer-col h4[data-velox-accordion="true"]');
+  if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();h.click();}
+ });
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",setup);else setup();
+})();
+</script>
+<script src="support-widget.js" defer></script>
 </body>
 </html>
