@@ -2800,17 +2800,23 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
                 Nigeria: 'Africa/Lagos'
             };
 
-            const shipmentTimeZone = countryTimeZones[order.toCountry] || 'UTC';
+            const formatShipmentTime = (date, eventLocation = '') => {
+                const location = String(eventLocation || '');
+                const eventCountry = Object.keys(countryTimeZones).find(country =>
+                    location.toLowerCase().includes(country.toLowerCase())
+                );
+                const eventTimeZone = countryTimeZones[eventCountry] || countryTimeZones[order.fromCountry] || 'America/Chicago';
 
-            const formatShipmentTime = date => date.toLocaleString('en-US', {
-                timeZone: shipmentTimeZone,
-                month: 'short',
-                day: 'numeric',
-                year: 'numeric',
-                hour: 'numeric',
-                minute: '2-digit',
-                hour12: true
-            });
+                return date.toLocaleString('en-US', {
+                    timeZone: eventTimeZone,
+                    month: 'short',
+                    day: 'numeric',
+                    year: 'numeric',
+                    hour: 'numeric',
+                    minute: '2-digit',
+                    hour12: true
+                });
+            };
             const statusLabels = {
                 pending: 'Pending',
                 processing: 'Processing',
@@ -2906,7 +2912,7 @@ document.getElementById('langSelect')?.addEventListener('change', () => changeLa
                 const parsedDate = u.timestamp ? new Date(u.timestamp) : null;
                 const validDate = parsedDate && !Number.isNaN(parsedDate.getTime());
                 const dateHTML = validDate
-                    ? `<div class="date">${escapeHTML(formatShipmentTime(parsedDate))}</div>`
+                    ? `<div class="date">${escapeHTML(formatShipmentTime(parsedDate, u.location))}</div>`
                     : '';
 
                 const locationHTML = u.location
